@@ -47,6 +47,10 @@ export const marki = {
     { slug: 'wilson', nazwa: 'Wilson', kraj: 'USA', opis: 'Tanie, wytrzymałe rakiety na start: Hyper Hammer, Pro Staff, Ultra.' },
     { slug: 'karakal', nazwa: 'Karakal', kraj: 'Wielka Brytania', opis: 'Brytyjska marka squashowa z serią Raw.' },
     { slug: 'victor', nazwa: 'Victor', kraj: 'Tajwan', opis: 'Marka znana z badmintona, z lekkimi rakietami do squasha.' },
+    { slug: 'oliver', nazwa: 'Oliver', kraj: 'Niemcy', opis: 'Niemiecka marka squashowa z seriami Apex, Supralight i Dragon.' },
+    { slug: 'prince', nazwa: 'Prince', kraj: 'USA', opis: 'Klasyk sportów rakietowych z seriami Hyper, Venom i Vortex.' },
+    { slug: 'unsquashable', nazwa: 'Unsquashable', kraj: 'Wielka Brytania', opis: 'Brytyjska marka z rakietami Y-Tec.' },
+    { slug: 'blackknight', nazwa: 'Black Knight', kraj: 'Kanada', opis: 'Kanadyjska marka z serią Hex.' },
   ],
 };
 
