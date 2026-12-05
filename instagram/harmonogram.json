@@ -3,14 +3,14 @@
   "data": "2026-12-07",
   "godzina": "09:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/marki-dzien-1/relacja-rano.jpg"
  },
  {
   "data": "2026-12-07",
   "godzina": "11:00",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "Poznaj markę: Babolat",
   "obrazy": [
    "https://rakietomat.pl/ig/marka-01-babolat/slajd-1.jpg",
@@ -25,7 +25,7 @@
   "data": "2026-12-07",
   "godzina": "14:00",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "Poznaj markę: Nox",
   "obrazy": [
    "https://rakietomat.pl/ig/marka-02-nox/slajd-1.jpg",
@@ -39,7 +39,7 @@
   "data": "2026-12-07",
   "godzina": "17:00",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "Poznaj markę: Tecnifibre",
   "obrazy": [
    "https://rakietomat.pl/ig/marka-03-tecnifibre/slajd-1.jpg",
@@ -54,7 +54,7 @@
   "data": "2026-12-07",
   "godzina": "20:00",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "Poznaj markę: Wilson",
   "obrazy": [
    "https://rakietomat.pl/ig/marka-04-wilson/slajd-1.jpg",
@@ -69,21 +69,21 @@
   "data": "2026-12-07",
   "godzina": "21:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/marki-dzien-1/relacja-wieczor.jpg"
  },
  {
   "data": "2026-12-08",
   "godzina": "09:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/marki-dzien-2/relacja-rano.jpg"
  },
  {
   "data": "2026-12-08",
   "godzina": "11:00",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "Poznaj markę: Yonex",
   "obrazy": [
    "https://rakietomat.pl/ig/marka-05-yonex/slajd-1.jpg",
@@ -97,7 +97,7 @@
   "data": "2026-12-08",
   "godzina": "14:00",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "Poznaj markę: Bullpadel",
   "obrazy": [
    "https://rakietomat.pl/ig/marka-06-bullpadel/slajd-1.jpg",
@@ -111,7 +111,7 @@
   "data": "2026-12-08",
   "godzina": "17:00",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "Poznaj markę: Harrow",
   "obrazy": [
    "https://rakietomat.pl/ig/marka-07-harrow/slajd-1.jpg",
@@ -125,7 +125,7 @@
   "data": "2026-12-08",
   "godzina": "20:00",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "Poznaj markę: Head",
   "obrazy": [
    "https://rakietomat.pl/ig/marka-08-head/slajd-1.jpg",
@@ -141,21 +141,21 @@
   "data": "2026-12-08",
   "godzina": "21:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/marki-dzien-2/relacja-wieczor.jpg"
  },
  {
   "data": "2026-12-09",
   "godzina": "09:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/marki-dzien-3/relacja-rano.jpg"
  },
  {
   "data": "2026-12-09",
   "godzina": "11:00",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "Poznaj markę: Dunlop",
   "obrazy": [
    "https://rakietomat.pl/ig/marka-09-dunlop/slajd-1.jpg",
@@ -170,7 +170,7 @@
   "data": "2026-12-09",
   "godzina": "14:00",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "Poznaj markę: Adidas",
   "obrazy": [
    "https://rakietomat.pl/ig/marka-10-adidas/slajd-1.jpg",
@@ -184,7 +184,7 @@
   "data": "2026-12-09",
   "godzina": "17:00",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "Poznaj markę: Eye Rackets",
   "obrazy": [
    "https://rakietomat.pl/ig/marka-11-eye/slajd-1.jpg",
@@ -198,7 +198,7 @@
   "data": "2026-12-09",
   "godzina": "20:00",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "Poznaj markę: Siux",
   "obrazy": [
    "https://rakietomat.pl/ig/marka-12-siux/slajd-1.jpg",
@@ -212,21 +212,21 @@
   "data": "2026-12-09",
   "godzina": "21:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/marki-dzien-3/relacja-wieczor.jpg"
  },
  {
   "data": "2026-12-10",
   "godzina": "09:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-01-tenis/relacja-rano.jpg"
  },
  {
   "data": "2026-12-10",
   "godzina": "11:00",
   "typ": "rakieta_dnia",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "sport": "tenis",
   "model": "EZONE 98",
   "uwaga": "Ceny sprawdzić tego dnia rano; wyrenderować instagram/gen/rakieta_dnia.py; najtaniej tylko gdy min. 2 sklepy."
@@ -235,7 +235,7 @@
   "data": "2026-12-10",
   "godzina": "18:30",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "ALCARAZ vs SINNER",
   "obrazy": [
    "https://rakietomat.pl/ig/dzien-01-tenis/slajd-1.jpg",
@@ -250,21 +250,21 @@
   "data": "2026-12-10",
   "godzina": "21:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-01-tenis/relacja-gwiazdy.jpg"
  },
  {
   "data": "2026-12-11",
   "godzina": "09:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-02-padel/relacja-rano.jpg"
  },
  {
   "data": "2026-12-11",
   "godzina": "11:00",
   "typ": "rakieta_dnia",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "sport": "padel",
   "model": "Hack 04 Hybrid",
   "uwaga": "Ceny sprawdzić tego dnia rano; wyrenderować instagram/gen/rakieta_dnia.py; najtaniej tylko gdy min. 2 sklepy."
@@ -273,7 +273,7 @@
   "data": "2026-12-11",
   "godzina": "18:30",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "TAPIA vs COELLO",
   "obrazy": [
    "https://rakietomat.pl/ig/dzien-02-padel/slajd-1.jpg",
@@ -288,21 +288,21 @@
   "data": "2026-12-11",
   "godzina": "21:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-02-padel/relacja-gwiazdy.jpg"
  },
  {
   "data": "2026-12-12",
   "godzina": "09:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-03-squash/relacja-rano.jpg"
  },
  {
   "data": "2026-12-12",
   "godzina": "11:00",
   "typ": "rakieta_dnia",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "sport": "squash",
   "model": "Carboflex 125 X-Top",
   "uwaga": "Ceny sprawdzić tego dnia rano; wyrenderować instagram/gen/rakieta_dnia.py; najtaniej tylko gdy min. 2 sklepy."
@@ -311,7 +311,7 @@
   "data": "2026-12-12",
   "godzina": "18:30",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "ASAL vs ELÍAS",
   "obrazy": [
    "https://rakietomat.pl/ig/dzien-03-squash/slajd-1.jpg",
@@ -326,21 +326,21 @@
   "data": "2026-12-12",
   "godzina": "21:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-03-squash/relacja-post.jpg"
  },
  {
   "data": "2026-12-13",
   "godzina": "09:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-04-tenis/relacja-rano.jpg"
  },
  {
   "data": "2026-12-13",
   "godzina": "11:00",
   "typ": "rakieta_dnia",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "sport": "tenis",
   "model": "Pro Staff 97 v14",
   "uwaga": "Ceny sprawdzić tego dnia rano; wyrenderować instagram/gen/rakieta_dnia.py; najtaniej tylko gdy min. 2 sklepy."
@@ -349,7 +349,7 @@
   "data": "2026-12-13",
   "godzina": "18:30",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "IGA vs BLADE",
   "obrazy": [
    "https://rakietomat.pl/ig/dzien-04-tenis/slajd-1.jpg",
@@ -364,21 +364,21 @@
   "data": "2026-12-13",
   "godzina": "21:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-04-tenis/relacja-gwiazdy.jpg"
  },
  {
   "data": "2026-12-14",
   "godzina": "09:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-05-padel/relacja-rano.jpg"
  },
  {
   "data": "2026-12-14",
   "godzina": "11:00",
   "typ": "rakieta_dnia",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "sport": "padel",
   "model": "Electra ST5 Pro",
   "uwaga": "Ceny sprawdzić tego dnia rano; wyrenderować instagram/gen/rakieta_dnia.py; najtaniej tylko gdy min. 2 sklepy."
@@ -387,7 +387,7 @@
   "data": "2026-12-14",
   "godzina": "18:30",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "GALÁN vs LEBRÓN",
   "obrazy": [
    "https://rakietomat.pl/ig/dzien-05-padel/slajd-1.jpg",
@@ -402,21 +402,21 @@
   "data": "2026-12-14",
   "godzina": "21:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-05-padel/relacja-gwiazdy.jpg"
  },
  {
   "data": "2026-12-15",
   "godzina": "09:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-06-squash/relacja-rano.jpg"
  },
  {
   "data": "2026-12-15",
   "godzina": "11:00",
   "typ": "rakieta_dnia",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "sport": "squash",
   "model": "Sonic Core Pro 130",
   "uwaga": "Ceny sprawdzić tego dnia rano; wyrenderować instagram/gen/rakieta_dnia.py; najtaniej tylko gdy min. 2 sklepy."
@@ -425,7 +425,7 @@
   "data": "2026-12-15",
   "godzina": "18:30",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "GOHAR vs EL HAMMAMY",
   "obrazy": [
    "https://rakietomat.pl/ig/dzien-06-squash/slajd-1.jpg",
@@ -440,21 +440,21 @@
   "data": "2026-12-15",
   "godzina": "21:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-06-squash/relacja-post.jpg"
  },
  {
   "data": "2026-12-16",
   "godzina": "09:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-07-tenis/relacja-rano.jpg"
  },
  {
   "data": "2026-12-16",
   "godzina": "11:00",
   "typ": "rakieta_dnia",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "sport": "tenis",
   "model": "VCORE 98",
   "uwaga": "Ceny sprawdzić tego dnia rano; wyrenderować instagram/gen/rakieta_dnia.py; najtaniej tylko gdy min. 2 sklepy."
@@ -463,7 +463,7 @@
   "data": "2026-12-16",
   "godzina": "18:30",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "FRITZ vs ZVEREV",
   "obrazy": [
    "https://rakietomat.pl/ig/dzien-07-tenis/slajd-1.jpg",
@@ -478,21 +478,21 @@
   "data": "2026-12-16",
   "godzina": "21:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-07-tenis/relacja-gwiazdy.jpg"
  },
  {
   "data": "2026-12-17",
   "godzina": "09:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-08-padel/relacja-rano.jpg"
  },
  {
   "data": "2026-12-17",
   "godzina": "11:00",
   "typ": "rakieta_dnia",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "sport": "padel",
   "model": "ML10 Pro Cup Luxury",
   "uwaga": "Ceny sprawdzić tego dnia rano; wyrenderować instagram/gen/rakieta_dnia.py; najtaniej tylko gdy min. 2 sklepy."
@@ -501,7 +501,7 @@
   "data": "2026-12-17",
   "godzina": "18:30",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "CHINGOTTO vs TELLO",
   "obrazy": [
    "https://rakietomat.pl/ig/dzien-08-padel/slajd-1.jpg",
@@ -516,21 +516,21 @@
   "data": "2026-12-17",
   "godzina": "21:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-08-padel/relacja-gwiazdy.jpg"
  },
  {
   "data": "2026-12-18",
   "godzina": "09:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-09-squash/relacja-rano.jpg"
  },
  {
   "data": "2026-12-18",
   "godzina": "11:00",
   "typ": "rakieta_dnia",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "sport": "squash",
   "model": "Speed 120",
   "uwaga": "Ceny sprawdzić tego dnia rano; wyrenderować instagram/gen/rakieta_dnia.py; najtaniej tylko gdy min. 2 sklepy."
@@ -539,7 +539,7 @@
   "data": "2026-12-18",
   "godzina": "18:30",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "COLL vs HARROW",
   "obrazy": [
    "https://rakietomat.pl/ig/dzien-09-squash/slajd-1.jpg",
@@ -554,21 +554,21 @@
   "data": "2026-12-18",
   "godzina": "21:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-09-squash/relacja-post.jpg"
  },
  {
   "data": "2026-12-19",
   "godzina": "09:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-10-tenis/relacja-rano.jpg"
  },
  {
   "data": "2026-12-19",
   "godzina": "11:00",
   "typ": "rakieta_dnia",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "sport": "tenis",
   "model": "Boom MP",
   "uwaga": "Ceny sprawdzić tego dnia rano; wyrenderować instagram/gen/rakieta_dnia.py; najtaniej tylko gdy min. 2 sklepy."
@@ -577,7 +577,7 @@
   "data": "2026-12-19",
   "godzina": "18:30",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "MOC vs KOMFORT",
   "obrazy": [
    "https://rakietomat.pl/ig/dzien-10-tenis/slajd-1.jpg",
@@ -592,21 +592,21 @@
   "data": "2026-12-19",
   "godzina": "21:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-10-tenis/relacja-gwiazdy.jpg"
  },
  {
   "data": "2026-12-20",
   "godzina": "09:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-11-padel/relacja-rano.jpg"
  },
  {
   "data": "2026-12-20",
   "godzina": "11:00",
   "typ": "rakieta_dnia",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "sport": "padel",
   "model": "Air Viper",
   "uwaga": "Ceny sprawdzić tego dnia rano; wyrenderować instagram/gen/rakieta_dnia.py; najtaniej tylko gdy min. 2 sklepy."
@@ -615,7 +615,7 @@
   "data": "2026-12-20",
   "godzina": "18:30",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "SÁNCHEZ vs JOSEMARÍA",
   "obrazy": [
    "https://rakietomat.pl/ig/dzien-11-padel/slajd-1.jpg",
@@ -630,21 +630,21 @@
   "data": "2026-12-20",
   "godzina": "21:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-11-padel/relacja-post.jpg"
  },
  {
   "data": "2026-12-21",
   "godzina": "09:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-12-squash/relacja-rano.jpg"
  },
  {
   "data": "2026-12-21",
   "godzina": "11:00",
   "typ": "rakieta_dnia",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "sport": "squash",
   "model": "Suprem 125",
   "uwaga": "Ceny sprawdzić tego dnia rano; wyrenderować instagram/gen/rakieta_dnia.py; najtaniej tylko gdy min. 2 sklepy."
@@ -653,7 +653,7 @@
   "data": "2026-12-21",
   "godzina": "18:30",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "NA START",
   "obrazy": [
    "https://rakietomat.pl/ig/dzien-12-squash/slajd-1.jpg",
@@ -668,21 +668,21 @@
   "data": "2026-12-21",
   "godzina": "21:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-12-squash/relacja-post.jpg"
  },
  {
   "data": "2026-12-22",
   "godzina": "09:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-13-tenis/relacja-rano.jpg"
  },
  {
   "data": "2026-12-22",
   "godzina": "11:00",
   "typ": "rakieta_dnia",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "sport": "tenis",
   "model": "T-Fight 305 Isoflex",
   "uwaga": "Ceny sprawdzić tego dnia rano; wyrenderować instagram/gen/rakieta_dnia.py; najtaniej tylko gdy min. 2 sklepy."
@@ -691,7 +691,7 @@
   "data": "2026-12-22",
   "godzina": "18:30",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "NA START",
   "obrazy": [
    "https://rakietomat.pl/ig/dzien-13-tenis/slajd-1.jpg",
@@ -706,21 +706,21 @@
   "data": "2026-12-22",
   "godzina": "21:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-13-tenis/relacja-gwiazdy.jpg"
  },
  {
   "data": "2026-12-23",
   "godzina": "09:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-14-padel/relacja-rano.jpg"
  },
  {
   "data": "2026-12-23",
   "godzina": "11:00",
   "typ": "rakieta_dnia",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "sport": "padel",
   "model": "Speed Motion",
   "uwaga": "Ceny sprawdzić tego dnia rano; wyrenderować instagram/gen/rakieta_dnia.py; najtaniej tylko gdy min. 2 sklepy."
@@ -729,7 +729,7 @@
   "data": "2026-12-23",
   "godzina": "18:30",
   "typ": "karuzela",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "temat": "NA START",
   "obrazy": [
    "https://rakietomat.pl/ig/dzien-14-padel/slajd-1.jpg",
@@ -744,7 +744,7 @@
   "data": "2026-12-23",
   "godzina": "21:00",
   "typ": "relacja",
-  "status": "czeka na akceptację",
+  "status": "zaakceptowane",
   "obraz": "https://rakietomat.pl/ig/dzien-14-padel/relacja-post.jpg"
  }
 ]
