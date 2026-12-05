@@ -95,9 +95,9 @@ const pelnyTytul = title.includes('Rakietomat') ? title : `${title} | Rakietomat
         <div>
           <h4>Na skróty</h4>
           <ul>
-            <li><a href="/padel/blog/">Blog</a></li>
-            <li><a href="/padel/poradnik/">Wszystko o rakietach</a></li>
-            <li><a href="/padel/dystrybutorzy/">Dystrybutorzy</a></li>
+            <li>Blog: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/blog/`}>{x.nazwa}</a></>)}</li>
+            <li>Dobierz rakietę: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/dobierz/`}>{x.nazwa}</a></>)}</li>
+            <li>Dystrybutorzy: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/dystrybutorzy/`}>{x.nazwa}</a></>)}</li>
             <li><a href="/kontakt/">Dla sklepów</a></li>
           </ul>
         </div>

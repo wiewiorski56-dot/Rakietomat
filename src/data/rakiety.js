@@ -95,8 +95,8 @@ function zbuduj(sport, wiersz) {
 }
 
 export const rakiety = [
-  ...bazaPadel.map((w) => zbuduj('padel', w)),
   ...bazaTenis.map((w) => zbuduj('tenis', w)),
+  ...bazaPadel.map((w) => zbuduj('padel', w)),
   ...bazaSquash.map((w) => zbuduj('squash', w)),
 ];
 

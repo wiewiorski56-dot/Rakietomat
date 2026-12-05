@@ -13,7 +13,7 @@ const pasek = gwiazdy.map((g) => {
   const r = rakiety.find((x) => x.gracze.includes(g));
   return r && { gracz: g, r };
 }).filter(Boolean);
-const polecane = ['padel', 'tenis', 'squash'].flatMap((s) => rakietyDlaSportu(s).filter((r) => r.gracze.length).slice(0, 4));
+const polecane = ['tenis', 'padel', 'squash'].flatMap((s) => rakietyDlaSportu(s).filter((r) => r.gracze.length).slice(0, 4));
 const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rakietomat', url: 'https://rakietomat.pl/', inLanguage: 'pl-PL' }];
 ---
 <Base title="Rakietomat – porównywarka rakiet do tenisa, padla i squasha" description="Znajdź rakietę i kup ją najtaniej w Polsce. Porównanie cen w polskich sklepach, parametry, dobór rakiety do poziomu i rakiety zawodowców." pelna jsonld={ld}>
