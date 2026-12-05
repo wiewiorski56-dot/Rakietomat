@@ -13,7 +13,7 @@ for dz in range(3):
     for i,g in enumerate(['11:00','14:00','17:00','20:00']):
         k=dz*4+i; slug=f'marka-{k+1:02d}-{MARKI[k][0]}'
         n=len([f for f in os.listdir(f'{sys.argv[1]}/{slug}') if f.startswith('slajd')])
-        add(d,g,'karuzela',temat=f'Poznaj markę: {MARKI[k][0]}',obrazy=[f'{U}/{slug}/slajd-{j}.jpg' for j in range(1,n+1)],opis=cap_marka(k))
+        add(d,g,'karuzela',temat='Poznaj markę: '+cap_marka(k).split(':',1)[1].split('(')[0].strip().title(),obrazy=[f'{U}/{slug}/slajd-{j}.jpg' for j in range(1,n+1)],opis=cap_marka(k))
     add(d,'21:00','relacja',obraz=f'{U}/marki-dzien-{dz+1}/relacja-wieczor.jpg')
 for i in range(14):
     d=d0+datetime.timedelta(days=3+i); slug=f'dzien-{i+1:02d}-{POSTY[i][0]}'
