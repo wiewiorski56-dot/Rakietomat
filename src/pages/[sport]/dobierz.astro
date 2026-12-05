@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import Okruszki from '../../components/Okruszki.astro';
+import { sporty, listaSportow, poziomy, budzety } from '../../data/sporty.js';
+import { rakietyDlaSportu } from '../../data/rakiety.js';
+import { najnizszaCena, CENY_DEMO } from '../../data/ceny.js';
+export function getStaticPaths() { return listaSportow.map((s) => ({ params: { sport: s.id } })); }
+const { sport } = Astro.params;
+const s = sporty[sport];
+
+// Profil każdej rakiety: styl 1 = kontrola, 2 = uniwersalna, 3 = moc; komfort = przyjazna dla ręki; lekka.
+function profil(r) {
+  const x = r.liczby;
+  if (sport === 'padel') {
+    const styl = { 'Okrągła': 1, 'Łza': 2, 'Diament': 3 }[x.k] ?? 2;
+    const wagaMin = parseInt(x.w);
+    return { styl, komfort: /miękka/.test(x.r), lekka: wagaMin <= 350, twarda: /twarda/.test(x.r) };
+  }
+  if (sport === 'tenis') {
+    const styl = x.ra >= 68 || x.h >= 104 ? 3 : (x.ra <= 62 || x.n === '18x20' || x.h <= 97) ? 1 : 2;
+    return { styl, komfort: x.ra <= 63, lekka: x.w <= 285, twarda: x.ra >= 68 };
+  }
+  const styl = x.k === 'Otwarty' && x.b !== 'Niski' ? 3 : x.k === 'Zamknięty' && x.b === 'Niski' ? 1 : 2;
+  return { styl, komfort: x.w >= 130, lekka: x.w <= 125, twarda: false };
+}
+const dane = rakietyDlaSportu(sport).map((r) => ({
+  n: `${r.markaNazwa} ${r.model}`, rok: r.rok, u: r.url, c: najnizszaCena(r), pz: r.poziom, g: r.gracze.slice(0, 2), p: profil(r),
+  par: Object.values(r.parametry).slice(0, 3).join(' · '),
+}));
+const style = {
+  padel: ['Bronię z tyłu kortu, stawiam na kontrolę', 'Gram wszystko po trochu', 'Atakuję przy siatce, kończę smeczem'],
+  tenis: ['Kontrola i czucie piłki', 'Uniwersalnie: trochę mocy, trochę kontroli', 'Chcę darmowej mocy i głębokich piłek'],
+  squash: ['Precyzja i kontrola, gram przy ścianach', 'Uniwersalnie', 'Moc i agresywne uderzenia'],
+}[sport];
+---
+<Base title={`Dobierz rakietę do ${s.dopelniacz}: dobieracz w 5 pytaniach`} description={`Odpowiedz na 5 pytań, a Rakietomat dobierze ${s.rakiety.replace('rakiety', 'rakiety')} do Twojego poziomu, stylu gry i budżetu.`} sport={sport} aktywna="dobierz">
+  <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: 'Dobierz rakietę' }]} />
+  <div class="dob">
+    <div class="karta dob-pytania">
+      <h1>Dobierz rakietę do {s.dopelniacz}</h1>
+      <p>5 pytań, zero marketingu. Wyniki liczymy z parametrów rakiet z naszej bazy.</p>
+      <form id="form">
+        <fieldset><legend>1. Jak długo grasz?</legend>
+          {poziomy.map((p, i) => <label class="opcja"><input type="radio" name="poziom" value={p.id} checked={i === 1} /><span>{p.tytul}</span></label>)}
+        </fieldset>
+        <fieldset><legend>2. Ile chcesz wydać?</legend>
+          {budzety.map((b, i) => <label class="opcja"><input type="radio" name="budzet" value={b} checked={i === 2} /><span>do {b} zł</span></label>)}
+          <label class="opcja"><input type="radio" name="budzet" value="99999" /><span>bez limitu</span></label>
+        </fieldset>
+        <fieldset><legend>3. Jak grasz?</legend>
+          {style.map((t, i) => <label class="opcja"><input type="radio" name="styl" value={i + 1} checked={i === 1} /><span>{t}</span></label>)}
+        </fieldset>
+        <fieldset><legend>4. Czy boli Cię łokieć lub nadgarstek?</legend>
+          <label class="opcja"><input type="radio" name="lokiec" value="1" /><span>Tak, czasem</span></label>
+          <label class="opcja"><input type="radio" name="lokiec" value="0" checked /><span>Nie</span></label>
+        </fieldset>
+        <fieldset><legend>5. Jaką wagę wolisz?</legend>
+          <label class="opcja"><input type="radio" name="waga" value="lekka" /><span>Lżejszą, łatwiejszą w prowadzeniu</span></label>
+          <label class="opcja"><input type="radio" name="waga" value="obojetne" checked /><span>Nie wiem / bez znaczenia</span></label>
+        </fieldset>
+      </form>
+    </div>
+    <div>
+      <div class="karta" style="position:sticky;top:130px">
+        <h2>Twoje dopasowanie</h2>
+        <div id="wyniki-dob"></div>
+        {CENY_DEMO && <p class="ostrzezenie" style="margin-top:12px">Wersja testowa: ceny są przykładowe.</p>}
+      </div>
+    </div>
+  </div>
+
+  <style is:global>
+    .dob { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    fieldset { border: 0; padding: 0; margin: 18px 0 0; }
+    legend { font-weight: 800; margin-bottom: 8px; }
+    .opcja { display: inline-block; margin: 0 6px 8px 0; cursor: pointer; }
+    .opcja input { position: absolute; opacity: 0; }
+    .opcja span { display: inline-block; padding: 9px 14px; border-radius: 12px; border: 1px solid var(--linia); background: #fff; transition: all .15s; }
+    .opcja input:checked + span { background: var(--akcent); color: #fff; border-color: var(--akcent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--akcent2) 60%, transparent); }
+    .opcja input:focus-visible + span { outline: 2px solid var(--akcent); }
+    .wynik { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--linia); color: var(--tekst); }
+    .wynik:hover { text-decoration: none; background: #f7f9fc; }
+    .wynik .proc { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .85rem; background: var(--akcent); color: #fff; }
+    .wynik small { color: var(--szary); display: block; }
+    .wynik .dlaczego { font-size: .82rem; color: var(--akcent); }
+    .wynik .c { font-weight: 800; white-space: nowrap; }
+    @media (max-width: 860px) { .dob { grid-template-columns: 1fr; } }
+  </style>
+
+  <script is:inline define:vars={{ dane }}>
+    const form = document.getElementById('form');
+    const out = document.getElementById('wyniki-dob');
+    const zl = (n) => n.toLocaleString('pl-PL') + ' zł';
+    const opisStylu = ['', 'kontrolna', 'uniwersalna', 'nastawiona na moc'];
+    function licz() {
+      const f = new FormData(form);
+      const poz = +f.get('poziom'), budzet = +f.get('budzet'), styl = +f.get('styl'), lokiec = f.get('lokiec') === '1', lekka = f.get('waga') === 'lekka';
+      const wyniki = [];
+      for (const r of dane) {
+        if (r.c > budzet) continue;
+        const odl = poz < r.pz[0] ? r.pz[0] - poz : poz > r.pz[1] ? poz - r.pz[1] : 0;
+        if (odl > 1) continue;
+        let pkt = 100; const why = [];
+        if (odl === 0) why.push('pasuje do Twojego poziomu'); else pkt -= 25;
+        const ds = Math.abs(r.p.styl - styl);
+        pkt -= ds * 18; if (ds === 0) why.push(opisStylu[r.p.styl]);
+        if (lokiec) { if (r.p.komfort) { pkt += 6; why.push('przyjazna dla ręki'); } else if (r.p.twarda) pkt -= 22; else pkt -= 8; }
+        if (lekka) { if (r.p.lekka) { pkt += 6; why.push('lekka'); } else pkt -= 6; }
+        if (budzet < 99999) pkt -= Math.max(0, (budzet - r.c) / budzet) * 8; // lepiej wykorzystać budżet
+        if (r.g.length) why.push('gra nią ' + r.g[0]);
+        wyniki.push({ ...r, pkt: Math.max(1, Math.min(99, Math.round(pkt))), why });
+      }
+      wyniki.sort((a, b) => b.pkt - a.pkt || a.c - b.c);
+      out.innerHTML = wyniki.length ? wyniki.slice(0, 6).map((r) => `
+        <a class="wynik" href="${r.u}"><span class="proc">${r.pkt}%</span>
+          <span><strong>${r.n} ${r.rok}</strong><small>${r.par}</small><span class="dlaczego">${r.why.join(' · ')}</span></span>
+          <span class="c">od ${zl(r.c)}</span></a>`).join('')
+        : '<p>Nie mamy rakiety, która spełnia wszystkie warunki. Spróbuj zwiększyć budżet.</p>';
+    }
+    form.addEventListener('change', licz);
+    licz();
+  </script>
+</Base>

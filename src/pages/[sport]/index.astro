@@ -16,6 +16,24 @@ const nowosci = [...rakietyDlaSportu(sport)].sort((a, b) => b.rok - a.rok).slice
     <p class="lead">{s.haslo}. Wybierz markę, potem serię i rocznik.</p>
   </section>
 
+  <section class="siatka-3">
+    <a class="karta kafel" href={`/${sport}/dobierz/`} style="background:var(--ciemny);color:#fff;border:0">
+      <h3 style="color:#fff">★ Dobierz rakietę w 60 sekund</h3>
+      <p style="color:rgba(255,255,255,.8)">5 pytań o poziom, budżet i styl gry. Pokażemy najlepiej dopasowane modele.</p>
+      <span class="liczba" style="color:var(--akcent2)">Zacznij →</span>
+    </a>
+    <a class="karta kafel" href={`/${sport}/zawodowcy/`}>
+      <h3>Czym grają zawodowcy</h3>
+      <p>{rakietyDlaSportu(sport).reduce((n, r) => n + r.gracze.length, 0)} zawodników z czołówki świata i ich rakiety.</p>
+      <span class="liczba">Zobacz →</span>
+    </a>
+    <a class="karta kafel" href={`/${sport}/ranking/`}>
+      <h3>Ranking i porównanie</h3>
+      <p>Wszystkie {rakietyDlaSportu(sport).length} rakiety w jednej tabeli z filtrami.</p>
+      <span class="liczba">Porównaj →</span>
+    </a>
+  </section>
+
   <section class="sekcja">
     <div class="sekcja-tytul"><h2>Marki</h2><a href={`/${sport}/ranking/`}>Zobacz wszystkie rakiety w rankingu →</a></div>
     <div class="siatka">

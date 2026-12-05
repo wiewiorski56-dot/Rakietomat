@@ -2,53 +2,153 @@
 import Base from '../layouts/Base.astro';
 import KartaRakiety from '../components/KartaRakiety.astro';
 import { listaSportow } from '../data/sporty.js';
-import { rakietyDlaSportu, markiZRakietami } from '../data/rakiety.js';
+import { rakiety, rakietyDlaSportu, markiZRakietami, zawodowcy } from '../data/rakiety.js';
 import { sklepy } from '../data/sklepy.js';
-import { CENY_DEMO } from '../data/ceny.js';
-const polecane = ['padel', 'tenis', 'squash'].flatMap((s) => rakietyDlaSportu(s).filter((r) => r.poziom[1] >= 4).slice(0, 2));
+import { najnizszaCena, zl, CENY_DEMO } from '../data/ceny.js';
+
+const liczbaGraczy = rakiety.reduce((n, r) => n + r.gracze.length, 0);
+const liczbaMarek = new Set(rakiety.map((r) => r.markaNazwa)).size;
+const gwiazdy = ['Jannik Sinner', 'Carlos Alcaraz', 'Iga Świątek', 'Aryna Sabalenka', 'Agustín Tapia', 'Arturo Coello', 'Alejandro Galán', 'Coco Gauff', 'Mostafa Asal', 'Nouran Gohar', 'Alexander Zverev', 'Juan Lebrón', 'Daniil Medvedev', 'Delfina Brea', 'Paul Coll', 'Hubert Hurkacz'];
+const pasek = gwiazdy.map((g) => {
+  const r = rakiety.find((x) => x.gracze.includes(g));
+  return r && { gracz: g, r };
+}).filter(Boolean);
+const polecane = ['padel', 'tenis', 'squash'].flatMap((s) => rakietyDlaSportu(s).filter((r) => r.gracze.length).slice(0, 4));
+const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rakietomat', url: 'https://rakietomat.pl/', inLanguage: 'pl-PL' }];
 ---
-<Base title="Rakietomat – porównywarka rakiet" description="Porównaj ceny rakiet do tenisa, padla i squasha w polskich sklepach. Parametry, recenzje i poradniki doboru rakiety.">
-  <section class="hero">
-    <span class="znaczek akcent">Tenis · Padel · Squash</span>
-    <h1 style="margin-top:12px">Znajdź swoją rakietę<br/>najtaniej w Polsce</h1>
-    <p class="lead">Porównujemy ceny w {sklepy.length} polskich sklepach, pokazujemy parametry i podpowiadamy, którą rakietę wybrać na Twój poziom gry.</p>
+<Base title="Rakietomat – porównywarka rakiet do tenisa, padla i squasha" description="Znajdź rakietę i kup ją najtaniej w Polsce. Porównanie cen w polskich sklepach, parametry, dobór rakiety do poziomu i rakiety zawodowców." pelna jsonld={ld}>
+  <section class="start">
+    <div class="plamy" aria-hidden="true"><i class="p1"></i><i class="p2"></i><i class="p3"></i></div>
+    <div class="kontener start-tresc">
+      <span class="start-znaczek">Tenis · Padel · Squash</span>
+      <h1>Znajdź rakietę.<br /><span class="gradient">Zapłać najmniej.</span></h1>
+      <p>Pierwsza polska porównywarka rakiet. Ceny z polskich sklepów, pełne parametry, dobór rakiety do Twojego poziomu i sprzęt, którym grają najlepsi na świecie.</p>
+      <div class="szukaj duze">
+        <input data-szukaj type="search" placeholder="Wpisz rakietę lub zawodnika: Nox AT10, Pure Aero, Świątek…" autocomplete="off" aria-label="Szukaj rakiety" />
+        <div class="wyniki"></div>
+      </div>
+      <div class="liczniki">
+        <div><strong>{rakiety.length}</strong><span>rakiet w bazie</span></div>
+        <div><strong>{liczbaMarek}</strong><span>marek</span></div>
+        <div><strong>{sklepy.length}</strong><span>sklepów w Polsce</span></div>
+        <div><strong>{liczbaGraczy}</strong><span>zawodowców i ich rakiety</span></div>
+      </div>
+    </div>
   </section>
 
-  <section class="siatka-3 sekcja">
+  <section class="kontener panele">
     {listaSportow.map((s) => (
-      <a class="karta kafel" href={`/${s.id}/`} style={`--akcent:${s.kolor};background:linear-gradient(180deg,rgba(255,255,255,.75),#fff 70%),url(${s.tlo}) center/cover`}>
-        <h2 style={`color:${s.kolor};font-size:1.8rem`}>{s.nazwa}</h2>
-        <p>{s.haslo}</p>
-        <span class="liczba">{rakietyDlaSportu(s.id).length} rakiet · {markiZRakietami(s.id).length} marek →</span>
-      </a>
+      <div class="panel" style={`--k:${s.kolor};--k2:${s.kolor2};--c:${s.ciemny}`}>
+        <img src={s.tlo} alt="" aria-hidden="true" loading="lazy" />
+        <div class="panel-tresc">
+          <span class="panel-liczba">{rakietyDlaSportu(s.id).length} rakiet · {markiZRakietami(s.id).length} marek</span>
+          <h2>{s.nazwa}</h2>
+          <p>{s.motyw}</p>
+          <div class="panel-linki">
+            <a href={`/${s.id}/`}>Rakiety</a>
+            <a href={`/${s.id}/dobierz/`}>Dobierz rakietę</a>
+            <a href={`/${s.id}/zawodowcy/`}>Zawodowcy</a>
+          </div>
+        </div>
+        <a class="panel-cala" href={`/${s.id}/`} aria-label={`Przejdź do: ${s.nazwa}`}></a>
+      </div>
     ))}
   </section>
 
-  <section class="sekcja">
-    <div class="sekcja-tytul"><h2>Jak to działa?</h2></div>
-    <div class="siatka-3">
-      <div class="karta"><h3>1. Wybierz rakietę</h3><p>Marka → seria → rocznik. Albo wpisz nazwę w wyszukiwarkę u góry.</p></div>
-      <div class="karta"><h3>2. Porównaj ceny</h3><p>Widzisz wszystkie sklepy z tą rakietą, od najtańszego. Z kosztem dostawy i odbiorem osobistym.</p></div>
-      <div class="karta"><h3>3. Kup w sklepie</h3><p>Przechodzisz prosto do sklepu. Dla Ciebie cena jest taka sama.</p></div>
+  <section class="kontener sekcja">
+    <div class="dobierz-baner">
+      <div>
+        <span class="znaczek" style="background:#c6f432;color:#0b0f1e">Nowość</span>
+        <h2>Dobierz rakietę w 60 sekund</h2>
+        <p>Odpowiedz na 5 pytań: jak długo grasz, ile chcesz wydać, jak grasz i czy dokucza Ci łokieć. Pokażemy rakiety, które naprawdę do Ciebie pasują, i wyjaśnimy dlaczego.</p>
+      </div>
+      <div class="dobierz-przyciski">
+        {listaSportow.map((s) => <a class="przycisk" style={`background:${s.kolor}`} href={`/${s.id}/dobierz/`}>{s.nazwa} →</a>)}
+      </div>
     </div>
   </section>
 
   <section class="sekcja">
-    <div class="sekcja-tytul"><h2>Popularne rakiety</h2></div>
+    <div class="kontener sekcja-tytul"><h2>Czym grają najlepsi</h2></div>
+    <div class="tasma" aria-label="Rakiety zawodowców">
+      <div class="tasma-ruch">
+        {[...pasek, ...pasek].map(({ gracz, r }) => (
+          <a class="gwiazda" href={r.url}><strong>{gracz}</strong><span>{r.markaNazwa} {r.model}</span><em>od {zl(najnizszaCena(r))}</em></a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="kontener sekcja">
+    <div class="sekcja-tytul"><h2>Rakiety z touru</h2></div>
     <div class="siatka">{polecane.map((r) => <KartaRakiety r={r} />)}</div>
     {CENY_DEMO && <p class="ostrzezenie" style="margin-top:16px">Wersja testowa: ceny są przykładowe. Prawdziwe ceny ze sklepów podłączymy w kolejnym kroku.</p>}
   </section>
 
-  <section class="sekcja">
-    <div class="sekcja-tytul"><h2>Nie wiesz, co wybrać?</h2></div>
+  <section class="kontener sekcja" style="padding-bottom:64px">
     <div class="siatka-3">
-      {listaSportow.map((s) => (
-        <a class="karta kafel" href={`/${s.id}/blog/`} style={`--akcent:${s.kolor}`}>
-          <h3>Jaką rakietę do {s.dopelniacz} wybrać?</h3>
-          <p>Poradniki według stażu gry i budżetu: od pierwszych gier po poziom turniejowy, od 300 do 1500 zł.</p>
-          <span class="liczba">Czytaj blog →</span>
-        </a>
-      ))}
+      <div class="karta krok"><b>1</b><h3>Wybierz rakietę</h3><p>Marka → seria → rocznik, wyszukiwarka albo dobieracz.</p></div>
+      <div class="karta krok"><b>2</b><h3>Porównaj ceny</h3><p>Wszystkie polskie sklepy z tą rakietą, od najtańszego, z dostawą i odbiorem osobistym.</p></div>
+      <div class="karta krok"><b>3</b><h3>Kup bez dopłat</h3><p>Przechodzisz prosto do sklepu. Płacisz dokładnie tyle samo.</p></div>
     </div>
   </section>
+
+  <style>
+    .start { position: relative; overflow: hidden; background: #0b0f1e; color: #fff; padding: 84px 0 72px; }
+    .plamy i { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .55; animation: plywaj 18s ease-in-out infinite alternate; }
+    .p1 { width: 520px; height: 520px; background: #17803d; left: -120px; top: -140px; }
+    .p2 { width: 560px; height: 560px; background: #0a5bd6; left: 38%; top: -220px; animation-delay: -6s !important; }
+    .p3 { width: 460px; height: 460px; background: #ee6a0c; right: -120px; bottom: -200px; animation-delay: -12s !important; }
+    @keyframes plywaj { to { transform: translate(60px, 40px) scale(1.15); } }
+    .start::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); pointer-events: none; }
+    .start-tresc { position: relative; z-index: 2; text-align: center; }
+    .start-znaczek { display: inline-block; padding: 6px 14px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; font-size: .9rem; background: rgba(255,255,255,.06); }
+    .start h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); line-height: 1.02; letter-spacing: -.045em; margin: 22px 0 18px; color: #fff; }
+    .gradient { background: linear-gradient(90deg, #e6f03c, #5ec8ff 50%, #ff9a3d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .start p { font-size: 1.2rem; color: #c9d3e3; max-width: 720px; margin: 0 auto; }
+    .szukaj.duze { max-width: 680px; margin: 30px auto 0; }
+    .szukaj.duze input { padding: 18px 20px 18px 48px; font-size: 1.1rem; border: 0; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+    .szukaj.duze::before { left: 18px; font-size: 1.1rem; }
+    .szukaj.duze .wyniki { top: 64px; text-align: left; z-index: 10; }
+    .liczniki { display: flex; justify-content: center; gap: 44px; flex-wrap: wrap; margin-top: 40px; }
+    .liczniki strong { display: block; font-size: 2.2rem; font-weight: 800; letter-spacing: -.03em; }
+    .liczniki span { color: #9aa8bd; font-size: .9rem; }
+
+    .panele { display: flex; gap: 16px; margin-top: -36px; position: relative; z-index: 3; height: 360px; }
+    .panel { position: relative; flex: 1; border-radius: 22px; overflow: hidden; background: var(--c); color: #fff; transition: flex .45s cubic-bezier(.2,.8,.2,1), transform .3s; box-shadow: 0 20px 50px rgba(11,15,30,.25); }
+    .panel:hover { flex: 1.6; transform: translateY(-4px); }
+    .panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; transition: opacity .4s, transform .6s; }
+    .panel:hover img { opacity: .8; transform: scale(1.05); }
+    .panel::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 20%, var(--c) 92%); }
+    .panel-tresc { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px; z-index: 2; }
+    .panel h2 { font-size: 2.6rem; margin: 6px 0 4px; letter-spacing: -.03em; }
+    .panel p { margin: 0 0 14px; color: rgba(255,255,255,.8); }
+    .panel-liczba { display: inline-block; background: var(--k2); color: var(--c); font-weight: 800; font-size: .8rem; padding: 4px 10px; border-radius: 999px; }
+    .panel-linki { display: flex; gap: 8px; flex-wrap: wrap; position: relative; z-index: 3; }
+    .panel-linki a { color: #fff; border: 1px solid rgba(255,255,255,.35); padding: 6px 12px; border-radius: 999px; font-size: .88rem; font-weight: 600; backdrop-filter: blur(4px); }
+    .panel-linki a:hover { background: var(--k2); color: var(--c); text-decoration: none; border-color: var(--k2); }
+    .panel-cala { position: absolute; inset: 0; z-index: 1; }
+
+    .dobierz-baner { display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: linear-gradient(120deg, #0b0f1e, #1b2450); color: #fff; border-radius: 22px; padding: 34px; }
+    .dobierz-baner h2 { font-size: 2rem; margin: 10px 0 8px; }
+    .dobierz-baner p { color: #c9d3e3; max-width: 620px; margin: 0; }
+    .dobierz-przyciski { display: flex; gap: 10px; flex-wrap: wrap; }
+    .dobierz-przyciski .przycisk { font-size: 1.05rem; padding: 14px 22px; }
+
+    .tasma { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .tasma-ruch { display: flex; gap: 14px; width: max-content; animation: tasma 60s linear infinite; padding: 6px 0; }
+    .tasma:hover .tasma-ruch { animation-play-state: paused; }
+    @keyframes tasma { to { transform: translateX(-50%); } }
+    .gwiazda { display: flex; flex-direction: column; min-width: 220px; background: #fff; border: 1px solid var(--linia); border-radius: 16px; padding: 14px 18px; color: var(--tekst); box-shadow: var(--cien); }
+    .gwiazda:hover { text-decoration: none; border-color: #5b3df5; }
+    .gwiazda span { color: var(--szary); font-size: .92rem; }
+    .gwiazda em { font-style: normal; font-weight: 800; margin-top: 4px; }
+    .krok b { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #0b0f1e; color: #c6f432; margin-bottom: 10px; }
+    @media (max-width: 860px) {
+      .panele { flex-direction: column; height: auto; }
+      .panel { height: 220px; flex: none !important; }
+      .liczniki { gap: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .plamy i, .tasma-ruch { animation: none; } }
+  </style>
 </Base>

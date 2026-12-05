@@ -14,7 +14,8 @@ Strona jest w pełni statyczna (Astro), więc można ją wgrać na dowolny hosti
 
 ## Struktura
 
-- `src/data/rakiety.js` – marki, serie, roczniki i parametry rakiet
+- `src/data/baza/{padel,tenis,squash}.js` – modele rakiet (parametry, ceny katalogowe, kto z zawodowców nimi gra)
+- `src/data/rakiety.js` – marki i logika (slugi, opisy, plusy/minusy liczone z parametrów)
 - `src/data/sklepy.js` – sklepy i dystrybutorzy (z arkusza `research/sklepy-rakiety-pl.xlsx`)
 - `src/data/ceny.js` – oferty sklepów. **Obecnie ceny przykładowe** (`CENY_DEMO = true`); docelowo import feedów XML i linki afiliacyjne
 - `src/data/blog.js`, `src/data/poradnik.js` – treści bloga i poradnika
@@ -26,6 +27,8 @@ Strona jest w pełni statyczna (Astro), więc można ją wgrać na dowolny hosti
 - `/{sport}/` – marki i najnowsze modele
 - `/{sport}/rakiety/{marka}/` i `/{sport}/rakiety/{marka}/{seria}/` – serie i roczniki
 - `/{sport}/rakieta/{model}/` – karta rakiety: ceny w sklepach, parametry, YouTube, ocena trenera
+- `/{sport}/dobierz/` – dobieracz rakiety (5 pytań: staż, budżet, styl, łokieć, waga)
+- `/{sport}/zawodowcy/` – czym grają zawodowcy (ATP/WTA, Premier Padel, PSA)
 - `/{sport}/ranking/` – tabela wszystkich rakiet z filtrami i porównaniem do 3 modeli
 - `/{sport}/blog/` – dobór wg zaawansowania (5 przypiętych), wg budżetu (300–1500 zł), opis każdej rakiety
 - `/{sport}/poradnik/` – wszystko o rakietach (twardość, karbon, waga, balans)

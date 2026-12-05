@@ -45,6 +45,7 @@ const ld = {
         <div class="meta" style="display:flex;gap:6px;flex-wrap:wrap"><span class="znaczek">{s.nazwa}</span><span class="znaczek akcent">{poz}</span>{r.ekspert && <span class="znaczek pomarancz">Ocena trenera</span>}</div>
         <h1 style="margin-top:10px">{r.pelnaNazwa}</h1>
         <p>{r.opis}</p>
+        {r.gracze.length > 0 && <p style="margin-top:-4px"><strong>Grają nią:</strong> {r.gracze.join(', ')} <a href={`/${r.sport}/zawodowcy/`} style="font-size:.9rem">(wszyscy zawodowcy →)</a></p>}
         <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
           <div><div style="color:var(--szary);font-size:.85rem">Najniższa cena</div><div style="font-size:2rem;font-weight:800">{zl(min)}</div></div>
           <a class="przycisk promo" href={o[0].link} target="_blank" rel="sponsored noopener">Kup najtaniej w {o[0].sklep.nazwa} →</a>

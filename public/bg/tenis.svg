@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3f2"/><stop offset="1" stop-color="#eef5ea"/></linearGradient>
-    <linearGradient id="stand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d2d5c"/><stop offset="1" stop-color="#2a5a3a"/></linearGradient>
+    <linearGradient id="stand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4d2c"/><stop offset="1" stop-color="#2a5a3a"/></linearGradient>
     <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6aa457"/><stop offset="1" stop-color="#3f7d33"/></linearGradient>
     <pattern id="crowd" width="14" height="12" patternUnits="userSpaceOnUse"><circle cx="7" cy="5" r="3.2" fill="#e8e0d0" opacity=".35"/></pattern>
   </defs>

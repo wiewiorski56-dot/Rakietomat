@@ -135,3 +135,20 @@ main { flex: 1; padding: 24px 0 64px; }
 }
 
 .hero h1, .hero p.lead { text-shadow: 0 1px 12px rgba(255,255,255,.8); }
+
+/* motywy sportów */
+main.pelna { padding: 0; }
+.podmenu { background: var(--ciemny); border-top: 0; }
+.podmenu a { color: rgba(255,255,255,.82); }
+.podmenu a:hover { background: rgba(255,255,255,.08); color: #fff; }
+.podmenu a.aktywny { background: var(--akcent2); color: var(--ciemny); }
+.naglowek { border-bottom: 0; }
+.sport-padel .naglowek, .sport-tenis .naglowek, .sport-squash .naglowek { box-shadow: 0 3px 0 var(--akcent2) inset, 0 -1px 0 var(--linia) inset; }
+.logo .znak { background: linear-gradient(135deg, var(--akcent), var(--akcent2)); }
+.glowna .logo .znak { background: linear-gradient(135deg, #17803d, #0a5bd6 55%, #ee6a0c); }
+.sporty a[href="/tenis/"].aktywny { background: #17803d; }
+.sporty a[href="/padel/"].aktywny { background: #0a5bd6; }
+.sporty a[href="/squash/"].aktywny { background: #ee6a0c; }
+.hero h1 { color: var(--ciemny); }
+.hero h1 .akcent-tekst { color: var(--akcent); }
+.kafel:hover { border-color: var(--akcent); }

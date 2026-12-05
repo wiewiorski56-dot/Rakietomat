@@ -7,16 +7,21 @@ interface Props {
   title: string;
   description?: string;
   sport?: 'tenis' | 'padel' | 'squash';
-  aktywna?: 'rakiety' | 'ranking' | 'blog' | 'poradnik' | 'dystrybutorzy';
+  aktywna?: 'rakiety' | 'dobierz' | 'ranking' | 'zawodowcy' | 'blog' | 'poradnik' | 'dystrybutorzy';
+  pelna?: boolean;
+  jsonld?: object[];
 }
-const { title, description = 'Rakietomat – porównywarka rakiet do tenisa, padla i squasha. Sprawdź, gdzie w Polsce kupisz rakietę najtaniej.', sport, aktywna } = Astro.props;
+const { title, description = 'Rakietomat – porównywarka rakiet do tenisa, padla i squasha. Sprawdź, gdzie w Polsce kupisz rakietę najtaniej.', sport, aktywna, pelna = false, jsonld = [] } = Astro.props;
 const s = sport ? sporty[sport] : null;
-const akcent = s?.kolor ?? '#0b63ce';
-const tlo = s?.tlo ?? '/bg/padel.svg';
-const indeks = rakiety.map((r) => ({ n: r.pelnaNazwa, s: sporty[r.sport].nazwa, u: r.url }));
+const akcent = s?.kolor ?? '#5b3df5';
+const akcent2 = s?.kolor2 ?? '#c6f432';
+const ciemny = s?.ciemny ?? '#0b0f1e';
+const indeks = rakiety.map((r) => ({ n: r.pelnaNazwa, s: sporty[r.sport].nazwa, u: r.url, g: r.gracze.join(', ') }));
 const podmenu = s ? [
   { id: 'rakiety', nazwa: 'Rakiety', url: `/${s.id}/` },
+  { id: 'dobierz', nazwa: '★ Dobierz rakietę', url: `/${s.id}/dobierz/` },
   { id: 'ranking', nazwa: 'Ranking i porównanie', url: `/${s.id}/ranking/` },
+  { id: 'zawodowcy', nazwa: 'Czym grają zawodowcy', url: `/${s.id}/zawodowcy/` },
   { id: 'blog', nazwa: 'Blog', url: `/${s.id}/blog/` },
   { id: 'poradnik', nazwa: 'Wszystko o rakietach', url: `/${s.id}/poradnik/` },
   { id: 'dystrybutorzy', nazwa: 'Dystrybutorzy', url: `/${s.id}/dystrybutorzy/` },
@@ -35,10 +40,11 @@ const pelnyTytul = title.includes('Rakietomat') ? title : `${title} | Rakietomat
   <meta property="og:description" content={description} />
   <meta property="og:locale" content="pl_PL" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
 </head>
-<body style={`--akcent:${akcent}`}>
-  <div class="tlo-kortu" style={`background-image:url(${tlo})`} aria-hidden="true"></div>
-  <div class="mgla" aria-hidden="true"></div>
+<body style={`--akcent:${akcent};--akcent2:${akcent2};--ciemny:${ciemny}`} class={s ? `sport-${s.id}` : 'glowna'}>
+  {s && <div class="tlo-kortu" style={`background-image:url(${s.tlo})`} aria-hidden="true"></div>}
+  {s && <div class="mgla" aria-hidden="true"></div>}
 
   <header class="naglowek">
     <div class="kontener rzad">
@@ -47,8 +53,8 @@ const pelnyTytul = title.includes('Rakietomat') ? title : `${title} | Rakietomat
         {listaSportow.map((x) => <a href={`/${x.id}/`} class={sport === x.id ? 'aktywny' : ''}>{x.nazwa}</a>)}
       </nav>
       <div class="szukaj">
-        <input id="szukaj" type="search" placeholder="Szukaj rakiety, np. Nox AT10" autocomplete="off" aria-label="Szukaj rakiety" />
-        <div class="wyniki" id="wyniki"></div>
+        <input data-szukaj type="search" placeholder="Szukaj rakiety lub zawodnika, np. Sinner" autocomplete="off" aria-label="Szukaj rakiety" />
+        <div class="wyniki"></div>
       </div>
     </div>
     {s && (
@@ -60,10 +66,8 @@ const pelnyTytul = title.includes('Rakietomat') ? title : `${title} | Rakietomat
     )}
   </header>
 
-  <main>
-    <div class="kontener">
-      <slot />
-    </div>
+  <main class={pelna ? 'pelna' : ''}>
+    {pelna ? <slot /> : <div class="kontener"><slot /></div>}
   </main>
 
   <footer class="stopka">
@@ -99,20 +103,21 @@ const pelnyTytul = title.includes('Rakietomat') ? title : `${title} | Rakietomat
   </footer>
 
   <script is:inline define:vars={{ indeks }}>
-    const pole = document.getElementById('szukaj');
-    const wyniki = document.getElementById('wyniki');
-    const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-    pole.addEventListener('input', () => {
-      const q = norm(pole.value.trim());
-      if (q.length < 2) { wyniki.style.display = 'none'; return; }
-      const czesci = q.split(/\s+/);
-      const trafienia = indeks.filter((r) => czesci.every((c) => norm(r.n + ' ' + r.s).includes(c))).slice(0, 12);
-      wyniki.innerHTML = trafienia.length
-        ? trafienia.map((r) => `<a href="${r.u}"><span>${r.n}</span><small>${r.s}</small></a>`).join('')
-        : '<a><span>Brak wyników</span></a>';
-      wyniki.style.display = 'block';
+    const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
+    document.querySelectorAll('[data-szukaj]').forEach((pole) => {
+      const wyniki = pole.parentElement.querySelector('.wyniki');
+      pole.addEventListener('input', () => {
+        const q = norm(pole.value.trim());
+        if (q.length < 2) { wyniki.style.display = 'none'; return; }
+        const czesci = q.split(/\s+/);
+        const trafienia = indeks.filter((r) => czesci.every((c) => norm(r.n + ' ' + r.s + ' ' + r.g).includes(c))).slice(0, 12);
+        wyniki.innerHTML = trafienia.length
+          ? trafienia.map((r) => `<a href="${r.u}"><span>${r.n}${r.g && norm(r.g).includes(q) ? ` <small>· ${r.g.split(', ').filter((g) => norm(g).includes(czesci[0]))[0] || ''}</small>` : ''}</span><small>${r.s}</small></a>`).join('')
+          : '<a><span>Brak wyników</span></a>';
+        wyniki.style.display = 'block';
+      });
     });
-    document.addEventListener('click', (e) => { if (!e.target.closest('.szukaj')) wyniki.style.display = 'none'; });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.szukaj')) document.querySelectorAll('.wyniki').forEach((w) => (w.style.display = 'none')); });
   </script>
 </body>
 </html>

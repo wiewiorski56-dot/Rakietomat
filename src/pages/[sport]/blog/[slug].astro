@@ -46,6 +46,7 @@ const nastepny = w.kategoria === 'poziom' && w.poziom.id < 5 ? poziomy[w.poziom.
           <table class="parametry">{Object.entries(r.parametry).map(([k, v]) => <tr><td>{etykiety[k] ?? k}</td><td>{v}</td></tr>)}</table>
           <h2>Dla kogo jest {r.model}?</h2>
           <p>Rakieta sprawdzi się u graczy na poziomie: <strong>{poziomy[r.poziom[0]-1].tytul.toLowerCase()}</strong>{r.poziom[1] !== r.poziom[0] && <> do <strong>{poziomy[r.poziom[1]-1].tytul.toLowerCase()}</strong></>}.</p>
+          {r.gracze.length > 0 && (<><h2>Kto gra {r.model}?</h2><p>Tą rakietą (lub jej zawodową wersją) grają: <strong>{r.gracze.join(', ')}</strong>.</p></>)}
           <h2>Plusy i minusy</h2>
           <ul>{r.plusy.map((x) => <li>✅ {x}</li>)}{r.minusy.map((x) => <li>⚠️ {x}</li>)}</ul>
           <h2>Opinie i testy</h2>

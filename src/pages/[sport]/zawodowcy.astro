@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import Okruszki from '../../components/Okruszki.astro';
+import { sporty, listaSportow } from '../../data/sporty.js';
+import { zawodowcy } from '../../data/rakiety.js';
+import { najnizszaCena, zl, CENY_DEMO } from '../../data/ceny.js';
+export function getStaticPaths() { return listaSportow.map((s) => ({ params: { sport: s.id } })); }
+const { sport } = Astro.params;
+const s = sporty[sport];
+const lista = zawodowcy(sport);
+const zrodla = {
+  tenis: 'Tennisnerd „What Racquets Do the ATP Top 100 Use in 2026”, Tennis Pro Guru, Tennis365 (WTA).',
+  padel: 'Ranking Palas i Actu Padel (rakiety czołówki Premier Padel 2026).',
+  squash: 'Squash Source (rakiety czołówki PSA).',
+}[sport];
+const tytul = { tenis: 'Czym grają zawodowcy ATP i WTA', padel: 'Czym grają najlepsi padliści świata', squash: 'Czym grają najlepsi squashowi zawodnicy' }[sport];
+---
+<Base title={`${tytul} – rakiety zawodowców 2026`} description={`${tytul}: ${lista.slice(0, 4).map((x) => `${x.gracz} (${x.rakieta.markaNazwa} ${x.rakieta.model})`).join(', ')} i inni. Sprawdź, gdzie kupisz te rakiety najtaniej.`} sport={sport} aktywna="zawodowcy">
+  <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: 'Czym grają zawodowcy' }]} />
+  <h1>{tytul}</h1>
+  <p>{lista.length} zawodników i zawodniczek z czołówki światowej oraz rakiety, którymi grają, z cenami w polskich sklepach. Wpisz nazwisko, żeby szybko znaleźć zawodnika.</p>
+  <input id="filtr" type="search" placeholder="Szukaj zawodnika lub marki…" style="padding:12px 16px;border-radius:12px;border:1px solid var(--linia);font:inherit;width:min(420px,100%);margin:8px 0 16px" />
+  <div class="siatka" id="lista">
+    {lista.map(({ gracz, rakieta: r }) => (
+      <a class="karta kafel" href={r.url} data-t={`${gracz} ${r.markaNazwa} ${r.model}`.toLowerCase()}>
+        <span class="znaczek akcent">{r.markaNazwa}</span>
+        <h3 style="margin-top:10px">{gracz}</h3>
+        <p>{r.markaNazwa} {r.model} {r.rok}</p>
+        <span class="liczba">od {zl(najnizszaCena(r))} →</span>
+      </a>
+    ))}
+  </div>
+  <p style="font-size:.85rem;color:var(--szary);margin-top:18px">Źródła: {zrodla} Zawodowcy często grają przerobionymi lub starszymi wersjami rakiet, a oznaczenia sponsorskie nie zawsze odpowiadają ramie. Pokazujemy najbliższy model dostępny w sklepach.{CENY_DEMO && ' Ceny w wersji testowej są przykładowe.'}</p>
+  <script is:inline>
+    const f = document.getElementById('filtr');
+    f.addEventListener('input', () => {
+      const q = f.value.toLowerCase().trim();
+      document.querySelectorAll('#lista [data-t]').forEach((el) => { el.style.display = !q || el.dataset.t.includes(q) ? '' : 'none'; });
+    });
+  </script>
+</Base>
