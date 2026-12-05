@@ -22,6 +22,10 @@ export const marki = {
     { slug: 'oxdog', nazwa: 'Oxdog', kraj: 'Szwecja', opis: 'Skandynawska marka z ofensywną serią Hyper.' },
     { slug: 'tactical', nazwa: 'Tactical Padel', kraj: 'Hiszpania', opis: 'Rakiety Lucasa Bergaminiego.' },
     { slug: 'kuikma', nazwa: 'Kuikma', kraj: 'Francja (Decathlon)', opis: 'Marka Decathlonu. Od tanich rakiet na start po model Coki Nieto z czołówki świata.' },
+    { slug: 'dunlop', nazwa: 'Dunlop', kraj: 'Wielka Brytania', opis: 'Klasyczna marka rakietowa z serią Galactica i tanimi modelami FX na start.' },
+    { slug: 'tecnifibre', nazwa: 'Tecnifibre', kraj: 'Francja', opis: 'Seria Wall Breaker: od rakiet rekreacyjnych po mocne modele z karbonem.' },
+    { slug: 'forza', nazwa: 'FZ Forza', kraj: 'Dania', opis: 'Duńska marka z serią Brace w rozsądnych cenach.' },
+    { slug: 'endless', nazwa: 'Endless', kraj: 'Hiszpania', opis: 'Hiszpańska marka padlowa z seriami Magnet i Razor, dostępna m.in. w sklepie NET Padel.' },
   ],
   tenis: [
     { slug: 'babolat', nazwa: 'Babolat', kraj: 'Francja', opis: 'Pure Aero Carlosa Alcaraza, Pure Drive i Pure Strike. Moc i rotacja.' },
@@ -40,6 +44,9 @@ export const marki = {
     { slug: 'harrow', nazwa: 'Harrow', kraj: 'USA', opis: 'Vapor i Response. Rakiety cenione przez graczy szukających kontroli.' },
     { slug: 'eye', nazwa: 'Eye Rackets', kraj: 'Dania', opis: 'Lekkie rakiety X.Lite bez tradycyjnych przelotek.' },
     { slug: 'salming', nazwa: 'Salming', kraj: 'Szwecja', opis: 'Skandynawska marka z serią Fusione i Cannone.' },
+    { slug: 'wilson', nazwa: 'Wilson', kraj: 'USA', opis: 'Tanie, wytrzymałe rakiety na start: Hyper Hammer, Pro Staff, Ultra.' },
+    { slug: 'karakal', nazwa: 'Karakal', kraj: 'Wielka Brytania', opis: 'Brytyjska marka squashowa z serią Raw.' },
+    { slug: 'victor', nazwa: 'Victor', kraj: 'Tajwan', opis: 'Marka znana z badmintona, z lekkimi rakietami do squasha.' },
   ],
 };
 

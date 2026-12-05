@@ -4,6 +4,7 @@
 // afiliacja: znany program partnerski (null = brak / nieznany).
 
 export const sklepy = [
+  { id: 'netpadel', nazwa: 'NET Padel (Net Academy)', url: 'https://netpadel.pl', sporty: ['p'], online: true, miasta: [{ miasto: 'Wrocław', adres: 'Kiełczów, ul. Rzeczna (NET Padel Country Club)' }], odbior: true, afiliacja: null, tylkoPrawdziwe: true, opis: 'Sklep klubu NET Padel pod Wrocławiem: Siux, Head, Babolat i marka Endless. Ceny sprawdzone ręcznie.' },
   { id: 'sportano', nazwa: 'Sportano', url: 'https://sportano.pl', sporty: ['t', 'p', 's'], online: true, miasta: [{ miasto: 'Warszawa', adres: 'ul. Malborska 47' }, { miasto: 'Zielona Góra', adres: '' }], odbior: true, afiliacja: 'Circlewise', opis: 'Największy wybór we wszystkich trzech sportach, rezerwacja do obejrzenia w sklepie.' },
   { id: 'decathlon', nazwa: 'Decathlon', url: 'https://www.decathlon.pl', sporty: ['t', 'p', 's'], online: true, miasta: [{ miasto: 'Cała Polska', adres: 'sieć sklepów' }], odbior: true, afiliacja: 'TradeTracker / Convertiser / Webgains', opis: 'Sieć multisport z marką własną (Artengo, Kuikma) i marketplace.' },
   { id: 'strefatenisa', nazwa: 'Strefa Tenisa', url: 'https://strefatenisa.com.pl', sporty: ['t', 's'], online: true, miasta: [{ miasto: 'Warszawa', adres: 'al. Bohaterów Września 12' }, { miasto: 'Warszawa', adres: 'ul. Puławska 531' }], odbior: null, afiliacja: null, opis: 'Specjalista tenis i squash, serwis i naciąganie rakiet.' },
