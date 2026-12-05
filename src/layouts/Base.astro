@@ -45,6 +45,7 @@ const pelnyTytul = title.includes('Rakietomat') ? title : `${title} | Rakietomat
 <body style={`--akcent:${akcent};--akcent2:${akcent2};--ciemny:${ciemny}`} class={s ? `sport-${s.id}` : 'glowna'}>
   {s && <div class="tlo-kortu" style={`background-image:url(${s.tlo})`} aria-hidden="true"></div>}
   {s && <div class="mgla" aria-hidden="true"></div>}
+  {s?.podpis && <div class="podpis-foto">{s.podpis}</div>}
 
   <header class="naglowek">
     <div class="kontener rzad">

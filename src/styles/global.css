@@ -152,3 +152,5 @@ main.pelna { padding: 0; }
 .hero h1 { color: var(--ciemny); }
 .hero h1 .akcent-tekst { color: var(--akcent); }
 .kafel:hover { border-color: var(--akcent); }
+.podpis-foto { position: fixed; right: 10px; bottom: 8px; z-index: 40; font-size: .72rem; color: #44505e; background: rgba(255,255,255,.75); padding: 2px 8px; border-radius: 6px; }
+.sport-padel .tlo-kortu { background-position: center 35%; }
