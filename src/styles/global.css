@@ -4,11 +4,13 @@
   --szary: #5d6b7a;
   --linia: #e3e8ee;
   --tlo-karty: rgba(255, 255, 255, 0.94);
-  --promo: #ff6a00;
+  --promo: #d0192f;
+  --czerwony: #d0192f;
+  --czerwony-grad: linear-gradient(135deg, #ef3b4a, #d0192f 50%, #9e0f24);
   --zielony: #138a3e;
   --radius: 14px;
   --cien: 0 1px 2px rgba(16, 24, 40, .06), 0 6px 20px rgba(16, 24, 40, .06);
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--tekst);
 }
 * { box-sizing: border-box; }
@@ -18,7 +20,8 @@ a { color: var(--akcent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 img { max-width: 100%; }
 h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
-h1 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); letter-spacing: -.02em; }
+h1 { font-family: 'Unbounded', 'Outfit', sans-serif; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -.03em; }
+h2 { font-family: 'Unbounded', 'Outfit', sans-serif; font-weight: 600; }
 h2 { font-size: 1.35rem; letter-spacing: -.01em; }
 
 /* tło kortu „za mgłą” */
@@ -105,13 +108,13 @@ main { flex: 1; padding: 24px 0 64px; }
 .ostrzezenie { background: #fff8e6; border: 1px solid #f3dfa6; color: #6b5205; border-radius: 10px; padding: 10px 14px; font-size: .88rem; }
 
 /* stopka */
-.stopka { background: #0f1722; color: #c8d2de; padding: 40px 0 28px; margin-top: auto; }
+.stopka { background: #16121a; color: #c8d2de; padding: 40px 0 28px; margin-top: auto; }
 .stopka a { color: #fff; }
 .stopka .kolumny { display: grid; gap: 28px; grid-template-columns: 2fr 1fr 1fr 1fr; }
 .stopka h4 { color: #fff; margin: 0 0 10px; }
 .stopka ul { list-style: none; padding: 0; margin: 0; }
 .stopka li { margin: 6px 0; }
-.stopka .dol { border-top: 1px solid #253244; margin-top: 28px; padding-top: 16px; font-size: .85rem; color: #8796a8; }
+.stopka .dol { border-top: 1px solid #3a2a30; margin-top: 28px; padding-top: 16px; font-size: .85rem; color: #8796a8; }
 
 /* przewijana karuzela */
 .karuzela-wrap { position: relative; padding: 0 30px; }
@@ -143,9 +146,10 @@ main.pelna { padding: 0; }
 .podmenu a:hover { background: rgba(255,255,255,.08); color: #fff; }
 .podmenu a.aktywny { background: var(--akcent2); color: var(--ciemny); }
 .naglowek { border-bottom: 0; }
-.sport-padel .naglowek, .sport-tenis .naglowek, .sport-squash .naglowek { box-shadow: 0 3px 0 var(--akcent2) inset, 0 -1px 0 var(--linia) inset; }
+.naglowek { box-shadow: 0 3px 0 var(--czerwony) inset, 0 -1px 0 var(--linia) inset; }
 .logo .znak { background: linear-gradient(135deg, var(--akcent), var(--akcent2)); }
-.glowna .logo .znak { background: linear-gradient(135deg, #17803d, #0a5bd6 55%, #ee6a0c); }
+.logo img { display: block; height: 44px; width: auto; }
+.przycisk.promo { background: var(--czerwony-grad); }
 .sporty a[href="/tenis/"].aktywny { background: #17803d; }
 .sporty a[href="/padel/"].aktywny { background: #0a5bd6; }
 .sporty a[href="/squash/"].aktywny { background: #ee6a0c; }

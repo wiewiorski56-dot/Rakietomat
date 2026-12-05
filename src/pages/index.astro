@@ -20,7 +20,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rakie
   <section class="start">
     <div class="plamy" aria-hidden="true"><i class="p1"></i><i class="p2"></i><i class="p3"></i></div>
     <div class="kontener start-tresc">
-      <span class="start-znaczek">Tenis · Padel · Squash</span>
+      <span class="start-znaczek"><i style="width:8px;height:8px;border-radius:50%;background:#d4ec5e;display:inline-block;box-shadow:0 0 0 2px #d0192f"></i>Tenis · Padel · Squash</span>
       <h1>Znajdź rakietę.<br /><span class="gradient">Zapłać najmniej.</span></h1>
       <p>Pierwsza polska porównywarka rakiet. Ceny z polskich sklepów, pełne parametry, dobór rakiety do Twojego poziomu i sprzęt, którym grają najlepsi na świecie.</p>
       <div class="szukaj duze">
@@ -59,7 +59,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rakie
   <section class="kontener sekcja">
     <div class="dobierz-baner">
       <div>
-        <span class="znaczek" style="background:#c6f432;color:#0b0f1e">Nowość</span>
+        <span class="znaczek" style="background:#d4ec5e;color:#16121a">Nowość</span>
         <h2>Dobierz rakietę w 60 sekund</h2>
         <p>Odpowiedz na 5 pytań: jak długo grasz, ile chcesz wydać, jak grasz i czy dokucza Ci łokieć. Pokażemy rakiety, które naprawdę do Ciebie pasują, i wyjaśnimy dlaczego.</p>
       </div>
@@ -95,25 +95,26 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rakie
   </section>
 
   <style>
-    .start { position: relative; overflow: hidden; background: #0b0f1e; color: #fff; padding: 84px 0 72px; }
-    .plamy i { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .55; animation: plywaj 18s ease-in-out infinite alternate; }
-    .p1 { width: 520px; height: 520px; background: #17803d; left: -120px; top: -140px; }
-    .p2 { width: 560px; height: 560px; background: #0a5bd6; left: 38%; top: -220px; animation-delay: -6s !important; }
-    .p3 { width: 460px; height: 460px; background: #ee6a0c; right: -120px; bottom: -200px; animation-delay: -12s !important; }
+    .start { position: relative; overflow: hidden; background: #fff; color: #16121a; padding: 76px 0 84px; }
+    .plamy i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .22; animation: plywaj 18s ease-in-out infinite alternate; }
+    .p1 { width: 520px; height: 520px; background: #ef3b4a; left: -160px; top: -200px; }
+    .p2 { width: 420px; height: 420px; background: #d4ec5e; left: 55%; top: -240px; opacity: .25 !important; animation-delay: -6s !important; }
+    .p3 { width: 520px; height: 520px; background: #9e0f24; right: -200px; bottom: -260px; animation-delay: -12s !important; }
     @keyframes plywaj { to { transform: translate(60px, 40px) scale(1.15); } }
-    .start::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); pointer-events: none; }
+    .start::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(22,18,26,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(22,18,26,.05) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at center, #000 25%, transparent 70%); pointer-events: none; }
     .start-tresc { position: relative; z-index: 2; text-align: center; }
-    .start-znaczek { display: inline-block; padding: 6px 14px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; font-size: .9rem; background: rgba(255,255,255,.06); }
-    .start h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); line-height: 1.02; letter-spacing: -.045em; margin: 22px 0 18px; color: #fff; }
-    .gradient { background: linear-gradient(90deg, #e6f03c, #5ec8ff 50%, #ff9a3d); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .start p { font-size: 1.2rem; color: #c9d3e3; max-width: 720px; margin: 0 auto; }
+    .start-znaczek { display: inline-flex; gap: 8px; align-items: center; padding: 6px 14px; border: 1px solid #f3c4ca; border-radius: 999px; font-size: .9rem; background: #fff5f6; color: #d0192f; font-weight: 600; }
+    .start h1 { font-size: clamp(2.3rem, 6vw, 4.6rem); line-height: 1.05; letter-spacing: -.05em; margin: 22px 0 18px; color: #16121a; }
+    .gradient { background: linear-gradient(135deg, #ef3b4a, #d0192f 50%, #9e0f24); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .start p { font-size: 1.2rem; color: #4a4450; max-width: 720px; margin: 0 auto; }
     .szukaj.duze { max-width: 680px; margin: 30px auto 0; }
-    .szukaj.duze input { padding: 18px 20px 18px 48px; font-size: 1.1rem; border: 0; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+    .szukaj.duze input { padding: 18px 20px 18px 48px; font-size: 1.1rem; border: 2px solid #16121a; box-shadow: 0 12px 40px rgba(208,25,47,.15); }
+    .szukaj.duze input:focus { outline: none; border-color: #d0192f; }
     .szukaj.duze::before { left: 18px; font-size: 1.1rem; }
-    .szukaj.duze .wyniki { top: 64px; text-align: left; z-index: 10; }
+    .szukaj.duze .wyniki { top: 66px; text-align: left; z-index: 10; }
     .liczniki { display: flex; justify-content: center; gap: 44px; flex-wrap: wrap; margin-top: 40px; }
-    .liczniki strong { display: block; font-size: 2.2rem; font-weight: 800; letter-spacing: -.03em; }
-    .liczniki span { color: #9aa8bd; font-size: .9rem; }
+    .liczniki strong { display: block; font-family: 'Unbounded', sans-serif; font-size: 2rem; font-weight: 700; letter-spacing: -.04em; color: #d0192f; }
+    .liczniki span { color: #6b6470; font-size: .9rem; }
 
     .panele { display: flex; gap: 16px; margin-top: -36px; position: relative; z-index: 3; height: 360px; }
     .panel { position: relative; flex: 1; border-radius: 22px; overflow: hidden; background: var(--c); color: #fff; transition: flex .45s cubic-bezier(.2,.8,.2,1), transform .3s; box-shadow: 0 20px 50px rgba(11,15,30,.25); }
@@ -131,21 +132,21 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rakie
     .panel-cala { position: absolute; inset: 0; z-index: 1; }
     .panel-podpis { position: absolute; top: 10px; right: 12px; z-index: 2; font-size: .7rem; color: rgba(255,255,255,.75); }
 
-    .dobierz-baner { display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: linear-gradient(120deg, #0b0f1e, #1b2450); color: #fff; border-radius: 22px; padding: 34px; }
+    .dobierz-baner { display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: linear-gradient(135deg, #ef3b4a, #d0192f 50%, #9e0f24); color: #fff; border-radius: 22px; padding: 34px; }
     .dobierz-baner h2 { font-size: 2rem; margin: 10px 0 8px; }
-    .dobierz-baner p { color: #c9d3e3; max-width: 620px; margin: 0; }
+    .dobierz-baner p { color: rgba(255,255,255,.88); max-width: 620px; margin: 0; }
     .dobierz-przyciski { display: flex; gap: 10px; flex-wrap: wrap; }
-    .dobierz-przyciski .przycisk { font-size: 1.05rem; padding: 14px 22px; }
+    .dobierz-przyciski .przycisk { font-size: 1.05rem; padding: 14px 22px; box-shadow: 0 0 0 2px rgba(255,255,255,.6); }
 
     .tasma { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
     .tasma-ruch { display: flex; gap: 14px; width: max-content; animation: tasma 60s linear infinite; padding: 6px 0; }
     .tasma:hover .tasma-ruch { animation-play-state: paused; }
     @keyframes tasma { to { transform: translateX(-50%); } }
     .gwiazda { display: flex; flex-direction: column; min-width: 220px; background: #fff; border: 1px solid var(--linia); border-radius: 16px; padding: 14px 18px; color: var(--tekst); box-shadow: var(--cien); }
-    .gwiazda:hover { text-decoration: none; border-color: #5b3df5; }
+    .gwiazda:hover { text-decoration: none; border-color: #d0192f; }
     .gwiazda span { color: var(--szary); font-size: .92rem; }
     .gwiazda em { font-style: normal; font-weight: 800; margin-top: 4px; }
-    .krok b { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #0b0f1e; color: #c6f432; margin-bottom: 10px; }
+    .krok b { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--czerwony-grad); color: #fff; margin-bottom: 10px; }
     @media (max-width: 860px) {
       .panele { flex-direction: column; height: auto; }
       .panel { height: 220px; flex: none !important; }

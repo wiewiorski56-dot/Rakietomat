@@ -1,4 +1,9 @@
 ---
+import '@fontsource/outfit/400.css';
+import '@fontsource/outfit/500.css';
+import '@fontsource/outfit/700.css';
+import '@fontsource/unbounded/600.css';
+import '@fontsource/unbounded/700.css';
 import '../styles/global.css';
 import { sporty, listaSportow } from '../data/sporty.js';
 import { rakiety } from '../data/rakiety.js';
@@ -13,9 +18,9 @@ interface Props {
 }
 const { title, description = 'Rakietomat – porównywarka rakiet do tenisa, padla i squasha. Sprawdź, gdzie w Polsce kupisz rakietę najtaniej.', sport, aktywna, pelna = false, jsonld = [] } = Astro.props;
 const s = sport ? sporty[sport] : null;
-const akcent = s?.kolor ?? '#5b3df5';
-const akcent2 = s?.kolor2 ?? '#c6f432';
-const ciemny = s?.ciemny ?? '#0b0f1e';
+const akcent = s?.kolor ?? '#d0192f';
+const akcent2 = s?.kolor2 ?? '#d4ec5e';
+const ciemny = s?.ciemny ?? '#16121a';
 const indeks = rakiety.map((r) => ({ n: r.pelnaNazwa, s: sporty[r.sport].nazwa, u: r.url, g: r.gracze.join(', ') }));
 const podmenu = s ? [
   { id: 'rakiety', nazwa: 'Rakiety', url: `/${s.id}/` },
@@ -40,6 +45,10 @@ const pelnyTytul = title.includes('Rakietomat') ? title : `${title} | Rakietomat
   <meta property="og:description" content={description} />
   <meta property="og:locale" content="pl_PL" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#d0192f" />
+  <meta property="og:image" content="https://rakietomat.pl/logo.png" />
   {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
 </head>
 <body style={`--akcent:${akcent};--akcent2:${akcent2};--ciemny:${ciemny}`} class={s ? `sport-${s.id}` : 'glowna'}>
@@ -49,7 +58,7 @@ const pelnyTytul = title.includes('Rakietomat') ? title : `${title} | Rakietomat
 
   <header class="naglowek">
     <div class="kontener rzad">
-      <a class="logo" href="/"><span class="znak">R</span><span>Rakietomat<small>porównywarka rakiet</small></span></a>
+      <a class="logo" href="/" aria-label="Rakietomat – porównywarka rakiet"><img src="/logo-poziome.png" alt="Rakietomat – porównywarka rakiet" width="252" height="40" /></a>
       <nav class="sporty" aria-label="Sporty">
         {listaSportow.map((x) => <a href={`/${x.id}/`} class={sport === x.id ? 'aktywny' : ''}>{x.nazwa}</a>)}
       </nav>
@@ -75,6 +84,7 @@ const pelnyTytul = title.includes('Rakietomat') ? title : `${title} | Rakietomat
     <div class="kontener">
       <div class="kolumny">
         <div>
+          <img src="/ikona-512.png" alt="" width="48" height="48" style="border-radius:12px;margin-bottom:10px" />
           <h4>Rakietomat – porównywarka rakiet</h4>
           <p>Porównujemy ceny rakiet do tenisa, padla i squasha w polskich sklepach i pomagamy dobrać rakietę do Twojego poziomu.</p>
         </div>
