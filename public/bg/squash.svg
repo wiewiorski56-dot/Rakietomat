@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="arena" cx=".5" cy=".3" r=".9"><stop offset="0" stop-color="#3a2a22"/><stop offset="1" stop-color="#0c0806"/></radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a866"/><stop offset="1" stop-color="#b57d3c"/></linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f1ec"/><stop offset="1" stop-color="#dcd6cc"/></linearGradient>
+    <pattern id="boards" width="40" height="900" patternUnits="userSpaceOnUse"><rect width="40" height="900" fill="none" stroke="#8a5a26" stroke-opacity=".25" stroke-width="2"/></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#arena)"/>
+  <g fill="#ffe8c2" opacity=".14"><polygon points="300,0 140,900 520,900"/><polygon points="1300,0 1080,900 1460,900"/></g>
+  <!-- ściana frontowa -->
+  <rect x="560" y="140" width="480" height="330" fill="url(#wall)"/>
+  <g stroke="#c4161c" stroke-width="6"><line x1="560" y1="170" x2="1040" y2="170"/><line x1="560" y1="330" x2="1040" y2="330"/><line x1="560" y1="440" x2="1040" y2="440"/></g>
+  <rect x="560" y="440" width="480" height="30" fill="#c4161c" opacity=".35"/>
+  <!-- podłoga -->
+  <polygon points="560,470 1040,470 1460,900 140,900" fill="url(#floor)"/>
+  <polygon points="560,470 1040,470 1460,900 140,900" fill="url(#boards)"/>
+  <g stroke="#c4161c" stroke-width="5" fill="none"><line x1="420" y1="610" x2="1180" y2="610"/><line x1="800" y1="610" x2="800" y2="900"/><polyline points="400,700 520,700 520,610"/><polyline points="1200,700 1080,700 1080,610"/></g>
+  <!-- szklane ściany boczne -->
+  <g fill="#e6f3ff" opacity=".12" stroke="#ffffff" stroke-opacity=".45" stroke-width="3">
+    <polygon points="560,140 560,470 140,900 60,900 60,40"/>
+    <polygon points="1040,140 1040,470 1460,900 1540,900 1540,40"/>
+  </g>
+</svg>

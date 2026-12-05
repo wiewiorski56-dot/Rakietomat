@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3f2"/><stop offset="1" stop-color="#eef5ea"/></linearGradient>
+    <linearGradient id="stand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d2d5c"/><stop offset="1" stop-color="#2a5a3a"/></linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6aa457"/><stop offset="1" stop-color="#3f7d33"/></linearGradient>
+    <pattern id="crowd" width="14" height="12" patternUnits="userSpaceOnUse"><circle cx="7" cy="5" r="3.2" fill="#e8e0d0" opacity=".35"/></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <path d="M0 120 Q800 40 1600 120 L1600 360 L0 360Z" fill="url(#stand)"/>
+  <path d="M0 120 Q800 40 1600 120 L1600 360 L0 360Z" fill="url(#crowd)"/>
+  <rect y="340" width="1600" height="40" fill="#2f5c35"/>
+  <rect y="380" width="1600" height="520" fill="url(#grass)"/>
+  <!-- pasy trawy -->
+  <g fill="#ffffff" opacity=".07">
+    <polygon points="560,380 640,380 520,900 330,900"/><polygon points="720,380 800,380 800,900 610,900"/>
+    <polygon points="880,380 960,380 1080,900 890,900"/><polygon points="1040,380 1120,380 1360,900 1170,900"/>
+  </g>
+  <!-- linie kortu w perspektywie -->
+  <g stroke="#fbfbf5" stroke-width="5" fill="none" stroke-linejoin="round">
+    <polygon points="560,400 1040,400 1380,880 220,880"/>
+    <line x1="610" y1="400" x2="320" y2="880"/><line x1="990" y1="400" x2="1280" y2="880"/>
+    <line x1="586" y1="470" x2="1014" y2="470" />
+    <line x1="420" y1="720" x2="1180" y2="720"/>
+    <line x1="800" y1="470" x2="800" y2="720"/>
+  </g>
+  <!-- siatka -->
+  <rect x="455" y="545" width="690" height="60" fill="#1d1d1d" opacity=".55"/>
+  <rect x="455" y="540" width="690" height="8" fill="#ffffff"/>
+  <rect x="448" y="530" width="10" height="80" fill="#2b4a2b"/><rect x="1142" y="530" width="10" height="80" fill="#2b4a2b"/>
+</svg>

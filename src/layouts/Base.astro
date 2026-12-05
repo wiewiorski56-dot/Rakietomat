@@ -1,0 +1,118 @@
+---
+import '../styles/global.css';
+import { sporty, listaSportow } from '../data/sporty.js';
+import { rakiety } from '../data/rakiety.js';
+
+interface Props {
+  title: string;
+  description?: string;
+  sport?: 'tenis' | 'padel' | 'squash';
+  aktywna?: 'rakiety' | 'ranking' | 'blog' | 'poradnik' | 'dystrybutorzy';
+}
+const { title, description = 'Rakietomat – porównywarka rakiet do tenisa, padla i squasha. Sprawdź, gdzie w Polsce kupisz rakietę najtaniej.', sport, aktywna } = Astro.props;
+const s = sport ? sporty[sport] : null;
+const akcent = s?.kolor ?? '#0b63ce';
+const tlo = s?.tlo ?? '/bg/padel.svg';
+const indeks = rakiety.map((r) => ({ n: r.pelnaNazwa, s: sporty[r.sport].nazwa, u: r.url }));
+const podmenu = s ? [
+  { id: 'rakiety', nazwa: 'Rakiety', url: `/${s.id}/` },
+  { id: 'ranking', nazwa: 'Ranking i porównanie', url: `/${s.id}/ranking/` },
+  { id: 'blog', nazwa: 'Blog', url: `/${s.id}/blog/` },
+  { id: 'poradnik', nazwa: 'Wszystko o rakietach', url: `/${s.id}/poradnik/` },
+  { id: 'dystrybutorzy', nazwa: 'Dystrybutorzy', url: `/${s.id}/dystrybutorzy/` },
+] : [];
+const pelnyTytul = title.includes('Rakietomat') ? title : `${title} | Rakietomat`;
+---
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pelnyTytul}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <meta property="og:title" content={pelnyTytul} />
+  <meta property="og:description" content={description} />
+  <meta property="og:locale" content="pl_PL" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body style={`--akcent:${akcent}`}>
+  <div class="tlo-kortu" style={`background-image:url(${tlo})`} aria-hidden="true"></div>
+  <div class="mgla" aria-hidden="true"></div>
+
+  <header class="naglowek">
+    <div class="kontener rzad">
+      <a class="logo" href="/"><span class="znak">R</span><span>Rakietomat<small>porównywarka rakiet</small></span></a>
+      <nav class="sporty" aria-label="Sporty">
+        {listaSportow.map((x) => <a href={`/${x.id}/`} class={sport === x.id ? 'aktywny' : ''}>{x.nazwa}</a>)}
+      </nav>
+      <div class="szukaj">
+        <input id="szukaj" type="search" placeholder="Szukaj rakiety, np. Nox AT10" autocomplete="off" aria-label="Szukaj rakiety" />
+        <div class="wyniki" id="wyniki"></div>
+      </div>
+    </div>
+    {s && (
+      <div class="podmenu">
+        <nav class="kontener rzad" style="display:flex;align-items:center">
+          {podmenu.map((p) => <a href={p.url} class={aktywna === p.id ? 'aktywny' : ''}>{p.nazwa}</a>)}
+        </nav>
+      </div>
+    )}
+  </header>
+
+  <main>
+    <div class="kontener">
+      <slot />
+    </div>
+  </main>
+
+  <footer class="stopka">
+    <div class="kontener">
+      <div class="kolumny">
+        <div>
+          <h4>Rakietomat – porównywarka rakiet</h4>
+          <p>Porównujemy ceny rakiet do tenisa, padla i squasha w polskich sklepach i pomagamy dobrać rakietę do Twojego poziomu.</p>
+        </div>
+        <div>
+          <h4>Sporty</h4>
+          <ul>{listaSportow.map((x) => <li><a href={`/${x.id}/`}>{x.nazwa}</a></li>)}</ul>
+        </div>
+        <div>
+          <h4>Na skróty</h4>
+          <ul>
+            <li><a href="/padel/blog/">Blog</a></li>
+            <li><a href="/padel/poradnik/">Wszystko o rakietach</a></li>
+            <li><a href="/padel/dystrybutorzy/">Dystrybutorzy</a></li>
+            <li><a href="/kontakt/">Dla sklepów</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Kontakt</h4>
+          <ul>
+            <li><a href="mailto:kontakt@rakietomat.pl">kontakt@rakietomat.pl</a></li>
+            <li><a href="/kontakt/">Formularz i współpraca</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="dol">© {new Date().getFullYear()} Rakietomat.pl · Część linków do sklepów to linki partnerskie: jeśli kupisz przez nie rakietę, sklep może nam zapłacić prowizję. Ty nie płacisz więcej.</div>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ indeks }}>
+    const pole = document.getElementById('szukaj');
+    const wyniki = document.getElementById('wyniki');
+    const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    pole.addEventListener('input', () => {
+      const q = norm(pole.value.trim());
+      if (q.length < 2) { wyniki.style.display = 'none'; return; }
+      const czesci = q.split(/\s+/);
+      const trafienia = indeks.filter((r) => czesci.every((c) => norm(r.n + ' ' + r.s).includes(c))).slice(0, 12);
+      wyniki.innerHTML = trafienia.length
+        ? trafienia.map((r) => `<a href="${r.u}"><span>${r.n}</span><small>${r.s}</small></a>`).join('')
+        : '<a><span>Brak wyników</span></a>';
+      wyniki.style.display = 'block';
+    });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.szukaj')) wyniki.style.display = 'none'; });
+  </script>
+</body>
+</html>

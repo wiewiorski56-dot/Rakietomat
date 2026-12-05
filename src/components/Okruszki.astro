@@ -1,0 +1,7 @@
+---
+const { sciezka } = Astro.props; // [{nazwa, url?}]
+---
+<nav class="okruszki" aria-label="Okruszki">
+  <a href="/">Rakietomat</a>
+  {sciezka.map((e) => <><span>›</span>{e.url ? <a href={e.url}>{e.nazwa}</a> : <strong>{e.nazwa}</strong>}</>)}
+</nav>

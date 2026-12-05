@@ -1,0 +1,110 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Okruszki from '../../../components/Okruszki.astro';
+import Ikona from '../../../components/Ikona.astro';
+import KartaRakiety from '../../../components/KartaRakiety.astro';
+import { sporty, poziomy } from '../../../data/sporty.js';
+import { rakiety, rakietyDlaSportu } from '../../../data/rakiety.js';
+import { oferty, zl, CENY_DEMO } from '../../../data/ceny.js';
+import { etykiety } from '../../../data/etykiety.js';
+import { ekspert } from '../../../data/eksperci.js';
+export function getStaticPaths() { return rakiety.map((r) => ({ params: { sport: r.sport, slug: r.slug }, props: { r } })); }
+const { r } = Astro.props;
+const s = sporty[r.sport];
+const o = oferty(r);
+const min = o[0]?.cena;
+const max = o[o.length - 1]?.cena;
+const inneRoczniki = rakietyDlaSportu(r.sport).filter((x) => x.marka === r.marka && x.seria === r.seria && x !== r);
+const podobne = rakietyDlaSportu(r.sport).filter((x) => x.marka !== r.marka && x.poziom[0] <= r.poziom[1] && x.poziom[1] >= r.poziom[0]).slice(0, 4);
+const poz = `${poziomy[r.poziom[0]-1].krotko}${r.poziom[0] !== r.poziom[1] ? ' – ' + poziomy[r.poziom[1]-1].krotko : ''}`;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Product', name: r.pelnaNazwa, brand: { '@type': 'Brand', name: r.markaNazwa },
+  description: r.opis,
+  offers: { '@type': 'AggregateOffer', priceCurrency: 'PLN', lowPrice: min, highPrice: max, offerCount: o.length },
+};
+---
+<Base title={`${r.pelnaNazwa} – cena od ${zl(min)}, porównanie sklepów`} description={`${r.pelnaNazwa}: porównaj ceny w ${o.length} sklepach, sprawdź parametry i opinie. ${r.opis}`} sport={r.sport} aktywna="rakiety">
+  {!CENY_DEMO && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+  <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${r.sport}/` }, { nazwa: r.markaNazwa, url: `/${r.sport}/rakiety/${r.marka}/` }, { nazwa: r.seria, url: `/${r.sport}/rakiety/${r.marka}/${r.seriaSlug}/` }, { nazwa: `${r.model} ${r.rok}` }]} />
+
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px" class="produkt-uklad">
+    <div class="karta">
+      <div class="produkt"><div class="fotka" style="height:260px"><Ikona sport={r.sport} /></div></div>
+      <h3 style="margin-top:18px">Parametry</h3>
+      <table class="parametry">
+        <tr><td>Marka</td><td><strong>{r.markaNazwa}</strong></td></tr>
+        <tr><td>Seria / rocznik</td><td>{r.seria} · {r.rok}</td></tr>
+        {Object.entries(r.parametry).map(([k, v]) => <tr><td>{etykiety[k] ?? k}</td><td>{v}</td></tr>)}
+        <tr><td>Dla kogo</td><td>{poz}</td></tr>
+      </table>
+      <p style="font-size:.8rem;color:var(--szary);margin-top:10px">Parametry orientacyjne, wg producenta.</p>
+    </div>
+
+    <div>
+      <div class="karta">
+        <div class="meta" style="display:flex;gap:6px;flex-wrap:wrap"><span class="znaczek">{s.nazwa}</span><span class="znaczek akcent">{poz}</span>{r.ekspert && <span class="znaczek pomarancz">Ocena trenera</span>}</div>
+        <h1 style="margin-top:10px">{r.pelnaNazwa}</h1>
+        <p>{r.opis}</p>
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+          <div><div style="color:var(--szary);font-size:.85rem">Najniższa cena</div><div style="font-size:2rem;font-weight:800">{zl(min)}</div></div>
+          <a class="przycisk promo" href={o[0].link} target="_blank" rel="sponsored noopener">Kup najtaniej w {o[0].sklep.nazwa} →</a>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px">
+          <div><strong style="color:var(--zielony)">Plusy</strong><ul style="margin:6px 0;padding-left:18px">{r.plusy.map((x) => <li>{x}</li>)}</ul></div>
+          <div><strong style="color:#b42318">Minusy</strong><ul style="margin:6px 0;padding-left:18px">{r.minusy.map((x) => <li>{x}</li>)}</ul></div>
+        </div>
+      </div>
+
+      <div class="karta" style="margin-top:16px">
+        <h2>Porównanie cen ({o.length} {o.length === 1 ? 'sklep' : 'sklepów'})</h2>
+        {CENY_DEMO && <p class="ostrzezenie">Wersja testowa: ceny i dostępność są przykładowe.</p>}
+        <div style="overflow-x:auto">
+        <table class="oferty">
+          <thead><tr><th>Sklep</th><th>Dostępność</th><th>Dostawa</th><th>Odbiór osobisty</th><th>Cena</th><th></th></tr></thead>
+          <tbody>
+            {o.map((x, i) => (
+              <tr class={i === 0 ? 'najtaniej' : ''}>
+                <td><span class="sklep-nazwa">{x.sklep.nazwa}</span>{i === 0 && <><br/><span class="znaczek zielony">Najtaniej</span></>}</td>
+                <td>{x.dostepnosc}</td>
+                <td>{x.dostawa === 0 ? 'darmowa' : zl(x.dostawa)}</td>
+                <td>{x.sklep.odbior ? (x.sklep.miasta.map((m) => m.miasto).join(', ') || 'tak') : '–'}</td>
+                <td class="cena">{zl(x.cena)}</td>
+                <td><a class="przycisk" href={x.link} target="_blank" rel="sponsored noopener">Do sklepu</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <div class="siatka-3" style="margin-top:16px">
+        <a class="karta kafel" href={r.yt} target="_blank" rel="noopener">
+          <h3>▶ Zobacz test na YouTube</h3>
+          <p>Recenzje i testy {r.markaNazwa} {r.model} od youtuberów i trenerów.</p>
+        </a>
+        {r.ekspert && (
+          <a class="karta kafel" href={ekspert.url || '#'} target="_blank" rel="noopener" style="border-color:#ffd2b0">
+            <h3>Ocena trenera</h3>
+            <p>{ekspert.imie} ({ekspert.klub}) przetestował tę rakietę. Zobacz jego opinię.</p>
+          </a>
+        )}
+        <a class="karta kafel" href={r.artykulUrl}>
+          <h3>Pełny opis na blogu</h3>
+          <p>Dla kogo jest {r.model}, jak gra i z czym ją porównać.</p>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {inneRoczniki.length > 0 && (
+    <section class="sekcja">
+      <div class="sekcja-tytul"><h2>Inne wersje serii {r.seria}</h2></div>
+      <div class="siatka">{inneRoczniki.map((x) => <KartaRakiety r={x} />)}</div>
+    </section>
+  )}
+  <section class="sekcja">
+    <div class="sekcja-tytul"><h2>Podobne rakiety innych marek</h2><a href={`/${r.sport}/ranking/`}>Porównaj w rankingu →</a></div>
+    <div class="siatka">{podobne.map((x) => <KartaRakiety r={x} />)}</div>
+  </section>
+  <style>@media (max-width: 860px) { .produkt-uklad { grid-template-columns: 1fr !important; } }</style>
+</Base>

@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import Okruszki from '../../components/Okruszki.astro';
+import { sporty, listaSportow } from '../../data/sporty.js';
+import { poradnik } from '../../data/poradnik.js';
+export function getStaticPaths() { return listaSportow.map((s) => ({ params: { sport: s.id } })); }
+const { sport } = Astro.params;
+const s = sporty[sport];
+const rozdzialy = poradnik[sport];
+---
+<Base title={`Wszystko o rakietach do ${s.dopelniacz}: twardość, karbon, waga, balans`} description={`Poradnik dla ciekawskich: z czego zbudowane są ${s.rakiety} i co oznaczają ich parametry.`} sport={sport} aktywna="poradnik">
+  <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: 'Wszystko o rakietach' }]} />
+  <div style="display:grid;grid-template-columns:240px 1fr;gap:20px" class="poradnik">
+    <nav class="karta" style="align-self:start;position:sticky;top:130px">
+      <strong>Spis treści</strong>
+      <ol style="padding-left:18px">{rozdzialy.map((r, i) => <li><a href={`#r${i}`}>{r.tytul}</a></li>)}</ol>
+    </nav>
+    <article class="karta artykul" style="max-width:none">
+      <h1>Wszystko o rakietach do {s.dopelniacz}</h1>
+      <p class="lead">Dla ciekawskich i koneserów: co naprawdę oznaczają parametry z opisów rakiet.</p>
+      {rozdzialy.map((r, i) => (
+        <section id={`r${i}`} style="scroll-margin-top:130px">
+          <h2>{r.tytul}</h2>
+          {r.tekst.map((t) => <p>{t}</p>)}
+        </section>
+      ))}
+      <p><a class="przycisk" href={`/${sport}/ranking/`}>Przejdź do porównywarki →</a></p>
+    </article>
+  </div>
+  <style>@media (max-width: 860px) { .poradnik { grid-template-columns: 1fr !important; } .poradnik nav { position: static !important; } }</style>
+</Base>

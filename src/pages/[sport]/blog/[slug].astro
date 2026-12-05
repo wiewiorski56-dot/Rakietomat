@@ -1,0 +1,73 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Okruszki from '../../../components/Okruszki.astro';
+import KartaRakiety from '../../../components/KartaRakiety.astro';
+import { sporty, listaSportow, poziomy } from '../../../data/sporty.js';
+import { wpisy, poradyPoziom, rakietyNaPoziom, rakietyWBudzecie } from '../../../data/blog.js';
+import { oferty, zl, CENY_DEMO } from '../../../data/ceny.js';
+import { etykiety } from '../../../data/etykiety.js';
+import { ekspert } from '../../../data/eksperci.js';
+export function getStaticPaths() {
+  return listaSportow.flatMap((s) => wpisy(s.id).map((w) => ({ params: { sport: s.id, slug: w.slug }, props: { w } })));
+}
+const { sport } = Astro.params;
+const { w } = Astro.props;
+const s = sporty[sport];
+const lista = w.kategoria === 'poziom' ? rakietyNaPoziom(sport, w.poziom.id) : w.kategoria === 'budzet' ? rakietyWBudzecie(sport, w.budzet) : [];
+const r = w.rakieta;
+const o = r ? oferty(r) : [];
+const nastepny = w.kategoria === 'poziom' && w.poziom.id < 5 ? poziomy[w.poziom.id] : null;
+---
+<Base title={w.tytul} description={w.opis} sport={sport} aktywna="blog">
+  <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: 'Blog', url: `/${sport}/blog/` }, { nazwa: w.tytul }]} />
+  <article class="karta artykul" style="max-width:none">
+    <div class="artykul">
+      <h1>{w.tytul}</h1>
+      <p class="lead">{w.opis}</p>
+
+      {w.kategoria === 'poziom' && (
+        <>
+          <h2>Na co zwrócić uwagę</h2>
+          <ul>{poradyPoziom[sport][w.poziom.id].map((p) => <li>{p}</li>)}</ul>
+          <h2>Polecane rakiety na ten etap</h2>
+          <p>Zestawienie dobraliśmy według parametrów i poziomu, do którego producenci kierują rakiety. Uzupełnimy je o rekomendacje testerów i youtuberów. Pod każdą rakietą znajdziesz porównanie cen w polskich sklepach.</p>
+        </>
+      )}
+      {w.kategoria === 'budzet' && (
+        <>
+          <p>Ceny rakiet mocno się różnią między sklepami, dlatego zestawienie układamy według najniższej aktualnej ceny w Polsce, a nie ceny katalogowej.</p>
+          <h2>Najlepsze rakiety do {w.budzet} zł</h2>
+        </>
+      )}
+      {r && (
+        <>
+          <p>{r.opis}</p>
+          <h2>Parametry</h2>
+          <table class="parametry">{Object.entries(r.parametry).map(([k, v]) => <tr><td>{etykiety[k] ?? k}</td><td>{v}</td></tr>)}</table>
+          <h2>Dla kogo jest {r.model}?</h2>
+          <p>Rakieta sprawdzi się u graczy na poziomie: <strong>{poziomy[r.poziom[0]-1].tytul.toLowerCase()}</strong>{r.poziom[1] !== r.poziom[0] && <> do <strong>{poziomy[r.poziom[1]-1].tytul.toLowerCase()}</strong></>}.</p>
+          <h2>Plusy i minusy</h2>
+          <ul>{r.plusy.map((x) => <li>✅ {x}</li>)}{r.minusy.map((x) => <li>⚠️ {x}</li>)}</ul>
+          <h2>Opinie i testy</h2>
+          <p><a href={r.yt} target="_blank" rel="noopener">Testy {r.pelnaNazwa} na YouTube →</a></p>
+          {r.ekspert && <p>Tę rakietę ocenił {ekspert.imie} z {ekspert.klub}. {ekspert.url && <a href={ekspert.url} target="_blank" rel="noopener">Zobacz jego ocenę →</a>}</p>}
+          <h2>Gdzie kupić najtaniej?</h2>
+          <p>Najniższa cena: <strong>{zl(o[0].cena)}</strong> w sklepie {o[0].sklep.nazwa}. Porównaliśmy {o.length} sklepów.{CENY_DEMO && ' (Ceny przykładowe w wersji testowej.)'}</p>
+          <p><a class="przycisk promo" href={r.url}>Porównaj ceny {r.model} →</a></p>
+        </>
+      )}
+    </div>
+  </article>
+
+  {lista.length > 0 && (
+    <section class="sekcja">
+      <div class="siatka">{lista.map((x) => <KartaRakiety r={x} />)}</div>
+      {CENY_DEMO && <p class="ostrzezenie" style="margin-top:16px">Wersja testowa: ceny są przykładowe.</p>}
+    </section>
+  )}
+  {nastepny && (
+    <section class="sekcja">
+      <a class="karta kafel" href={`/${sport}/blog/poziom-${nastepny.slug}/`}><h3>Następny etap: {nastepny.tytul} →</h3></a>
+    </section>
+  )}
+</Base>

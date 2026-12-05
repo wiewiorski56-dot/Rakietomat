@@ -1,0 +1,28 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Okruszki from '../../../components/Okruszki.astro';
+import { sporty, listaSportow } from '../../../data/sporty.js';
+import { wpisy, kategorie } from '../../../data/blog.js';
+export function getStaticPaths() { return listaSportow.map((s) => ({ params: { sport: s.id } })); }
+const { sport } = Astro.params;
+const s = sporty[sport];
+const w = wpisy(sport);
+---
+<Base title={`Blog: jaką ${s.rakieta.replace('rakieta', 'rakietę')} wybrać?`} description={`Poradniki doboru: ${s.rakiety} według stażu gry i budżetu oraz opisy wszystkich rakiet.`} sport={sport} aktywna="blog">
+  <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: 'Blog' }]} />
+  <h1>Blog: {s.nazwa}</h1>
+  {kategorie.map((k) => (
+    <section class="sekcja">
+      <div class="sekcja-tytul"><h2>{k.id === 'poziom' ? '📌 ' : ''}{k.nazwa}</h2></div>
+      <div class={k.id === 'recenzja' ? 'siatka' : 'siatka-3'}>
+        {w.filter((x) => x.kategoria === k.id).map((x) => (
+          <a class="karta kafel" href={`/${sport}/blog/${x.slug}/`} style={x.przypiety ? 'border-color:color-mix(in srgb,var(--akcent) 35%,white)' : ''}>
+            {x.przypiety && <span class="znaczek akcent">Przypięty</span>}
+            <h3 style="margin-top:8px">{x.tytul}</h3>
+            {k.id !== 'recenzja' && <p>{x.opis}</p>}
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+</Base>

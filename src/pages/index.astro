@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import KartaRakiety from '../components/KartaRakiety.astro';
+import { listaSportow } from '../data/sporty.js';
+import { rakietyDlaSportu, markiZRakietami } from '../data/rakiety.js';
+import { sklepy } from '../data/sklepy.js';
+import { CENY_DEMO } from '../data/ceny.js';
+const polecane = ['padel', 'tenis', 'squash'].flatMap((s) => rakietyDlaSportu(s).filter((r) => r.poziom[1] >= 4).slice(0, 2));
+---
+<Base title="Rakietomat – porównywarka rakiet" description="Porównaj ceny rakiet do tenisa, padla i squasha w polskich sklepach. Parametry, recenzje i poradniki doboru rakiety.">
+  <section class="hero">
+    <span class="znaczek akcent">Tenis · Padel · Squash</span>
+    <h1 style="margin-top:12px">Znajdź swoją rakietę<br/>najtaniej w Polsce</h1>
+    <p class="lead">Porównujemy ceny w {sklepy.length} polskich sklepach, pokazujemy parametry i podpowiadamy, którą rakietę wybrać na Twój poziom gry.</p>
+  </section>
+
+  <section class="siatka-3 sekcja">
+    {listaSportow.map((s) => (
+      <a class="karta kafel" href={`/${s.id}/`} style={`--akcent:${s.kolor};background:linear-gradient(180deg,rgba(255,255,255,.75),#fff 70%),url(${s.tlo}) center/cover`}>
+        <h2 style={`color:${s.kolor};font-size:1.8rem`}>{s.nazwa}</h2>
+        <p>{s.haslo}</p>
+        <span class="liczba">{rakietyDlaSportu(s.id).length} rakiet · {markiZRakietami(s.id).length} marek →</span>
+      </a>
+    ))}
+  </section>
+
+  <section class="sekcja">
+    <div class="sekcja-tytul"><h2>Jak to działa?</h2></div>
+    <div class="siatka-3">
+      <div class="karta"><h3>1. Wybierz rakietę</h3><p>Marka → seria → rocznik. Albo wpisz nazwę w wyszukiwarkę u góry.</p></div>
+      <div class="karta"><h3>2. Porównaj ceny</h3><p>Widzisz wszystkie sklepy z tą rakietą, od najtańszego. Z kosztem dostawy i odbiorem osobistym.</p></div>
+      <div class="karta"><h3>3. Kup w sklepie</h3><p>Przechodzisz prosto do sklepu. Dla Ciebie cena jest taka sama.</p></div>
+    </div>
+  </section>
+
+  <section class="sekcja">
+    <div class="sekcja-tytul"><h2>Popularne rakiety</h2></div>
+    <div class="siatka">{polecane.map((r) => <KartaRakiety r={r} />)}</div>
+    {CENY_DEMO && <p class="ostrzezenie" style="margin-top:16px">Wersja testowa: ceny są przykładowe. Prawdziwe ceny ze sklepów podłączymy w kolejnym kroku.</p>}
+  </section>
+
+  <section class="sekcja">
+    <div class="sekcja-tytul"><h2>Nie wiesz, co wybrać?</h2></div>
+    <div class="siatka-3">
+      {listaSportow.map((s) => (
+        <a class="karta kafel" href={`/${s.id}/blog/`} style={`--akcent:${s.kolor}`}>
+          <h3>Jaką rakietę do {s.dopelniacz} wybrać?</h3>
+          <p>Poradniki według stażu gry i budżetu: od pierwszych gier po poziom turniejowy, od 300 do 1500 zł.</p>
+          <span class="liczba">Czytaj blog →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

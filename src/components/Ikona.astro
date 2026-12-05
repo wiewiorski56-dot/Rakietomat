@@ -1,0 +1,13 @@
+---
+// Prosta grafika rakiety (do czasu zdjęć produktów od sklepów/producentów).
+const { sport, kolor = 'var(--akcent)' } = Astro.props;
+---
+{sport === 'padel' && (
+  <svg viewBox="0 0 100 160" aria-hidden="true"><path d="M50 4c24 0 40 18 40 44 0 22-12 38-30 46v8h-20v-8C22 86 10 70 10 48 10 22 26 4 50 4z" fill={kolor} opacity=".9"/><g fill="#fff" opacity=".55">{[0,1,2,3,4].map(r => [0,1,2,3,4].map(c => <circle cx={30 + c*10} cy={26 + r*11} r="2.6"/>))}</g><rect x="42" y="100" width="16" height="56" rx="6" fill="#1b2533"/></svg>
+)}
+{sport === 'tenis' && (
+  <svg viewBox="0 0 100 160" aria-hidden="true"><ellipse cx="50" cy="50" rx="36" ry="46" fill="none" stroke={kolor} stroke-width="8"/><g stroke="#8aa0b8" stroke-width="1.2">{[...Array(7)].map((_, i) => <line x1={26 + i*8} y1="10" x2={26 + i*8} y2="90"/>)}{[...Array(9)].map((_, i) => <line x1="16" y1={18 + i*8} x2="84" y2={18 + i*8}/>)}</g><path d="M40 94 L50 110 L60 94" fill="none" stroke={kolor} stroke-width="6"/><rect x="44" y="108" width="12" height="48" rx="5" fill="#1b2533"/></svg>
+)}
+{sport === 'squash' && (
+  <svg viewBox="0 0 100 160" aria-hidden="true"><path d="M50 6c22 0 32 18 32 40s-12 36-32 40C30 82 18 68 18 46S28 6 50 6z" fill="none" stroke={kolor} stroke-width="6"/><g stroke="#8aa0b8" stroke-width="1.2">{[...Array(6)].map((_, i) => <line x1={30 + i*8} y1="12" x2={30 + i*8} y2="80"/>)}{[...Array(8)].map((_, i) => <line x1="22" y1={18 + i*8} x2="78" y2={18 + i*8}/>)}</g><path d="M46 86 L48 108 M54 86 L52 108" stroke={kolor} stroke-width="5"/><rect x="44" y="106" width="12" height="50" rx="5" fill="#1b2533"/></svg>
+)}

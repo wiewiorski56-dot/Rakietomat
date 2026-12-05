@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import Okruszki from '../../components/Okruszki.astro';
+import { sporty, listaSportow, poziomy } from '../../data/sporty.js';
+import { rakietyDlaSportu, markiZRakietami } from '../../data/rakiety.js';
+import { oferty, CENY_DEMO } from '../../data/ceny.js';
+import { etykiety } from '../../data/etykiety.js';
+export function getStaticPaths() { return listaSportow.map((s) => ({ params: { sport: s.id } })); }
+const { sport } = Astro.params;
+const s = sporty[sport];
+const dane = rakietyDlaSportu(sport).map((r) => {
+  const o = oferty(r);
+  return { n: `${r.markaNazwa} ${r.model}`, rok: r.rok, m: r.markaNazwa, u: r.url, cena: o[0].cena, sklepy: o.length, pz: r.poziom, p: r.parametry, e: !!r.ekspert };
+});
+const marki = markiZRakietami(sport).map((m) => m.nazwa);
+const klucze = Object.keys(rakietyDlaSportu(sport)[0].parametry);
+const poz = poziomy.map((p) => p.krotko);
+---
+<Base title={`Ranking i porównanie: ${s.rakiety}`} description={`Wszystkie ${s.rakiety} w jednej tabeli: filtruj po marce, poziomie i cenie, porównaj parametry obok siebie.`} sport={sport} aktywna="ranking">
+  <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: 'Ranking i porównanie' }]} />
+  <h1>Ranking: {s.rakiety}</h1>
+  <p>Zaznacz do 3 rakiet, żeby porównać je obok siebie.</p>
+  {CENY_DEMO && <p class="ostrzezenie">Wersja testowa: ceny są przykładowe.</p>}
+
+  <div class="karta" style="margin-top:14px">
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
+      <label>Marka<br/><select id="f-marka"><option value="">Wszystkie</option>{marki.map((m) => <option>{m}</option>)}</select></label>
+      <label>Poziom<br/><select id="f-poziom"><option value="">Każdy</option>{poz.map((p, i) => <option value={i + 1}>{p}</option>)}</select></label>
+      <label>Cena do<br/><select id="f-cena"><option value="">Bez limitu</option>{[300, 500, 800, 1000, 1500].map((c) => <option value={c}>{c} zł</option>)}</select></label>
+      <label>Sortuj<br/><select id="f-sort"><option value="cena">Cena rosnąco</option><option value="-cena">Cena malejąco</option><option value="-rok">Najnowsze</option><option value="n">Nazwa</option></select></label>
+    </div>
+    <div style="overflow-x:auto;margin-top:14px">
+      <table class="oferty" id="tabela">
+        <thead><tr><th></th><th>Rakieta</th><th>Rok</th>{klucze.slice(0, 3).map((k) => <th>{etykiety[k]}</th>)}<th>Poziom</th><th>Sklepy</th><th>Najtaniej</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="karta" id="porownanie" style="margin-top:16px;display:none">
+    <h2>Porównanie</h2>
+    <div style="overflow-x:auto"><table class="parametry" id="tab-por"></table></div>
+  </div>
+
+  <style>
+    select { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--linia); font: inherit; min-width: 150px; margin-top: 4px; }
+    label { font-size: .85rem; color: var(--szary); }
+    #tab-por td { padding: 10px; vertical-align: top; }
+  </style>
+
+  <script is:inline define:vars={{ dane, klucze, etykiety, poz }}>
+    const $ = (id) => document.getElementById(id);
+    const wybrane = new Set();
+    const zl = (n) => n.toLocaleString('pl-PL') + ' zł';
+    const pzTxt = (p) => p[0] === p[1] ? poz[p[0]-1] : poz[p[0]-1] + ' – ' + poz[p[1]-1];
+    function rysuj() {
+      const m = $('f-marka').value, pz = +$('f-poziom').value, c = +$('f-cena').value, so = $('f-sort').value;
+      let lista = dane.filter((r) => (!m || r.m === m) && (!pz || (r.pz[0] <= pz && r.pz[1] >= pz)) && (!c || r.cena <= c));
+      const kier = so.startsWith('-') ? -1 : 1, kl = so.replace('-', '');
+      lista.sort((a, b) => (a[kl] > b[kl] ? 1 : a[kl] < b[kl] ? -1 : 0) * kier);
+      document.querySelector('#tabela tbody').innerHTML = lista.map((r) => `
+        <tr><td><input type="checkbox" data-u="${r.u}" ${wybrane.has(r.u) ? 'checked' : ''} aria-label="Porównaj"></td>
+        <td><a href="${r.u}"><strong>${r.n}</strong></a>${r.e ? ' <span class="znaczek pomarancz">Ocena trenera</span>' : ''}</td>
+        <td>${r.rok}</td>${klucze.slice(0, 3).map((k) => `<td>${r.p[k]}</td>`).join('')}
+        <td>${pzTxt(r.pz)}</td><td>${r.sklepy}</td><td class="cena">${zl(r.cena)}</td></tr>`).join('') || '<tr><td colspan="9">Brak rakiet dla tych filtrów.</td></tr>';
+    }
+    function porownaj() {
+      const w = dane.filter((r) => wybrane.has(r.u));
+      $('porownanie').style.display = w.length > 1 ? 'block' : 'none';
+      if (w.length < 2) return;
+      const wiersz = (et, f) => `<tr><td>${et}</td>${w.map((r) => `<td>${f(r)}</td>`).join('')}</tr>`;
+      $('tab-por').innerHTML = wiersz('', (r) => `<a href="${r.u}"><strong>${r.n} ${r.rok}</strong></a>`)
+        + wiersz('Najniższa cena', (r) => `<strong>${zl(r.cena)}</strong>`)
+        + klucze.map((k) => wiersz(etykiety[k], (r) => r.p[k])).join('')
+        + wiersz('Poziom', (r) => pzTxt(r.pz));
+    }
+    ['f-marka', 'f-poziom', 'f-cena', 'f-sort'].forEach((id) => $(id).addEventListener('change', rysuj));
+    document.querySelector('#tabela tbody').addEventListener('change', (e) => {
+      const u = e.target.dataset.u; if (!u) return;
+      if (e.target.checked) { if (wybrane.size >= 3) { e.target.checked = false; return; } wybrane.add(u); } else wybrane.delete(u);
+      porownaj();
+    });
+    rysuj();
+  </script>
+</Base>

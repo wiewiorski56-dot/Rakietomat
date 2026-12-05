@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import KartaRakiety from '../../components/KartaRakiety.astro';
+import { sporty, listaSportow, poziomy } from '../../data/sporty.js';
+import { markiZRakietami, rakietyDlaSportu, serieMarki } from '../../data/rakiety.js';
+import { CENY_DEMO } from '../../data/ceny.js';
+export function getStaticPaths() { return listaSportow.map((s) => ({ params: { sport: s.id } })); }
+const { sport } = Astro.params;
+const s = sporty[sport];
+const marki = markiZRakietami(sport);
+const nowosci = [...rakietyDlaSportu(sport)].sort((a, b) => b.rok - a.rok).slice(0, 8);
+---
+<Base title={`Porównywarka: ${s.rakiety}`} description={`${s.haslo}. Marki, serie, roczniki i ceny w jednym miejscu.`} sport={sport} aktywna="rakiety">
+  <section class="hero">
+    <h1>{s.rakiety.charAt(0).toUpperCase() + s.rakiety.slice(1)}</h1>
+    <p class="lead">{s.haslo}. Wybierz markę, potem serię i rocznik.</p>
+  </section>
+
+  <section class="sekcja">
+    <div class="sekcja-tytul"><h2>Marki</h2><a href={`/${sport}/ranking/`}>Zobacz wszystkie rakiety w rankingu →</a></div>
+    <div class="siatka">
+      {marki.map((m) => (
+        <a class="karta kafel" href={`/${sport}/rakiety/${m.slug}/`}>
+          <h3>{m.nazwa}</h3>
+          <p>{serieMarki(sport, m.slug).map((x) => x.nazwa).join(' · ')}</p>
+          <span class="liczba">{rakietyDlaSportu(sport).filter((r) => r.marka === m.slug).length} rakiet →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="sekcja">
+    <div class="sekcja-tytul"><h2>Dobierz rakietę do poziomu</h2><a href={`/${sport}/blog/`}>Blog →</a></div>
+    <div class="chipy">
+      {poziomy.map((p) => <a class="chip" href={`/${sport}/blog/poziom-${p.slug}/`}>{p.tytul}</a>)}
+    </div>
+  </section>
+
+  <section class="sekcja">
+    <div class="sekcja-tytul"><h2>Najnowsze modele</h2></div>
+    <div class="siatka">{nowosci.map((r) => <KartaRakiety r={r} />)}</div>
+    {CENY_DEMO && <p class="ostrzezenie" style="margin-top:16px">Wersja testowa: ceny są przykładowe.</p>}
+  </section>
+</Base>

@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import Okruszki from '../../components/Okruszki.astro';
+import { sporty, listaSportow } from '../../data/sporty.js';
+import { sklepyDlaSportu } from '../../data/sklepy.js';
+export function getStaticPaths() { return listaSportow.map((s) => ({ params: { sport: s.id } })); }
+const { sport } = Astro.params;
+const s = sporty[sport];
+const sklepy = sklepyDlaSportu(sport);
+// jeden wpis = sklep w danym mieście (sklepy online bez punktu trafiają do „Online”)
+const wpisy = sklepy.flatMap((x) => x.miasta.length ? x.miasta.map((m) => ({ ...x, miasto: m.miasto, adres: m.adres })) : [{ ...x, miasto: 'Online', adres: 'sklep internetowy' }]);
+const miasta = [...new Set(wpisy.map((w) => w.miasto))].sort((a, b) => (a === 'Online') - (b === 'Online') || (a === 'Cała Polska') - (b === 'Cała Polska') || a.localeCompare(b, 'pl'));
+---
+<Base title={`Sklepy i dystrybutorzy: ${s.rakiety} w Twoim mieście`} description={`Lista sklepów z rakietami do ${s.dopelniacz} w Polsce: sklepy stacjonarne w miastach i sklepy internetowe.`} sport={sport} aktywna="dystrybutorzy">
+  <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: 'Dystrybutorzy' }]} />
+  <h1>Gdzie kupić {s.rakiety}?</h1>
+  <p>{sklepy.length} sklepów w {miasta.length - (miasta.includes('Online') ? 1 : 0)} lokalizacjach. Wybierz miasto i przewiń listę.</p>
+
+  <div class="chipy" id="miasta">
+    <button class="chip aktywny" data-m="">Wszystkie</button>
+    {miasta.map((m) => <button class="chip" data-m={m}>{m}</button>)}
+  </div>
+
+  <div class="karuzela-wrap">
+    <button class="strzalka lewo" aria-label="Przewiń w lewo">‹</button>
+    <div class="karuzela" id="karuzela">
+      {wpisy.map((w) => (
+        <div class="karta" data-miasto={w.miasto} style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;justify-content:space-between;gap:8px"><span class="znaczek akcent">{w.miasto}</span>{w.odbior && <span class="znaczek zielony">Odbiór osobisty</span>}</div>
+          <h3 style="margin:4px 0 0">{w.nazwa}</h3>
+          <div style="color:var(--szary);font-size:.9rem">{w.adres}</div>
+          <p style="margin:0;font-size:.92rem">{w.opis}</p>
+          <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">
+            {w.url && <a class="przycisk jasny" href={w.url} target="_blank" rel="noopener">Strona sklepu</a>}
+            {w.online && <span class="znaczek">sklep online</span>}
+          </div>
+        </div>
+      ))}
+    </div>
+    <button class="strzalka prawo" aria-label="Przewiń w prawo">›</button>
+  </div>
+
+  <section class="sekcja karta" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+    <div><h2 style="margin:0">Masz sklep z rakietami?</h2><p style="margin:4px 0 0">Dodaj swój sklep do Rakietomatu lub wyróżnij go na liście.</p></div>
+    <a class="przycisk promo" href="/kontakt/">Zgłoś sklep</a>
+  </section>
+
+  <script is:inline>
+    const k = document.getElementById('karuzela');
+    document.querySelector('.strzalka.lewo').onclick = () => k.scrollBy({ left: -k.clientWidth * .9, behavior: 'smooth' });
+    document.querySelector('.strzalka.prawo').onclick = () => k.scrollBy({ left: k.clientWidth * .9, behavior: 'smooth' });
+    document.getElementById('miasta').addEventListener('click', (e) => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      document.querySelectorAll('#miasta .chip').forEach((c) => c.classList.toggle('aktywny', c === b));
+      k.querySelectorAll('[data-miasto]').forEach((el) => { el.style.display = !b.dataset.m || el.dataset.miasto === b.dataset.m ? '' : 'none'; });
+      k.scrollTo({ left: 0 });
+    });
+  </script>
+</Base>

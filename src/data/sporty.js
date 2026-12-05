@@ -1,0 +1,49 @@
+export const sporty = {
+  padel: {
+    id: 'padel',
+    nazwa: 'Padel',
+    dopelniacz: 'padla',
+    rakieta: 'rakieta do padla',
+    rakiety: 'rakiety do padla',
+    tlo: '/bg/padel.svg',
+    tloOpis: 'kort padlowy z przeszkleniami, klimat finałów World Padel Tour',
+    kolor: '#0b63ce',
+    haslo: 'Porównaj ceny rakiet do padla w polskich sklepach',
+  },
+  tenis: {
+    id: 'tenis',
+    nazwa: 'Tenis',
+    dopelniacz: 'tenisa',
+    rakieta: 'rakieta tenisowa',
+    rakiety: 'rakiety tenisowe',
+    tlo: '/bg/tenis.svg',
+    tloOpis: 'trawiasty kort w klimacie wielkoszlemowym',
+    kolor: '#1f7a3a',
+    haslo: 'Porównaj ceny rakiet tenisowych w polskich sklepach',
+  },
+  squash: {
+    id: 'squash',
+    nazwa: 'Squash',
+    dopelniacz: 'squasha',
+    rakieta: 'rakieta do squasha',
+    rakiety: 'rakiety do squasha',
+    tlo: '/bg/squash.svg',
+    tloOpis: 'szklany kort pokazowy w klimacie mistrzostw świata',
+    kolor: '#d4570f',
+    haslo: 'Porównaj ceny rakiet do squasha w polskich sklepach',
+  },
+};
+
+export const listaSportow = [sporty.tenis, sporty.padel, sporty.squash];
+
+// Pięć przypiętych wpisów: dobór rakiety do stażu gry.
+export const poziomy = [
+  { id: 1, slug: 'pierwsze-gry', tytul: 'Zagrałem kilka gier', krotko: 'Pierwsze gry', opis: 'Dopiero zaczynasz, grasz rekreacyjnie raz na jakiś czas.' },
+  { id: 2, slug: 'gram-2-miesiace', tytul: 'Gram od 2 miesięcy', krotko: '2 miesiące', opis: 'Grasz regularnie, opanowałeś podstawowe uderzenia.' },
+  { id: 3, slug: 'gram-pol-roku', tytul: 'Gram od pół roku', krotko: 'Pół roku', opis: 'Grasz 1–2 razy w tygodniu, zaczynasz myśleć o taktyce.' },
+  { id: 4, slug: 'gram-rok', tytul: 'Gram od roku', krotko: 'Rok', opis: 'Grasz pewnie, wiesz, czy wolisz kontrolę czy siłę.' },
+  { id: 5, slug: 'zaawansowany', tytul: 'Gram od lat, turniejowo', krotko: 'Zaawansowany', opis: 'Grasz w ligach lub turniejach i szukasz sprzętu pod swój styl.' },
+];
+
+// Wpisy „rakieta za X zł”.
+export const budzety = [300, 500, 800, 1000, 1500];
