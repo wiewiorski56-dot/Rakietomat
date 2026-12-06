@@ -1,0 +1,10 @@
+const X=require('../sceny.cjs');(async()=>{const {Studio}=require('../engine.cjs');const S=new Studio();
+ const V=await X.start(S,'/tmp/studio/f_n7','/tmp/vn7/words.json','🔍','Rakieta<br>do <b>squasha</b>','Na co patrzeć?');
+ await V.L(2);await X.open(S,'/squash/rakieta/tecnifibre-carboflex-neo-130-2026/','<b>Waga</b>','lżejsza = szybsza, cięższa = moc',true);await S.hold(4);
+ const r=await S.rect('.produkt');await S.zoomTo(1.18,195,r.y+Math.min(r.h,360)/2,12,330);await S.hold(14);await S.zoomOut(8);await X.parametry(S,null,null,10);
+ await V.L(3);S.caption('<b>Balans</b>','na główkę = moc, na rączkę = kontrola');await S.hold(30);await S.zoomOut(8);
+ await V.L(4);await X.karta(S,'/squash/rakieta/tecnifibre-carboflex-neo-130-2026/','Tecnifibre <b>Carboflex</b>','',12);
+ await X.karta(S,'/squash/rakieta/head-speed-120-2025/','Head <b>Speed</b>','',12);
+ await X.karta(S,'/squash/rakieta/dunlop-sonic-core-revelation-125-2025/','Dunlop <b>Sonic Core</b>','',12);
+ await V.L(5);await X.open(S,'/squash/ranking/','Porównaj <b>obok siebie</b>','z cenami w sklepach');await S.hold(16);await S.scrollTo(380,50);await S.hold(16);
+ await X.koniec(S,V,'n7');})();
