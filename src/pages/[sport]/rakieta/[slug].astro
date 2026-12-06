@@ -8,6 +8,7 @@ import { rakiety, rakietyDlaSportu } from '../../../data/rakiety.js';
 import { oferty, zl, sprawdzCene } from '../../../data/ceny.js';
 import { etykiety } from '../../../data/etykiety.js';
 import { ekspert } from '../../../data/eksperci.js';
+import { zdjecie } from '../../../data/zdjecia.js';
 export function getStaticPaths() { return rakiety.map((r) => ({ params: { sport: r.sport, slug: r.slug }, props: { r } })); }
 const { r } = Astro.props;
 const s = sporty[r.sport];
@@ -15,6 +16,7 @@ const o = oferty(r);
 const min = o[0]?.cena;
 const max = o[o.length - 1]?.cena;
 const sprawdz = sprawdzCene(r);
+const foto = zdjecie(r);
 const inneRoczniki = rakietyDlaSportu(r.sport).filter((x) => x.marka === r.marka && x.seria === r.seria && x !== r);
 const podobne = rakietyDlaSportu(r.sport).filter((x) => x.marka !== r.marka && x.poziom[0] <= r.poziom[1] && x.poziom[1] >= r.poziom[0]).slice(0, 4);
 const poz = `${poziomy[r.poziom[0]-1].krotko}${r.poziom[0] !== r.poziom[1] ? ' – ' + poziomy[r.poziom[1]-1].krotko : ''}`;
@@ -30,7 +32,7 @@ const ld = {
 
   <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px" class="produkt-uklad">
     <div class="karta">
-      <div class="produkt"><div class="fotka" style="height:260px"><Ikona sport={r.sport} /></div></div>
+      <div class="produkt"><div class="fotka" style="height:260px">{foto ? <img src={foto.url} alt={r.pelnaNazwa} referrerpolicy="no-referrer" style="max-height:240px;max-width:100%;object-fit:contain" /> : <Ikona sport={r.sport} />}</div>{foto && <a href={foto.link} target="_blank" rel="noopener" style="font-size:.78rem;color:var(--szary)">{foto.podpis}</a>}</div>
       <h3 style="margin-top:18px">Parametry</h3>
       <table class="parametry">
         <tr><td>Marka</td><td><strong>{r.markaNazwa}</strong></td></tr>

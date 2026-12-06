@@ -2,13 +2,15 @@
 import Ikona from './Ikona.astro';
 import { oferty, zl } from '../data/ceny.js';
 import { poziomy } from '../data/sporty.js';
+import { zdjecie } from '../data/zdjecia.js';
 const { r } = Astro.props;
 const o = oferty(r);
+const foto = zdjecie(r);
 const min = o[0]?.cena;
 const poz = r.poziom[0] === r.poziom[1] ? poziomy[r.poziom[0]-1].krotko : `${poziomy[r.poziom[0]-1].krotko} – ${poziomy[r.poziom[1]-1].krotko}`;
 ---
 <a class="karta kafel produkt" href={r.url}>
-  <div class="fotka"><Ikona sport={r.sport} /></div>
+  <div class="fotka">{foto ? <img src={foto.url} alt={`${r.markaNazwa} ${r.model}`} loading="lazy" referrerpolicy="no-referrer" /> : <Ikona sport={r.sport} />}</div>
   <div class="meta"><span class="znaczek">{r.rok}</span><span class="znaczek akcent">{poz}</span>{r.ekspert && <span class="znaczek pomarancz">Ocena trenera</span>}</div>
   <div class="nazwa">{r.markaNazwa} {r.model}</div>
   {min != null ? (
