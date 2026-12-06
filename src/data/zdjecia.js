@@ -8,6 +8,7 @@ export const zgody = {
   pdh: { nazwa: 'PDH Sports', data: '6.12.2026', aktywna: true },
   tecnifibre: { nazwa: 'Tecnifibre', data: '6.12.2026', aktywna: true },
   tw: { nazwa: 'Tennis Warehouse', data: '6.12.2026', aktywna: true },
+  netpadel: { nazwa: 'NET Padel', data: '6.12.2026', aktywna: true },
   sportano: { nazwa: 'Sportano', data: '6.12.2026', aktywna: true },
   // netpadel: { nazwa: 'NET Padel', data: '', aktywna: false },
 };
@@ -434,6 +435,11 @@ export const zdjecia = {
   "tenis|tecnifibre|Tempo 298 Iga|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=TTIG22-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-TTIG22.html" },
   "tenis|tecnifibre|Tempo 275 V2|2025": { zrodlo: 'tecnifibre', url: "https://cdn.shopify.com/s/files/1/0907/5425/3144/files/14TEM27540_01.jpg", link: "https://www.tecnifibre.com/products/tempo-275-v2" },
   "tenis|tecnifibre|T-Fight 300 Isoflex|2025": { zrodlo: 'tecnifibre', url: "https://cdn.shopify.com/s/files/1/0907/5425/3144/files/14FI300X5_02.jpg", link: "https://www.tecnifibre.com/products/t-fight-300" },
+  "padel|lok|Maxx Hype Gen 2|2026": { zrodlo: 'pdh', url: "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/MAXXHYPE2YANGUASFRONT1copia.png", link: "https://pdhsports.com/products/lok-maxx-hype-gen-2-padel-racket" },
+  "padel|endless|Magnet Pro|2026": { zrodlo: 'netpadel', url: "https://cdn.shopify.com/s/files/1/0966/8762/0424/files/MAGNET-PRO-8.jpg", link: "https://netpadel.pl/products/endless-magnet-pro" },
+  "padel|lok|Be Flow Gen 2|2026": { zrodlo: 'pdh', url: "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/BEFLOW2AMARILLAFRONT.png", link: "https://pdhsports.com/products/lok-be-flow-gen-2-padel-racket-yellow" },
+  "padel|lok|Carb-on Hype Gen 2 FDB|2026": { zrodlo: 'pdh', url: "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/CARB-ONHYPE2FDBFRONT.png", link: "https://pdhsports.com/products/lok-carb-on-hype-franco-dal-bianco-gen-2-padel-racket" },
+  "padel|lok|Maxx Hype Yanguas World|2027": { zrodlo: 'pdh', url: "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/MAXXHYPE2YANGUASWORLDFRONT2copia.png", link: "https://pdhsports.com/products/lok-maxx-hype-yanguas-world-padel-racket" },
 };
 
 export function zdjecie(r) {
