@@ -1,6 +1,6 @@
 // Nowa rolka 8: tenis, padel, squash – wszystko w jednym miejscu (głos Michała)
 const {Studio}=require('./engine.cjs');const C=require('./common.cjs');
-(async()=>{const S=new Studio();await S.init('/tmp/studio/f_nowa8');await S.p.evaluate(()=>localStorage.setItem('zgodaCookies','nie'));const V=require('./vo.cjs')(S,'/tmp/vo8/words.json',6,4);
+(async()=>{const S=new Studio();await S.init('/tmp/studio/f_nowa8');await S.p.evaluate(()=>localStorage.setItem('zgodaCookies','nie'));const V=require('./vo.cjs')(S,'/tmp/vn8/words.json',6,4);
  await V.L(1);await S.card(C.hook('🎾','Tenis, padel<br>czy <b>squash?</b>','Wszystko w jednym miejscu'));await S.hold(24);
  await V.L(2);await S.cardOff();await S.go('/');S.flash=.9;S.ev.push([S.f,'whoosh']);
  S.caption('Ponad <b>500 rakiet</b>','w jednej porównywarce');await S.hold(10);
