@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import { miasta, kluby, klubyWMiescie } from '../data/kluby.js';
+const nazwySportow = { t: 'Tenis', p: 'Padel', s: 'Squash' };
+const mail = 'mailto:kontakt@rakietomat.pl?subject=' + encodeURIComponent('Klub partnerski Rakietomat');
+const ld = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: 'Kluby partnerskie Rakietomatu',
+  itemListElement: kluby.map((k, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'SportsActivityLocation', name: k.nazwa, address: `${k.adres}, ${k.miasto}` } })),
+};
+---
+<Base title="Kluby partnerskie: gdzie grać w tenisa, padla i squasha w Polsce" description="Lista klubów tenisowych, padlowych i squashowych w Polsce według miast. Kluby partnerskie Rakietomatu: gdzie zagrać i przetestować rakietę." jsonld={kluby.length ? [ld] : []}>
+  <section class="kluby-start">
+    <span class="znaczek akcent">Kluby partnerskie</span>
+    <h1>Gdzie grać w Polsce?</h1>
+    <p class="lead">Tenis, padel i squash w Twoim mieście. Zbieramy kluby, w których zagrasz, wypożyczysz rakietę i znajdziesz partnera do gry.</p>
+    <div class="miasta-chipy">
+      {miasta.map((m) => <a class="chip" href={`#${m.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9]+/g, '-')}`}>{m}</a>)}
+    </div>
+  </section>
+
+  <section class="karta kluby-cta">
+    <div>
+      <h2>Prowadzisz klub? Dołącz za darmo</h2>
+      <p>Zawieś u siebie plakat Rakietomatu z kodem QR, a my dodamy Twój klub na tę stronę jako klub partnerski: z adresem, sportami i linkiem do rezerwacji.</p>
+    </div>
+    <a class="przycisk promo" href={mail}>Zgłoś klub</a>
+  </section>
+
+  <div class="kluby-siatka">
+    {miasta.map((m) => {
+      const lista = klubyWMiescie(m);
+      const id = m.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9]+/g, '-');
+      return (
+        <section class="karta miasto" id={id}>
+          <h2>{m}</h2>
+          {lista.length > 0 ? (
+            <ul>{lista.map((k) => (
+              <li><strong>{k.url ? <a href={k.url} target="_blank" rel="noopener">{k.nazwa}</a> : k.nazwa}</strong>
+                <span class="sporty">{k.sporty.map((x) => <span class="znaczek">{nazwySportow[x]}</span>)}</span>
+                {k.adres && <div class="adres">{k.adres}</div>}</li>
+            ))}</ul>
+          ) : (
+            <p class="pusto">Szukamy pierwszego klubu partnerskiego w tym mieście. <a href={mail}>Zgłoś swój klub →</a></p>
+          )}
+        </section>
+      );
+    })}
+  </div>
+</Base>
+<style>
+  .kluby-start { padding: 28px 0 8px; }
+  .kluby-start h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 10px 0; }
+  .miasta-chipy { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chip { padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid #e6e1e7; font-weight: 600; font-size: .9rem; text-decoration: none; color: inherit; }
+  .chip:hover { border-color: var(--akcent); color: var(--akcent); }
+  .kluby-cta { display: flex; gap: 20px; align-items: center; justify-content: space-between; margin: 20px 0; background: linear-gradient(120deg, #fff 60%, #fff1f2); }
+  .kluby-cta h2 { margin-top: 0; }
+  .kluby-siatka { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-bottom: 30px; }
+  .miasto h2 { font-size: 1.15rem; margin: 0 0 8px; }
+  .miasto ul { list-style: none; padding: 0; margin: 0; }
+  .miasto li { padding: 8px 0; border-top: 1px solid #eee; }
+  .sporty { margin-left: 6px; }
+  .adres, .pusto { color: #6b6470; font-size: .9rem; }
+  @media (max-width: 700px) { .kluby-cta { flex-direction: column; align-items: flex-start; } }
+</style>
