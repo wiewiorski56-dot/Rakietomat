@@ -439,6 +439,15 @@ export const zdjecia = {
   "padel|lok|Be Flow Gen 2|2026": { zrodlo: 'pdh', url: "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/BEFLOW2AMARILLAFRONT.png", link: "https://pdhsports.com/products/lok-be-flow-gen-2-padel-racket-yellow" },
   "padel|lok|Carb-on Hype Gen 2 FDB|2026": { zrodlo: 'pdh', url: "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/CARB-ONHYPE2FDBFRONT.png", link: "https://pdhsports.com/products/lok-carb-on-hype-franco-dal-bianco-gen-2-padel-racket" },
   "padel|lok|Maxx Hype Yanguas World|2027": { zrodlo: 'pdh', url: "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/MAXXHYPE2YANGUASWORLDFRONT2copia.png", link: "https://pdhsports.com/products/lok-maxx-hype-yanguas-world-padel-racket" },
+  "padel|nox|VK10 Ventus Control 12K|2026": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/vk.webp", link: "https://padelproshop.com/pl/products/pala-nox-vk10-ventus-control-12k-by-aranzazu-osoro-2026" },
+  "padel|head|Gravity Motion|2025": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/224014_1.webp", link: "https://padelproshop.com/pl/products/pala-head-gravity-motion-2024" },
+  "padel|babolat|Air Viper|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=BPRAIRVI25-1.jpg&nw=455", link: "https://www.tenniswarehouse-europe.com/descpageRCBABPD-BPRAIRVI25-EN.html" },
+  "tenis|wilson|Clash Jr 26 v3|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=WC26V3-1.jpg&nw=455", link: "https://www.tenniswarehouse-europe.com/descpage-WC26V3.html" },
+  "tenis|yonex|VCORE 26 Jr|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=YVC266-1.jpg&nw=455", link: "https://www.tenniswarehouse-europe.com/descpage-YVC266.html" },
+  "tenis|yonex|VCORE 25 Jr|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=YVC256-1.jpg&nw=455", link: "https://www.tenniswarehouse-europe.com/descpage-YVC256.html" },
+  "tenis|head|Prestige MP|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=HPRMP-1.jpg&nw=455", link: "https://www.tenniswarehouse-europe.com/descpage-HPRMP.html" },
+  "tenis|dunlop|FX Jr 23|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=DFX6JR23-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-DFX6JR23.html" },
+  "tenis|yonex|EZONE Alpha SL|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=EZASLB-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-EZASLB.html" },
 };
 
 export function zdjecie(r) {
