@@ -450,6 +450,18 @@ export const zdjecia = {
   "tenis|yonex|EZONE Alpha SL|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=EZASLB-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-EZASLB.html" },
   "padel|bullpadel|Vertex 04|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=BUPRV0425-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-BUPRV0425.html" },
   "squash|head|Radical 135 X|2025": { zrodlo: 'sportano', url: "https://sportano.pl/img/listing_product_thumbnail/7/2/724794929018_20-jpg/rakieta-do-squasha-head-radical-135-x-2024.jpg", link: "https://sportano.pl/p/437278/rakieta-do-squasha-head-radical-135-x-2024" },
+  "tenis|dunlop|SX 300|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=DSX3R-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-DSX3R.html" },
+  "padel|wilson|Defy Pro V1|2026": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=WPRDEFPV1-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-WPRDEFPV1.html" },
+  "padel|dropshot|Axion Attack 2.0|2026": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/PalaDropShotAxionAttack2.02026J.Sanz_1.webp", link: "https://padelproshop.com/pl/products/pala-drop-shot-axion-attack-2-0-2026-j-sanz" },
+  "padel|adidas|Cross It Carbon 3.5|2026": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/crb5.webp", link: "https://padelproshop.com/en/products/adidas-padel-racket-cross-it-carbon-2026" },
+  "padel|dropshot|Explorer Pro Attack 2.0|2026": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/PalaDropShotExplorerProAttack2.02026L.Campagnolo1.webp", link: "https://padelproshop.com/pl/products/pala-drop-shot-explorer-pro-attack-2-0-2026-l-campagnolo" },
+  "padel|joma|Hyper Vero Virseda|2026": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/PalaJomaHyperProHRD2026V.Virseda_1.webp", link: "https://padelproshop.com/pl/products/pala-joma-hyper-pro-hrd-2026-vero-virseda" },
+  "padel|joma|Blast Pro HRD|2026": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/Pala_Joma_Blast_Pro_HRD_Black_Gray_2026_6.webp", link: "https://padelproshop.com/pl/products/pala-joma-blast-pro-hrd-black-gray-2026" },
+  "padel|siux|Electra ST4 Pro|2025": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/PalaSiuxElectraProST4FrancoStupackzuk2025_1.webp", link: "https://padelproshop.com/pl/products/pala-siux-electra-pro-st4-2025-f-stupaczuk" },
+  "padel|lok|Carb-on Hype FDB|2025": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/Pala_Lok_Carb-on_Hype_FDB_2025.webp", link: "https://padelproshop.com/pl/products/pala-lok-carb-on-hype-fdb" },
+  "padel|lok|Easy Hype|2025": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/Pala_Lok_Easy_Hype_2025_-_copia_-_copia.webp", link: "https://padelproshop.com/pl/products/pala-lok-easy-hype" },
+  "padel|nox|Future Control 12K NFA|2025": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/Pala_Nox_Future_Control_12K_NFA_2025.webp", link: "https://padelproshop.com/pl/products/pala-nox-future-control-12k-alum" },
+  "padel|lok|Carb-on Hype|2025": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/PalaLokCarb-onHype1.webp", link: "https://padelproshop.com/en/products/lok-padel-racket-carb-on-hype" },
 };
 
 export function zdjecie(r) {
