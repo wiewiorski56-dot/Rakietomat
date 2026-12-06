@@ -45,6 +45,7 @@ const pelnyTytul = title.includes('Rakietomat') ? title : `${title} | Rakietomat
   <title>{pelnyTytul}</title>
   <meta name="description" content={description} />
   {GSC && <meta name="google-site-verification" content={GSC} />}
+  <meta name="convertiser-verification" content="7181450a55fc6a638fac2685ad1f4a7016589182" />
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   <meta property="og:title" content={pelnyTytul} />
   <meta property="og:description" content={description} />
