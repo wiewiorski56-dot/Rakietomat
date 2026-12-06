@@ -5,7 +5,7 @@ import Ikona from '../../../components/Ikona.astro';
 import KartaRakiety from '../../../components/KartaRakiety.astro';
 import { sporty, poziomy } from '../../../data/sporty.js';
 import { rakiety, rakietyDlaSportu } from '../../../data/rakiety.js';
-import { oferty, zl, CENY_DEMO } from '../../../data/ceny.js';
+import { oferty, zl, sprawdzCene } from '../../../data/ceny.js';
 import { etykiety } from '../../../data/etykiety.js';
 import { ekspert } from '../../../data/eksperci.js';
 export function getStaticPaths() { return rakiety.map((r) => ({ params: { sport: r.sport, slug: r.slug }, props: { r } })); }
@@ -14,6 +14,7 @@ const s = sporty[r.sport];
 const o = oferty(r);
 const min = o[0]?.cena;
 const max = o[o.length - 1]?.cena;
+const sprawdz = sprawdzCene(r);
 const inneRoczniki = rakietyDlaSportu(r.sport).filter((x) => x.marka === r.marka && x.seria === r.seria && x !== r);
 const podobne = rakietyDlaSportu(r.sport).filter((x) => x.marka !== r.marka && x.poziom[0] <= r.poziom[1] && x.poziom[1] >= r.poziom[0]).slice(0, 4);
 const poz = `${poziomy[r.poziom[0]-1].krotko}${r.poziom[0] !== r.poziom[1] ? ' – ' + poziomy[r.poziom[1]-1].krotko : ''}`;
@@ -23,8 +24,8 @@ const ld = {
   offers: { '@type': 'AggregateOffer', priceCurrency: 'PLN', lowPrice: min, highPrice: max, offerCount: o.length },
 };
 ---
-<Base title={`${r.pelnaNazwa} – cena od ${zl(min)}, porównanie sklepów`} description={`${r.pelnaNazwa}: porównaj ceny w ${o.length} sklepach, sprawdź parametry i opinie. ${r.opis}`} sport={r.sport} aktywna="rakiety">
-  {!CENY_DEMO && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+<Base title={min != null ? `${r.pelnaNazwa} – cena od ${zl(min)}, porównanie sklepów` : `${r.pelnaNazwa} – parametry, opinie i gdzie kupić`} description={`${r.pelnaNazwa}: ${min != null ? `ceny w polskich sklepach od ${zl(min)}` : 'gdzie kupić w Polsce'}, parametry i opinie. ${r.opis ?? ''}`} sport={r.sport} aktywna="rakiety">
+  {min != null && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
   <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${r.sport}/` }, { nazwa: r.markaNazwa, url: `/${r.sport}/rakiety/${r.marka}/` }, { nazwa: r.seria, url: `/${r.sport}/rakiety/${r.marka}/${r.seriaSlug}/` }, { nazwa: `${r.model} ${r.rok}` }]} />
 
   <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px" class="produkt-uklad">
@@ -37,7 +38,7 @@ const ld = {
         {Object.entries(r.parametry).map(([k, v]) => <tr><td>{etykiety[k] ?? k}</td><td>{v}</td></tr>)}
         <tr><td>Dla kogo</td><td>{poz}</td></tr>
       </table>
-      <p style="font-size:.8rem;color:var(--szary);margin-top:10px">Parametry orientacyjne, wg producenta.</p>
+      <p style="font-size:.8rem;color:var(--szary);margin-top:10px">Parametry orientacyjne. Mogą się nieznacznie różnić od danych producenta.</p>
     </div>
 
     <div>
@@ -47,8 +48,17 @@ const ld = {
         <p>{r.opis}</p>
         {r.gracze.length > 0 && <p style="margin-top:-4px"><strong>Grają nią:</strong> {r.gracze.join(', ')} <a href={`/${r.sport}/zawodowcy/`} style="font-size:.9rem">(wszyscy zawodowcy →)</a></p>}
         <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
-          <div><div style="color:var(--szary);font-size:.85rem">Najniższa cena</div><div style="font-size:2rem;font-weight:800">{zl(min)}</div></div>
-          <a class="przycisk promo" href={o[0].link} target="_blank" rel="sponsored noopener">Kup najtaniej w {o[0].sklep.nazwa} →</a>
+          {min != null ? (
+            <>
+              <div><div style="color:var(--szary);font-size:.85rem">Najniższa sprawdzona cena</div><div style="font-size:2rem;font-weight:800">{zl(min)}</div></div>
+              <a class="przycisk promo" href={o[0].link} target="_blank" rel="sponsored noopener">Kup najtaniej w {o[0].sklep.nazwa} →</a>
+            </>
+          ) : (
+            <>
+              <div><div style="color:var(--szary);font-size:.85rem">Cena</div><div style="font-size:1.4rem;font-weight:800">Sprawdź w sklepach</div></div>
+              {sprawdz[0] && <a class="przycisk promo" href={sprawdz[0].link} target="_blank" rel="sponsored noopener">Sprawdź cenę w {sprawdz[0].sklep.nazwa} →</a>}
+            </>
+          )}
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px">
           <div><strong style="color:var(--zielony)">Plusy</strong><ul style="margin:6px 0;padding-left:18px">{r.plusy.map((x) => <li>{x}</li>)}</ul></div>
@@ -57,15 +67,15 @@ const ld = {
       </div>
 
       <div class="karta" style="margin-top:16px">
-        <h2>Porównanie cen ({o.length} {o.length === 1 ? 'sklep' : 'sklepów'})</h2>
-        {CENY_DEMO && <p class="ostrzezenie">Wersja testowa: ceny są przykładowe, poza tymi oznaczonymi „cena sprawdzona”.</p>}
-        <div style="overflow-x:auto">
+        <h2>{o.length > 0 ? `Porównanie cen (${o.length} ${o.length === 1 ? 'sklep' : 'sklepy'})` : 'Gdzie kupić'}</h2>
+        {o.length > 0 && <p style="color:var(--szary);font-size:.9rem">Ceny sprawdzamy ręcznie na stronach sklepów. Mogą się zmienić, aktualną cenę zobaczysz po kliknięciu.</p>}
+        {o.length > 0 && <div style="overflow-x:auto">
         <table class="oferty">
           <thead><tr><th>Sklep</th><th>Dostępność</th><th>Dostawa</th><th>Odbiór osobisty</th><th>Cena</th><th></th></tr></thead>
           <tbody>
             {o.map((x, i) => (
               <tr class={i === 0 ? 'najtaniej' : ''}>
-                <td><span class="sklep-nazwa">{x.sklep.nazwa}</span>{i === 0 && <><br/><span class="znaczek zielony">Najtaniej</span></>}{x.prawdziwa && <><br/><span class="znaczek zielony" title={`Sprawdzone ${x.data}`}>cena sprawdzona {x.data}</span></>}</td>
+                <td><span class="sklep-nazwa">{x.sklep.nazwa}</span>{i === 0 && o.length > 1 && <><br/><span class="znaczek zielony">Najtaniej</span></>}<br/><span style="font-size:.78rem;color:var(--szary)">sprawdzono {x.data}</span></td>
                 <td>{x.dostepnosc}</td>
                 <td>{x.dostawa == null ? 'wg sklepu' : x.dostawa === 0 ? 'darmowa' : zl(x.dostawa)}</td>
                 <td>{x.sklep.odbior ? (x.sklep.miasta.map((m) => m.miasto).join(', ') || 'tak') : '–'}</td>
@@ -75,7 +85,16 @@ const ld = {
             ))}
           </tbody>
         </table>
-        </div>
+        </div>}
+        {sprawdz.length > 0 && (
+          <div class="sprawdz-cene">
+            <p><strong>{o.length > 0 ? 'Sprawdź też w:' : 'Nie mamy jeszcze sprawdzonej ceny tej rakiety. Sprawdź ją w sklepach:'}</strong></p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              {sprawdz.map((x) => <a class="przycisk" style="background:#fff;color:var(--akcent);border:1.5px solid var(--akcent)" href={x.link} target="_blank" rel="sponsored noopener">{x.sklep.nazwa} →</a>)}
+              <a class="przycisk" style="background:#fff;color:var(--tekst);border:1.5px solid var(--linia)" href={`/${r.sport}/dystrybutorzy/`}>Wszystkie sklepy →</a>
+            </div>
+          </div>
+        )}
       </div>
 
       <div class="siatka-3" style="margin-top:16px">

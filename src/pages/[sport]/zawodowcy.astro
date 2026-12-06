@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Okruszki from '../../components/Okruszki.astro';
 import { sporty, listaSportow } from '../../data/sporty.js';
 import { zawodowcy } from '../../data/rakiety.js';
-import { najnizszaCena, zl, CENY_DEMO } from '../../data/ceny.js';
+import { cenaTekst } from '../../data/ceny.js';
 export function getStaticPaths() { return listaSportow.map((s) => ({ params: { sport: s.id } })); }
 const { sport } = Astro.params;
 const s = sporty[sport];
@@ -26,11 +26,11 @@ const tytul = { tenis: 'Czym grają zawodowcy ATP i WTA', padel: 'Czym grają na
         <span class="znaczek akcent">{r.markaNazwa}</span>
         <h3 style="margin-top:10px">{gracz}</h3>
         <p>{r.markaNazwa} {r.model} {r.rok}</p>
-        <span class="liczba">od {zl(najnizszaCena(r))} →</span>
+        <span class="liczba">{cenaTekst(r)} →</span>
       </a>
     ))}
   </div>
-  <p style="font-size:.85rem;color:var(--szary);margin-top:18px">Źródła: {zrodla} Zawodowcy często grają przerobionymi lub starszymi wersjami rakiet, a oznaczenia sponsorskie nie zawsze odpowiadają ramie. Pokazujemy najbliższy model dostępny w sklepach.{CENY_DEMO && ' Ceny w wersji testowej są przykładowe.'}</p>
+  <p style="font-size:.85rem;color:var(--szary);margin-top:18px">Źródła: {zrodla} Zawodowcy często grają przerobionymi lub starszymi wersjami rakiet, a oznaczenia sponsorskie nie zawsze odpowiadają ramie. Pokazujemy najbliższy model dostępny w sklepach.</p>
   <script is:inline>
     const f = document.getElementById('filtr');
     f.addEventListener('input', () => {

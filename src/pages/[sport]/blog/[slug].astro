@@ -4,7 +4,7 @@ import Okruszki from '../../../components/Okruszki.astro';
 import KartaRakiety from '../../../components/KartaRakiety.astro';
 import { sporty, listaSportow, poziomy } from '../../../data/sporty.js';
 import { wpisy, poradyPoziom, rakietyNaPoziom, rakietyWBudzecie } from '../../../data/blog.js';
-import { oferty, zl, CENY_DEMO } from '../../../data/ceny.js';
+import { oferty, zl } from '../../../data/ceny.js';
 import { etykiety } from '../../../data/etykiety.js';
 import { ekspert } from '../../../data/eksperci.js';
 export function getStaticPaths() {
@@ -53,7 +53,9 @@ const nastepny = w.kategoria === 'poziom' && w.poziom.id < 5 ? poziomy[w.poziom.
           <p><a href={r.yt} target="_blank" rel="noopener">Testy {r.pelnaNazwa} na YouTube →</a></p>
           {r.ekspert && <p>Tę rakietę ocenił {ekspert.imie} z {ekspert.klub}. {ekspert.url && <a href={ekspert.url} target="_blank" rel="noopener">Zobacz jego ocenę →</a>}</p>}
           <h2>Gdzie kupić najtaniej?</h2>
-          <p>Najniższa cena: <strong>{zl(o[0].cena)}</strong> w sklepie {o[0].sklep.nazwa}. Porównaliśmy {o.length} sklepów.{CENY_DEMO && ' (Ceny przykładowe w wersji testowej.)'}</p>
+          {o.length > 0
+            ? <p>Najniższa sprawdzona cena: <strong>{zl(o[0].cena)}</strong> w sklepie {o[0].sklep.nazwa} (stan na {o[0].data}).</p>
+            : <p>Nie mamy jeszcze sprawdzonej ceny tej rakiety. Na karcie rakiety znajdziesz linki do sklepów, w których warto ją sprawdzić.</p>}
           <p><a class="przycisk promo" href={r.url}>Porównaj ceny {r.model} →</a></p>
         </>
       )}
@@ -63,7 +65,6 @@ const nastepny = w.kategoria === 'poziom' && w.poziom.id < 5 ? poziomy[w.poziom.
   {lista.length > 0 && (
     <section class="sekcja">
       <div class="siatka">{lista.map((x) => <KartaRakiety r={x} />)}</div>
-      {CENY_DEMO && <p class="ostrzezenie" style="margin-top:16px">Wersja testowa: ceny są przykładowe.</p>}
     </section>
   )}
   {nastepny && (

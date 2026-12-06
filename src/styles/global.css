@@ -203,3 +203,5 @@ h1, h2, h3, .nazwa, .parametry td { overflow-wrap: anywhere; }
   table.oferty td:last-child .przycisk { display: block; text-align: center; }
 }
 @media (max-width: 600px) { .przycisk { max-width: 100%; white-space: normal; text-align: center; justify-content: center; } }
+.produkt .cena.sprawdz { font-size: 1rem; color: var(--akcent); }
+.sprawdz-cene { margin-top: 14px; }

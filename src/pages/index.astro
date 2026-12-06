@@ -4,7 +4,7 @@ import KartaRakiety from '../components/KartaRakiety.astro';
 import { listaSportow } from '../data/sporty.js';
 import { rakiety, rakietyDlaSportu, markiZRakietami, zawodowcy } from '../data/rakiety.js';
 import { sklepy } from '../data/sklepy.js';
-import { najnizszaCena, zl, CENY_DEMO } from '../data/ceny.js';
+import { cenaTekst } from '../data/ceny.js';
 
 const liczbaGraczy = rakiety.reduce((n, r) => n + r.gracze.length, 0);
 const ponad = Math.floor(rakiety.length / 100) * 100;
@@ -75,7 +75,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rakie
     <div class="tasma" aria-label="Rakiety zawodowców">
       <div class="tasma-ruch">
         {[...pasek, ...pasek].map(({ gracz, r }) => (
-          <a class="gwiazda" href={r.url}><strong>{gracz}</strong><span>{r.markaNazwa} {r.model}</span><em>od {zl(najnizszaCena(r))}</em></a>
+          <a class="gwiazda" href={r.url}><strong>{gracz}</strong><span>{r.markaNazwa} {r.model}</span><em>{cenaTekst(r)}</em></a>
         ))}
       </div>
     </div>
@@ -84,7 +84,6 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rakie
   <section class="kontener sekcja">
     <div class="sekcja-tytul"><h2>Rakiety z touru</h2></div>
     <div class="siatka">{polecane.map((r) => <KartaRakiety r={r} />)}</div>
-    {CENY_DEMO && <p class="ostrzezenie" style="margin-top:16px">Wersja testowa: ceny są przykładowe. Prawdziwe ceny ze sklepów podłączymy w kolejnym kroku.</p>}
   </section>
 
   <section class="kontener sekcja" style="padding-bottom:64px">

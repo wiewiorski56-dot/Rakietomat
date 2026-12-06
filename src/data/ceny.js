@@ -1,79 +1,76 @@
-// Oferty sklepów dla rakiet.
-// WERSJA DEMONSTRACYJNA: ceny są generowane z ceny katalogowej, żeby pokazać wygląd porównywarki.
-// Docelowo ten plik zastąpi import feedów XML ze sklepów (Ceneo-format) i linki afiliacyjne.
+// Oferty sklepów dla rakiet: TYLKO prawdziwe ceny (ceny-sklepy.js).
+// Gdy ceny nie znamy, strona pokazuje „Sprawdź cenę” z linkami do sklepów.
+// Wszystkie linki do sklepów przechodzą przez linkDoSklepu(), gdzie później dopniemy afiliację.
 
-import { sklepyOnlineDlaSportu } from './sklepy.js';
+import { sklep as sklepPoId } from './sklepy.js';
+import { wpisyCen, zrodlaCen } from './ceny-sklepy.js';
 
-export const CENY_DEMO = true;
+export const CENY_DEMO = false;
 
-function hash(str) {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-
-// Prawdziwe ceny sprawdzone ręcznie w sklepach (slug rakiety -> sklep -> cena).
-// Sprawdzone: NET Padel, 5.12.2026.
-export const cenyRzeczywiste = {
-  netpadel: {
-    data: '5.12.2026',
-    link: 'https://netpadel.pl/collections/rakiety',
-    ceny: {
-      'siux-diablo-pro-se-2026': 1179,
-      'siux-trilogy-pro-2026': 699,
-      'head-coello-junior-2026': 335,
-      'siux-astra-hybrid-air-2026': 519,
-      'siux-fenix-elite-6-2026': 599,
-      'siux-valkiria-elite-2026': 679,
-      'siux-fenix-pro-2026': 799,
-      'babolat-viper-3-0-juan-lebron-2026': 1000,
-      'endless-magnet-pro-2026': 899,
-      'endless-magnet-react-2026': 899,
-      'endless-magnet-flow-2026': 799,
-      'endless-razor-pro-2026': 999,
-    },
-  },
+// Parametry afiliacyjne per sklep. null = brak programu (na razie tylko UTM, żeby sklep widział ruch od nas).
+// Przykład po podpisaniu umowy: sportano: (url) => `https://track.example/?aff=123&url=${encodeURIComponent(url)}`
+export const afiliacja = {
+  sportano: null,
+  padelproshop: null,
+  netpadel: null,
+  decathlon: null,
 };
 
-export function oferty(rakieta) {
-  const sklepy = sklepyOnlineDlaSportu(rakieta.sport);
-  const wynik = [];
-  for (const [id, dane] of Object.entries(cenyRzeczywiste)) {
-    const cena = dane.ceny[rakieta.slug];
-    const s = sklepy.find((x) => x.id === id);
-    if (cena && s) wynik.push({ sklep: s, cena, dostepnosc: 'dostępna', dostawa: null, link: dane.link, prawdziwa: true, data: dane.data });
-  }
-  for (const s of sklepy) {
-    if (s.tylkoPrawdziwe || cenyRzeczywiste[s.id]) continue;
-    const h = hash(rakieta.slug + s.id);
-    if (h % 100 < 45) continue; // nie każdy sklep ma każdy model
-    const mnoznik = 0.8 + (h % 26) / 100; // 0.80–1.05
-    const cena = Math.max(99, Math.round((rakieta.cena * mnoznik) / 10) * 10 - 1);
-    wynik.push({
-      sklep: s,
-      cena,
-      dostepnosc: h % 7 === 0 ? 'na zamówienie' : 'dostępna',
-      dostawa: h % 3 === 0 ? 0 : 15 + (h % 4) * 5,
-      link: s.url, // tu trafi link afiliacyjny
-    });
-  }
-  if (wynik.length < 2) {
-    // zawsze pokaż co najmniej dwa sklepy w wersji demo
-    for (const s of sklepy.filter((x) => !x.tylkoPrawdziwe).slice(0, 2)) {
-      if (!wynik.find((w) => w.sklep.id === s.id)) {
-        wynik.push({ sklep: s, cena: Math.round(rakieta.cena / 10) * 10 - 1, dostepnosc: 'dostępna', dostawa: 15, link: s.url });
-      }
-    }
-  }
-  return wynik.sort((a, b) => a.cena - b.cena);
+export function linkDoSklepu(sklepId, url) {
+  const af = afiliacja[sklepId];
+  if (typeof af === 'function') return af(url);
+  const u = new URL(url);
+  u.searchParams.set('utm_source', 'rakietomat.pl');
+  u.searchParams.set('utm_medium', 'porownywarka');
+  return u.toString();
 }
 
-export function najnizszaCena(rakieta) {
-  const o = oferty(rakieta);
-  return o.length ? o[0].cena : rakieta.cena;
+const SPORTANO_KAT = { tenis: 'tenis/rakiety-tenisowe', padel: 'padel/rakiety-do-padla', squash: 'squash/rakiety-do-squasha' };
+
+// Adres strony z rakietą (lub jej najbliższej listy) w danym sklepie.
+function adresWSklepie(sklepId, r) {
+  const fraza = encodeURIComponent(`${r.markaNazwa} ${r.model}`);
+  switch (sklepId) {
+    case 'sportano': return `https://sportano.pl/${SPORTANO_KAT[r.sport]}?marka=${encodeURIComponent(r.markaNazwa)}`;
+    case 'padelproshop': return `https://padelproshop.com/pl/search?q=${fraza}`;
+    case 'netpadel': return 'https://netpadel.pl/collections/rakiety';
+    case 'decathlon': return `https://www.decathlon.pl/search?Ntt=${fraza}`;
+    default: { const s = sklepPoId(sklepId); return s ? s.url : 'https://rakietomat.pl'; }
+  }
 }
 
-export const zl = (n) => `${n.toLocaleString('pl-PL')} zł`;
+// indeks cen: klucz sport|marka|model|rok -> [{sklepId, cena}]
+const indeks = new Map();
+for (const [sklepId, sport, marka, model, rok, cena] of wpisyCen) {
+  const k = `${sport}|${marka}|${model}|${rok}`;
+  if (!indeks.has(k)) indeks.set(k, []);
+  indeks.get(k).push({ sklepId, cena });
+}
+const klucz = (r) => `${r.sport}|${r.marka}|${r.model}|${r.rok}`;
+
+export function oferty(r) {
+  const lista = (indeks.get(klucz(r)) || []).map(({ sklepId, cena }) => {
+    const s = sklepPoId(sklepId);
+    return { sklep: s, cena, data: zrodlaCen[sklepId]?.data, dostepnosc: 'sprawdź w sklepie', dostawa: null, link: linkDoSklepu(sklepId, adresWSklepie(sklepId, r)), prawdziwa: true };
+  }).filter((x) => x.sklep);
+  return lista.sort((a, b) => a.cena - b.cena);
+}
+
+// Najniższa znana prawdziwa cena albo null.
+export function najnizszaCena(r) {
+  const o = oferty(r);
+  return o.length ? o[0].cena : null;
+}
+
+// Do sortowania i filtrów budżetu: prawdziwa cena, a gdy jej brak, cena orientacyjna z katalogu.
+export const cenaOrientacyjna = (r) => najnizszaCena(r) ?? r.cena;
+
+// Sklepy, w których warto sprawdzić cenę (bez tych, które już mają ofertę).
+export function sprawdzCene(r) {
+  const maja = new Set(oferty(r).map((o) => o.sklep.id));
+  const ids = ['sportano', 'decathlon', ...(r.sport === 'padel' ? ['padelproshop'] : [])];
+  return ids.filter((id) => !maja.has(id)).map((id) => ({ sklep: sklepPoId(id), link: linkDoSklepu(id, adresWSklepie(id, r)) })).filter((x) => x.sklep);
+}
+
+export const zl = (n) => `${n.toLocaleString('pl-PL', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })} zł`;
+export const cenaTekst = (r) => { const c = najnizszaCena(r); return c == null ? 'Sprawdź cenę' : `od ${zl(c)}`; };

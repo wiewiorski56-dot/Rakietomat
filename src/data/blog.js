@@ -1,6 +1,6 @@
 import { poziomy, budzety, sporty } from './sporty.js';
 import { rakietyDlaSportu } from './rakiety.js';
-import { najnizszaCena } from './ceny.js';
+import { cenaOrientacyjna as najnizszaCena } from './ceny.js';
 
 // Krótkie porady do wpisów „dobierz rakietę do stażu gry”, osobno dla każdego sportu.
 export const poradyPoziom = {

@@ -3,14 +3,14 @@ import Base from '../../layouts/Base.astro';
 import Okruszki from '../../components/Okruszki.astro';
 import { sporty, listaSportow, poziomy } from '../../data/sporty.js';
 import { rakietyDlaSportu, markiZRakietami } from '../../data/rakiety.js';
-import { oferty, CENY_DEMO } from '../../data/ceny.js';
+import { oferty, cenaOrientacyjna } from '../../data/ceny.js';
 import { etykiety } from '../../data/etykiety.js';
 export function getStaticPaths() { return listaSportow.map((s) => ({ params: { sport: s.id } })); }
 const { sport } = Astro.params;
 const s = sporty[sport];
 const dane = rakietyDlaSportu(sport).map((r) => {
   const o = oferty(r);
-  return { n: `${r.markaNazwa} ${r.model}`, rok: r.rok, m: r.markaNazwa, u: r.url, cena: o[0].cena, sklepy: o.length, pz: r.poziom, p: r.parametry, e: !!r.ekspert };
+  return { n: `${r.markaNazwa} ${r.model}`, rok: r.rok, m: r.markaNazwa, u: r.url, cena: cenaOrientacyjna(r), znana: o.length > 0, sklepy: o.length, pz: r.poziom, p: r.parametry, e: !!r.ekspert };
 });
 const marki = markiZRakietami(sport).map((m) => m.nazwa);
 const klucze = Object.keys(rakietyDlaSportu(sport)[0].parametry);
@@ -20,7 +20,7 @@ const poz = poziomy.map((p) => p.krotko);
   <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: 'Ranking i porównanie' }]} />
   <h1>Ranking: {s.rakiety}</h1>
   <p>Zaznacz do 3 rakiet, żeby porównać je obok siebie.</p>
-  {CENY_DEMO && <p class="ostrzezenie">Wersja testowa: ceny są przykładowe.</p>}
+  <p style="color:var(--szary);font-size:.9rem">Ceny sprawdzamy ręcznie w polskich sklepach. Przy rakietach bez sprawdzonej ceny sortujemy według ceny katalogowej.</p>
 
   <div class="karta" style="margin-top:14px">
     <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
@@ -62,7 +62,7 @@ const poz = poziomy.map((p) => p.krotko);
         <tr><td><input type="checkbox" data-u="${r.u}" ${wybrane.has(r.u) ? 'checked' : ''} aria-label="Porównaj"></td>
         <td><a href="${r.u}"><strong>${r.n}</strong></a>${r.e ? ' <span class="znaczek pomarancz">Ocena trenera</span>' : ''}</td>
         <td>${r.rok}</td>${klucze.slice(0, 3).map((k) => `<td>${r.p[k]}</td>`).join('')}
-        <td>${pzTxt(r.pz)}</td><td>${r.sklepy}</td><td class="cena">${zl(r.cena)}</td></tr>`).join('') || '<tr><td colspan="9">Brak rakiet dla tych filtrów.</td></tr>';
+        <td>${pzTxt(r.pz)}</td><td>${r.sklepy}</td><td class="cena">${r.znana ? zl(r.cena) : '<a href="' + r.u + '">sprawdź</a>'}</td></tr>`).join('') || '<tr><td colspan="9">Brak rakiet dla tych filtrów.</td></tr>';
     }
     function porownaj() {
       const w = dane.filter((r) => wybrane.has(r.u));
@@ -70,7 +70,7 @@ const poz = poziomy.map((p) => p.krotko);
       if (w.length < 2) return;
       const wiersz = (et, f) => `<tr><td>${et}</td>${w.map((r) => `<td>${f(r)}</td>`).join('')}</tr>`;
       $('tab-por').innerHTML = wiersz('', (r) => `<a href="${r.u}"><strong>${r.n} ${r.rok}</strong></a>`)
-        + wiersz('Najniższa cena', (r) => `<strong>${zl(r.cena)}</strong>`)
+        + wiersz('Najniższa cena', (r) => r.znana ? `<strong>${zl(r.cena)}</strong>` : 'sprawdź cenę')
         + klucze.map((k) => wiersz(etykiety[k], (r) => r.p[k])).join('')
         + wiersz('Poziom', (r) => pzTxt(r.pz));
     }

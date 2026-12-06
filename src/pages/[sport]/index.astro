@@ -3,7 +3,6 @@ import Base from '../../layouts/Base.astro';
 import KartaRakiety from '../../components/KartaRakiety.astro';
 import { sporty, listaSportow, poziomy } from '../../data/sporty.js';
 import { markiZRakietami, rakietyDlaSportu, serieMarki } from '../../data/rakiety.js';
-import { CENY_DEMO } from '../../data/ceny.js';
 export function getStaticPaths() { return listaSportow.map((s) => ({ params: { sport: s.id } })); }
 const { sport } = Astro.params;
 const s = sporty[sport];
@@ -57,6 +56,5 @@ const nowosci = [...rakietyDlaSportu(sport)].sort((a, b) => b.rok - a.rok).slice
   <section class="sekcja">
     <div class="sekcja-tytul"><h2>Najnowsze modele</h2></div>
     <div class="siatka">{nowosci.map((r) => <KartaRakiety r={r} />)}</div>
-    {CENY_DEMO && <p class="ostrzezenie" style="margin-top:16px">Wersja testowa: ceny są przykładowe.</p>}
   </section>
 </Base>
