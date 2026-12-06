@@ -206,3 +206,8 @@ h1, h2, h3, .nazwa, .parametry td { overflow-wrap: anywhere; }
 .produkt .cena.sprawdz { font-size: 1rem; color: var(--akcent); }
 .sprawdz-cene { margin-top: 14px; }
 .produkt .fotka img { max-height: 130px; max-width: 100%; object-fit: contain; }
+.produkt .fotka { position: relative; }
+.produkt .fotka .zapas { display: none; }
+.produkt .bez-foto img, .bez-foto .fotka img, .bez-foto .podpis-foto, .bez-foto .podpis-link { display: none; }
+.bez-foto .zapas, .produkt .fotka.bez-foto .zapas { display: block; }
+.podpis-foto { position: absolute; right: 6px; bottom: 4px; font-size: .68rem; color: var(--szary); background: rgba(255,255,255,.8); padding: 0 4px; border-radius: 4px; }
