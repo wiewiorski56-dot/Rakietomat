@@ -7,6 +7,7 @@ import { sklepy } from '../data/sklepy.js';
 import { najnizszaCena, zl, CENY_DEMO } from '../data/ceny.js';
 
 const liczbaGraczy = rakiety.reduce((n, r) => n + r.gracze.length, 0);
+const ponad = Math.floor(rakiety.length / 100) * 100;
 const liczbaMarek = new Set(rakiety.map((r) => r.markaNazwa)).size;
 const gwiazdy = ['Jannik Sinner', 'Carlos Alcaraz', 'Iga Świątek', 'Aryna Sabalenka', 'Agustín Tapia', 'Arturo Coello', 'Alejandro Galán', 'Coco Gauff', 'Mostafa Asal', 'Nouran Gohar', 'Alexander Zverev', 'Juan Lebrón', 'Daniil Medvedev', 'Delfina Brea', 'Paul Coll', 'Hubert Hurkacz'];
 const pasek = gwiazdy.map((g) => {
@@ -16,11 +17,11 @@ const pasek = gwiazdy.map((g) => {
 const polecane = ['tenis', 'padel', 'squash'].flatMap((s) => rakietyDlaSportu(s).filter((r) => r.gracze.length).slice(0, 4));
 const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rakietomat', url: 'https://rakietomat.pl/', inLanguage: 'pl-PL' }];
 ---
-<Base title="Rakietomat – porównywarka rakiet do tenisa, padla i squasha" description="Znajdź rakietę i kup ją najtaniej w Polsce. Porównanie cen w polskich sklepach, parametry, dobór rakiety do poziomu i rakiety zawodowców." pelna jsonld={ld}>
+<Base title="Rakietomat – porównywarka rakiet do tenisa, padla i squasha" description={`Ponad ${ponad} rakiet do porównania. Znajdź rakietę i kup ją najtaniej w Polsce. Porównanie cen w polskich sklepach, parametry, dobór rakiety do poziomu i rakiety zawodowców.`} pelna jsonld={ld}>
   <section class="start">
     <div class="plamy" aria-hidden="true"><i class="p1"></i><i class="p2"></i><i class="p3"></i></div>
     <div class="kontener start-tresc">
-      <span class="start-znaczek"><i style="width:8px;height:8px;border-radius:50%;background:#d4ec5e;display:inline-block;box-shadow:0 0 0 2px #d0192f"></i>Tenis · Padel · Squash</span>
+      <span class="start-znaczek">{ponad >= 300 && <b style="margin-right:6px">Ponad {ponad} rakiet do porównania ·</b>}<i style="width:8px;height:8px;border-radius:50%;background:#d4ec5e;display:inline-block;box-shadow:0 0 0 2px #d0192f"></i>Tenis · Padel · Squash</span>
       <h1>Znajdź rakietę.<br /><span class="gradient">Zapłać najmniej.</span></h1>
       <p>Pierwsza polska porównywarka rakiet. Ceny z polskich sklepów, pełne parametry, dobór rakiety do Twojego poziomu i sprzęt, którym grają najlepsi na świecie.</p>
       <div class="szukaj duze">

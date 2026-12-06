@@ -16,6 +16,8 @@ interface Props {
   pelna?: boolean;
   jsonld?: object[];
 }
+// Kod weryfikacyjny Google Search Console (meta tag). Puste = brak.
+const GSC = '';
 const { title, description = 'Rakietomat – porównywarka rakiet do tenisa, padla i squasha. Sprawdź, gdzie w Polsce kupisz rakietę najtaniej.', sport, aktywna, pelna = false, jsonld = [] } = Astro.props;
 const s = sport ? sporty[sport] : null;
 const akcent = s?.kolor ?? '#d0192f';
@@ -40,6 +42,7 @@ const pelnyTytul = title.includes('Rakietomat') ? title : `${title} | Rakietomat
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{pelnyTytul}</title>
   <meta name="description" content={description} />
+  {GSC && <meta name="google-site-verification" content={GSC} />}
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   <meta property="og:title" content={pelnyTytul} />
   <meta property="og:description" content={description} />
@@ -98,6 +101,7 @@ const pelnyTytul = title.includes('Rakietomat') ? title : `${title} | Rakietomat
             <li>Blog: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/blog/`}>{x.nazwa}</a></>)}</li>
             <li>Dobierz rakietę: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/dobierz/`}>{x.nazwa}</a></>)}</li>
             <li>Dystrybutorzy: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/dystrybutorzy/`}>{x.nazwa}</a></>)}</li>
+            <li><a href="/kluby/">Kluby partnerskie: gdzie grać</a></li>
             <li><a href="/kontakt/">Dla sklepów</a></li>
           </ul>
         </div>
