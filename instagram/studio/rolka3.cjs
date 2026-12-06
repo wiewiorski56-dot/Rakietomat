@@ -1,0 +1,17 @@
+const {Studio}=require('./engine.cjs');const C=require('./common.cjs');
+(async()=>{const S=new Studio();await S.init('/tmp/studio/f_rolka3');
+ await S.card(C.hook('🏆','Czym grają<br><b>najlepsi?</b>'));await S.hold(50);
+ await S.cardOff();await S.go('/tenis/zawodowcy/');S.flash=.9;S.ev.push([S.f,'whoosh']);
+ S.caption('Rakiety <b>zawodowców</b>','tenis · padel · squash');await S.hold(24);
+ await S.scrollTo(500,60);await S.hold(14);await S.scrollTo(0,30);
+ S.caption('Wpisz <b>Świątek</b>');const fi=await S.rect('#filtr');await S.scrollTo(Math.max(0,fi.y-200),20);
+ const f2=await S.rect('#filtr');await S.zoomTo(1.3,f2.x+f2.w/2,f2.y+120,16,320);
+ await S.tap(f2,async()=>{await S.fr.locator('#filtr').click()},2);await S.typeInto('#filtr',0,'Świątek',4);await S.hold(16);
+ const k=await S.fr.evaluate(()=>{const a=[...document.querySelectorAll('a.karta')].find(x=>/świątek/i.test(x.textContent)&&x.offsetParent);const r=a.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height,href:a.getAttribute('href')}});
+ S.caption('Rakieta <b>Igi Świątek</b>');await S.hold(30);await S.tap(k,null,6);await S.zoomOut(10);
+ await S.transition(async()=>{await S.go(k.href);});S.caption('Parametry i ceny','Tecnifibre Tempo 298 Iga');await S.hold(26);
+ await S.scrollToEl('.oferty',70,44);const t=await S.rect('.oferty');await S.zoomTo(1.25,195,t.y+175,20,330);await S.mark('.oferty tbody tr',0);S.caption('Najtaniej <b>na górze</b>');await S.hold(44);await S.zoomOut(10);
+ await S.transition(async()=>{await S.go('/padel/blog/rakieta-do-500-zl/');});S.caption('Poradniki:<br><b>rakieta do 500 zł</b>','i do 300, 800, 1000, 1500 zł');await S.hold(30);
+ await S.scrollTo(700,80);await S.hold(16);S.caption('Dla początkujących<br><b>i zaawansowanych</b>');await S.scrollTo(1500,70);await S.hold(20);
+ await S.transition(async()=>{await S.card(C.outro());});await S.hold(60);
+ await S.done('rolka3');})();
