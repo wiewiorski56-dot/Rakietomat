@@ -448,6 +448,7 @@ export const zdjecia = {
   "tenis|head|Prestige MP|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=HPRMP-1.jpg&nw=455", link: "https://www.tenniswarehouse-europe.com/descpage-HPRMP.html" },
   "tenis|dunlop|FX Jr 23|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=DFX6JR23-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-DFX6JR23.html" },
   "tenis|yonex|EZONE Alpha SL|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=EZASLB-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-EZASLB.html" },
+  "padel|bullpadel|Vertex 04|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=BUPRV0425-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-BUPRV0425.html" },
 };
 
 export function zdjecie(r) {
