@@ -1,5 +1,5 @@
 import json,sys,wave,numpy as np
-d=sys.argv[1];out=sys.argv[2];music=len(sys.argv)<4 or sys.argv[3]!='nomusic'
+d=sys.argv[1];out=sys.argv[2];music=len(sys.argv)<4 or sys.argv[3]=='music';soft=len(sys.argv)>=4 and sys.argv[3]=='vo'
 E=json.load(open(d+'/events.json'));SR=44100;T=E['frames']/30+0.3;N=int(SR*T)
 a=np.zeros(N);rng=np.random.default_rng(1)
 def put(sig,t,g=1.0):
@@ -20,7 +20,7 @@ W=whoosh()
 S={'whoosh':(W,.55),'pop':(tone(520,980,.12,.05),.35),'tap':(tone(1800,900,.05,.012)+rng.standard_normal(int(.05*SR))*env(int(.05*SR),.0005,.004)*.5,.5),
    'key':(rng.standard_normal(int(.03*SR))*env(int(.03*SR),.0005,.005),.25),
    'ding':(tone(1318,1318,.6,.25)+.6*tone(1976,1976,.6,.2),.3)}
-for f,k in E['ev']: put(S[k][0],f/30,S[k][1])
+for f,k in E['ev']: put(S[k][0],f/30,S[k][1]*(0.45 if soft else 1))
 if music:
     bpm=104;beat=60/bpm;t=np.arange(N)/SR
     kick=tone(120,45,.25,.09);hat=rng.standard_normal(int(.04*SR))*env(int(.04*SR),.0005,.01);snap=rng.standard_normal(int(.12*SR))*env(int(.12*SR),.001,.04)
@@ -41,5 +41,5 @@ if music:
             add(hat,.25)
         tt+=beat
     fade=np.minimum(1,np.minimum(t/0.6,(T-t)/0.8));a+=m*fade*.55
-a=a/max(1e-9,np.abs(a).max())*0.85
+a=a/max(1e-9,np.abs(a).max())*(0.4 if soft else 0.85)
 w=wave.open(out,'w');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((a*32767).astype(np.int16).tobytes());w.close()
