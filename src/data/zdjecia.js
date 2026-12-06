@@ -9,6 +9,7 @@ export const zgody = {
   tecnifibre: { nazwa: 'Tecnifibre', data: '6.12.2026', aktywna: true },
   tw: { nazwa: 'Tennis Warehouse', data: '6.12.2026', aktywna: true },
   netpadel: { nazwa: 'NET Padel', data: '6.12.2026', aktywna: true },
+  padelmarket: { nazwa: 'PadelMarket', data: '6.12.2026', aktywna: true },
   sportano: { nazwa: 'Sportano', data: '6.12.2026', aktywna: true },
 };
 
@@ -462,6 +463,9 @@ export const zdjecia = {
   "padel|lok|Easy Hype|2025": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/Pala_Lok_Easy_Hype_2025_-_copia_-_copia.webp", link: "https://padelproshop.com/pl/products/pala-lok-easy-hype" },
   "padel|nox|Future Control 12K NFA|2025": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/Pala_Nox_Future_Control_12K_NFA_2025.webp", link: "https://padelproshop.com/pl/products/pala-nox-future-control-12k-alum" },
   "padel|lok|Carb-on Hype|2025": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/PalaLokCarb-onHype1.webp", link: "https://padelproshop.com/en/products/lok-padel-racket-carb-on-hype" },
+  "padel|siux|Fenix 4|2025": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/fenix3_ac1bdce3-44dc-4642-b8e0-220b31077045.webp", link: "https://padelproshop.com/pl/products/pala-siux-fenix-pro-4" },
+  "padel|lok|Maxx Hype Mike Yanguas|2025": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/Pala_Lok_Maxx_Hype_Mike_Yanguas.webp", link: "https://padelproshop.com/pl/products/lok-padel-racket-maxx-hype-mike-yanguas" },
+  "padel|bullpadel|Vertex Jr|2026": { zrodlo: 'padelmarket', url: "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/VERTEXJR_1.jpg", link: "https://padelmarket.com/en/products/bullpadel-vertex-junior-boy-2026-racket" },
 };
 
 export function zdjecie(r) {
