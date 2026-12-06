@@ -18,6 +18,8 @@ interface Props {
 }
 // Kod weryfikacyjny Google Search Console (meta tag). Puste = brak.
 const GSC = '';
+// Identyfikator Google Analytics 4 (G-XXXXXXX). Puste = brak analityki i brak banera cookies.
+const GA = '';
 const { title, description = 'Rakietomat – porównywarka rakiet do tenisa, padla i squasha. Sprawdź, gdzie w Polsce kupisz rakietę najtaniej.', sport, aktywna, pelna = false, jsonld = [] } = Astro.props;
 const s = sport ? sporty[sport] : null;
 const akcent = s?.kolor ?? '#d0192f';
@@ -53,6 +55,19 @@ const pelnyTytul = title.includes('Rakietomat') ? title : `${title} | Rakietomat
   <meta name="theme-color" content="#d0192f" />
   <meta property="og:image" content="https://rakietomat.pl/logo.png" />
   {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+  {GA && <script is:inline define:vars={{ GA }}>
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+    window.__GA = GA;
+    window.wlaczGA = function () {
+      if (window.__gaZaladowany) return; window.__gaZaladowany = true;
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA; document.head.appendChild(s);
+      gtag('js', new Date()); gtag('config', GA, { anonymize_ip: true });
+    };
+    try { if (localStorage.getItem('zgodaCookies') === 'tak') window.wlaczGA(); } catch (e) {}
+  </script>}
 </head>
 <body style={`--akcent:${akcent};--akcent2:${akcent2};--ciemny:${ciemny}`} class={s ? `sport-${s.id}` : 'glowna'}>
   {s && <div class="tlo-kortu" style={`background-image:url(${s.tlo})`} aria-hidden="true"></div>}
@@ -103,6 +118,7 @@ const pelnyTytul = title.includes('Rakietomat') ? title : `${title} | Rakietomat
             <li>Dystrybutorzy: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/dystrybutorzy/`}>{x.nazwa}</a></>)}</li>
             <li><a href="/kluby/">Kluby partnerskie: gdzie grać</a></li>
             <li><a href="/kontakt/">Dla sklepów</a></li>
+            <li><a href="/prywatnosc/">Polityka prywatności</a>{GA && <> · <a href="#" data-ustawienia-cookies>Ustawienia cookies</a></>}</li>
           </ul>
         </div>
         <div>
@@ -156,5 +172,30 @@ const pelnyTytul = title.includes('Rakietomat') ? title : `${title} | Rakietomat
       document.querySelectorAll('[data-po]').forEach(ustaw);
     })();
   </script>
+  {GA && <>
+    <div id="baner-cookies" class="baner-cookies" hidden>
+      <p>Używamy plików cookies Google Analytics, żeby wiedzieć, ile osób odwiedza stronę i co jest dla nich przydatne. Włączymy je tylko za Twoją zgodą. <a href="/prywatnosc/">Polityka prywatności</a></p>
+      <div><button type="button" class="przycisk" data-zgoda="tak">Akceptuję</button> <button type="button" class="przycisk jasny" data-zgoda="nie">Tylko niezbędne</button></div>
+    </div>
+    <script is:inline>
+      (function () {
+        var b = document.getElementById('baner-cookies'); var z = null;
+        try { z = localStorage.getItem('zgodaCookies'); } catch (e) {}
+        if (!z) b.hidden = false;
+        b.addEventListener('click', function (e) {
+          var t = e.target.closest('[data-zgoda]'); if (!t) return;
+          try { localStorage.setItem('zgodaCookies', t.dataset.zgoda); } catch (e) {}
+          b.hidden = true; if (t.dataset.zgoda === 'tak') window.wlaczGA();
+        });
+        document.querySelectorAll('[data-ustawienia-cookies]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); b.hidden = false; }); });
+        // Kliknięcia do sklepów jako zdarzenie GA4
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest('a[rel~="sponsored"]'); if (!a || !window.gtag) return;
+          var h1 = document.querySelector('h1');
+          gtag('event', 'klik_do_sklepu', { sklep: new URL(a.href).hostname.replace(/^www\./, ''), rakieta: h1 ? h1.textContent.trim() : document.title, strona: location.pathname, link_url: a.href, transport_type: 'beacon' });
+        });
+      })();
+    </script>
+  </>}
 </body>
 </html>

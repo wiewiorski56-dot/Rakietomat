@@ -211,3 +211,9 @@ h1, h2, h3, .nazwa, .parametry td { overflow-wrap: anywhere; }
 .produkt .bez-foto img, .bez-foto .fotka img, .bez-foto .podpis-foto, .bez-foto .podpis-link { display: none; }
 .bez-foto .zapas, .produkt .fotka.bez-foto .zapas { display: block; }
 .podpis-foto { position: absolute; right: 6px; bottom: 4px; font-size: .68rem; color: var(--szary); background: rgba(255,255,255,.8); padding: 0 4px; border-radius: 4px; }
+
+/* Baner zgody na cookies */
+.baner-cookies { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 1000; max-width: 720px; margin: 0 auto; background: #fff; color: var(--tekst, #16121a); border-radius: 14px; box-shadow: 0 10px 40px rgba(0,0,0,.25); padding: 16px 18px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: .92rem; }
+.baner-cookies[hidden] { display: none; }
+.baner-cookies p { margin: 0; flex: 1 1 320px; }
+.baner-cookies div { display: flex; gap: 8px; flex-wrap: wrap; }
