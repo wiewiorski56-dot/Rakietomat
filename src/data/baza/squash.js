@@ -121,4 +121,11 @@ export default [
   ['eye', 'X.Lite', 'X.Lite 130 SS B.Golan', 2025, 449, [3, 5], p(130, 500, 'Średni', '14x18', 'Otwarty'), [], 'Sygnowana rakieta Borji Golána.'],
   ['unsquashable', 'Y-Tec', 'Y-Tec Power', 2025, 509, [2, 4], p(140, 500, 'Wysoki', '14x18', 'Otwarty'), []],
   ['blackknight', 'Hex', 'Hex Blaze', 2025, 419, [3, 4], p(130, 500, 'Średni', '14x18', 'Otwarty'), []],
+  // ---- dodane 6.12.2026 wg Tradeinn ----
+  ['dunlop', 'Sonic Core', 'Sonic Core Elite 135', 2025, 370, [2, 4], p(135, 500, 'Średni', '14x18', 'Otwarty'), []],
+  ['dunlop', 'Sonic Core', 'Sonic Core Ultimate 132', 2025, 440, [3, 4], p(132, 500, 'Średni', '14x18', 'Otwarty'), []],
+  ['dunlop', 'Sonic Core', 'Sonic Core Revelation 125', 2025, 310, [3, 4], p(125, 500, 'Średni', '14x18', 'Otwarty'), []],
+  ['dunlop', 'FX', 'FX 128 Pro', 2025, 570, [3, 5], p(128, 500, 'Średni', '14x18', 'Otwarty'), []],
+  ['dunlop', 'FX', 'FX 125 Pro Lite', 2025, 470, [3, 5], p(125, 500, 'Średni', '14x18', 'Otwarty'), []],
+  ['dunlop', 'Tristorm', 'Tristorm Lite', 2025, 99, [1, 1], p(175, 500, 'Wysoki', '14x18', 'Otwarty'), []],
 ];
