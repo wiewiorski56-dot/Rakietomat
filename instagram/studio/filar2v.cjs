@@ -1,5 +1,5 @@
 const {Studio}=require('./engine.cjs');const C=require('./common.cjs');
-(async()=>{const S=new Studio();await S.init('/tmp/studio/f_filar2v');const V=require('./vo.cjs')(S,'/tmp/vo2/words.json');await V.L(1);
+(async()=>{const S=new Studio();await S.init('/tmp/studio/f_filar2v');const V=require('./vo.cjs')(S,'/tmp/vo2h/words.json');await V.L(1);
  await S.card(C.hook('🎯','Nie wiesz,<br><b>co wybrać?</b>','Część 2: dobierz i graj'));await S.hold(66);
  await V.L(2);await S.cardOff();await S.go('/padel/dobierz/');S.flash=.9;S.ev.push([S.f,'whoosh']);
  S.caption('1. Dobieracz:<br><b>5 pytań</b>','poziom, budżet, styl gry');await S.hold(30);

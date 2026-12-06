@@ -1,5 +1,5 @@
 const {Studio}=require('./engine.cjs');const C=require('./common.cjs');
-(async()=>{const S=new Studio();await S.init('/tmp/studio/f_filar1v');const V=require('./vo.cjs')(S,'/tmp/vo1/words.json');await V.L(1);
+(async()=>{const S=new Studio();await S.init('/tmp/studio/f_filar1v');const V=require('./vo.cjs')(S,'/tmp/vo1h/words.json');await V.L(1);
  await S.card(C.hook('🔎','Co zrobisz<br>na <b>Rakietomacie?</b>','Część 1: znajdź i porównaj'));await S.hold(66);
  await V.L(2);await S.cardOff();await S.go('/');S.flash=.9;S.ev.push([S.f,'whoosh']);
  S.caption('1. Znajdź <b>każdą rakietę</b>','tenis · padel · squash');await S.hold(30);
