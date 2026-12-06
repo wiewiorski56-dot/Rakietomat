@@ -76,7 +76,7 @@
   "data": "2026-12-06",
   "godzina": "20:00",
   "typ": "karuzela",
-  "status": "zaakceptowane",
+  "status": "opublikowane",
   "temat": "Poznaj markę: Wilson",
   "obrazy": [
    "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/marka-04-wilson/slajd-1.jpg",
@@ -85,24 +85,27 @@
    "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/marka-04-wilson/slajd-4.jpg",
    "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/marka-04-wilson/slajd-5.jpg"
   ],
-  "opis": "Poznaj markę: WILSON (USA) 👀\n\nBlade (najpopularniejsza rama w top 100 ATP), Pro Staff, Defyer, Ultra i Clash.\n\n🎾 Tenis: Blade, Pro Staff, Defyer, Ultra, Clash\n🟦 Padel: Endure, Defy, Bela\n\n💡 Wilson Blade to najczęściej używana rama w czołówce ATP. Gra nią m.in. Hubert Hurkacz i Aryna Sabalenka.\n\nWilson robi też piłki do NBA i NFL. Zawsze to jakaś alternatywa, gdy forhend nie siedzi 🏀\n\nWszystkie modele Wilson z cenami w polskich sklepach: link w bio → rakietomat.pl\n\nGrasz Wilson? Napisz w komentarzu, jakim modelem 👇\n\n#rakietomat #wilson #tenis #tenisziemny #tenispolska #padel #padelpolska"
+  "opis": "Poznaj markę: WILSON (USA) 👀\n\nBlade (najpopularniejsza rama w top 100 ATP), Pro Staff, Defyer, Ultra i Clash.\n\n🎾 Tenis: Blade, Pro Staff, Defyer, Ultra, Clash\n🟦 Padel: Endure, Defy, Bela\n\n💡 Wilson Blade to najczęściej używana rama w czołówce ATP. Gra nią m.in. Hubert Hurkacz i Aryna Sabalenka.\n\nWilson robi też piłki do NBA i NFL. Zawsze to jakaś alternatywa, gdy forhend nie siedzi 🏀\n\nWszystkie modele Wilson z cenami w polskich sklepach: link w bio → rakietomat.pl\n\nGrasz Wilson? Napisz w komentarzu, jakim modelem 👇\n\n#rakietomat #wilson #tenis #tenisziemny #tenispolska #padel #padelpolska",
+  "media_id": "17966208344999218"
  },
  {
   "data": "2026-12-06",
   "godzina": "20:00",
   "typ": "youtube",
-  "status": "zaakceptowane",
+  "status": "błąd",
   "temat": "Shorts: marki dnia (Babolat, Nox, Tecnifibre, Wilson)",
   "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/yt/marki-2026-12-06.mp4",
   "tytul": "Poznaj marki rakiet: Babolat, Nox, Tecnifibre, Wilson #shorts",
-  "opis": "Cztery marki rakiet w kilka sekund: Babolat, Nox, Tecnifibre, Wilson. Porównaj modele i ceny w polskich sklepach na https://rakietomat.pl\n\n#rakietomat #tenis #padel #squash #shorts"
+  "opis": "Cztery marki rakiet w kilka sekund: Babolat, Nox, Tecnifibre, Wilson. Porównaj modele i ceny w polskich sklepach na https://rakietomat.pl\n\n#rakietomat #tenis #padel #squash #shorts",
+  "blad": "6.12 20:00: Windsor – dzienny limit uploadów YouTube wyczerpany (reset o północy czasu pacyficznego, ok. 9:00 w PL). Nie ponawiano."
  },
  {
   "data": "2026-12-06",
   "godzina": "21:00",
   "typ": "relacja",
-  "status": "zaakceptowane",
-  "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/marki-dzien-1/relacja-wieczor.jpg"
+  "status": "opublikowane",
+  "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/marki-dzien-1/relacja-wieczor.jpg",
+  "media_id": "18122671565588953"
  },
  {
   "data": "2026-12-07",
