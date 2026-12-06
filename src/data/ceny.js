@@ -37,7 +37,11 @@ function adresWSklepie(sklepId, r) {
       if (z && z.zrodlo === 'sportano' && z.link) return z.link; // dokładna strona produktu
       return `https://sportano.pl/${SPORTANO_KAT[r.sport]}?marka=${encodeURIComponent(r.markaNazwa)}`;
     }
-    case 'padelproshop': return `https://padelproshop.com/pl/search?q=${fraza}`;
+    case 'padelproshop': {
+      const z = zdjecia[`${r.sport}|${r.marka}|${r.model}|${r.rok}`];
+      if (z && z.zrodlo === 'padelproshop' && z.link) return z.link;
+      return `https://padelproshop.com/pl/search?q=${fraza}`;
+    }
     case 'netpadel': return 'https://netpadel.pl/collections/rakiety';
     case 'decathlon': return `https://www.decathlon.pl/search?Ntt=${fraza}`;
     default: { const s = sklepPoId(sklepId); return s ? s.url : 'https://rakietomat.pl'; }
