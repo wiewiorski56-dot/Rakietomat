@@ -5,6 +5,7 @@
 export const zgody = {
   // Michał 6.12.2026: zdjęcia ze sklepów zawsze z podpisem i linkiem. Na sprzeciw sklepu: aktywna:false i wymiana zdjęcia.
   padelproshop: { nazwa: 'PadelPROShop', data: '6.12.2026', aktywna: true },
+  pdh: { nazwa: 'PDH Sports', data: '6.12.2026', aktywna: true },
   sportano: { nazwa: 'Sportano', data: '6.12.2026', aktywna: true },
   // netpadel: { nazwa: 'NET Padel', data: '', aktywna: false },
 };
@@ -392,6 +393,20 @@ export const zdjecia = {
   "squash|head|Bolt Team Pack|2026": { zrodlo: 'sportano', url: "https://sportano.pl/img/listing_product_thumbnail/1/9/198772106270_40-jpg/rakieta-do-squasha-head-bolt-team-pack-2026.jpg", link: "https://sportano.pl/p/967796/rakieta-do-squasha-head-bolt-team-pack-2026" },
   "squash|head|Bolt Elite Pack|2026": { zrodlo: 'sportano', url: "https://sportano.pl/img/listing_product_thumbnail/1/9/198772106263_40-jpg/rakieta-do-squasha-head-bolt-elite-pack-2026.jpg", link: "https://sportano.pl/p/967795/rakieta-do-squasha-head-bolt-elite-pack-2026" },
   "squash|karakal|CSX-60 Junior|2025": { zrodlo: 'sportano', url: "https://sportano.pl/img/listing_product_thumbnail/5/0/5032032224203_40-jpg/rakieta-do-squasha-dziecieca-karakal-csx-60-junior-red.jpg", link: "https://sportano.pl/p/785094/rakieta-do-squasha-dziecieca-karakal-csx-60-junior-red" },
+  "tenis|babolat|Pure Strike 100|2024": { zrodlo: 'pdh', url: "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/102579-PS_100_CARBON_GREY-3018-1-Face_e7c8dfca-a2a1-40d4-8c99-af7af4f4df88.png", link: "https://pdhsports.com/products/babolat-pure-strike-100-16x19-gen4-tennis-racket" },
+  "tenis|babolat|Pure Drive Junior 26|2025": { zrodlo: 'pdh', url: "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/140530-Pure_Drive_Junior_26-100-1-Face.png", link: "https://pdhsports.com/products/babolat-pure-drive-junior-26-gen11-tennis-racket" },
+  "tenis|babolat|Drive Junior 24|2025": { zrodlo: 'pdh', url: "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/140513-Drive_Junior_24_White-100-1-Face.png", link: "https://pdhsports.com/products/babolat-drive-junior-24-tennis-racket-white-25" },
+  "tenis|babolat|Pure Aero Junior 26|2025": { zrodlo: 'pdh', url: "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/140520-PURE_AERO_JUNIOR_26_GEN9-100-1-Face.png", link: "https://pdhsports.com/products/babolat-pure-aero-junior-26-gen9-tennis-racket" },
+  "tenis|babolat|Aero Junior 26|2025": { zrodlo: 'pdh', url: "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/140518-AERO_JUNIOR_26-100-1-Face.png", link: "https://pdhsports.com/products/babolat-aero-junior-26-tennis-racket-26" },
+  "tenis|babolat|Pure Strike 98 16x19|2024": { zrodlo: 'pdh', url: "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/102577-PS_98_16_19_CARBON_GREY-3018-1-Face.png", link: "https://pdhsports.com/products/babolat-pure-strike-98-16x19-gen4-tennis-racket" },
+  "tenis|head|Radical Jr 26|2025": { zrodlo: 'pdh', url: "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/231045RadicalJr2025_1.png", link: "https://pdhsports.com/products/head-radical-junior-26-2025-tennis-racket" },
+  "tenis|yonex|EZONE 100L|2025": { zrodlo: 'pdh', url: "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/TEZ100L5-EZONE100L-BlastBlue-1copy.jpg", link: "https://pdhsports.com/products/yonex-ezone-100l-tennis-racket-blast-blue-frame-only" },
+  "tenis|yonex|PERCEPT 100|2023": { zrodlo: 'pdh', url: "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/PERCEPT100-OliveGreen-1.jpg", link: "https://pdhsports.com/products/yonex-percept-100-tennis-racket-frame-only" },
+  "tenis|yonex|VCORE 98|2025": { zrodlo: 'pdh', url: "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/ALL_08VC98_338-2.jpg", link: "https://pdhsports.com/products/yonex-vcore-98-ruby-red-tennis-racket-frame-only-2026" },
+  "tenis|yonex|VCORE 100|2025": { zrodlo: 'pdh', url: "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/ALL_08VC100_338-2.jpg", link: "https://pdhsports.com/products/yonex-vcore-100-ruby-red-tennis-racket-frame-only-2026" },
+  "tenis|yonex|EZONE Alpha|2025": { zrodlo: 'pdh', url: "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/Untitled-1.png", link: "https://pdhsports.com/products/yonex-ezone-alpha-tennis-racket-blast-blue" },
+  "tenis|head|Radical Pro|2025": { zrodlo: 'pdh', url: "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/231005RadicalPRO2025_2.png", link: "https://pdhsports.com/products/head-radical-pro-2025-tennis-racket-frame-only" },
+  "tenis|head|Gravity Pro|2025": { zrodlo: 'pdh', url: "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/231105GravityPRO2025_2.png", link: "https://pdhsports.com/products/head-gravity-pro-2025-tennis-racket-frame-only" },
 };
 
 export function zdjecie(r) {
