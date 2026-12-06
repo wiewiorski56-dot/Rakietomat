@@ -158,3 +158,28 @@ main.pelna { padding: 0; }
 .kafel:hover { border-color: var(--akcent); }
 .podpis-foto { position: fixed; right: 10px; bottom: 8px; z-index: 40; font-size: .72rem; color: #44505e; background: rgba(255,255,255,.75); padding: 2px 8px; border-radius: 6px; }
 .sport-padel .tlo-kortu { background-position: center 35%; }
+
+/* Foldery i „Pokaż więcej” */
+.ukryty { display: none !important; }
+.pokaz-wiecej { display: block; margin: 16px auto 0; padding: 12px 22px; border-radius: 999px; border: 1.5px solid var(--akcent); background: #fff; color: var(--akcent); font: inherit; font-weight: 700; cursor: pointer; }
+.pokaz-wiecej:hover { background: var(--akcent); color: #fff; }
+.pokaz-wiecej[hidden] { display: none; }
+details.folder { background: #fff; border: 1px solid var(--linia, #e6e1e7); border-radius: 16px; margin: 10px 0; overflow: hidden; }
+details.folder > summary { cursor: pointer; list-style: none; padding: 16px 20px; font-weight: 700; font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+details.folder > summary::-webkit-details-marker { display: none; }
+details.folder > summary::after { content: '+'; font-size: 1.4rem; color: var(--akcent); line-height: 1; }
+details.folder[open] > summary::after { content: '–'; }
+details.folder > summary .ile { font-weight: 500; color: var(--szary, #6b6470); font-size: .9rem; margin-left: auto; }
+details.folder > .folder-tresc { padding: 0 20px 20px; }
+
+/* Telefon: nagłówek nie zasłania ekranu, menu w jednym przewijanym rzędzie, kompaktowe kafle */
+@media (max-width: 860px) {
+  .naglowek { position: relative; }
+  .podmenu .rzad, .podmenu nav.rzad { flex-wrap: nowrap !important; overflow-x: auto; height: 46px; padding: 0 !important; scrollbar-width: none; }
+  .podmenu .rzad::-webkit-scrollbar { display: none; }
+  .podmenu a { padding: 6px 12px; font-size: .92rem; }
+  details.folder .kafel { padding: 12px 14px; }
+  details.folder .kafel h3 { font-size: .98rem; }
+  details.folder .siatka { gap: 8px; }
+  details.folder > .folder-tresc { padding: 0 12px 14px; }
+}

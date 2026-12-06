@@ -14,7 +14,24 @@ const w = wpisy(sport);
   {kategorie.map((k) => (
     <section class="sekcja">
       <div class="sekcja-tytul"><h2>{k.id === 'poziom' ? '📌 ' : ''}{k.nazwa}</h2></div>
-      <div class={k.id === 'recenzja' ? 'siatka' : 'siatka-3'}>
+      {k.id === 'recenzja' ? (
+        <>
+          <p>Osobny artykuł o każdej rakiecie: {w.filter((x) => x.kategoria === 'recenzja').length} opisów. Wybierz markę, żeby otworzyć jej folder.</p>
+          {Object.entries(Object.groupBy(w.filter((x) => x.kategoria === 'recenzja'), (x) => x.rakieta.markaNazwa)).sort((a, b) => b[1].length - a[1].length).map(([marka, lista]) => (
+            <details class="folder">
+              <summary>📁 {marka}<span class="ile">{lista.length} {lista.length === 1 ? 'artykuł' : lista.length % 10 >= 2 && lista.length % 10 <= 4 && (lista.length % 100 < 10 || lista.length % 100 >= 20) ? 'artykuły' : 'artykułów'}</span></summary>
+              <div class="folder-tresc">
+                <div class="siatka" data-po="12">
+                  {lista.map((x) => (
+                    <a class="karta kafel" href={`/${sport}/blog/${x.slug}/`}><h3 style="margin-top:0">{x.tytul}</h3></a>
+                  ))}
+                </div>
+              </div>
+            </details>
+          ))}
+        </>
+      ) : (
+      <div class="siatka-3">
         {w.filter((x) => x.kategoria === k.id).map((x) => (
           <a class="karta kafel" href={`/${sport}/blog/${x.slug}/`} style={x.przypiety ? 'border-color:color-mix(in srgb,var(--akcent) 35%,white)' : ''}>
             {x.przypiety && <span class="znaczek akcent">Przypięty</span>}
@@ -23,6 +40,7 @@ const w = wpisy(sport);
           </a>
         ))}
       </div>
+      )}
     </section>
   ))}
 </Base>

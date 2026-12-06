@@ -19,7 +19,7 @@ const serie = serieMarki(sport, m.slug);
   {serie.map((se) => (
     <section class="sekcja">
       <div class="sekcja-tytul"><h2>Seria {se.nazwa}</h2><a href={`/${sport}/rakiety/${m.slug}/${se.slug}/`}>Wszystkie roczniki →</a></div>
-      <div class="siatka">{se.rakiety.map((r) => <KartaRakiety r={r} />)}</div>
+      <div class="siatka" data-po="12">{se.rakiety.map((r) => <KartaRakiety r={r} />)}</div>
     </section>
   ))}
 </Base>

@@ -134,5 +134,27 @@ const pelnyTytul = title.includes('Rakietomat') ? title : `${title} | Rakietomat
     });
     document.addEventListener('click', (e) => { if (!e.target.closest('.szukaj')) document.querySelectorAll('.wyniki').forEach((w) => (w.style.display = 'none')); });
   </script>
+  <script is:inline>
+    // „Foldery”: listy z data-po pokazują po N pozycji i przycisk „Pokaż więcej”.
+    (function () {
+      function ustaw(lista) {
+        const n = parseInt(lista.dataset.po, 10) || 12;
+        const el = [...lista.children].filter((x) => !x.hasAttribute('data-ukryj'));
+        let widac = parseInt(lista.dataset.widac || n, 10);
+        el.forEach((x, i) => x.classList.toggle('ukryty', i >= widac));
+        let b = lista.nextElementSibling && lista.nextElementSibling.classList.contains('pokaz-wiecej') ? lista.nextElementSibling : null;
+        if (!b) {
+          b = document.createElement('button'); b.type = 'button'; b.className = 'pokaz-wiecej';
+          b.addEventListener('click', () => { lista.dataset.widac = (parseInt(lista.dataset.widac || n, 10) + n); ustaw(lista); });
+          lista.after(b);
+        }
+        const zostalo = el.length - widac;
+        b.hidden = zostalo <= 0;
+        b.textContent = `Pokaż więcej (${Math.min(n, zostalo)} z ${zostalo} pozostałych)`;
+      }
+      window.odswiezFoldery = (lista) => ustaw(lista);
+      document.querySelectorAll('[data-po]').forEach(ustaw);
+    })();
+  </script>
 </body>
 </html>
