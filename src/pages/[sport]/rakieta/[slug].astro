@@ -32,7 +32,7 @@ const ld = {
 
   <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px" class="produkt-uklad">
     <div class="karta">
-      <div class="produkt"><div class="fotka" style="height:260px">{foto ? <img src={foto.url} alt={r.pelnaNazwa} referrerpolicy="no-referrer" style="max-height:240px;max-width:100%;object-fit:contain" /> : <Ikona sport={r.sport} />}</div>{foto && <a href={foto.link} target="_blank" rel="noopener" style="font-size:.78rem;color:var(--szary)">{foto.podpis}</a>}</div>
+      <div class="produkt"><div class="fotka" style="height:260px">{foto ? <><img src={foto.url} alt={r.pelnaNazwa} referrerpolicy="no-referrer" style="max-height:240px;max-width:100%;object-fit:contain" onerror="this.closest('.produkt').classList.add('bez-foto')" /><span class="zapas"><Ikona sport={r.sport} /></span></> : <Ikona sport={r.sport} />}</div>{foto && <a class="podpis-link" href={foto.link} target="_blank" rel="noopener nofollow" style="font-size:.78rem;color:var(--szary)">{foto.podpis}</a>}</div>
       <h3 style="margin-top:18px">Parametry</h3>
       <table class="parametry">
         <tr><td>Marka</td><td><strong>{r.markaNazwa}</strong></td></tr>
