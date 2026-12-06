@@ -183,3 +183,23 @@ details.folder > .folder-tresc { padding: 0 20px 20px; }
   details.folder .siatka { gap: 8px; }
   details.folder > .folder-tresc { padding: 0 12px 14px; }
 }
+
+/* Wąskie telefony: nic nie może wychodzić poza ekran */
+html, body { overflow-x: clip; }
+.karta, .produkt-uklad > * { min-width: 0; }
+h1, h2, h3, .nazwa, .parametry td { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  table.oferty, table.oferty tbody, table.oferty tr, table.oferty td { display: block; width: 100%; }
+  table.oferty thead { display: none; }
+  table.oferty tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 12px 0; border-bottom: 1px solid var(--linia); }
+  table.oferty td { padding: 0 !important; border: 0 !important; font-size: .9rem; }
+  table.oferty td:nth-child(1) { grid-column: 1; }
+  table.oferty td.cena { grid-column: 2; grid-row: 1; text-align: right; font-size: 1.15rem; }
+  table.oferty td:nth-child(2), table.oferty td:nth-child(3), table.oferty td:nth-child(4) { grid-column: 1 / -1; color: var(--szary); }
+  table.oferty td:nth-child(2)::before { content: 'Dostępność: '; }
+  table.oferty td:nth-child(3)::before { content: 'Dostawa: '; }
+  table.oferty td:nth-child(4)::before { content: 'Odbiór osobisty: '; }
+  table.oferty td:last-child { grid-column: 1 / -1; margin-top: 6px; }
+  table.oferty td:last-child .przycisk { display: block; text-align: center; }
+}
+@media (max-width: 600px) { .przycisk { max-width: 100%; white-space: normal; text-align: center; justify-content: center; } }

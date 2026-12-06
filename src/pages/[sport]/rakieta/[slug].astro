@@ -107,5 +107,5 @@ const ld = {
     <div class="sekcja-tytul"><h2>Podobne rakiety innych marek</h2><a href={`/${r.sport}/ranking/`}>Porównaj w rankingu →</a></div>
     <div class="siatka">{podobne.map((x) => <KartaRakiety r={x} />)}</div>
   </section>
-  <style>@media (max-width: 860px) { .produkt-uklad { grid-template-columns: 1fr !important; } }</style>
+  <style>@media (max-width: 860px) { .produkt-uklad { grid-template-columns: minmax(0,1fr) !important; } }</style>
 </Base>
