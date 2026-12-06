@@ -10,7 +10,6 @@ export const zgody = {
   tw: { nazwa: 'Tennis Warehouse', data: '6.12.2026', aktywna: true },
   netpadel: { nazwa: 'NET Padel', data: '6.12.2026', aktywna: true },
   sportano: { nazwa: 'Sportano', data: '6.12.2026', aktywna: true },
-  // netpadel: { nazwa: 'NET Padel', data: '', aktywna: false },
 };
 
 export const zdjecia = {
