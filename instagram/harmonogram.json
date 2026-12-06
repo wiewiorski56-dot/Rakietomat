@@ -9,6 +9,24 @@
  },
  {
   "data": "2026-12-06",
+  "godzina": "10:21",
+  "typ": "relacja_wideo",
+  "status": "opublikowane",
+  "temat": "Relacja promo: przegląd strony",
+  "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/relacja-przeglad-strony.mp4",
+  "media_id": "18104599013673729"
+ },
+ {
+  "data": "2026-12-06",
+  "godzina": "10:21",
+  "typ": "rolka",
+  "status": "opublikowane",
+  "temat": "Rolka promo: porównanie cen",
+  "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/rolka-1-porownanie-cen.mp4",
+  "media_id": "17983574793136917"
+ },
+ {
+  "data": "2026-12-06",
   "godzina": "11:00",
   "typ": "karuzela",
   "status": "zaakceptowane",
