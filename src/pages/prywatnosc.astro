@@ -1,9 +1,11 @@
 ---
 import DokumentPrawny from '../components/DokumentPrawny.astro';
 import { administrator as A, dokumenty as D, sieciPartnerskie } from '../data/administrator.js';
+import { ALERT_WIDOCZNY as ALERT } from '../data/alerty.js';
 const spis = [
   ['administrator', 'Administrator'], ['skrot', 'W skrócie'], ['cele', 'Cele, podstawy i okres przetwarzania'],
   ['analityka', 'Google Analytics 4'], ['hosting', 'Hosting, logi i zdjęcia z serwerów sklepów'], ['afiliacja', 'Linki partnerskie i kody rabatowe'],
+  ...(ALERT ? [['alert', 'Alert ceny i newsletter']] : []),
   ['kontakt', 'Kontakt e-mail i współpraca'], ['social', 'Instagram i Facebook'], ['odbiorcy', 'Odbiorcy danych'],
   ['transfer', 'Przekazywanie danych poza EOG'], ['prawa', 'Twoje prawa'], ['inne', 'Postanowienia końcowe'],
 ];
@@ -16,7 +18,9 @@ const spis = [
 
   <h2 id="skrot">2. W skrócie</h2>
   <ul>
-    <li>Nie prowadzimy kont użytkowników, nie mamy newslettera ani formularzy, które wysyłałyby dane na nasz serwer.</li>
+    {ALERT
+      ? <li>Nie prowadzimy kont użytkowników. Jedyny formularz to <a href="#alert">alert ceny</a>: jeśli się zapiszesz, używamy Twojego adresu e-mail tylko do wysłania alertu (i newslettera, jeśli go zaznaczysz).</li>
+      : <li>Nie prowadzimy kont użytkowników, nie mamy newslettera ani formularzy, które wysyłałyby dane na nasz serwer.</li>}
     <li>Odpowiedzi w Dobieraczu i wyszukiwarce działają tylko w Twojej przeglądarce i nie są nam przesyłane.</li>
     <li>Google Analytics uruchamia się <strong>wyłącznie po Twojej zgodzie</strong> w banerze cookies.</li>
     <li>Gdy klikasz link do sklepu, sklep i sieć partnerska mogą zapisać informację, że przyszedłeś od nas. To ich pliki cookies, na ich stronie.</li>
@@ -30,6 +34,8 @@ const spis = [
       <tr><td>Wyświetlanie strony, bezpieczeństwo i obsługa techniczna</td><td>Adres IP, data i godzina, adres strony, dane przeglądarki (logi serwera hostingowego)</td><td>Art. 6 ust. 1 lit. f RODO – prawnie uzasadniony interes: działanie i bezpieczeństwo Serwisu</td><td>Zgodnie z zasadami dostawcy hostingu (krótkookresowe logi bezpieczeństwa)</td></tr>
       <tr><td>Zapamiętanie Twojej decyzji w sprawie cookies</td><td>Wartość „tak” / „nie” w pamięci przeglądarki</td><td>Art. 6 ust. 1 lit. c i f RODO – obowiązek uzyskania zgody i wykazania jej</td><td>Do czasu usunięcia danych strony w przeglądarce</td></tr>
       <tr><td>Statystyki odwiedzin (Google Analytics 4)</td><td>Identyfikator cookie, przybliżona lokalizacja (miasto/kraj), urządzenie, przeglądarka, odwiedzone strony, kliknięcia „Do sklepu” i „Kopiuj kod”</td><td>Art. 6 ust. 1 lit. a RODO – Twoja zgoda</td><td>{D.gaRetencja} w Google Analytics, albo do wycofania zgody</td></tr>
+      {ALERT && <tr><td>Alert ceny („Powiadom mnie, gdy rakieta stanieje”)</td><td>Adres e-mail, wybrana rakieta, próg ceny, data zapisu i potwierdzenia, adres strony, z której się zapisano</td><td>Art. 6 ust. 1 lit. a RODO – Twoja zgoda (potwierdzona kliknięciem w link w mailu)</td><td>Niepotwierdzony zapis: 7 dni. Potwierdzony: do wysłania alertu i 30 dni później albo do wypisania się</td></tr>}
+      {ALERT && <tr><td>Newsletter z okazjami (tylko jeśli zaznaczysz)</td><td>Adres e-mail, data zgody</td><td>Art. 6 ust. 1 lit. a RODO – Twoja zgoda</td><td>Do wypisania się (link w każdym mailu)</td></tr>}
       <tr><td>Odpowiedź na wiadomość e-mail, zgłoszenie błędu, reklamacja</td><td>Adres e-mail, imię i nazwisko (jeśli podasz), treść wiadomości</td><td>Art. 6 ust. 1 lit. f RODO – odpowiedź na Twoją wiadomość; przy reklamacji także lit. b</td><td>Do zakończenia sprawy, potem do 3 lat (okres przedawnienia roszczeń)</td></tr>
       <tr><td>Współpraca ze sklepami, dystrybutorami, klubami i twórcami</td><td>Dane kontaktowe osób reprezentujących firmy (imię, nazwisko, służbowy e-mail, telefon), treść korespondencji</td><td>Art. 6 ust. 1 lit. f RODO – nawiązanie i prowadzenie współpracy</td><td>Na czas współpracy i do 3 lat po jej zakończeniu lub do skutecznego sprzeciwu</td></tr>
       <tr><td>Rozliczenia prowizji z programów partnerskich</td><td>Nie znamy Twojej tożsamości – sieci partnerskie przekazują nam tylko zbiorcze dane o sprzedaży (np. kwota, data, sklep)</td><td>–</td><td>–</td></tr>
@@ -64,6 +70,18 @@ const spis = [
   <p>Linki mogą też zawierać parametry UTM (np. <code>utm_source=rakietomat</code>), które pokazują sklepowi, że przyszedłeś z naszej strony. Nie zawierają one Twoich danych.</p>
   <p>Kopiując kod rabatowy, korzystasz ze schowka swojej przeglądarki – nie zapisujemy tego. Jeśli wyraziłeś zgodę na analitykę, Google Analytics zliczy samo zdarzenie skopiowania kodu.</p>
 
+  {ALERT && <>
+    <h2 id="alert">6a. Alert ceny i newsletter</h2>
+    <p>Pod kartą rakiety i na stronach porównań możesz zapisać się na alert ceny. Podajesz adres e-mail i próg ceny (albo „każda obniżka”). Dane trafiają do arkusza Google prowadzonego przez administratora, a maile wysyłamy z konta Gmail Rakietomatu za pomocą skryptu Google Apps Script (Google Ireland Limited).</p>
+    <ul>
+      <li>Najpierw dostaniesz mail z linkiem potwierdzającym. Bez kliknięcia nie wyślemy żadnego alertu, a zapis usuniemy po 7 dniach.</li>
+      <li>Raz dziennie porównujemy próg z aktualnymi cenami na rakietomat.pl. Gdy cena spadnie, wysyłamy jeden mail dla danej rakiety.</li>
+      <li>Newsletter z okazjami wysyłamy tylko, jeśli zaznaczysz osobne pole. Najwyżej 2 maile w miesiącu.</li>
+      <li>W każdym mailu jest link „Wypisz się”, który jednym kliknięciem wyłącza wszystkie alerty i newsletter. Możesz też napisać na <a href={`mailto:${A.email}`}>{A.email}</a>.</li>
+      <li>Nie przekazujemy adresów sklepom ani sieciom partnerskim i nie używamy ich do reklam.</li>
+    </ul>
+  </>}
+
   <h2 id="kontakt">7. Kontakt e-mail i współpraca</h2>
   <p>Wiadomości wysłane na <a href={`mailto:${A.email}`}>{A.email}</a> są przekierowywane i przechowywane w usłudze Gmail (Google Ireland Limited). Korespondencję ze sklepami, dystrybutorami i klubami prowadzimy także z adresu w Gmailu. Dane kontaktowe firm i ich przedstawicieli pozyskujemy z ich stron internetowych i publicznych katalogów. Jeśli nie chcesz otrzymywać od nas wiadomości w sprawie współpracy, napisz – nie będziemy kontaktować się ponownie.</p>
 
@@ -71,7 +89,7 @@ const spis = [
   <p>Prowadzimy profile Rakietomatu w serwisach Instagram i Facebook (Meta Platforms Ireland Ltd.). Jeśli obserwujesz profil, komentujesz lub piszesz wiadomość, przetwarzamy Twoją nazwę profilu i treści, które nam przekazujesz, w celu prowadzenia profilu i odpowiedzi (art. 6 ust. 1 lit. f RODO). W zakresie statystyk stron (Page Insights) jesteśmy współadministratorem z Meta – zasady opisuje <a href="https://www.facebook.com/legal/terms/page_controller_addendum" target="_blank" rel="noopener">porozumienie Meta</a>. Pozostałe przetwarzanie odbywa się na zasadach <a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener">polityki prywatności Meta</a>. Na stronie rakietomat.pl nie ma wtyczek ani pikseli Meta.</p>
 
   <h2 id="odbiorcy">9. Odbiorcy danych</h2>
-  <p>Dane mogą otrzymać wyłącznie podmioty, które pomagają nam prowadzić Serwis, na podstawie umów powierzenia lub jako odrębni administratorzy: Google (Analytics, Gmail, Search Console), GitHub (hosting), OVH (domena), Meta (profile społecznościowe), a także – w opisanym wyżej zakresie – sieci partnerskie i sklepy po kliknięciu linku. Na żądanie dane mogą otrzymać uprawnione organy państwowe. Nie sprzedajemy danych osobowych.</p>
+  <p>Dane mogą otrzymać wyłącznie podmioty, które pomagają nam prowadzić Serwis, na podstawie umów powierzenia lub jako odrębni administratorzy: Google (Analytics, Gmail, Search Console{ALERT ? ', Arkusze Google i Apps Script przy alertach ceny' : ''}), GitHub (hosting), OVH (domena), Meta (profile społecznościowe), a także – w opisanym wyżej zakresie – sieci partnerskie i sklepy po kliknięciu linku. Na żądanie dane mogą otrzymać uprawnione organy państwowe. Nie sprzedajemy danych osobowych.</p>
 
   <h2 id="transfer">10. Przekazywanie danych poza Europejski Obszar Gospodarczy</h2>
   <p>Google, GitHub i Meta mogą przetwarzać dane w USA. Przekazanie odbywa się na podstawie decyzji Komisji Europejskiej stwierdzającej odpowiedni stopień ochrony (EU-US Data Privacy Framework), w której uczestniczą te firmy, oraz standardowych klauzul umownych. Niektóre sieci partnerskie mają siedzibę poza UE (np. w Wielkiej Brytanii, wobec której obowiązuje decyzja o odpowiednim stopniu ochrony, lub w Singapurze, gdzie stosowane są standardowe klauzule umowne).</p>

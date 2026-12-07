@@ -1,0 +1,134 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Okruszki from '../../../components/Okruszki.astro';
+import Ikona from '../../../components/Ikona.astro';
+import AlertCeny from '../../../components/AlertCeny.astro';
+import { sporty, poziomy } from '../../../data/sporty.js';
+import { pary, paryRakiety, analiza } from '../../../data/porownania.js';
+import { oferty, zl } from '../../../data/ceny.js';
+import { etykiety } from '../../../data/etykiety.js';
+import { zdjecie } from '../../../data/zdjecia.js';
+export function getStaticPaths() { return pary.map((p) => ({ params: { sport: p.sport, para: p.slug }, props: { p } })); }
+const { p } = Astro.props;
+const { a, b } = p;
+const s = sporty[p.sport];
+const krotka = (r) => `${r.markaNazwa} ${r.model}`;
+const { dlaA, dlaB, ca, cb } = analiza(a, b);
+const strony = [a, b].map((r) => ({ r, o: oferty(r), foto: zdjecie(r) }));
+const poz = (r) => `${poziomy[r.poziom[0]-1].krotko}${r.poziom[0] !== r.poziom[1] ? ' – ' + poziomy[r.poziom[1]-1].krotko : ''}`;
+const klucze = Object.keys(a.parametry);
+const tansza = ca === cb ? null : ca < cb ? a : b;
+const roznica = Math.abs(ca - cb);
+const inne = [...new Set([...paryRakiety(a), ...paryRakiety(b)])].filter((x) => x !== p).slice(0, 6);
+const tytul = `${krotka(a)} vs ${krotka(b)} – porównanie i ceny`;
+const opis = `${krotka(a)} czy ${krotka(b)}? Parametry obok siebie, dla kogo jest każda z rakiet i najniższe ceny w polskich sklepach: ${zl(ca)} vs ${zl(cb)}.`;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: `${a.pelnaNazwa} vs ${b.pelnaNazwa}`,
+  itemListElement: [a, b].map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(r.url, Astro.site).href, name: r.pelnaNazwa })),
+};
+---
+<Base title={tytul} description={opis} sport={p.sport} aktywna="ranking" jsonld={[ld]} obraz={strony[0].foto?.url}>
+  <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${p.sport}/` }, { nazwa: 'Porównania', url: `/${p.sport}/porownania/` }, { nazwa: `${krotka(a)} vs ${krotka(b)}` }]} />
+  <h1>{a.pelnaNazwa} <span class="vs-znak">vs</span> {b.pelnaNazwa}</h1>
+  <p class="vs-lead">
+    {tansza ? <>{krotka(tansza)} jest tańsza o <strong>{zl(roznica)}</strong> (najniższe sprawdzone ceny w polskich sklepach). </> : <>Obie rakiety kosztują tyle samo. </>}
+    {a.sport === 'padel' && (a.parametry.ksztalt === b.parametry.ksztalt ? <>Obie mają kształt: <strong>{a.parametry.ksztalt.toLowerCase()}</strong>. </> : <>Różnią się kształtem: {krotka(a)} to <strong>{a.parametry.ksztalt.toLowerCase()}</strong>, {krotka(b)} to <strong>{b.parametry.ksztalt.toLowerCase()}</strong>. </>)}
+    Poniżej parametry obok siebie i podpowiedź, która pasuje do Twojej gry.
+  </p>
+
+  <div class="vs-siatka">
+    {strony.map(({ r, o, foto }) => (
+      <div class="karta vs-kol">
+        <a class="vs-foto" href={r.url}>{foto ? <img src={foto.url} alt={r.pelnaNazwa} referrerpolicy="no-referrer" loading="lazy" onerror="this.replaceWith(document.createTextNode(''))" /> : <Ikona sport={r.sport} />}</a>
+        {foto && <a class="vs-podpis" href={foto.link} target="_blank" rel="noopener nofollow">{foto.podpis}</a>}
+        <h2><a href={r.url}>{krotka(r)}</a> <span class="znaczek">{r.rok}</span></h2>
+        <div class="vs-cena"><small>od</small> {zl(o[0].cena)}</div>
+        <div class="vs-sklep">{o.length > 1 ? `najtaniej w ${o[0].sklep.nazwa}, ${o.length} sklepy` : `w ${o[0].sklep.nazwa}`}, sprawdzono {o[0].data}</div>
+        <a class="przycisk promo" href={o[0].link} target="_blank" rel="sponsored noopener">Do sklepu →</a>
+      </div>
+    ))}
+  </div>
+
+  <section class="sekcja karta">
+    <h2>Parametry obok siebie</h2>
+    <div style="overflow-x:auto">
+      <table class="parametry vs-tabela">
+        <thead><tr><th></th><th>{krotka(a)}</th><th>{krotka(b)}</th></tr></thead>
+        <tbody>
+          <tr><td>Najniższa cena</td><td class={ca < cb ? 'lepsze' : ''}>{zl(ca)}</td><td class={cb < ca ? 'lepsze' : ''}>{zl(cb)}</td></tr>
+          <tr><td>Rocznik</td><td>{a.rok}</td><td>{b.rok}</td></tr>
+          {klucze.map((k) => <tr class={String(a.parametry[k]) !== String(b.parametry[k]) ? 'rozne' : ''}><td>{etykiety[k] ?? k}</td><td>{a.parametry[k]}</td><td>{b.parametry[k]}</td></tr>)}
+          <tr><td>Dla kogo</td><td>{poz(a)}</td><td>{poz(b)}</td></tr>
+          <tr><td>Grają nią</td><td>{a.gracze.slice(0, 3).join(', ') || '–'}</td><td>{b.gracze.slice(0, 3).join(', ') || '–'}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:.8rem;color:var(--szary);margin-top:8px">Pogrubione wiersze to parametry, którymi rakiety się różnią. Parametry orientacyjne, wg producentów.</p>
+  </section>
+
+  <section class="sekcja vs-siatka">
+    {[[a, dlaA, a.plusy], [b, dlaB, b.plusy]].map(([r, rady, plusy]) => (
+      <div class="karta">
+        <h2>Wybierz {krotka(r)}, jeśli…</h2>
+        {rady.length ? <ul>{rady.map((x) => <li>{x}</li>)}</ul> : <p>Parametry są bardzo podobne. Zdecyduj ceną albo tym, która lepiej leży w ręce.</p>}
+        <p style="margin-bottom:0"><strong style="color:var(--zielony)">Mocne strony:</strong> {plusy.join(', ').toLowerCase() || '–'}</p>
+      </div>
+    ))}
+  </section>
+
+  <section class="sekcja vs-siatka">
+    {strony.map(({ r, o }) => (
+      <div class="karta">
+        <h2>Ceny {krotka(r)}</h2>
+        <table class="vs-oferty">
+          <tbody>
+            {o.slice(0, 4).map((x, i) => (
+              <tr class={i === 0 ? 'najtaniej' : ''}>
+                <td><span class="sklep-nazwa">{x.sklep.nazwa}</span><br/><span style="font-size:.78rem;color:var(--szary)">sprawdzono {x.data}</span></td>
+                <td class="cena">{zl(x.cena)}</td>
+                <td><a class="przycisk" href={x.link} target="_blank" rel="sponsored noopener">Do sklepu</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p style="margin:10px 0 0"><a href={r.url}>Pełna karta, opis i wszystkie sklepy →</a></p>
+        <AlertCeny r={r} kompakt />
+      </div>
+    ))}
+  </section>
+
+  {inne.length > 0 && (
+    <section class="sekcja">
+      <div class="sekcja-tytul"><h2>Inne porównania</h2><a href={`/${p.sport}/porownania/`}>Wszystkie porównania →</a></div>
+      <div class="vs-lista">{inne.map((x) => <a class="karta kafel" href={x.url}><strong>{krotka(x.a)}</strong> <span class="vs-znak">vs</span> <strong>{krotka(x.b)}</strong></a>)}</div>
+    </section>
+  )}
+  <p style="color:var(--szary);font-size:.85rem;margin-top:24px">Ceny sprawdzamy ręcznie na stronach sklepów i mogą się zmienić. Za zakupy przez nasze linki sklep może nam zapłacić prowizję, cena dla Ciebie się nie zmienia.</p>
+
+  <style is:global>
+    .vs-znak { display: inline-block; font-size: .7em; padding: 2px 10px; border-radius: 999px; background: var(--akcent); color: #fff; vertical-align: middle; margin: 0 4px; }
+    .vs-lead { font-size: 1.05rem; max-width: 70ch; }
+    .vs-siatka { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .vs-kol { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+    .vs-foto { display: flex; align-items: center; justify-content: center; height: 220px; width: 100%; }
+    .vs-foto img { max-height: 210px; max-width: 100%; object-fit: contain; }
+    .vs-foto svg { width: 120px; height: 120px; }
+    .vs-podpis { font-size: .72rem; color: var(--szary); }
+    .vs-kol h2 { margin: 6px 0 0; font-size: 1.2rem; }
+    .vs-kol h2 a { color: var(--tekst); }
+    .vs-cena { font-size: 1.9rem; font-weight: 800; }
+    .vs-cena small { font-size: .5em; color: var(--szary); font-weight: 500; }
+    .vs-sklep { color: var(--szary); font-size: .85rem; margin-bottom: 6px; }
+    .vs-tabela th { text-align: left; padding: 8px; }
+    .vs-tabela td:first-child { color: var(--szary); }
+    .vs-tabela tr.rozne td:not(:first-child) { font-weight: 700; }
+    .vs-tabela td.lepsze { color: var(--zielony, #17803d); font-weight: 800; }
+    .vs-oferty { width: 100%; border-collapse: collapse; }
+    .vs-oferty td { padding: 10px 6px; border-bottom: 1px solid var(--linia); vertical-align: middle; }
+    .vs-oferty tr.najtaniej { background: #f0faf3; }
+    .vs-oferty td.cena { font-weight: 800; white-space: nowrap; text-align: right; }
+    .vs-oferty td:last-child { text-align: right; width: 1%; }
+    .vs-lista { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    @media (max-width: 700px) { .vs-siatka { grid-template-columns: 1fr; } .vs-foto { height: 160px; } .vs-foto img { max-height: 150px; } }
+  </style>
+</Base>

@@ -1,0 +1,74 @@
+---
+// Formularz „Powiadom mnie, gdy rakieta stanieje”. Ukryty, dopóki ALERT_URL jest pusty.
+import { ALERT_URL, ALERT_WIDOCZNY } from '../data/alerty.js';
+import { oferty, zl } from '../data/ceny.js';
+const { r, kompakt = false } = Astro.props;
+const cena = oferty(r)[0]?.cena ?? null;
+const domyslnyProg = cena ? Math.floor(cena * 0.9 / 10) * 10 : null;
+---
+{ALERT_WIDOCZNY && (
+  <form class={`alert-ceny karta${kompakt ? ' kompakt' : ''}`} data-url={ALERT_URL} data-slug={r.slug} data-sport={r.sport} data-nazwa={r.pelnaNazwa} data-cena={cena ?? ''}>
+    <div class="alert-naglowek">
+      <span class="alert-ikona" aria-hidden="true">🔔</span>
+      <div>
+        <strong>{cena ? `Powiadom mnie, gdy ${r.markaNazwa} ${r.model} stanieje` : `Powiadom mnie, gdy ${r.markaNazwa} ${r.model} pojawi się w sklepie`}</strong>
+        <p>{cena ? `Teraz od ${zl(cena)}. Sprawdzamy ceny w polskich sklepach i napiszemy jednego maila, gdy cena spadnie.` : 'Napiszemy jednego maila, gdy znajdziemy tę rakietę w polskim sklepie.'}</p>
+      </div>
+    </div>
+    {cena && (
+      <fieldset class="alert-prog">
+        <label><input type="radio" name="tryb" value="dowolna" checked /> każda obniżka</label>
+        <label><input type="radio" name="tryb" value="prog" /> poniżej <input type="number" name="prog" min="1" step="1" value={domyslnyProg} inputmode="numeric" aria-label="Próg ceny w zł" /> zł</label>
+      </fieldset>
+    )}
+    <div class="alert-wiersz">
+      <input type="email" name="email" required placeholder="Twój e-mail" autocomplete="email" aria-label="Adres e-mail" />
+      <input type="text" name="www" tabindex="-1" autocomplete="off" class="alert-pulapka" aria-hidden="true" />
+      <button class="przycisk promo" type="submit">Powiadom mnie</button>
+    </div>
+    <label class="alert-zgoda"><input type="checkbox" name="newsletter" value="tak" /> Chcę też dostawać newsletter Rakietomatu z okazjami (najwyżej 2 maile w miesiącu).</label>
+    <p class="alert-info">Wyślemy mail z linkiem potwierdzającym. Adres wykorzystamy tylko do tego alertu (i newslettera, jeśli go zaznaczysz). Wypiszesz się jednym kliknięciem. Szczegóły w <a href="/prywatnosc/">polityce prywatności</a>.</p>
+    <p class="alert-wynik" role="status" hidden></p>
+  </form>
+)}
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.alert-ceny').forEach((f) => {
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const wynik = f.querySelector<HTMLElement>('.alert-wynik')!;
+      const dane = new FormData(f);
+      if (dane.get('www')) return;
+      const cena = Number(f.dataset.cena) || 0;
+      let prog = 0; // 0 = powiadom, gdy pojawi się jakakolwiek cena
+      if (cena) prog = dane.get('tryb') === 'prog' ? Number(dane.get('prog')) : Math.round((cena - 1) * 100) / 100;
+      if (cena && !(prog > 0)) { wynik.hidden = false; wynik.textContent = 'Wpisz cenę, poniżej której mamy dać znać.'; return; }
+      const body = new URLSearchParams({ email: String(dane.get('email') || '').trim(), slug: f.dataset.slug!, sport: f.dataset.sport!, nazwa: f.dataset.nazwa!, cena: String(cena || ''), prog: String(prog), newsletter: dane.get('newsletter') ? 'tak' : 'nie', strona: location.pathname });
+      const btn = f.querySelector('button')!; btn.disabled = true;
+      try {
+        if (f.dataset.url) await fetch(f.dataset.url, { method: 'POST', mode: 'no-cors', body });
+        wynik.hidden = false;
+        wynik.textContent = 'Gotowe! Sprawdź skrzynkę (też folder Oferty/Spam) i kliknij link potwierdzający.';
+        f.classList.add('wyslany');
+        // @ts-ignore
+        if (window.gtag) gtag('event', 'alert_ceny', { rakieta: f.dataset.nazwa, sport: f.dataset.sport, newsletter: body.get('newsletter') });
+      } catch {
+        wynik.hidden = false; wynik.textContent = 'Nie udało się zapisać. Spróbuj za chwilę.'; btn.disabled = false;
+      }
+    });
+  });
+</script>
+<style>
+  .alert-ceny { margin-top: 16px; border: 1.5px solid var(--akcent); background: linear-gradient(180deg, #fff, #fafbfd); }
+  .alert-naglowek { display: flex; gap: 12px; align-items: flex-start; }
+  .alert-ikona { font-size: 1.6rem; line-height: 1; }
+  .alert-naglowek p { margin: 4px 0 0; color: var(--szary); font-size: .92rem; }
+  .alert-prog { border: 0; padding: 0; margin: 12px 0 0; display: flex; gap: 8px 18px; flex-wrap: wrap; font-size: .95rem; }
+  .alert-prog input[type=number] { width: 90px; padding: 5px 8px; border: 1px solid var(--linia); border-radius: 8px; font: inherit; }
+  .alert-wiersz { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .alert-wiersz input[type=email] { flex: 1; min-width: 200px; padding: 10px 12px; border: 1px solid var(--linia); border-radius: 10px; font: inherit; }
+  .alert-pulapka { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .alert-zgoda { display: block; margin-top: 10px; font-size: .88rem; }
+  .alert-info { margin: 8px 0 0; font-size: .78rem; color: var(--szary); }
+  .alert-wynik { margin: 10px 0 0; font-weight: 700; color: var(--zielony, #17803d); }
+  .alert-ceny.wyslany .alert-wiersz, .alert-ceny.wyslany .alert-prog, .alert-ceny.wyslany .alert-zgoda { display: none; }
+</style>

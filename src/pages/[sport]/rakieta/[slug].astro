@@ -4,6 +4,8 @@ import Okruszki from '../../../components/Okruszki.astro';
 import Ikona from '../../../components/Ikona.astro';
 import KartaRakiety from '../../../components/KartaRakiety.astro';
 import KodRabatowy from '../../../components/KodRabatowy.astro';
+import AlertCeny from '../../../components/AlertCeny.astro';
+import { paryRakiety } from '../../../data/porownania.js';
 import { sporty, poziomy } from '../../../data/sporty.js';
 import { rakiety, rakietyDlaSportu } from '../../../data/rakiety.js';
 import { oferty, zl, sprawdzCene } from '../../../data/ceny.js';
@@ -20,6 +22,7 @@ const max = o[o.length - 1]?.cena;
 const sprawdz = sprawdzCene(r);
 const odp = o.length ? null : odpowiednik(r);
 const foto = zdjecie(r);
+const porownania = paryRakiety(r);
 const inneRoczniki = rakietyDlaSportu(r.sport).filter((x) => x.marka === r.marka && x.seria === r.seria && x !== r);
 const podobne = rakietyDlaSportu(r.sport).filter((x) => x.marka !== r.marka && x.poziom[0] <= r.poziom[1] && x.poziom[1] >= r.poziom[0]).slice(0, 4);
 const poz = `${poziomy[r.poziom[0]-1].krotko}${r.poziom[0] !== r.poziom[1] ? ' – ' + poziomy[r.poziom[1]-1].krotko : ''}`;
@@ -112,6 +115,13 @@ const ld = {
         )}
       </div>
 
+      <AlertCeny r={r} />
+      {porownania.length > 0 && (
+        <div class="karta" style="margin-top:16px">
+          <h2 style="margin-top:0">Porównaj z…</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">{porownania.map((x) => { const inna = x.a === r ? x.b : x.a; return <a class="przycisk" style="background:#fff;color:var(--akcent);border:1.5px solid var(--akcent)" href={x.url}>vs {inna.markaNazwa} {inna.model}</a>; })}</div>
+        </div>
+      )}
       <div class="siatka-3" style="margin-top:16px">
         <a class="karta kafel" href={r.yt} target="_blank" rel="noopener">
           <h3>▶ Zobacz test na YouTube</h3>

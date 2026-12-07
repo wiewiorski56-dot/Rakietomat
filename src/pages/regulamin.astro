@@ -1,6 +1,7 @@
 ---
 import DokumentPrawny from '../components/DokumentPrawny.astro';
 import { administrator as A } from '../data/administrator.js';
+import { ALERT_WIDOCZNY as ALERT } from '../data/alerty.js';
 const spis = [
   ['postanowienia', 'Postanowienia ogólne'], ['definicje', 'Definicje'], ['uslugi', 'Rodzaj i zakres usług'],
   ['wymagania', 'Wymagania techniczne'], ['umowa', 'Zawarcie i rozwiązanie umowy'], ['ceny', 'Ceny i informacje o produktach'],
@@ -35,6 +36,7 @@ const spis = [
     <li>wyszukiwarka rakiet i zawodników, rankingi, zestawienia, blog i poradniki;</li>
     <li>listy sklepów, dystrybutorów i klubów;</li>
     <li>prezentowanie kodów rabatowych Sklepów;</li>
+    {ALERT && <li>alert ceny – jednorazowe powiadomienie e-mail, gdy najniższa znana Usługodawcy cena wybranej rakiety spadnie do progu wskazanego przez Użytkownika, oraz newsletter z okazjami (wyłącznie za odrębną zgodą). Zapis wymaga potwierdzenia linkiem w mailu, a z usługi można zrezygnować w każdej chwili linkiem „Wypisz się”. Usługodawca nie gwarantuje, że wykryje każdą obniżkę ani że cena z alertu będzie nadal dostępna w Sklepie;</li>}
     <li>kontakt z Usługodawcą przez e-mail.</li>
   </ol>
   <p>Serwis ma charakter wyłącznie informacyjny. <strong>Usługodawca nie jest sprzedawcą i nie jest stroną umów zawieranych między Użytkownikiem a Sklepem.</strong> Nie przyjmuje zamówień ani płatności i nie odpowiada za dostawę, zwroty, reklamacje towarów ani gwarancję.</p>

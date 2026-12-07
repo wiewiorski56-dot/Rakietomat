@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Okruszki from '../../components/Okruszki.astro';
+import { sporty, listaSportow } from '../../data/sporty.js';
+import { paryDlaSportu } from '../../data/porownania.js';
+import { oferty, zl } from '../../data/ceny.js';
+export function getStaticPaths() { return listaSportow.map((s) => ({ params: { sport: s.id } })); }
+const { sport } = Astro.params;
+const s = sporty[sport];
+const lista = paryDlaSportu(sport);
+const krotka = (r) => `${r.markaNazwa} ${r.model}`;
+---
+<Base title={`Porównania rakiet ${s.dopelniacz}: X vs Y`} description={`${lista.length} porównań popularnych rakiet ${s.dopelniacz} „X vs Y”: parametry obok siebie, dla kogo jest każda i ceny w polskich sklepach.`} sport={sport} aktywna="ranking">
+  <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: 'Porównania' }]} />
+  <h1>Porównania rakiet {s.dopelniacz}</h1>
+  <p style="max-width:70ch">Najczęściej porównywane pary rakiet: parametry obok siebie, podpowiedź, która pasuje do Twojej gry, i najniższe ceny w polskich sklepach. Chcesz zestawić inne modele? Użyj <a href={`/${sport}/ranking/`}>rankingu i porównywarki</a>.</p>
+  <div class="vs-lista" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin-top:18px">
+    {lista.map((p) => (
+      <a class="karta kafel" href={p.url}>
+        <strong>{krotka(p.a)}</strong> <span style="display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:999px;background:var(--akcent);color:#fff">vs</span> <strong>{krotka(p.b)}</strong>
+        <div style="color:var(--szary);font-size:.85rem;margin-top:6px">{zl(oferty(p.a)[0].cena)} vs {zl(oferty(p.b)[0].cena)}</div>
+      </a>
+    ))}
+  </div>
+</Base>
