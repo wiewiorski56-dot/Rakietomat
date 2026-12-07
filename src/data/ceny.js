@@ -18,6 +18,11 @@ export const afiliacja = {
   dopadla: null,
   dotenisa: null,
   squashtime: null,
+  intopadel: null,
+  padlowo: null,
+  tenisista: null,
+  skleptenisisty: null,
+  padelowcy: null,
 };
 
 export function linkDoSklepu(sklepId, url) {
