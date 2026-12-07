@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import Okruszki from '../../../components/Okruszki.astro';
 import Ikona from '../../../components/Ikona.astro';
 import KartaRakiety from '../../../components/KartaRakiety.astro';
+import KodRabatowy from '../../../components/KodRabatowy.astro';
 import { sporty, poziomy } from '../../../data/sporty.js';
 import { rakiety, rakietyDlaSportu } from '../../../data/rakiety.js';
 import { oferty, zl, sprawdzCene } from '../../../data/ceny.js';
@@ -52,7 +53,7 @@ const ld = {
         <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
           {min != null ? (
             <>
-              <div><div style="color:var(--szary);font-size:.85rem">Najniższa sprawdzona cena</div><div style="font-size:2rem;font-weight:800">{zl(min)}</div></div>
+              <div><div style="color:var(--szary);font-size:.85rem">Najniższa sprawdzona cena</div><div style="font-size:2rem;font-weight:800">{zl(min)}{o[0].kod && <s class="cena-stara">{zl(o[0].cenaRegularna)}</s>}</div>{o[0].kod && <KodRabatowy k={o[0].kod} sklep={o[0].sklep.nazwa} />}</div>
               <a class="przycisk promo" href={o[0].link} target="_blank" rel="sponsored noopener">Kup najtaniej w {o[0].sklep.nazwa} →</a>
             </>
           ) : (
@@ -70,7 +71,7 @@ const ld = {
 
       <div class="karta" style="margin-top:16px">
         <h2>{o.length > 0 ? `Porównanie cen (${o.length} ${o.length === 1 ? 'sklep' : 'sklepy'})` : 'Gdzie kupić'}</h2>
-        {o.length > 0 && <p style="color:var(--szary);font-size:.9rem">Ceny sprawdzamy ręcznie na stronach sklepów. Mogą się zmienić, aktualną cenę zobaczysz po kliknięciu.</p>}
+        {o.length > 0 && <p style="color:var(--szary);font-size:.9rem">Ceny sprawdzamy ręcznie na stronach sklepów. Mogą się zmienić, aktualną cenę zobaczysz po kliknięciu.{o.some((x) => x.kod) && ' Cena z kodem to cena po wpisaniu naszego kodu rabatowego w koszyku sklepu.'}</p>}
         {o.length > 0 && <div style="overflow-x:auto">
         <table class="oferty">
           <thead><tr><th>Sklep</th><th>Dostępność</th><th>Dostawa</th><th>Odbiór osobisty</th><th>Cena</th><th></th></tr></thead>
@@ -81,7 +82,7 @@ const ld = {
                 <td>{x.dostepnosc}</td>
                 <td>{x.dostawa == null ? 'wg sklepu' : x.dostawa === 0 ? 'darmowa' : zl(x.dostawa)}</td>
                 <td>{x.sklep.odbior ? (x.sklep.miasta.map((m) => m.miasto).join(', ') || 'tak') : '–'}</td>
-                <td class="cena">{zl(x.cena)}</td>
+                <td class="cena">{zl(x.cena)}{x.kod && <><br/><s class="cena-stara">{zl(x.cenaRegularna)}</s><KodRabatowy k={x.kod} maly /></>}</td>
                 <td><a class="przycisk" href={x.link} target="_blank" rel="sponsored noopener">Do sklepu</a></td>
               </tr>
             ))}

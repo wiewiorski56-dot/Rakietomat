@@ -228,3 +228,20 @@ h1, h2, h3, .nazwa, .parametry td { overflow-wrap: anywhere; }
 .baner-cookies p { margin: 0; flex: 1 1 320px; }
 .baner-cookies div { display: flex; gap: 8px; flex-wrap: wrap; }
 body > .podpis-foto { position: fixed; right: 10px; bottom: 8px; z-index: 40; font-size: .72rem; color: #44505e; background: rgba(255,255,255,.75); padding: 2px 8px; border-radius: 6px; }
+
+/* Kody rabatowe sklepów */
+.cena-stara { margin-left: 8px; font-size: .55em; font-weight: 500; color: var(--szary); }
+td .cena-stara { margin-left: 0; font-size: .8rem; }
+.kod-rabatowy { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px; padding: 6px 6px 6px 6px; border: 1.5px dashed #e0a100; background: #fff8e1; border-radius: 10px; font-size: .88rem; color: #5a4300; }
+.kod-rabatowy .kod-proc { background: #e0a100; color: #fff; font-weight: 800; padding: 2px 8px; border-radius: 6px; }
+.kod-rabatowy b { font-family: ui-monospace, monospace; letter-spacing: .04em; color: #16121a; }
+.kod-rabatowy .kod-kopiuj { border: 0; background: #16121a; color: #fff; font: inherit; font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; cursor: pointer; }
+.kod-rabatowy .kod-kopiuj.ok { background: #1a7f37; }
+.kod-rabatowy .kod-uwagi { flex-basis: 100%; font-size: .76rem; color: #7a6520; }
+.kod-rabatowy.maly { font-size: .76rem; padding: 3px 4px; margin-top: 4px; gap: 4px; }
+.kod-rabatowy.maly .kod-proc { padding: 1px 5px; }
+.kod-rabatowy.maly .kod-kopiuj { font-size: .72rem; padding: 2px 6px; }
+.kod-mini { font-size: .78rem; color: #7a5600; background: #fff3cd; display: inline-block; padding: 2px 8px; border-radius: 6px; margin-top: 4px; }
+.kod-mini b { font-family: ui-monospace, monospace; }
+td.cena .kod-rabatowy.maly { display: flex; width: max-content; max-width: 170px; }
+table.oferty td.cena:has(.kod-rabatowy) { min-width: 180px; }

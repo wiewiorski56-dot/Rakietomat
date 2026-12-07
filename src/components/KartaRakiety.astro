@@ -21,7 +21,8 @@ const poz = r.poziom[0] === r.poziom[1] ? poziomy[r.poziom[0]-1].krotko : `${poz
   <div class="nazwa">{r.markaNazwa} {r.model}</div>
   {min != null ? (
     <>
-      <div class="cena"><small>od</small>{zl(min)}</div>
+      <div class="cena"><small>od</small>{zl(min)}{o[0].kod && <s class="cena-stara">{zl(o[0].cenaRegularna)}</s>}</div>
+      {o[0].kod && <div class="kod-mini">−{o[0].kod.procent}% z kodem <b>{o[0].kod.kod}</b></div>}
       <div style="color:var(--szary);font-size:.85rem">w {o.length} {o.length === 1 ? 'sklepie' : 'sklepach'}</div>
     </>
   ) : (

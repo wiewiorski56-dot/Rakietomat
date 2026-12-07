@@ -26,6 +26,22 @@ export function linkDoSklepu(sklepId, url) {
   return u.toString();
 }
 
+// Kody rabatowe uzgodnione ze sklepami (np. −5% dla klienta, prowizja dla nas).
+// Wpisuj WYŁĄCZNIE kod potwierdzony przez sklep na piśmie. Pusty obiekt = brak kodów na stronie.
+// Pola: kod, procent, sporty (opcjonalnie, np. ['tenis']), waznyDo (opcjonalnie, 'RRRR-MM-DD'), uwagi (opcjonalnie).
+// Przykład: sportano: { kod: 'RAKIETOMAT', procent: 5, waznyDo: '2027-06-30', uwagi: 'nie łączy się z innymi promocjami' },
+export const kodyRabatowe = {
+};
+
+export function kodSklepu(sklepId, sport) {
+  const k = kodyRabatowe[sklepId];
+  if (!k || !k.kod || !(k.procent > 0)) return null;
+  if (k.sporty && sport && !k.sporty.includes(sport)) return null;
+  if (k.waznyDo && new Date(k.waznyDo + 'T23:59:59') < new Date()) return null;
+  return k;
+}
+const poRabacie = (cena, procent) => Math.round(cena * (100 - procent)) / 100;
+
 const SPORTANO_KAT = { tenis: 'tenis/rakiety-tenisowe', padel: 'padel/rakiety-do-padla', squash: 'squash/rakiety-do-squasha' };
 
 // Adres strony z rakietą (lub jej najbliższej listy) w danym sklepie.
@@ -60,7 +76,8 @@ const klucz = (r) => `${r.sport}|${r.marka}|${r.model}|${r.rok}`;
 export function oferty(r) {
   const lista = (indeks.get(klucz(r)) || []).map(({ sklepId, cena }) => {
     const s = sklepPoId(sklepId);
-    return { sklep: s, cena, data: zrodlaCen[sklepId]?.data, dostepnosc: 'sprawdź w sklepie', dostawa: null, link: linkDoSklepu(sklepId, adresWSklepie(sklepId, r)), prawdziwa: true };
+    const kod = kodSklepu(sklepId, r.sport);
+    return { sklep: s, cena: kod ? poRabacie(cena, kod.procent) : cena, cenaRegularna: cena, kod, data: zrodlaCen[sklepId]?.data, dostepnosc: 'sprawdź w sklepie', dostawa: null, link: linkDoSklepu(sklepId, adresWSklepie(sklepId, r)), prawdziwa: true };
   }).filter((x) => x.sklep);
   return lista.sort((a, b) => a.cena - b.cena);
 }
@@ -82,4 +99,4 @@ export function sprawdzCene(r) {
 }
 
 export const zl = (n) => `${n.toLocaleString('pl-PL', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })} zł`;
-export const cenaTekst = (r) => { const c = najnizszaCena(r); return c == null ? 'Sprawdź cenę' : `od ${zl(c)}`; };
+export const cenaTekst = (r) => { const o = oferty(r); return o.length ? `od ${zl(o[0].cena)}${o[0].kod ? ' z kodem' : ''}` : 'Sprawdź cenę'; };

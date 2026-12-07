@@ -10,7 +10,7 @@ const { sport } = Astro.params;
 const s = sporty[sport];
 const dane = rakietyDlaSportu(sport).map((r) => {
   const o = oferty(r);
-  return { n: `${r.markaNazwa} ${r.model}`, rok: r.rok, m: r.markaNazwa, u: r.url, cena: cenaOrientacyjna(r), znana: o.length > 0, sklepy: o.length, pz: r.poziom, p: r.parametry, e: !!r.ekspert };
+  return { n: `${r.markaNazwa} ${r.model}`, rok: r.rok, m: r.markaNazwa, u: r.url, cena: cenaOrientacyjna(r), znana: o.length > 0, sklepy: o.length, kod: o[0]?.kod ? `−${o[0].kod.procent}% z kodem ${o[0].kod.kod}` : '', pz: r.poziom, p: r.parametry, e: !!r.ekspert };
 });
 const marki = markiZRakietami(sport).map((m) => m.nazwa);
 const klucze = Object.keys(rakietyDlaSportu(sport)[0].parametry);
@@ -62,7 +62,7 @@ const poz = poziomy.map((p) => p.krotko);
         <tr><td><input type="checkbox" data-u="${r.u}" ${wybrane.has(r.u) ? 'checked' : ''} aria-label="Porównaj"></td>
         <td><a href="${r.u}"><strong>${r.n}</strong></a>${r.e ? ' <span class="znaczek pomarancz">Ocena trenera</span>' : ''}</td>
         <td>${r.rok}</td>${klucze.slice(0, 3).map((k) => `<td>${r.p[k]}</td>`).join('')}
-        <td>${pzTxt(r.pz)}</td><td>${r.sklepy}</td><td class="cena">${r.znana ? zl(r.cena) : '<a href="' + r.u + '">sprawdź</a>'}</td></tr>`).join('') || '<tr><td colspan="9">Brak rakiet dla tych filtrów.</td></tr>';
+        <td>${pzTxt(r.pz)}</td><td>${r.sklepy}</td><td class="cena">${r.znana ? zl(r.cena) + (r.kod ? '<br><span class="kod-mini">' + r.kod + '</span>' : '') : '<a href="' + r.u + '">sprawdź</a>'}</td></tr>`).join('') || '<tr><td colspan="9">Brak rakiet dla tych filtrów.</td></tr>';
       const nagl = [...document.querySelectorAll('#tabela thead th')].map((t) => t.textContent);
       document.querySelectorAll('#tabela tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => { if (nagl[i]) td.dataset.l = nagl[i]; }));
     }
