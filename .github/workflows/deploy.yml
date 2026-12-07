@@ -4,6 +4,8 @@ on:
   push:
     branches: [claude/project-thread-v80o1r]
   workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'  # codziennie ok. 5:17 czasu polskiego: odświeżenie cen z feedów
 
 permissions:
   contents: read
@@ -24,6 +26,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Ceny z feedów sklepów; adres feedu tylko w sekrecie (nie w repo).
+      - run: node scripts/import-feed.mjs
+        env:
+          FEED_FOREHAND: ${{ secrets.FEED_FOREHAND }}
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
