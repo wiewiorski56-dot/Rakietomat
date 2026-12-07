@@ -362,6 +362,20 @@ export const wpisyCen = [
   ['tennispoint', 'tenis', 'head', 'Speed Team', 2026, 974.9, 'https://www.tennis-point.pl/products/head-speed-team-2026-rakieta-turniejowa-nienacignite-p0000001853201'],
   ['tennispoint', 'tenis', 'head', 'Extreme MP XL', 2026, 1089.9, 'https://www.tennis-point.pl/products/head-extreme-mp-xl-2026-rakieta-turniejowa-nienacignite-p0000010380601'],
   ['tennispoint', 'tenis', 'head', 'Speed Pro', 2026, 1141.9, 'https://www.tennis-point.pl/products/head-speed-pro-2026-rakieta-turniejowa-nienacignite-p0000001850701'],
+
+  // Tennis-Point.pl (druga tura, 7.12.2026)
+  ['tennispoint', 'padel', 'head', 'Gravity Team', 2024, 502.9, 'https://www.tennis-point.pl/products/head-gravity-team-2024-rakiety-do-padla-00606804471000'],
+  ['tennispoint', 'tenis', 'head', 'Boom MP', 2024, 515.9, 'https://www.tennis-point.pl/products/head-boom-mp-2024-rakieta-turniejowa-nienacignite-00606604331000'],
+  ['tennispoint', 'tenis', 'wilson', 'Ultra 100L v5', 2025, 687.9, 'https://www.tennis-point.pl/products/wilson-ultra-100l-v5-desert-rakieta-turniejowa-nienacignite-p0000004020201'],
+  ['tennispoint', 'tenis', 'tecnifibre', 'T-Fight 305S', 2025, 688.9, 'https://www.tennis-point.pl/products/tecnifibre-t-fight-305s-rakieta-turniejowa-nienacignite-01207501621000'],
+  ['tennispoint', 'tenis', 'wilson', 'Ultra 100 v5', 2025, 729.9, 'https://www.tennis-point.pl/products/wilson-ultra-100-v5-desert-rakieta-turniejowa-nienacignite-p0000004020301'],
+  ['tennispoint', 'tenis', 'head', 'Gravity Pro', 2025, 734.9, 'https://www.tennis-point.pl/products/head-gravity-pro-2025-rakieta-turniejowa-nienacignite-00607504508000'],
+  ['tennispoint', 'tenis', 'head', 'Boom MP UL', 2026, 806.9, 'https://www.tennis-point.pl/products/head-boom-mp-ul-2026-rakieta-turniejowa-nienacignite-p0000001852301'],
+  ['tennispoint', 'tenis', 'head', 'Gravity MP', 2025, 806.9, 'https://www.tennis-point.pl/products/head-gravity-mp-2025-rakieta-turniejowa-nienacignite-00607504510000'],
+  ['tennispoint', 'tenis', 'head', 'Radical Pro', 2025, 854.9, 'https://www.tennis-point.pl/products/head-radical-pro-2025-rakieta-turniejowa-nienacignite-00607504502000'],
+  ['tennispoint', 'tenis', 'head', 'Gravity Tour', 2025, 858.9, 'https://www.tennis-point.pl/products/head-gravity-tour-2025-rakieta-turniejowa-nienacignite-00607504509000'],
+  ['tennispoint', 'tenis', 'head', 'Radical MP', 2025, 879.9, 'https://www.tennis-point.pl/products/head-radical-mp-2025-rakieta-turniejowa-nienacignite-00607504503000'],
+  ['tennispoint', 'tenis', 'head', 'Boom Team Alternate', 2026, 899.9, 'https://www.tennis-point.pl/products/head-boom-team-alternate-2026-rakieta-turniejowa-nienacignite-p0000001852901'],
   // ---------------- PADEL ----------------
   // DoPadla.pl (listy marek, 7.12.2026). 7. pole = adres produktu.
   [DP, 'padel', 'head', 'Extreme Pro', 2025, 839, dp('rakiety-do-padla-head-extreme-pro-2025-p-78558')],
