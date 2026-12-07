@@ -49,14 +49,26 @@ export const kategorie = [
   { id: 'recenzja', nazwa: 'Opisy rakiet' },
 ];
 
+// Tytuły pod wyszukiwania w Google (tag <title>); nagłówek H1 na stronie zostaje „ludzki”.
+const frazaPoziom = {
+  1: (R) => `${R} dla początkującego: jaką wybrać na start?`,
+  2: (R) => `${R} dla początkujących po 2 miesiącach gry`,
+  3: (R) => `${R} dla średniozaawansowanych: pół roku gry`,
+  4: (R) => `${R} po roku gry: kontrola czy moc?`,
+  5: (R) => `${R} dla zaawansowanych i turniejowa`,
+};
+const duza = (t) => t[0].toUpperCase() + t.slice(1);
+
 export function wpisy(sport) {
   const s = sporty[sport];
   const lista = [];
+  const rok = new Date().getFullYear();
   for (const p of poziomy) {
     lista.push({
       sport, kategoria: 'poziom', przypiety: true, poziom: p,
       slug: `poziom-${p.slug}`,
       tytul: `${p.tytul}: jaką ${s.rakieta.replace('rakieta', 'rakietę')} wybrać?`,
+      seo: frazaPoziom[p.id](duza(s.rakieta)),
       opis: `${p.opis} Podpowiadamy, jakie ${s.rakiety} sprawdzą się na tym etapie.`,
     });
   }
@@ -65,7 +77,8 @@ export function wpisy(sport) {
       sport, kategoria: 'budzet', budzet: b,
       slug: `rakieta-do-${b}-zl`,
       tytul: `Jaka ${s.rakieta} do ${b} zł?`,
-      opis: `Najlepsze ${s.rakiety} w budżecie do ${b} zł w polskich sklepach.`,
+      seo: `Najlepsza ${s.rakieta} do ${b} zł – ranking ${rok}`,
+      opis: `Najlepsze ${s.rakiety} do ${b} zł: zestawienie według najniższych aktualnych cen w polskich sklepach, z parametrami i poziomem gry.`,
     });
   }
   for (const r of rakietyDlaSportu(sport)) {

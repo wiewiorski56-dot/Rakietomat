@@ -6,7 +6,6 @@ import '@fontsource/unbounded/600.css';
 import '@fontsource/unbounded/700.css';
 import '../styles/global.css';
 import { sporty, listaSportow } from '../data/sporty.js';
-import { rakiety } from '../data/rakiety.js';
 
 interface Props {
   title: string;
@@ -15,17 +14,18 @@ interface Props {
   aktywna?: 'rakiety' | 'dobierz' | 'ranking' | 'zawodowcy' | 'blog' | 'poradnik' | 'dystrybutorzy';
   pelna?: boolean;
   jsonld?: object[];
+  obraz?: string; // og:image (np. zdjęcie rakiety)
+  typ?: string; // og:type
 }
 // Kod weryfikacyjny Google Search Console (meta tag). Puste = brak.
 const GSC = '';
 // Identyfikator Google Analytics 4 (G-XXXXXXX). Puste = brak analityki i brak banera cookies.
 const GA = 'G-SG0JTLN94Q';
-const { title, description = 'Rakietomat – porównywarka rakiet do tenisa, padla i squasha. Sprawdź, gdzie w Polsce kupisz rakietę najtaniej.', sport, aktywna, pelna = false, jsonld = [] } = Astro.props;
+const { title, description = 'Rakietomat – porównywarka rakiet do tenisa, padla i squasha. Sprawdź, gdzie w Polsce kupisz rakietę najtaniej.', sport, aktywna, pelna = false, jsonld = [], obraz = 'https://rakietomat.pl/logo.png', typ = 'website' } = Astro.props;
 const s = sport ? sporty[sport] : null;
 const akcent = s?.kolor ?? '#d0192f';
 const akcent2 = s?.kolor2 ?? '#d4ec5e';
 const ciemny = s?.ciemny ?? '#16121a';
-const indeks = rakiety.map((r) => ({ n: r.pelnaNazwa, s: sporty[r.sport].nazwa, u: r.url, g: r.gracze.join(', ') }));
 const podmenu = s ? [
   { id: 'rakiety', nazwa: 'Rakiety', url: `/${s.id}/` },
   { id: 'dobierz', nazwa: '★ Dobierz rakietę', url: `/${s.id}/dobierz/` },
@@ -35,7 +35,9 @@ const podmenu = s ? [
   { id: 'poradnik', nazwa: 'Wszystko o rakietach', url: `/${s.id}/poradnik/` },
   { id: 'dystrybutorzy', nazwa: 'Dystrybutorzy', url: `/${s.id}/dystrybutorzy/` },
 ] : [];
-const pelnyTytul = title.includes('Rakietomat') ? title : `${title} | Rakietomat`;
+// Google ucina tytuły ok. 60 znaków: przy długich tytułach (np. karta rakiety z ceną) nie doklejamy nazwy serwisu.
+const pelnyTytul = title.includes('Rakietomat') || title.length > 52 ? title : `${title} | Rakietomat`;
+const kanoniczny = new URL(Astro.url.pathname, Astro.site).href;
 ---
 <!doctype html>
 <html lang="pl">
@@ -47,7 +49,11 @@ const pelnyTytul = title.includes('Rakietomat') ? title : `${title} | Rakietomat
   {GSC && <meta name="google-site-verification" content={GSC} />}
   <meta name="convertiser-verification" content="7181450a55fc6a638fac2685ad1f4a7016589182" />
   <Fragment set:html="<!-- convertiser-verification: 7181450a55fc6a638fac2685ad1f4a7016589182 -->" />
-  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <link rel="canonical" href={kanoniczny} />
+  <meta property="og:url" content={kanoniczny} />
+  <meta property="og:type" content={typ} />
+  <meta property="og:site_name" content="Rakietomat" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:title" content={pelnyTytul} />
   <meta property="og:description" content={description} />
   <meta property="og:locale" content="pl_PL" />
@@ -55,7 +61,7 @@ const pelnyTytul = title.includes('Rakietomat') ? title : `${title} | Rakietomat
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="theme-color" content="#d0192f" />
-  <meta property="og:image" content="https://rakietomat.pl/logo.png" />
+  <meta property="og:image" content={obraz} />
   {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
   {GA && <script is:inline define:vars={{ GA }}>
     window.dataLayer = window.dataLayer || [];
@@ -136,11 +142,17 @@ const pelnyTytul = title.includes('Rakietomat') ? title : `${title} | Rakietomat
     </div>
   </footer>
 
-  <script is:inline define:vars={{ indeks }}>
+  <script is:inline>
+    // Indeks wyszukiwarki ładowany z /szukaj.json dopiero przy pierwszym użyciu (lżejszy HTML każdej strony).
+    let indeks = null, ladowanie = null;
+    const wczytaj = () => ladowanie || (ladowanie = fetch('/szukaj.json').then((r) => r.json()).then((d) => (indeks = d)).catch(() => (ladowanie = null)));
     const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
     document.querySelectorAll('[data-szukaj]').forEach((pole) => {
       const wyniki = pole.parentElement.querySelector('.wyniki');
-      pole.addEventListener('input', () => {
+      pole.addEventListener('focus', wczytaj, { once: true });
+      pole.addEventListener('input', async () => {
+        if (!indeks) await wczytaj();
+        if (!indeks) return;
         const q = norm(pole.value.trim());
         if (q.length < 2) { wyniki.style.display = 'none'; return; }
         const czesci = q.split(/\s+/);
