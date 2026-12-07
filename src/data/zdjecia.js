@@ -763,6 +763,9 @@ export const zdjecia = {
   "padel|head|Radical Team|2026": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=HPRRADTE26-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-HPRRADTE26.html" },
   "padel|wilson|Blade V4|2026": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=BLAP4P-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-BLAP4P.html" },
   "padel|wilson|Blade Pro V3|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=WPRBLPRV3-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-WPRBLPRV3.html" },
+  "tenis|babolat|Pure Drive 107|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=BPD17R-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-BPD17R.html" },
+  "tenis|babolat|Boost Strike|2024": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=BSTRRKT-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-BSTRRKT.html" },
+  "tenis|babolat|Carlitos Jr 26|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=BCJR26-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-BCJR26.html" },
 };
 
 export function zdjecie(r) {
