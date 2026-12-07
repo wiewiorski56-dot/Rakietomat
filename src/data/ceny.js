@@ -38,15 +38,19 @@ export function linkDoSklepu(sklepId, url) {
 
 // Kody rabatowe uzgodnione ze sklepami (np. −5% dla klienta, prowizja dla nas).
 // Wpisuj WYŁĄCZNIE kod potwierdzony przez sklep na piśmie. Pusty obiekt = brak kodów na stronie.
-// Pola: kod, procent, sporty (opcjonalnie, np. ['tenis']), waznyDo (opcjonalnie, 'RRRR-MM-DD'), uwagi (opcjonalnie).
+// Pola: kod, procent, sporty (opcjonalnie, np. ['tenis']), waznyDo (opcjonalnie, 'RRRR-MM-DD'), bezMarek (opcjonalnie, np. ['oxdog'] – marki z polityką cen, bez ceny z kodem), uwagi (opcjonalnie).
 // Przykład: sportano: { kod: 'RAKIETOMAT', procent: 5, waznyDo: '2027-06-30', uwagi: 'nie łączy się z innymi promocjami' },
 export const kodyRabatowe = {
 };
 
-export function kodSklepu(sklepId, sport) {
+// Marki pilnujące cen (MAP): na ich rakietach nigdy nie pokazujemy ceny z kodem.
+const MARKI_BEZ_KODU = ['oxdog'];
+
+export function kodSklepu(sklepId, sport, marka) {
   const k = kodyRabatowe[sklepId];
   if (!k || !k.kod || !(k.procent > 0)) return null;
   if (k.sporty && sport && !k.sporty.includes(sport)) return null;
+  if (marka && (MARKI_BEZ_KODU.includes(marka) || k.bezMarek?.includes(marka))) return null;
   if (k.waznyDo && new Date(k.waznyDo + 'T23:59:59') < new Date()) return null;
   return k;
 }
@@ -95,7 +99,7 @@ const klucz = (r) => `${r.sport}|${r.marka}|${r.model}|${r.rok}`;
 export function oferty(r) {
   const lista = (indeks.get(klucz(r)) || []).map(({ sklepId, cena, url }) => {
     const s = sklepPoId(sklepId);
-    const kod = kodSklepu(sklepId, r.sport);
+    const kod = kodSklepu(sklepId, r.sport, r.marka);
     return { sklep: s, cena: kod ? poRabacie(cena, kod.procent) : cena, cenaRegularna: cena, kod, data: zrodlaCen[sklepId]?.data, dostepnosc: 'sprawdź w sklepie', dostawa: null, link: linkDoSklepu(sklepId, url || adresWSklepie(sklepId, r)), bezposredni: url ? !linkOgolny(url) : !!adresProduktu(sklepId, r), prawdziwa: true };
   }).filter((x) => x.sklep);
   return lista.sort((a, b) => a.cena - b.cena);
