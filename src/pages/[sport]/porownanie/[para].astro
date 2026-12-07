@@ -38,13 +38,13 @@ const ld = {
 
   <div class="vs-siatka">
     {strony.map(({ r, o, foto }) => (
-      <div class="karta vs-kol">
+      <div class="karta vs-kol" data-rakieta={r.pelnaNazwa}>
         <a class="vs-foto" href={r.url}>{foto ? <img src={foto.url} alt={r.pelnaNazwa} referrerpolicy="no-referrer" loading="lazy" onerror="this.replaceWith(document.createTextNode(''))" /> : <Ikona sport={r.sport} />}</a>
         {foto && <a class="vs-podpis" href={foto.link} target="_blank" rel="noopener nofollow">{foto.podpis}</a>}
         <h2><a href={r.url}>{krotka(r)}</a> <span class="znaczek">{r.rok}</span></h2>
         <div class="vs-cena"><small>od</small> {zl(o[0].cena)}</div>
         <div class="vs-sklep">{o.length > 1 ? `najtaniej w ${o[0].sklep.nazwa}, ${o.length} sklepy` : `w ${o[0].sklep.nazwa}`}, sprawdzono {o[0].data}</div>
-        <a class="przycisk promo" href={o[0].link} target="_blank" rel="sponsored noopener">Do sklepu →</a>
+        <a class="przycisk promo" data-miejsce="porownanie" data-cena={o[0].cena} href={o[0].link} target="_blank" rel="sponsored noopener">Do sklepu →</a>
       </div>
     ))}
   </div>
