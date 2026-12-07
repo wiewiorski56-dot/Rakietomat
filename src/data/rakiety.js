@@ -1,10 +1,11 @@
 // Baza rakiet. Dane modeli są w src/data/baza/{padel,tenis,squash}.js.
 // Parametry są orientacyjne (wg producentów, do weryfikacji), ceny w sklepach w tej wersji są PRZYKŁADOWE.
-// poziom: [od, do] w skali 1–5 (1 = pierwsze gry, 5 = zaawansowany, patrz sporty.js)
+// poziom: w danych [od, do] w skali 1–5; przy budowie zamieniany na 1–3 (początkujący, średnio zaawansowany, zaawansowany; patrz sporty.js)
 
 import bazaPadel from './baza/padel.js';
 import bazaTenis from './baza/tenis.js';
 import bazaSquash from './baza/squash.js';
+import { naTrzy } from './sporty.js';
 
 export const marki = {
   padel: [
@@ -87,10 +88,11 @@ function cechySquash(x) {
   return { plusy, minusy };
 }
 
-const POZIOM_OPIS = ['', 'początkujących', 'grających od kilku miesięcy', 'średniozaawansowanych', 'zaawansowanych', 'turniejowych'];
+const POZIOM_OPIS = ['', 'początkujących', 'średnio zaawansowanych', 'zaawansowanych'];
 
 function zbuduj(sport, wiersz) {
-  const [marka, seria, model, rok, cena, poziom, x, gracze = [], opis, ekspert] = wiersz;
+  const [marka, seria, model, rok, cena, poziom5, x, gracze = [], opis, ekspert] = wiersz;
+  const poziom = poziom5.map(naTrzy);
   let parametry, cechy;
   if (sport === 'padel') {
     parametry = { waga: x.w, ksztalt: x.k, balans: x.b, rdzen: x.r, powierzchnia: x.f, profil: '38 mm' };

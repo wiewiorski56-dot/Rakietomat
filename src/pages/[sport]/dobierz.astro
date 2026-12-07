@@ -40,8 +40,8 @@ const style = {
       <h1>Dobierz rakietę do {s.dopelniacz}</h1>
       <p>5 pytań, zero marketingu. Wyniki liczymy z parametrów rakiet z naszej bazy.</p>
       <form id="form">
-        <fieldset><legend>1. Jak długo grasz?</legend>
-          {poziomy.map((p, i) => <label class="opcja"><input type="radio" name="poziom" value={p.id} checked={i === 1} /><span>{p.tytul}</span></label>)}
+        <fieldset><legend>1. Jaki masz poziom?</legend>
+          {poziomy.map((p, i) => <label class="opcja"><input type="radio" name="poziom" value={p.id} checked={i === 0} /><span>{p.tytul}<small class="opcja-opis">{p.opis}</small></span></label>)}
         </fieldset>
         <fieldset><legend>2. Ile chcesz wydać?</legend>
           {budzety.map((b, i) => <label class="opcja"><input type="radio" name="budzet" value={b} checked={i === 2} /><span>do {b} zł</span></label>)}

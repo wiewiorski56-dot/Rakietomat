@@ -50,13 +50,14 @@ export const sporty = {
 export const listaSportow = [sporty.tenis, sporty.padel, sporty.squash];
 
 // Pięć przypiętych wpisów: dobór rakiety do stażu gry.
+// Trzy poziomy (Michał 7.12): początkujący, średnio zaawansowany, zaawansowany.
 export const poziomy = [
-  { id: 1, slug: 'pierwsze-gry', tytul: 'Zagrałem kilka gier', krotko: 'Pierwsze gry', opis: 'Dopiero zaczynasz, grasz rekreacyjnie raz na jakiś czas.' },
-  { id: 2, slug: 'gram-2-miesiace', tytul: 'Gram od 2 miesięcy', krotko: '2 miesiące', opis: 'Grasz regularnie, opanowałeś podstawowe uderzenia.' },
-  { id: 3, slug: 'gram-pol-roku', tytul: 'Gram od pół roku', krotko: 'Pół roku', opis: 'Grasz 1–2 razy w tygodniu, zaczynasz myśleć o taktyce.' },
-  { id: 4, slug: 'gram-rok', tytul: 'Gram od roku', krotko: 'Rok', opis: 'Grasz pewnie, wiesz, czy wolisz kontrolę czy siłę.' },
-  { id: 5, slug: 'zaawansowany', tytul: 'Gram od lat, turniejowo', krotko: 'Zaawansowany', opis: 'Grasz w ligach lub turniejach i szukasz sprzętu pod swój styl.' },
+  { id: 1, slug: 'poczatkujacy', tytul: 'Początkujący', krotko: 'Początkujący', dopelniacz: 'początkującego', opis: 'Zaczynasz albo grasz od kilku miesięcy, rekreacyjnie.' },
+  { id: 2, slug: 'sredniozaawansowany', tytul: 'Średnio zaawansowany', krotko: 'Średnio zaawansowany', dopelniacz: 'średnio zaawansowanego', opis: 'Grasz regularnie od pół roku lub dłużej i masz opanowane podstawowe uderzenia.' },
+  { id: 3, slug: 'zaawansowany', tytul: 'Zaawansowany', krotko: 'Zaawansowany', dopelniacz: 'zaawansowanego', opis: 'Grasz od lat, w lidze lub turniejach, i szukasz sprzętu pod swój styl.' },
 ];
+// Stara skala 1–5 w danych rakiet -> 1–3.
+export const naTrzy = (x) => (x <= 2 ? 1 : x === 3 ? 2 : 3);
 
 // Wpisy „rakieta za X zł”.
 export const budzety = [300, 500, 800, 1000, 1500];

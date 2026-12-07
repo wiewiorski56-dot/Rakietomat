@@ -16,7 +16,7 @@ const s = sporty[sport];
 const lista = w.kategoria === 'poziom' ? rakietyNaPoziom(sport, w.poziom.id) : w.kategoria === 'budzet' ? rakietyWBudzecie(sport, w.budzet) : [];
 const r = w.rakieta;
 const o = r ? oferty(r) : [];
-const nastepny = w.kategoria === 'poziom' && w.poziom.id < 5 ? poziomy[w.poziom.id] : null;
+const nastepny = w.kategoria === 'poziom' && w.poziom.id < poziomy.length ? poziomy[w.poziom.id] : null;
 ---
 {/* Decyzja Michała 7.12: artykuł o rakiecie bez własnej, pełnej recenzji (r.recenzja) wskazuje kartę rakiety jako kanoniczną. */}
 <Base title={w.seo || w.tytul} description={w.opis} sport={sport} aktywna="blog" canonical={r && !r.recenzja ? r.url : undefined}>
