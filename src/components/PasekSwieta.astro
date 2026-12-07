@@ -1,0 +1,15 @@
+---
+import { PASEK_SWIETA, prezentyLinki } from '../data/sezon.js';
+const { sport } = Astro.props;
+const linki = sport ? prezentyLinki.filter((l) => l.sport === sport) : prezentyLinki;
+---
+{PASEK_SWIETA && (
+  <div class="pasek-swieta kontener">
+    <span>🎁 <strong>Prezent na święta?</strong> Pomysły od 30 zł, z najniższymi cenami w Polsce:</span>
+    {linki.map((l) => <a class="przycisk promo" href={l.u}>{l.t} →</a>)}
+  </div>
+)}
+<style>
+  .pasek-swieta a.przycisk { padding: 8px 14px; font-size: .9rem; }
+  .pasek-swieta { position: relative; z-index: 2; margin-bottom: 52px !important; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin: 14px auto; padding: 12px 16px; border-radius: 14px; background: #fff7e8; border: 1px solid #ffd9a0; }
+</style>

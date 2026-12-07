@@ -7,6 +7,7 @@ import KodRabatowy from '../../../components/KodRabatowy.astro';
 import AlertCeny from '../../../components/AlertCeny.astro';
 import HistoriaCeny from '../../../components/HistoriaCeny.astro';
 import { paryRakiety } from '../../../data/porownania.js';
+import { poradnikiRakiety } from '../../../data/poradnik-wpis.js';
 import { sporty, poziomy, naTrzy } from '../../../data/sporty.js';
 import { rakiety, rakietyDlaSportu } from '../../../data/rakiety.js';
 import { oferty, zl, sprawdzCene } from '../../../data/ceny.js';
@@ -19,6 +20,7 @@ const { r } = Astro.props;
 const s = sporty[r.sport];
 const o = oferty(r);
 const min = o[0]?.cena;
+const wPoradnikach = (await poradnikiRakiety(r)).slice(0, 4);
 const max = o[o.length - 1]?.cena;
 const sprawdz = sprawdzCene(r);
 const odp = o.length ? null : odpowiednik(r);
@@ -127,6 +129,12 @@ const ld = {
         <div class="karta" style="margin-top:16px">
           <h2 style="margin-top:0">Porównaj z…</h2>
           <div style="display:flex;gap:8px;flex-wrap:wrap">{porownania.map((x) => { const inna = x.a === r ? x.b : x.a; return <a class="przycisk" style="background:#fff;color:var(--akcent);border:1.5px solid var(--akcent)" href={x.url}>vs {inna.markaNazwa} {inna.model}</a>; })}</div>
+        </div>
+      )}
+      {wPoradnikach.length > 0 && (
+        <div class="karta" style="margin-top:16px">
+          <h2 style="margin-top:0">Polecamy ją w zestawieniach</h2>
+          <ul style="margin:0;padding-left:20px">{wPoradnikach.map((x) => <li><a href={x.u}>{x.t}</a></li>)}</ul>
         </div>
       )}
       <div class="siatka-3" style="margin-top:16px">

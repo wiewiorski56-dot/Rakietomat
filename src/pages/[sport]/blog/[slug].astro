@@ -3,7 +3,10 @@ import Base from '../../../layouts/Base.astro';
 import Okruszki from '../../../components/Okruszki.astro';
 import KartaRakiety from '../../../components/KartaRakiety.astro';
 import { sporty, listaSportow, poziomy } from '../../../data/sporty.js';
-import { wpisy, poradyPoziom, rakietyNaPoziom, rakietyWBudzecie } from '../../../data/blog.js';
+import { wpisy } from '../../../data/blog.js';
+import Poradnik from '../../../components/Poradnik.astro';
+import { zbudujPoradnik } from '../../../data/poradnik-wpis.js';
+import { ldLista, ldFaq, ldArtykul } from '../../../data/poradniki.js';
 import { oferty, zl } from '../../../data/ceny.js';
 import { etykiety } from '../../../data/etykiety.js';
 import { ekspert } from '../../../data/eksperci.js';
@@ -13,33 +16,24 @@ export function getStaticPaths() {
 const { sport } = Astro.params;
 const { w } = Astro.props;
 const s = sporty[sport];
-const lista = w.kategoria === 'poziom' ? rakietyNaPoziom(sport, w.poziom.id) : w.kategoria === 'budzet' ? rakietyWBudzecie(sport, w.budzet) : [];
 const r = w.rakieta;
 const o = r ? oferty(r) : [];
-const nastepny = w.kategoria === 'poziom' && w.poziom.id < poziomy.length ? poziomy[w.poziom.id] : null;
+const nastepny = w.kategoria === 'poziom' && w.poziom && w.poziom.id < poziomy.length ? poziomy[w.poziom.id] : null;
+// Dane strukturalne poradników: artykuł + lista rakiet + FAQ.
+const pd = r ? null : zbudujPoradnik(w);
+const url = `/${sport}/blog/${w.slug}/`;
+const jsonld = pd ? [ldArtykul(w.seo || w.tytul, w.opis, url, Astro.site), ...(pd.wszystkie.length ? [ldLista(w.tytul, pd.wszystkie, Astro.site)] : []), ...(pd.faq.length ? [ldFaq(pd.faq)] : [])] : [];
 ---
 {/* Decyzja Michała 7.12: artykuł o rakiecie bez własnej, pełnej recenzji (r.recenzja) wskazuje kartę rakiety jako kanoniczną. */}
-<Base title={w.seo || w.tytul} description={w.opis} sport={sport} aktywna="blog" canonical={r && !r.recenzja ? r.url : undefined}>
+<Base title={w.seo || w.tytul} description={w.opis} sport={sport} aktywna="blog" canonical={r && !r.recenzja ? r.url : undefined} jsonld={jsonld} typ={r ? 'website' : 'article'}>
   <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: 'Blog', url: `/${sport}/blog/` }, { nazwa: w.tytul }]} />
+  {!r && <Poradnik w={w} />}
+  {r && (
   <article class="karta artykul" style="max-width:none">
     <div class="artykul">
       <h1>{w.tytul}</h1>
       <p class="lead">{w.opis}</p>
 
-      {w.kategoria === 'poziom' && (
-        <>
-          <h2>Na co zwrócić uwagę</h2>
-          <ul>{poradyPoziom[sport][w.poziom.id].map((p) => <li>{p}</li>)}</ul>
-          <h2>Polecane rakiety na ten etap</h2>
-          <p>Zestawienie dobraliśmy według parametrów i poziomu, do którego producenci kierują rakiety. Uzupełnimy je o rekomendacje testerów i youtuberów. Pod każdą rakietą znajdziesz porównanie cen w polskich sklepach.</p>
-        </>
-      )}
-      {w.kategoria === 'budzet' && (
-        <>
-          <p>Ceny rakiet mocno się różnią między sklepami, dlatego zestawienie układamy według najniższej aktualnej ceny w Polsce, a nie ceny katalogowej.</p>
-          <h2>Najlepsze rakiety do {w.budzet} zł</h2>
-        </>
-      )}
       {r && (
         <>
           <p>{r.opis}</p>
@@ -63,10 +57,6 @@ const nastepny = w.kategoria === 'poziom' && w.poziom.id < poziomy.length ? pozi
     </div>
   </article>
 
-  {lista.length > 0 && (
-    <section class="sekcja">
-      <div class="siatka">{lista.map((x) => <KartaRakiety r={x} />)}</div>
-    </section>
   )}
   {nastepny && (
     <section class="sekcja">

@@ -1,4 +1,5 @@
 ---
+import PasekSwieta from '../components/PasekSwieta.astro';
 import Base from '../layouts/Base.astro';
 import KartaRakiety from '../components/KartaRakiety.astro';
 import { listaSportow } from '../data/sporty.js';
@@ -37,6 +38,8 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rakie
       </div>
     </div>
   </section>
+
+  <PasekSwieta />
 
   <section class="kontener panele">
     {listaSportow.map((s) => (

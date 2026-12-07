@@ -1,0 +1,63 @@
+---
+// Zestawienie rakiet w poradniku: numerowana lista z oznaczeniem, uzasadnieniem z danych, ceną i przyciskami.
+import Ikona from './Ikona.astro';
+import { oferty, zl } from '../data/ceny.js';
+import { zdjecie } from '../data/zdjecia.js';
+import { dlaczego, oznaczenia } from '../data/poradniki.js';
+const { lista, bezOznaczen = false } = Astro.props;
+const ozn = bezOznaczen ? new Map() : oznaczenia(lista);
+---
+<ol class="zestawienie">
+  {lista.map((r) => {
+    const o = oferty(r);
+    const foto = zdjecie(r);
+    return (
+      <li class="karta zest-poz">
+        <a class="zest-foto" href={r.url}>
+          {foto ? <img src={foto.url} alt={`${r.markaNazwa} ${r.model}`} loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('bez-foto')" /> : null}
+          <span class="zapas"><Ikona sport={r.sport} /></span>
+        </a>
+        <div class="zest-tresc">
+          {ozn.get(r) && <span class="znaczek akcent">{ozn.get(r)}</span>}
+          <h3><a href={r.url}>{r.pelnaNazwa}</a></h3>
+          <p>{dlaczego(r)}</p>
+          {foto && <small class="zest-podpis">{foto.podpis}</small>}
+        </div>
+        <div class="zest-cena">
+          {o.length > 0 && <>
+            <span class="zest-od">{o.length > 1 ? 'od' : 'cena'}</span>
+            <strong>{zl(o[0].cena)}</strong>
+            <small>{o[0].sklep.nazwa}{o.length > 1 ? ` · ${o.length} ${o.length >= 5 ? 'sklepów' : 'sklepy'}` : ''}</small>
+            <a class="przycisk promo" href={o[0].link} target="_blank" rel="sponsored noopener">Do sklepu →</a>
+          </>}
+          <a class="zest-por" href={r.url}>Porównaj ceny</a>
+        </div>
+      </li>
+    );
+  })}
+</ol>
+
+<style>
+  .zestawienie { list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 12px; }
+  .zest-poz { display: grid; grid-template-columns: 96px 1fr 170px; gap: 16px; align-items: center; padding: 14px 16px; position: relative; }
+  .zest-foto { position: relative; width: 96px; height: 110px; display: grid; place-items: center; background: #f6f7f9; border-radius: 12px; overflow: hidden; }
+  .zest-foto img { max-width: 100%; max-height: 100%; object-fit: contain; position: relative; z-index: 1; }
+  .zest-foto .zapas { position: absolute; inset: 0; display: grid; place-items: center; opacity: .45; }
+  .zest-foto .zapas :global(svg) { width: 44px; height: 44px; }
+  .zest-foto:not(.bez-foto) img + .zapas { display: none; }
+  .zest-tresc h3 { margin: 6px 0 4px; font-size: 1.08rem; }
+  .zest-tresc h3 a { color: inherit; text-decoration: none; }
+  .zest-tresc p { margin: 0; font-size: .95rem; color: #3b4652; }
+  .zest-podpis { color: var(--szary); font-size: .72rem; }
+  .zest-cena { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; }
+  .zest-cena strong { font-size: 1.35rem; }
+  .zest-od { font-size: .75rem; color: var(--szary); text-transform: uppercase; }
+  .zest-cena small { color: var(--szary); font-size: .8rem; }
+  .zest-cena .przycisk { margin-top: 4px; white-space: nowrap; }
+  .zest-por { font-size: .85rem; }
+  @media (max-width: 700px) {
+    .zest-poz { grid-template-columns: 72px 1fr; gap: 10px 12px; }
+    .zest-foto { width: 72px; height: 86px; }
+    .zest-cena { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; text-align: left; }
+  }
+</style>
