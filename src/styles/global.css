@@ -272,3 +272,6 @@ table.oferty td.cena:has(.kod-rabatowy) { min-width: 180px; }
 .dp-spis li { break-inside: avoid; }
 .dp-spis li:first-child { margin-top: 0; }
 @media print { .naglowek, .stopka, .baner-cookies, .dp-spis { display: none !important; } .dokument-prawny { box-shadow: none; border: 0; } }
+.link-kluby { padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: .95rem; color: var(--tekst); border: 1.5px solid #e6e1e7; background: #fff; white-space: nowrap; }
+.link-kluby::before { content: '📍 '; }
+.link-kluby:hover, .link-kluby.aktywny { text-decoration: none; border-color: #d0192f; color: #d0192f; }

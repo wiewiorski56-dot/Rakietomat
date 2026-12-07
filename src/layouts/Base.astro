@@ -35,6 +35,7 @@ const podmenu = s ? [
   { id: 'blog', nazwa: 'Blog', url: `/${s.id}/blog/` },
   { id: 'poradnik', nazwa: 'Wszystko o rakietach', url: `/${s.id}/poradnik/` },
   { id: 'dystrybutorzy', nazwa: 'Dystrybutorzy', url: `/${s.id}/dystrybutorzy/` },
+  { id: 'kluby', nazwa: 'Kluby', url: '/kluby/' },
 ] : [];
 // Google ucina tytuły ok. 60 znaków: przy długich tytułach (np. karta rakiety z ceną) nie doklejamy nazwy serwisu.
 const pelnyTytul = title.includes('Rakietomat') || title.length > 52 ? title : `${title} | Rakietomat`;
@@ -89,6 +90,7 @@ const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
       <nav class="sporty" aria-label="Sporty">
         {listaSportow.map((x) => <a href={`/${x.id}/`} class={sport === x.id ? 'aktywny' : ''}>{x.nazwa}</a>)}
       </nav>
+      <a class={`link-kluby${Astro.url.pathname.startsWith('/kluby') ? ' aktywny' : ''}`} href="/kluby/">Kluby</a>
       <div class="szukaj">
         <input data-szukaj type="search" placeholder="Szukaj rakiety lub zawodnika, np. Sinner" autocomplete="off" aria-label="Szukaj rakiety" />
         <div class="wyniki"></div>
