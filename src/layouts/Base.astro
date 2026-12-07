@@ -16,12 +16,13 @@ interface Props {
   jsonld?: object[];
   obraz?: string; // og:image (np. zdjęcie rakiety)
   typ?: string; // og:type
+  canonical?: string; // inny adres kanoniczny (np. artykuł-kopia → karta rakiety)
 }
 // Kod weryfikacyjny Google Search Console (meta tag). Puste = brak.
 const GSC = '';
 // Identyfikator Google Analytics 4 (G-XXXXXXX). Puste = brak analityki i brak banera cookies.
 const GA = 'G-SG0JTLN94Q';
-const { title, description = 'Rakietomat – porównywarka rakiet do tenisa, padla i squasha. Sprawdź, gdzie w Polsce kupisz rakietę najtaniej.', sport, aktywna, pelna = false, jsonld = [], obraz = 'https://rakietomat.pl/logo.png', typ = 'website' } = Astro.props;
+const { title, description = 'Rakietomat – porównywarka rakiet do tenisa, padla i squasha. Sprawdź, gdzie w Polsce kupisz rakietę najtaniej.', sport, aktywna, pelna = false, jsonld = [], obraz = 'https://rakietomat.pl/logo.png', typ = 'website', canonical } = Astro.props;
 const s = sport ? sporty[sport] : null;
 const akcent = s?.kolor ?? '#d0192f';
 const akcent2 = s?.kolor2 ?? '#d4ec5e';
@@ -37,7 +38,7 @@ const podmenu = s ? [
 ] : [];
 // Google ucina tytuły ok. 60 znaków: przy długich tytułach (np. karta rakiety z ceną) nie doklejamy nazwy serwisu.
 const pelnyTytul = title.includes('Rakietomat') || title.length > 52 ? title : `${title} | Rakietomat`;
-const kanoniczny = new URL(Astro.url.pathname, Astro.site).href;
+const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
 ---
 <!doctype html>
 <html lang="pl">
