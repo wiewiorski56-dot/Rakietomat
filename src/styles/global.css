@@ -7,7 +7,7 @@
   --promo: #d0192f;
   --czerwony: #d0192f;
   --czerwony-grad: linear-gradient(135deg, #ef3b4a, #d0192f 50%, #9e0f24);
-  --zielony: #138a3e;
+  --zielony: #0f7a36;
   --radius: 14px;
   --cien: 0 1px 2px rgba(16, 24, 40, .06), 0 6px 20px rgba(16, 24, 40, .06);
   font-family: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -152,7 +152,7 @@ main.pelna { padding: 0; }
 .przycisk.promo { background: var(--czerwony-grad); }
 .sporty a[href="/tenis/"].aktywny { background: #17803d; }
 .sporty a[href="/padel/"].aktywny { background: #0a5bd6; }
-.sporty a[href="/squash/"].aktywny { background: #ee6a0c; }
+.sporty a[href="/squash/"].aktywny { background: #ad4708; }
 .hero h1 { color: var(--ciemny); }
 .hero h1 .akcent-tekst { color: var(--akcent); }
 .kafel:hover { border-color: var(--akcent); }
@@ -295,6 +295,6 @@ table.ranking a.alt-cena { font-size:.8rem; font-weight:600; color:var(--szary);
 table.ranking input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--akcent); cursor: pointer; margin: 0; }
 @media (max-width: 600px) { table.ranking td:first-child { padding: 4px !important; } }
 /* Pomarańcz squasha jako tło pod białym tekstem był za jasny (kontrast 3,1:1) – ciemniejszy odcień tylko pod tekstem */
-.sport-squash .przycisk:not(.jasny):not([style*="background:#fff"]), .panel-squash .przycisk, a.przycisk[href^="/squash/"] { background-color: #c2510a; }
+.sport-squash .przycisk:not(.jasny):not([style*="background:#fff"]), .panel-squash .przycisk, a.przycisk[href^="/squash/"] { background-color: #ad4708; }
 .znaczek.akcent { color: color-mix(in srgb, var(--akcent) 85%, black); }
 main p a:not(.przycisk):not(.odpowiednik) { text-decoration: underline; text-underline-offset: 2px; }
