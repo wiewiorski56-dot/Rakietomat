@@ -581,6 +581,26 @@ export const wpisyCen = [
   ['dopadla', 'padel', 'adidas', 'Cross It Light Pro EDT 3.5', 2026, 1677, 'https://dopadla.pl/rakiety-do-padla-adidas-adidas-cross-it-light-pro-edition-2026-marta-ortega-p-85774.html'],
   ['dopadla', 'padel', 'nox', 'AT10 Genius Attack 18K Alum', 2027, 1755, 'https://dopadla.pl/rakiety-do-padla-nox-nox-at10-genius-attack-18k-alum-xtrem-agustin-tapia-2027-p-85769.html'],
   ['dopadla', 'padel', 'nox', 'AT10 Genius Attack 12K Alum Xtrem', 2027, 1755, 'https://dopadla.pl/rakiety-do-padla-nox-nox-at10-genius-attack-12k-alum-xtrem-agustin-tapia-2027-p-85768.html'],
+
+  // Tennis-Point.pl (trzecia tura, 7.12.2026)
+  ['tennispoint', 'tenis', 'tecnifibre', 'Fire 255', 2025, 494.9, 'https://www.tennis-point.pl/products/tecnifibre-fire-255-uniweresalna-rakieta-nacignita-p0000002010201'],
+  ['tennispoint', 'tenis', 'tecnifibre', 'T-Fight 255', 2025, 514.9, 'https://www.tennis-point.pl/products/tecnifibre-t-fight-255-rakieta-turniejowa-nacignita-01207501626000'],
+  ['tennispoint', 'tenis', 'tecnifibre', 'T-Fight 270', 2025, 559.9, 'https://www.tennis-point.pl/products/tecnifibre-t-fight-270-rakieta-turniejowa-nacignita-01207501625000'],
+  ['tennispoint', 'padel', 'adidas', 'Metalbone Team 3.5', 2026, 597.9, 'https://www.tennis-point.pl/products/adidas-metalbone-team-2026-rakiety-do-padla-00507600310000'],
+  ['tennispoint', 'tenis', 'tecnifibre', 'Fire 285', 2025, 614.9, 'https://www.tennis-point.pl/products/tecnifibre-fire-285-rakieta-turniejowa-nacignita-p0000002010601'],
+  ['tennispoint', 'padel', 'adidas', 'Metalbone Team Light', 2026, 622.9, 'https://www.tennis-point.pl/products/adidas-metalbone-team-light-2026-rakiety-do-padla-00507600311000'],
+  ['tennispoint', 'padel', 'bullpadel', 'Neuron 02', 2026, 739.9, 'https://www.tennis-point.pl/products/bullpadel-neuron-02-rakiety-do-padla-14907600240000'],
+  ['tennispoint', 'tenis', 'babolat', 'Pure Strike 100', 2024, 806.9, 'https://www.tennis-point.pl/products/babolat-pure-strike-100-16x19-rakieta-turniejowa-nienacignite-00907103164000'],
+  ['tennispoint', 'tenis', 'wilson', 'Clash 100 v3', 2025, 809.9, 'https://www.tennis-point.pl/products/wilson-clash-100-v30-rakieta-turniejowa-nienacignite-00707504149000'],
+  ['tennispoint', 'tenis', 'babolat', 'Pure Strike 98 16x19', 2024, 835.9, 'https://www.tennis-point.pl/products/babolat-pure-strike-16x19-rakieta-turniejowa-nienacignite-00907103160000'],
+  ['tennispoint', 'padel', 'adidas', 'Metalbone Team', 2027, 859.9, 'https://www.tennis-point.pl/products/adidas-metalbone-team-2027-rakiety-do-padla-p0000013590801'],
+  ['tennispoint', 'padel', 'adidas', 'Metalbone 3.5', 2026, 1041.9, 'https://www.tennis-point.pl/products/adidas-metalbone-2026-rakiety-do-padla-00507600299000'],
+  ['tennispoint', 'padel', 'bullpadel', 'Wonder', 2027, 1224.9, 'https://www.tennis-point.pl/products/bullpadel-wonder-27-rakiety-do-padla-p0000012021701'],
+  ['tennispoint', 'padel', 'bullpadel', 'Pearl', 2027, 1267.9, 'https://www.tennis-point.pl/products/bullpadel-pearl-27-rakiety-do-padla-p0000012020301'],
+  ['tennispoint', 'padel', 'bullpadel', 'XPLO', 2027, 1418.9, 'https://www.tennis-point.pl/products/bullpadel-xplo-27-rakiety-do-padla-p0000012021601'],
+  ['tennispoint', 'padel', 'bullpadel', 'Hack 05 Hybrid', 2027, 1504.9, 'https://www.tennis-point.pl/products/bullpadel-hack-05-hybrid-27-rakiety-do-padla-p0000012022401'],
+  ['tennispoint', 'padel', 'adidas', 'Metalbone CTRL', 2027, 1676.9, 'https://www.tennis-point.pl/products/adidas-metalbone-ctrl-2027-rakiety-do-padla-p0000013591901'],
+  ['tennispoint', 'padel', 'adidas', 'Metalbone', 2027, 1676.9, 'https://www.tennis-point.pl/products/adidas-metalbone-2027-rakiety-do-padla-p0000013592601'],
   // ---------------- PADEL ----------------
   // DoPadla.pl (listy marek, 7.12.2026). 7. pole = adres produktu.
   [DP, 'padel', 'head', 'Extreme Pro', 2025, 839, dp('rakiety-do-padla-head-extreme-pro-2025-p-78558')],
