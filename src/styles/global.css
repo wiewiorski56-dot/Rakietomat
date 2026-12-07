@@ -25,7 +25,7 @@ h2 { font-family: 'Unbounded', 'Outfit', sans-serif; font-weight: 600; }
 h2 { font-size: 1.35rem; letter-spacing: -.01em; }
 
 /* tło kortu „za mgłą” */
-.tlo-kortu { position: fixed; inset: -20px; z-index: -2; background-size: cover; background-position: center; filter: blur(3px) saturate(1); transform: scale(1.03); }
+.tlo-kortu { position: fixed; inset: -20px; z-index: -2; background-size: cover; background-position: center; transform: scale(1.03); } /* zdjęcia tła są już rozmyte w pliku (webp), bez filtra CSS: lżej dla telefonu */
 .mgla { position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(244,246,249,.35) 0%, rgba(244,246,249,.7) 40%, rgba(244,246,249,.92) 100%); }
 
 .kontener { width: min(1200px, 100% - 32px); margin-inline: auto; }
@@ -71,7 +71,7 @@ main { flex: 1; padding: 24px 0 64px; }
 .znaczek { display: inline-block; font-size: .75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #eef1f5; color: var(--szary); }
 .znaczek.akcent { background: color-mix(in srgb, var(--akcent) 14%, white); color: var(--akcent); }
 .znaczek.zielony { background: #e5f5ea; color: var(--zielony); }
-.znaczek.pomarancz { background: #fff0e4; color: #c2510a; }
+.znaczek.pomarancz { background: #fff0e4; color: #9e4208; }
 
 .kafel { display: block; color: var(--tekst); transition: transform .15s, box-shadow .15s; }
 .kafel:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(16,24,40,.12); text-decoration: none; }
@@ -289,3 +289,12 @@ table.ranking a.alt-cena { font-size:.8rem; font-weight:600; color:var(--szary);
   .naglowek .sporty a { padding: 5px 7px; font-size: .8rem; }
   .naglowek .link-dobierz:not(.link-promocje)::after { content: none; }
 }
+
+/* Dostępność i klikalność (przegląd 7.12) */
+.stopka li a, .stopka .dol a { text-decoration: underline; text-underline-offset: 2px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+table.ranking input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--akcent); cursor: pointer; margin: 0; }
+@media (max-width: 600px) { table.ranking td:first-child { padding: 4px !important; } }
+/* Pomarańcz squasha jako tło pod białym tekstem był za jasny (kontrast 3,1:1) – ciemniejszy odcień tylko pod tekstem */
+.sport-squash .przycisk:not(.jasny):not([style*="background:#fff"]), .panel-squash .przycisk, a.przycisk[href^="/squash/"] { background-color: #c2510a; }
+.znaczek.akcent { color: color-mix(in srgb, var(--akcent) 85%, black); }
+main p a:not(.przycisk):not(.odpowiednik) { text-decoration: underline; text-underline-offset: 2px; }

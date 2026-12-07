@@ -4,6 +4,11 @@ import '@fontsource/outfit/500.css';
 import '@fontsource/outfit/700.css';
 import '@fontsource/unbounded/600.css';
 import '@fontsource/unbounded/700.css';
+// Preload najważniejszych fontów (nagłówki + tekst, z polskimi znakami): mniej „skakania” tekstu przy ładowaniu (CLS).
+import fUnb700 from '@fontsource/unbounded/files/unbounded-latin-700-normal.woff2?url';
+import fUnb700ext from '@fontsource/unbounded/files/unbounded-latin-ext-700-normal.woff2?url';
+import fOut400 from '@fontsource/outfit/files/outfit-latin-400-normal.woff2?url';
+import fOut400ext from '@fontsource/outfit/files/outfit-latin-ext-400-normal.woff2?url';
 import '../styles/global.css';
 import { sporty, listaSportow } from '../data/sporty.js';
 
@@ -47,6 +52,8 @@ const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{pelnyTytul}</title>
+  {[fOut400, fOut400ext, fUnb700, fUnb700ext].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+  {s && <link rel="preload" href={s.tlo} as="image" type="image/webp" />}
   <meta name="description" content={description} />
   {GSC && <meta name="google-site-verification" content={GSC} />}
   <meta name="convertiser-verification" content="7181450a55fc6a638fac2685ad1f4a7016589182" />
@@ -88,7 +95,7 @@ const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
 
   <header class="naglowek">
     <div class="kontener rzad">
-      <a class="logo" href="/" aria-label="Rakietomat – porównywarka rakiet"><img src="/logo-poziome.png" alt="Rakietomat – porównywarka rakiet" width="252" height="40" /></a>
+      <a class="logo" href="/" aria-label="Rakietomat – porównywarka rakiet"><picture><source srcset="/logo-poziome.webp" type="image/webp" /><img src="/logo-poziome.png" alt="Rakietomat – porównywarka rakiet" width="252" height="40" /></picture></a>
       <nav class="sporty" aria-label="Sporty">
         {listaSportow.map((x) => <a href={`/${x.id}/`} class={sport === x.id ? 'aktywny' : ''}>{x.nazwa}</a>)}
       </nav>
