@@ -6,7 +6,7 @@ import KartaRakiety from '../../../components/KartaRakiety.astro';
 import KodRabatowy from '../../../components/KodRabatowy.astro';
 import AlertCeny from '../../../components/AlertCeny.astro';
 import { paryRakiety } from '../../../data/porownania.js';
-import { sporty, poziomy } from '../../../data/sporty.js';
+import { sporty, poziomy, naTrzy } from '../../../data/sporty.js';
 import { rakiety, rakietyDlaSportu } from '../../../data/rakiety.js';
 import { oferty, zl, sprawdzCene } from '../../../data/ceny.js';
 import { odpowiednik, rodzaj } from '../../../data/odpowiedniki.js';
@@ -27,6 +27,11 @@ const inneRoczniki = rakietyDlaSportu(r.sport).filter((x) => x.marka === r.marka
 const podobne = rakietyDlaSportu(r.sport).filter((x) => x.marka !== r.marka && x.poziom[0] <= r.poziom[1] && x.poziom[1] >= r.poziom[0]).slice(0, 4);
 const poz = `${poziomy[r.poziom[0]-1].krotko}${r.poziom[0] !== r.poziom[1] ? ' – ' + poziomy[r.poziom[1]-1].krotko : ''}`;
 const adres = new URL(r.url, Astro.site).href;
+// Poradniki zamiast kopii karty na blogu (kopia ma canonical na tę kartę): wpis budżetowy i wpis dla poziomu.
+const progi = [300, 500, 800, 1000, 1500];
+const prog = min != null ? progi.find((p) => min <= p) : null;
+const slugPoziomu = ['poziom-poczatkujacy', 'poziom-sredniozaawansowany', 'poziom-zaawansowany'][naTrzy(r.poziom[0]) - 1];
+const nazwaPoziomu = ['początkującego', 'średnio zaawansowanego', 'zaawansowanego'][naTrzy(r.poziom[0]) - 1];
 const ld = {
   '@context': 'https://schema.org', '@type': 'Product', name: r.pelnaNazwa, url: adres,
   brand: { '@type': 'Brand', name: r.markaNazwa },
@@ -56,7 +61,7 @@ const ld = {
       <p style="font-size:.8rem;color:var(--szary);margin-top:10px">Parametry orientacyjne. Mogą się nieznacznie różnić od danych producenta.</p>
     </div>
 
-    <div class="kol-info">
+    <div class="kol-info" data-rakieta={r.pelnaNazwa}>
       <div class="karta">
         {foto && <figure class="foto-male"><img src={foto.url} alt="" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()" /><figcaption><a href={foto.link} target="_blank" rel="noopener nofollow">{foto.podpis}</a></figcaption></figure>}
         <div class="meta" style="display:flex;gap:6px;flex-wrap:wrap"><span class="znaczek">{s.nazwa}</span><span class="znaczek akcent">{poz}</span>{r.ekspert && <span class="znaczek pomarancz">Ocena trenera</span>}</div>
@@ -67,7 +72,7 @@ const ld = {
           {min != null ? (
             <>
               <div><div style="color:var(--szary);font-size:.85rem">{o.length > 1 ? 'Najniższa sprawdzona cena' : `Cena w ${o[0].sklep.nazwa}, sprawdzona ${o[0].data}`}</div><div style="font-size:2rem;font-weight:800">{zl(min)}{o[0].kod && <s class="cena-stara">{zl(o[0].cenaRegularna)}</s>}</div>{o[0].kod && <KodRabatowy k={o[0].kod} sklep={o[0].sklep.nazwa} />}</div>
-              <a class="przycisk promo" href={o[0].link} target="_blank" rel="sponsored noopener">{o.length > 1 ? `Kup najtaniej w ${o[0].sklep.nazwa}` : `Kup w ${o[0].sklep.nazwa}`} →</a>
+              <a class="przycisk promo" data-miejsce="karta_przycisk" data-cena={o[0].cena} href={o[0].link} target="_blank" rel="sponsored noopener">{o.length > 1 ? `Kup najtaniej w ${o[0].sklep.nazwa}` : `Kup w ${o[0].sklep.nazwa}`} →</a>
             </>
           ) : (
             <>
@@ -98,7 +103,7 @@ const ld = {
                 <td>{x.dostawa == null ? 'wg sklepu' : x.dostawa === 0 ? 'darmowa' : zl(x.dostawa)}</td>
                 <td>{x.sklep.odbior ? (x.sklep.miasta.map((m) => m.miasto).join(', ') || 'tak') : '–'}</td>
                 <td class="cena">{zl(x.cena)}{x.kod && <><br/><s class="cena-stara">{zl(x.cenaRegularna)}</s><KodRabatowy k={x.kod} maly /></>}</td>
-                <td><a class="przycisk" href={x.link} target="_blank" rel="sponsored noopener">Do sklepu</a></td>
+                <td><a class="przycisk" data-miejsce="karta_tabela" data-cena={x.cena} href={x.link} target="_blank" rel="sponsored noopener">Do sklepu</a></td>
               </tr>
             ))}
           </tbody>
@@ -134,9 +139,20 @@ const ld = {
             {ekspert.powiazania && <p style="font-size:.78rem;color:var(--szary)">{ekspert.powiazania}</p>}
           </a>
         )}
-        <a class="karta kafel" href={r.artykulUrl}>
-          <h3>Pełny opis na blogu</h3>
-          <p>Dla kogo jest {r.model}, jak gra i z czym ją porównać.</p>
+        {r.recenzja ? (
+          <a class="karta kafel" href={r.artykulUrl}>
+            <h3>Pełna recenzja</h3>
+            <p>Dla kogo jest {r.model}, jak gra i z czym ją porównać.</p>
+          </a>
+        ) : prog ? (
+          <a class="karta kafel" href={`/${r.sport}/blog/rakieta-do-${prog}-zl/`}>
+            <h3>Najlepsze do {prog} zł</h3>
+            <p>Ranking {s.dopelniacz ? `rakiet do ${s.dopelniacz}` : 'rakiet'} do {prog} zł i jak wybrać w tym budżecie.</p>
+          </a>
+        ) : null}
+        <a class="karta kafel" href={`/${r.sport}/blog/${slugPoziomu}/`}>
+          <h3>Rakieta dla {nazwaPoziomu}</h3>
+          <p>Na co patrzeć przy wyborze i które modele polecamy na tym poziomie.</p>
         </a>
       </div>
     </div>
@@ -153,9 +169,9 @@ const ld = {
     <div class="siatka">{podobne.map((x) => <KartaRakiety r={x} />)}</div>
   </section>
   {min != null && (
-    <div class="pasek-kup" aria-label="Najniższa cena">
+    <div class="pasek-kup" aria-label="Najniższa cena" data-rakieta={r.pelnaNazwa} data-miejsce="karta_pasek">
       <div><span>od</span> <strong>{zl(min)}</strong><small>{o[0].sklep.nazwa}</small></div>
-      <a class="przycisk promo" href={o[0].link} target="_blank" rel="sponsored noopener">Do sklepu →</a>
+      <a class="przycisk promo" data-cena={o[0].cena} href={o[0].link} target="_blank" rel="sponsored noopener">Do sklepu →</a>
     </div>
   )}
   <style is:global>

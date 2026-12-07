@@ -268,3 +268,24 @@ table.oferty td.cena:has(.kod-rabatowy) { min-width: 180px; }
 .odpowiednik:hover { box-shadow:0 6px 18px rgba(0,0,0,.08); }
 
 table.ranking a.alt-cena { font-size:.8rem; font-weight:600; color:var(--szary); }
+
+/* Telefon: zwarty nagłówek (audyt R6) – rząd 1: logo + sporty, rząd 2: wyszukiwarka + Dobierz + Promocje */
+@media (max-width: 600px) {
+  .naglowek > .rzad { display: grid; grid-template-columns: minmax(0,1fr) auto auto; grid-template-areas: "logo sporty sporty" "szukaj dobierz promocje"; gap: 8px; padding: 8px 0; height: auto; }
+  .naglowek .logo { grid-area: logo; min-width: 0; }
+  .naglowek .logo img { height: 22px; width: auto; max-width: 100%; object-fit: contain; object-position: left; }
+  .naglowek .sporty { grid-area: sporty; justify-self: end; padding: 3px; }
+  .naglowek .sporty a { padding: 5px 10px; font-size: .86rem; }
+  .naglowek .szukaj { grid-area: szukaj; max-width: none; margin: 0; min-width: 0; }
+  .naglowek .szukaj input { padding: 8px 10px 8px 32px; font-size: 16px; }
+  .naglowek .szukaj::before { left: 11px; }
+  .naglowek .link-dobierz { grid-area: dobierz; padding: 7px 11px; }
+  .naglowek .link-promocje { grid-area: promocje; }
+  .naglowek .link-dobierz .etykieta { display: none; }
+  .naglowek .link-dobierz:not(.link-promocje)::after { content: 'Dobierz'; }
+  .naglowek .podmenu .rzad, .naglowek .podmenu nav.rzad { height: 42px; }
+}
+@media (max-width: 370px) {
+  .naglowek .sporty a { padding: 5px 7px; font-size: .8rem; }
+  .naglowek .link-dobierz:not(.link-promocje)::after { content: none; }
+}

@@ -92,8 +92,8 @@ const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
       <nav class="sporty" aria-label="Sporty">
         {listaSportow.map((x) => <a href={`/${x.id}/`} class={sport === x.id ? 'aktywny' : ''}>{x.nazwa}</a>)}
       </nav>
-      <a class={`link-dobierz${aktywna === 'dobierz' ? ' aktywny' : ''}`} href={s ? `/${s.id}/dobierz/` : '/#dobierz'}>Dobierz rakietę</a>
-      <a class={`link-dobierz link-promocje${aktywna === 'promocje' ? ' aktywny' : ''}`} href={s ? `/promocje/#${s.id}` : '/promocje/'}>Promocje</a>
+      <a class={`link-dobierz${aktywna === 'dobierz' ? ' aktywny' : ''}`} href={s ? `/${s.id}/dobierz/` : '/#dobierz'} aria-label="Dobierz rakietę"><span class="etykieta">Dobierz rakietę</span></a>
+      <a class={`link-dobierz link-promocje${aktywna === 'promocje' ? ' aktywny' : ''}`} href={s ? `/promocje/#${s.id}` : '/promocje/'} aria-label="Promocje"><span class="etykieta">Promocje</span></a>
       <div class="szukaj">
         <input data-szukaj type="search" placeholder="Szukaj rakiety lub zawodnika, np. Sinner" autocomplete="off" aria-label="Szukaj rakiety" />
         <div class="wyniki"></div>
@@ -223,7 +223,19 @@ const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
         document.addEventListener('click', function (e) {
           var a = e.target.closest('a[rel~="sponsored"]'); if (!a || !window.gtag) return;
           var h1 = document.querySelector('h1');
-          gtag('event', 'klik_do_sklepu', { sklep: new URL(a.href).hostname.replace(/^www\./, ''), rakieta: h1 ? h1.textContent.trim() : document.title, strona: location.pathname, link_url: a.href, transport_type: 'beacon' });
+          var r = a.closest('[data-rakieta]'); var m = a.closest('[data-miejsce]');
+          var seg = location.pathname.split('/').filter(Boolean);
+          var sportBody = (document.body.className.match(/sport-(\w+)/) || [])[1];
+          var cena = a.dataset.cena ? parseFloat(a.dataset.cena) : undefined;
+          gtag('event', 'klik_do_sklepu', {
+            sklep: new URL(a.href).hostname.replace(/^www\./, ''),
+            rakieta: r ? r.dataset.rakieta : (h1 ? h1.textContent.trim() : document.title),
+            sport: sportBody || seg[0] || 'glowna',
+            miejsce: m ? m.dataset.miejsce : (seg[1] || seg[0] || 'glowna'),
+            typ_linku: cena != null ? 'oferta' : 'wyszukiwarka_sklepu',
+            cena: cena, currency: cena != null ? 'PLN' : undefined,
+            strona: location.pathname, link_url: a.href, transport_type: 'beacon'
+          });
         });
       })();
     </script>
