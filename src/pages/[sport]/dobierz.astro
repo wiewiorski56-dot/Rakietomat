@@ -24,7 +24,9 @@ function profil(r) {
   const styl = x.k === 'Otwarty' && x.b !== 'Niski' ? 3 : x.k === 'Zamknięty' && x.b === 'Niski' ? 1 : 2;
   return { styl, komfort: x.w >= 130, lekka: x.w <= 125, twarda: false };
 }
-const dane = rakietyDlaSportu(sport).map((r) => ({
+// Dobieracz jest dla dorosłych: rakiety juniorskie (Junior, Jr, rozmiary 19–26 cali) pomijamy.
+const juniorska = (r) => /\bjunior\b|\bjr\b/i.test(r.model) || (sport === 'tenis' && /\b(19|21|23|25|26)\b/.test(r.model));
+const dane = rakietyDlaSportu(sport).filter((r) => !juniorska(r)).map((r) => ({
   n: `${r.markaNazwa} ${r.model}`, rok: r.rok, u: r.url, c: cenaOrientacyjna(r), cz: najnizszaCena(r) != null, alt: najnizszaCena(r) != null ? '' : (odpowiednik(r) ? odpowiednikTekst(odpowiednik(r)) : 'brak w sklepach PL'), pz: r.poziom, g: r.gracze.slice(0, 2), p: profil(r),
   par: Object.values(r.parametry).slice(0, 3).join(' · '),
 }));
@@ -84,6 +86,7 @@ const style = {
     .wynik small { color: var(--szary); display: block; }
     .wynik .dlaczego { font-size: .82rem; color: var(--akcent); }
     .wynik .c { font-weight: 800; white-space: nowrap; }
+    .dob-wstep { font-size: .85rem; color: var(--szary); margin: 0 0 6px; }
     @media (max-width: 860px) { .dob { grid-template-columns: 1fr; } }
   </style>
 
@@ -107,17 +110,21 @@ const style = {
         if (lokiec) { if (r.p.komfort) { pkt += 6; why.push('przyjazna dla ręki'); } else if (r.p.twarda) pkt -= 22; else pkt -= 8; }
         if (lekka) { if (r.p.lekka) { pkt += 6; why.push('lekka'); } else pkt -= 6; }
         if (budzet < 99999) pkt -= Math.max(0, (budzet - r.c) / budzet) * 8; // lepiej wykorzystać budżet
+        if (!r.cz) pkt -= 6; // bez sprawdzonej ceny trudniej kupić: niżej w wynikach
         if (r.g.length) why.push('gra nią ' + r.g[0]);
         wyniki.push({ ...r, pkt: Math.max(1, Math.min(99, Math.round(pkt))), why });
       }
-      wyniki.sort((a, b) => b.pkt - a.pkt || a.c - b.c);
-      out.innerHTML = wyniki.length ? wyniki.slice(0, 6).map((r) => `
-        <a class="wynik" href="${r.u}"><span class="proc">${r.pkt}%</span>
+      wyniki.sort((a, b) => b.pkt - a.pkt || (b.cz - a.cz) || a.c - b.c);
+      const naglowek = zmiany === 0 ? '<p class="dob-wstep">Przykładowe propozycje dla domyślnych odpowiedzi. Zaznacz swoje, a lista się zmieni.</p>' : '';
+      out.innerHTML = naglowek + (wyniki.length ? wyniki.slice(0, 6).map((r, i) => `
+        <a class="wynik" href="${r.u}" data-poz="${i + 1}"><span class="proc">${r.pkt}%</span>
           <span><strong>${r.n} ${r.rok}</strong><small>${r.par}</small><span class="dlaczego">${r.why.join(' · ')}</span></span>
           <span class="c">${r.cz ? 'od ' + zl(r.c) : r.alt}</span></a>`).join('')
-        : '<p>Nie mamy rakiety, która spełnia wszystkie warunki. Spróbuj zwiększyć budżet.</p>';
+        : '<p>Nie mamy rakiety, która spełnia wszystkie warunki. Spróbuj zwiększyć budżet.</p>');
     }
-    form.addEventListener('change', licz);
+    let zmiany = 0;
+    form.addEventListener('change', () => { zmiany++; licz(); if (zmiany === 3 && window.gtag) gtag('event', 'dobieracz_odpowiedzi', { sport: location.pathname.split('/')[1] }); });
+    out.addEventListener('click', (e) => { const a = e.target.closest('a.wynik'); if (a && window.gtag) gtag('event', 'dobieracz_wybor', { sport: location.pathname.split('/')[1], pozycja: +a.dataset.poz, rakieta: a.querySelector('strong').textContent, po_odpowiedziach: zmiany > 0 }); });
     licz();
   </script>
 </Base>
