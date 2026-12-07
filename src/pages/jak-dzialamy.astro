@@ -1,7 +1,7 @@
 ---
 import DokumentPrawny from '../components/DokumentPrawny.astro';
 import { administrator as A, sieciPartnerskie } from '../data/administrator.js';
-const spis = [['ceny', 'Skąd są ceny'], ['kolejnosc', 'Kolejność ofert'], ['partnerskie', 'Linki partnerskie'], ['kody', 'Kody rabatowe'], ['rekomendacje', 'Rekomendacje i dobieracz'], ['zdjecia', 'Zdjęcia'], ['bledy', 'Błąd w cenie?']];
+const spis = [['ceny', 'Skąd są ceny'], ['kolejnosc', 'Kolejność ofert'], ['partnerskie', 'Linki partnerskie'], ['kody', 'Kody rabatowe'], ['rekomendacje', 'Rekomendacje i dobieracz'], ['opinie', 'Opinie i oceny'], ['zdjecia', 'Zdjęcia'], ['bledy', 'Błąd w cenie?']];
 ---
 <DokumentPrawny title="Jak działamy: ceny i linki partnerskie" description="Skąd Rakietomat bierze ceny rakiet, jak sortuje oferty sklepów i na czym zarabia. Uczciwie i bez drobnego druku." spis={spis}>
   <p>Rakietomat to niezależna porównywarka rakiet do tenisa, padla i squasha. Nie jesteśmy sklepem i nic nie sprzedajemy. Poniżej uczciwie piszemy, skąd bierzemy ceny i na czym zarabiamy.</p>
@@ -16,6 +16,7 @@ const spis = [['ceny', 'Skąd są ceny'], ['kolejnosc', 'Kolejność ofert'], ['
 
   <h2 id="kolejnosc">Kolejność ofert</h2>
   <p>Oferty przy rakiecie sortujemy <strong>od najniższej ceny</strong>. Jeżeli sklep ma kod rabatowy, liczymy cenę po kodzie. To jedyne kryterium – wysokość prowizji ani współpraca ze sklepem nie zmieniają kolejności. Gdyby kiedyś pojawiły się płatne wyróżnienia, oznaczymy je wyraźnie słowem „Reklama”.</p>
+  <p>Znaczek „Najtaniej” oznacza najniższą cenę spośród sklepów, których ceny sprawdziliśmy przy tej rakiecie. Nie porównujemy wszystkich sklepów w Polsce, więc gdzieś indziej może być taniej. Listy sklepów i dystrybutorów w miastach są ułożone alfabetycznie. Zasady dodawania sklepów opisujemy na stronie <a href="/dla-sklepow/">Dla sklepów</a>.</p>
 
   <h2 id="partnerskie">Linki partnerskie – na czym zarabiamy</h2>
   <p>Część linków „Do sklepu” to linki partnerskie (afiliacyjne). Jeśli po kliknięciu kupisz coś w sklepie, sklep może nam zapłacić niewielką prowizję. <strong>Ty płacisz dokładnie tyle samo.</strong> Dzięki temu Rakietomat jest bezpłatny i bez reklam.</p>
@@ -23,10 +24,18 @@ const spis = [['ceny', 'Skąd są ceny'], ['kolejnosc', 'Kolejność ofert'], ['
   <p>Na stronie <a href="/akcesoria-budzetowe/">budżetowych akcesoriów</a> pokazujemy produkty z AliExpress przez link partnerski. Pamiętaj: wysyłka z Chin trwa dłużej, a zwroty są trudniejsze.</p>
 
   <h2 id="kody">Kody rabatowe</h2>
-  <p>Kody rabatowe uzgadniamy bezpośrednio ze sklepami i pokazujemy tylko te, które sklep potwierdził. Warunki kodu (ważność, łączenie z promocjami) ustala sklep. Sklep może nam płacić prowizję od zakupów z kodem – dla Ciebie to nadal po prostu rabat.</p>
+  <p>Kody rabatowe uzgadniamy bezpośrednio ze sklepami i pokazujemy tylko te, które sklep potwierdził. Warunki kodu (ważność, łączenie z promocjami) ustala sklep. Przekreślona cena przy kodzie to <strong>aktualna cena w sklepie bez kodu</strong>, a nie wcześniejsza cena towaru, więc nie jest to obniżka ceny w rozumieniu przepisów o informowaniu o cenach. Sklep może nam płacić prowizję od zakupów z kodem – dla Ciebie to nadal po prostu rabat.</p>
 
   <h2 id="rekomendacje">Rekomendacje i dobieracz</h2>
   <p>Dobieracz i rankingi biorą pod uwagę parametry rakiet (waga, balans, sztywność, kształt), Twój poziom gry, styl i budżet. Polecenia w blogu opieramy na testach trenerów i recenzentów, nie na materiałach sklepów. To nasze opinie – najlepiej, jeśli przed zakupem weźmiesz rakietę do ręki lub zapytasz trenera. Parametry podajemy orientacyjnie, mogą się nieznacznie różnić od danych producenta.</p>
+
+  <h2 id="opinie">Opinie i oceny</h2>
+  <ul>
+    <li>Nie zbieramy i nie publikujemy opinii klientów sklepów, więc nie weryfikujemy zakupów. Gdy to się zmieni, opiszemy tu, jak sprawdzamy, czy opinie pochodzą od osób, które kupiły produkt.</li>
+    <li>„Ocena trenera” to opinia konkretnego, podpisanego trenera po przetestowaniu rakiety. Przy ocenie podajemy jego powiązania ze sklepami, jeśli je ma.</li>
+    <li>Linki „Zobacz test na YouTube” prowadzą do wyników wyszukiwania na YouTube. Nie odpowiadamy za treść cudzych recenzji i nie płacimy za nie.</li>
+    <li>Nie publikujemy płatnych recenzji. Jeżeli kiedyś treść powstanie we współpracy z marką lub sklepem, oznaczymy ją na początku jako „Reklama” lub „Materiał sponsorowany”.</li>
+  </ul>
 
   <h2 id="zdjecia">Zdjęcia</h2>
   <p>Zdjęcia rakiet pochodzą ze stron sklepów i producentów i zawsze mają podpis źródła z linkiem. Zdjęcia z turniejów publikujemy za zgodą (np. „Premier Padel”, „PADELFIP”). Jeśli jesteś właścicielem zdjęcia i chcesz je usunąć, napisz – zrobimy to od razu.</p>

@@ -52,7 +52,7 @@ const nastepny = w.kategoria === 'poziom' && w.poziom.id < poziomy.length ? pozi
           <ul>{r.plusy.map((x) => <li>✅ {x}</li>)}{r.minusy.map((x) => <li>⚠️ {x}</li>)}</ul>
           <h2>Opinie i testy</h2>
           <p><a href={r.yt} target="_blank" rel="noopener">Testy {r.pelnaNazwa} na YouTube →</a></p>
-          {r.ekspert && <p>Tę rakietę ocenił {ekspert.imie} z {ekspert.klub}. {ekspert.url && <a href={ekspert.url} target="_blank" rel="noopener">Zobacz jego ocenę →</a>}</p>}
+          {r.ekspert && <p>Tę rakietę ocenił {ekspert.imie} z {ekspert.klub}. {ekspert.url && <a href={ekspert.url} target="_blank" rel="noopener">Zobacz jego ocenę →</a>} {ekspert.powiazania && <small style="color:var(--szary)">{ekspert.powiazania}</small>}</p>}
           <h2>Gdzie kupić najtaniej?</h2>
           {o.length > 0
             ? <p>Najniższa sprawdzona cena: <strong>{zl(o[0].cena)}</strong> w sklepie {o[0].sklep.nazwa} (stan na {o[0].data}).</p>

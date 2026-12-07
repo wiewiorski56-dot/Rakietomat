@@ -1,0 +1,57 @@
+---
+import DokumentPrawny from '../components/DokumentPrawny.astro';
+import { administrator as A } from '../data/administrator.js';
+const spis = [['zakres', 'Zakres i podstawa'], ['dodanie', 'Jak sklep trafia do porównywarki'], ['prezentacja', 'Jak prezentujemy oferty'], ['kolejnosc', 'Główne parametry kolejności'], ['platne', 'Odpłatne formy współpracy'], ['dane', 'Dane i statystyki'], ['zawieszenie', 'Ograniczenie, zawieszenie i zakończenie'], ['skargi', 'Skargi i zmiany zasad']];
+---
+<DokumentPrawny title="Zasady dla sklepów" description="Zasady prezentowania sklepów i ofert w porównywarce Rakietomat: dodawanie sklepu, kolejność ofert, współpraca, usunięcie." spis={spis}>
+  <p>Ten dokument określa zasady, na jakich Rakietomat pokazuje sklepy, ich oferty, ceny i zdjęcia. Jest skierowany do sklepów, dystrybutorów i producentów (przedsiębiorców). Stanowi warunki korzystania z usług pośrednictwa internetowego w rozumieniu rozporządzenia (UE) 2019/1150 (P2B).</p>
+
+  <h2 id="zakres">1. Zakres i podstawa</h2>
+  <ol>
+    <li>Rakietomat prowadzi {A.nazwa}, {A.adres}, <a href={`mailto:${A.email}`}>{A.email}</a> (dalej: „Rakietomat”).</li>
+    <li>Podstawowa prezentacja sklepu i jego ofert jest bezpłatna. Zasady obowiązują sklep od chwili przesłania feedu, zgłoszenia lub przystąpienia do programu partnerskiego, w którym Rakietomat jest wydawcą, a także sklepy pokazywane na podstawie publicznie dostępnych informacji.</li>
+    <li>Rakietomat nie jest stroną umów sprzedaży między sklepem a klientem i nie pośredniczy w płatnościach.</li>
+  </ol>
+
+  <h2 id="dodanie">2. Jak sklep trafia do porównywarki</h2>
+  <ul>
+    <li>Pokazujemy sklepy, które sprzedają rakiety do tenisa, padla lub squasha klientom w Polsce, z ceną w złotych.</li>
+    <li>Ceny pobieramy z publicznie dostępnych stron sklepów (sprawdzane ręcznie, z datą), z feedu XML (np. w formacie Ceneo lub Google Merchant) albo z sieci partnerskich.</li>
+    <li>Sklep może zgłosić się mailowo, przesłać feed lub poprosić o poprawienie danych.</li>
+    <li>Zdjęcia produktów pokazujemy z podpisem źródła i linkiem do sklepu. Na prośbę sklepu niezwłocznie usuwamy lub zmieniamy zdjęcie.</li>
+  </ul>
+
+  <h2 id="prezentacja">3. Jak prezentujemy oferty</h2>
+  <ul>
+    <li>Przy rakiecie pokazujemy nazwę sklepu, cenę, datę sprawdzenia ceny, informację o odbiorze osobistym i link do sklepu.</li>
+    <li>Ceny podajemy jako orientacyjne. Klient widzi, że wiążąca jest cena w sklepie.</li>
+    <li>Kody rabatowe pokazujemy tylko wtedy, gdy sklep je potwierdził. Cena z kodem jest wyraźnie oznaczona.</li>
+  </ul>
+
+  <h2 id="kolejnosc">4. Główne parametry kolejności</h2>
+  <ul>
+    <li><strong>Oferty przy rakiecie:</strong> od najniższej ceny (po kodzie rabatowym, jeśli jest). Prowizja, opłaty ani udział w programie partnerskim nie wpływają na kolejność.</li>
+    <li><strong>Listy sklepów i dystrybutorów:</strong> według miasta, a w mieście alfabetycznie.</li>
+    <li><strong>Przyciski „Sprawdź cenę”</strong> przy rakietach bez sprawdzonej ceny prowadzą do sklepów z największym wyborem danej marki, w których da się wyszukać konkretny model.</li>
+    <li>Jeśli wprowadzimy płatne wyróżnienia, będą oznaczone jako „Reklama” lub „Wyróżnienie” i opiszemy je tutaj przed ich uruchomieniem.</li>
+  </ul>
+
+  <h2 id="platne">5. Odpłatne formy współpracy</h2>
+  <p>Rakietomat może otrzymywać prowizję od sprzedaży (programy partnerskie, kody rabatowe) albo w przyszłości opłatę za wyróżnienie. Warunki ustalamy indywidualnie, na piśmie lub mailowo. Sklepy, które z nami współpracują, nie dostają lepszej pozycji na liście ofert. Jedyną różnicą jest to, że ich linki mogą być linkami partnerskimi.</p>
+
+  <h2 id="dane">6. Dane i statystyki</h2>
+  <p>Mierzymy (za zgodą użytkowników) liczbę przejść do sklepów i skopiowań kodów. Na prośbę sklepu udostępnimy mu zbiorcze statystyki dotyczące jego sklepu. Nie przekazujemy innym sklepom danych dotyczących konkretnego sklepu. Nie mamy dostępu do danych klientów sklepu.</p>
+
+  <h2 id="zawieszenie">7. Ograniczenie, zawieszenie i zakończenie</h2>
+  <ul>
+    <li>Możemy ukryć ofertę lub sklep, gdy dane są nieaktualne lub błędne, sklep narusza prawo albo wprowadza klientów w błąd. O ograniczeniu lub zawieszeniu informujemy mailowo z uzasadnieniem, najpóźniej w chwili, gdy zaczyna obowiązywać.</li>
+    <li>Zakończenie współpracy z naszej strony zapowiadamy z uzasadnieniem z 30-dniowym wyprzedzeniem, chyba że przepisy lub poważne naruszenie wymagają szybszego działania.</li>
+    <li>Sklep może w każdej chwili poprosić o usunięcie z porównywarki. Zrobimy to w ciągu 7 dni.</li>
+  </ul>
+
+  <h2 id="skargi">8. Skargi i zmiany zasad</h2>
+  <ul>
+    <li>Skargi i wyjaśnienia: <a href={`mailto:${A.email}?subject=Skarga%20sklepu`}>{A.email}</a>. Odpowiadamy w ciągu 14 dni. Spory rozstrzygają sądy polskie według prawa polskiego.</li>
+    <li>O zmianach tych zasad informujemy sklepy, z którymi współpracujemy, mailowo co najmniej 15 dni przed ich wejściem w życie.</li>
+  </ul>
+</DokumentPrawny>
