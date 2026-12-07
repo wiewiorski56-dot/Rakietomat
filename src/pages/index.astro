@@ -69,7 +69,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rakie
         <p>Odpowiedz na 5 pytań: jak długo grasz, ile chcesz wydać, jak grasz i czy dokucza Ci łokieć. Pokażemy rakiety, które naprawdę do Ciebie pasują, i wyjaśnimy dlaczego.</p>
       </div>
       <div class="dobierz-przyciski">
-        {listaSportow.map((s) => <a class="przycisk" style={`background:${s.kolor}`} href={`/${s.id}/dobierz/`}>{s.nazwa} →</a>)}
+        {listaSportow.map((s) => <a class="przycisk" style={`background:${s.id === 'squash' ? '#c2510a' : s.kolor}`} href={`/${s.id}/dobierz/`}>{s.nazwa} →</a>)}
       </div>
     </div>
   </section>
@@ -103,7 +103,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rakie
     .start:focus-within { z-index: 4; }
     .plamy { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
     .start::after { overflow: hidden; }
-    .plamy i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .22; animation: plywaj 18s ease-in-out infinite alternate; }
+    .plamy i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .22; animation: plywaj 18s ease-in-out infinite alternate; will-change: transform; }
     .p1 { width: 520px; height: 520px; background: #ef3b4a; left: -160px; top: -200px; }
     .p2 { width: 420px; height: 420px; background: #d4ec5e; left: 55%; top: -240px; opacity: .25 !important; animation-delay: -6s !important; }
     .p3 { width: 520px; height: 520px; background: #9e0f24; right: -200px; bottom: -260px; animation-delay: -12s !important; }
