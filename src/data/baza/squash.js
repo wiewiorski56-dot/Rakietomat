@@ -163,4 +163,10 @@ export default [
   ['tecnifibre', 'Carboflex', 'Carboflex Neo 125', 2026, 710, [3, 4], p(125, 500, 'Średni', '14x18', 'Otwarty'), []],
   ['head', 'Spark', 'Spark Team Pack', 2024, 200, [1, 1], p(180, 500, 'Wysoki', '14x18', 'Otwarty'), [], 'Zestaw na start: rakieta, okulary ochronne i piłki.'],
   ['head', 'Spark', 'Spark Elite Pack', 2024, 230, [1, 1], p(180, 500, 'Wysoki', '14x18', 'Otwarty'), [], 'Zestaw na start: rakieta i piłki.'],
+  // Modele z feedu Forehand (7.12.2026; parametry szacunkowe)
+  ['dunlop', 'Hyperfibre', 'Hyperfibre XT Revelation Pro Lite HL', 2019, 399, [3, 4], p(130, 500, 'Wysoki', '14x18', 'Otwarty'), []],
+  ['dunlop', 'Hyperfibre', 'Hyperfibre Evolution Pro HL', 2019, 399, [3, 4], p(135, 500, 'Wysoki', '14x18', 'Otwarty'), []],
+  ['dunlop', 'Sonic Core', 'Sonic Core Evolution 130', 2023, 449, [3, 4], p(130, 500, 'Średni', '14x18', 'Otwarty'), []],
+  ['karakal', 'Crystal', 'Crystal 120', 2023, 399, [3, 4], p(120, 500, 'Średni', '14x18', 'Otwarty'), []],
+  ['karakal', 'Storm', 'Storm', 2023, 199, [1, 2], p(150, 500, 'Wysoki', '14x18', 'Otwarty'), []],
 ];
