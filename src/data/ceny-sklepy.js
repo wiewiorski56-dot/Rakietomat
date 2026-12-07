@@ -321,6 +321,17 @@ export const wpisyCen = [
   ['squashtime', 'squash', 'head', 'Radical 120 SB', 2026, 790, 'https://www.squashtime.pl/rakiety-head-head-radical-120-sb-2026-p-82905.html'],
   ['squashtime', 'squash', 'head', 'Radical 135', 2026, 790, 'https://www.squashtime.pl/rakiety-head-head-radical-135-2026-p-82903.html'],
   ['squashtime', 'squash', 'harrow', 'Vibe 115 Karim Abdel Gawad', 2026, 890, 'https://www.squashtime.pl/rakiety-harrow-harrow-vibe-115-karim-abdel-gawab-signature-p-69265.html'],
+
+  // Padlowo, Intopadel, Tenisista (trzecia tura, 7.12.2026)
+  ['tenisista', 'tenis', 'wilson', 'Aggressor', 2025, 125, 'https://www.tenisista.pl/rakieta-tenisowa-wilson-aggressor-112-bkgr-id-2391'],
+  ['tenisista', 'tenis', 'wilson', 'Blade Feel 103', 2025, 379, 'https://www.tenisista.pl/rakieta-tenisowa-wilson-blade-feel-103-id-2160'],
+  ['padlowo', 'padel', 'wilson', 'Optix V2 Lite', 2026, 407, 'https://padlowo.pl/produkt/rakieta-do-padla-wilson-optix-v2-lite-lilac-2026/'],
+  ['intopadel', 'padel', 'bullpadel', 'Xplo CMF', 2026, 699, 'https://intopadel.pl/p/bullpadel-xplo-cmf-26/'],
+  ['padlowo', 'padel', 'babolat', 'Veron Juan Lebrón 3.1', 2026, 799, 'https://padlowo.pl/produkt/rakieta-do-padla-babolat-veron-juan-lebron-3-1/'],
+  ['intopadel', 'padel', 'head', 'Coello Pro', 2026, 999, 'https://intopadel.pl/p/head-coello-pro-2026/'],
+  ['intopadel', 'padel', 'siux', 'Fenix Pro', 2026, 999, 'https://intopadel.pl/p/pala-siux-fenix-pro-black-2026/'],
+  ['padlowo', 'padel', 'bullpadel', 'Vertex 05 Hybrid', 2027, 1194, 'https://padlowo.pl/produkt/rakieta-do-padla-bullpadel-vertex-05-hybrid-2027/'],
+  ['intopadel', 'padel', 'bullpadel', 'XPLO', 2026, 1199, 'https://intopadel.pl/p/bullpadel-xplo-2026/'],
   // ---------------- PADEL ----------------
   // DoPadla.pl (listy marek, 7.12.2026). 7. pole = adres produktu.
   [DP, 'padel', 'head', 'Extreme Pro', 2025, 839, dp('rakiety-do-padla-head-extreme-pro-2025-p-78558')],
