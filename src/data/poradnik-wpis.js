@@ -70,7 +70,7 @@ export async function poradnikiRakiety(r) {
     indeksPoradnikow = new Map();
     for (const sp of ['tenis', 'padel', 'squash']) {
       for (const w of wpisy(sp)) {
-        if (w.kategoria === 'recenzja') continue;
+        if (w.rakieta) continue;
         for (const x of zbudujPoradnik(w).wszystkie) {
           if (!indeksPoradnikow.has(x)) indeksPoradnikow.set(x, []);
           indeksPoradnikow.get(x).push({ t: w.tytul, u: `/${sp}/blog/${w.slug}/` });

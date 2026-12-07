@@ -411,4 +411,128 @@ export const specjalne = {
       { q: 'Jaka rakieta do padla dla kobiety na start?', a: 'Okrągła, z miękką pianką, o wadze ok. 340–355 g.' },
     ],
   },
+
+  'padel/rakieta-do-padla-dla-dziecka': {
+    sport: 'padel', kategoria: 'poziom',
+    tytul: 'Rakieta do padla dla dziecka i juniora: waga, rozmiar, ceny',
+    seo: 'Rakieta do padla dla dziecka – jaką wybrać? (juniorskie modele z cenami)',
+    opis: 'Jak dobrać rakietę do padla dla dziecka: od kiedy rakieta juniorska, jaka waga i kiedy przejść na rakietę dorosłą. Juniorskie modele z aktualnymi cenami w polskich sklepach.',
+    wstep: [
+      'Rakieta do padla dla dorosłych waży zwykle 350–375 g. Dla dziecka to za dużo: ręka szybko się męczy, a uderzenia robią się „z nadgarstka”. Dlatego producenci robią rakiety juniorskie: krótsze lub tej samej długości, ale lżejsze, zwykle 300–320 g, z miękką pianką.',
+      'Poniżej znajdziesz, kiedy wybrać rakietę juniorską, a kiedy lżejszą rakietę dorosłą, i listę modeli z aktualnymi cenami w polskich sklepach.',
+    ],
+    sekcje: [
+      { h: 'Do ok. 12 lat: rakieta juniorska', p: ['Rakiety juniorskie (Junior, Jr, Girl) ważą 300–320 g i mają miękką piankę. Często to młodsze wersje rakiet zawodników, np. Coello Junior czy Vertex Jr, co dla dziecka bywa dodatkową motywacją.'] },
+      { h: 'Od ok. 12–13 lat: lekka rakieta dorosła', p: ['Gdy dziecko ma ok. 150 cm wzrostu i gra regularnie, może przejść na lekką rakietę dorosłą (340–355 g), najlepiej okrągłą z miękką pianką. Dobre są wersje Light, CTRL i kobiece popularnych modeli.'] },
+      { h: 'Bezpieczeństwo', p: ['Rakieta do padla ma pasek na nadgarstek: dziecko zawsze powinno go zakładać. Osłona ramy (protektor) chroni rakietę przed uderzeniami o szybę i podłoże.'] },
+    ],
+    faq: [
+      { q: 'Od ilu lat dziecko może grać w padla?', a: 'Kluby prowadzą zajęcia już od ok. 5–6 lat. Na start wystarczy rakieta juniorska 300–320 g.' },
+      { q: 'Ile kosztuje rakieta do padla dla dziecka?', a: 'Rakiety juniorskie renomowanych marek kosztują w Polsce zwykle 200–350 zł.' },
+      { q: 'Czy dziecko może grać rakietą dorosłą?', a: 'Od ok. 12–13 lat tak, jeśli to lekka rakieta (340–355 g) z miękką pianką. Młodszym dzieciom lepiej służy rakieta juniorska.' },
+    ],
+  },
+  'squash/rakieta-do-squasha-dla-dziecka': {
+    sport: 'squash', kategoria: 'poziom',
+    tytul: 'Rakieta do squasha dla dziecka: krótsza, lżejsza, z dużą główką',
+    seo: 'Rakieta do squasha dla dziecka – jaką wybrać? (z cenami)',
+    opis: 'Jak dobrać rakietę do squasha dla dziecka: rakiety juniorskie, kiedy przejść na dorosłą, piłka i okulary ochronne. Modele z aktualnymi cenami w polskich sklepach.',
+    wstep: [
+      'Standardowa rakieta do squasha ma 68,5 cm długości. Młodszym dzieciom trudno nią manewrować w ciasnym korcie, dlatego producenci robią krótsze rakiety juniorskie. Starsze dzieci i nastolatki zwykle grają już lekką rakietą dorosłą z dużą główką.',
+      'Poniżej znajdziesz zasady wyboru i rakiety juniorskie oraz lekkie rakiety na start, z aktualnymi cenami w polskich sklepach.',
+    ],
+    sekcje: [
+      { h: 'Do ok. 10–11 lat: rakieta juniorska', p: ['Rakiety Junior są krótsze (ok. 58–63 cm) i lżejsze. Łatwiej nimi trafić i nie uderzają o ściany przy zamachu.'] },
+      { h: 'Starsze dzieci: lekka rakieta dorosła', p: ['Od ok. 11–12 lat dzieci zwykle grają pełnowymiarową rakietą. Dobra jest rakieta z dużą główką i wagą ok. 130–150 g, z grafitu lub kompozytu.'] },
+      { h: 'Okulary ochronne to podstawa', p: ['W squashu piłka i rakieta poruszają się bardzo blisko twarzy. Dzieci powinny grać w okularach z certyfikatem (np. ASTM F803). W wielu krajach są obowiązkowe w turniejach juniorskich.'] },
+      { h: 'Piłka do nauki', p: ['Na początek piłka z jedną niebieską lub czerwoną kropką albo większa piłka treningowa. Odbija się wyżej i daje dziecku więcej czasu.'] },
+    ],
+    faq: [
+      { q: 'Od ilu lat można grać w squasha?', a: 'Zajęcia dla dzieci prowadzi się zwykle od ok. 6–7 lat, na krótszych rakietach i wolniejszych piłkach.' },
+      { q: 'Ile kosztuje rakieta do squasha dla dziecka?', a: 'Rakiety juniorskie kosztują zwykle 100–300 zł.' },
+      { q: 'Czy dziecko musi grać w okularach?', a: 'Zdecydowanie warto. To tani element, który chroni oczy przed piłką i rakietą.' },
+    ],
+  },
+  'tenis/rakieta-igi-swiatek': {
+    sport: 'tenis', kategoria: 'recenzja',
+    tytul: 'Rakieta Igi Świątek: Tecnifibre Tempo – wszystkie wersje i ceny',
+    seo: 'Rakieta Igi Świątek – Tecnifibre Tempo: wersje, parametry, ceny',
+    opis: 'Jaką rakietą gra Iga Świątek? Tecnifibre Tempo: wersje dla dorosłych i dzieci (Tempo Iga 19–26), czym się różnią i ile kosztują w polskich sklepach.',
+    wstep: [
+      'Iga Świątek gra rakietą Tecnifibre z serii Tempo, a Tecnifibre sprzedaje całą rodzinę rakiet z jej nazwiskiem: od wersji turniejowych po rakiety dla dzieci (Tempo Iga 19, 21, 23, 25, 26). To jedna z najczęściej wyszukiwanych rakiet w Polsce.',
+      'Zawodowcy grają zwykle ramami dopasowanymi do siebie (waga, balans, naciąg), więc sklepowa wersja nie jest identyczna. Poniżej zebraliśmy wszystkie wersje Tempo dostępne w polskich sklepach z aktualnymi cenami i podpowiadamy, którą wybrać.',
+    ],
+    sekcje: [
+      { h: 'Która wersja Tempo dla kogo?', p: ['Najcięższe wersje (Tempo 298 Iga, Tour) są dla zaawansowanych graczy z pełnym zamachem. Wersje 255–285 g oraz Team i L dla graczy klubowych i rekreacyjnych. Tempo OS ma większą główkę i jest bardziej wybaczająca. Tempo Iga 19–26 to rakiety juniorskie: długość dobierasz do wzrostu dziecka.'] },
+      { h: 'Jak gra Tempo?', p: ['Seria Tempo jest projektowana pod rotację i kontrolę przy szybkiej grze z linii końcowej. Ramy są średnio sztywne i dość komfortowe. Dokładne parametry każdej wersji znajdziesz na kartach rakiet.'] },
+      { h: 'Rakieta Igi dla dziecka', p: ['Rakiety Tempo Iga w rozmiarach juniorskich to popularny prezent. Dobierz długość do wzrostu (tabela w poradniku o rakiecie tenisowej dla dziecka). Za długa rakieta utrudnia naukę.'] },
+    ],
+    faq: [
+      { q: 'Jaką rakietą gra Iga Świątek?', a: 'Rakietą Tecnifibre z serii Tempo, w wersji dopasowanej do siebie. W sklepach dostępne są wersje Tempo z jej nazwą.' },
+      { q: 'Ile kosztuje rakieta Igi Świątek?', a: 'Wersje dla dorosłych kosztują w Polsce zwykle 300–850 zł, juniorskie Tempo Iga 150–480 zł. Aktualne ceny są w zestawieniu powyżej.' },
+      { q: 'Czy rakieta Igi Świątek jest dobra dla początkującego?', a: 'Tak, jeśli wybierzesz lżejszą wersję (L, Team, OS lub 270–285 g). Ciężkie wersje turniejowe są dla zaawansowanych.' },
+    ],
+  },
+  'tenis/rakieta-huberta-hurkacza': {
+    sport: 'tenis', kategoria: 'recenzja',
+    tytul: 'Rakieta Huberta Hurkacza: Wilson Blade 98 – wersje i ceny',
+    seo: 'Rakieta Hurkacza – czym gra Hubert Hurkacz? Wilson Blade 98 (ceny)',
+    opis: 'Jaką rakietą gra Hubert Hurkacz? Od 2025 r. Wilson (Blade 98 16x19). Wersje Blade v10, dla kogo są i ile kosztują w polskich sklepach.',
+    wstep: [
+      'Hubert Hurkacz przez lata grał rakietami Yonex, a od 2025 roku jest zawodnikiem Wilsona. Według serwisów sprzętowych gra rakietą Wilson Blade 98 16x19, mocno dociążoną: jego rama waży blisko 360 g bez naciągu, czyli znacznie więcej niż wersja sklepowa (305 g).',
+      'Poniżej zebraliśmy wersje Blade v10 dostępne w polskich sklepach z aktualnymi cenami i podpowiadamy, która pasuje do Twojej gry.',
+    ],
+    sekcje: [
+      { h: 'Blade 98, 100 czy 104?', p: ['Blade 98 (16x19 lub 18x20) to rama dla zaawansowanych graczy szukających czucia i kontroli. Blade 100 ma większą główkę i więcej wybacza: to wersja dla graczy klubowych. Blade 104 jest najdłuższa i najbardziej „mocowa” z serii. Wersje L i UL są lżejsze.'] },
+      { h: 'Czy Blade jest dla mnie?', p: ['Blade to rakieta elastyczna i precyzyjna, ale moc musisz wygenerować sam. Jeśli grasz rekreacyjnie i brakuje Ci mocy, lepiej sprawdzą się Wilson Clash lub Ultra.'] },
+    ],
+    faq: [
+      { q: 'Jaką rakietą gra Hubert Hurkacz?', a: 'Od 2025 roku rakietą Wilson, według serwisów sprzętowych Blade 98 16x19, mocno dociążoną. Wcześniej grał rakietami Yonex.' },
+      { q: 'Ile kosztuje rakieta Hurkacza?', a: 'Wilson Blade 98 v10 kosztuje w polskich sklepach zwykle ok. 750–1000 zł. Aktualne ceny są w zestawieniu powyżej.' },
+      { q: 'Czy rakieta Hurkacza jest taka sama jak w sklepie?', a: 'Nie do końca. Zawodnicy grają ramami spersonalizowanymi, wersja Hurkacza jest znacznie cięższa od sklepowej.' },
+    ],
+  },
+  'tenis/rakiety-sinnera-alcaraza-djokovicia': {
+    sport: 'tenis', kategoria: 'recenzja',
+    tytul: 'Rakiety Sinnera, Alcaraza i Djokovicia: czym grają i ile kosztują w Polsce',
+    seo: 'Rakieta Sinnera, Alcaraza i Djokovicia – modele i ceny w Polsce',
+    opis: 'Jaką rakietą grają Jannik Sinner, Carlos Alcaraz i Novak Djoković? Head Speed i Babolat Pure Aero: wersje, dla kogo są i aktualne ceny w polskich sklepach.',
+    wstep: [
+      'Jannik Sinner i Novak Djoković grają rakietami Head z serii Speed, a Carlos Alcaraz rakietą Babolat Pure Aero. Te dwie serie należą do najczęściej kupowanych rakiet na świecie, także w Polsce.',
+      'Zawodowcy grają ramami spersonalizowanymi (często starszymi formami pomalowanymi na nowe modele), więc sklepowa wersja to punkt wyjścia, a nie kopia. Poniżej porównujemy wersje dostępne w polskich sklepach z aktualnymi cenami.',
+    ],
+    sekcje: [
+      { h: 'Head Speed (Sinner, Djoković)', p: ['Speed to rakieta uniwersalna: łączy kontrolę, czucie i sporo mocy. Speed MP (300 g) to wersja dla większości graczy klubowych, Speed Pro (310 g, 18x20) dla zaawansowanych, MP L i Team dla lżejszej ręki. Head wprowadził też model Speed Sinner, wzorowany na kształcie ramy, którą gra Sinner.'] },
+      { h: 'Babolat Pure Aero (Alcaraz)', p: ['Pure Aero to rakieta pod topspin: aerodynamiczna rama i otwarty naciąg ułatwiają nadawanie rotacji. Alcaraz gra wersją 98 (mniejsza główka, więcej kontroli). Standardowa Pure Aero 100 jest łatwiejsza dla graczy klubowych.'] },
+      { h: 'Speed czy Pure Aero?', p: ['Jeśli grasz wszechstronnie i lubisz czucie piłki: Speed. Jeśli grasz z linii końcowej z dużą rotacją: Pure Aero. Szczegółowe porównanie znajdziesz na stronie Pure Aero vs Speed MP.'] },
+    ],
+    faq: [
+      { q: 'Jaką rakietą gra Jannik Sinner?', a: 'Rakietą Head z serii Speed, w wersji spersonalizowanej. W sklepach dostępne są Speed MP, Pro i model Speed Sinner.' },
+      { q: 'Jaką rakietą gra Carlos Alcaraz?', a: 'Rakietą Babolat Pure Aero 98, w wersji spersonalizowanej.' },
+      { q: 'Jaką rakietą gra Novak Djoković?', a: 'Rakietą Head z serii Speed, mocno spersonalizowaną.' },
+      { q: 'Ile kosztuje rakieta Sinnera albo Alcaraza?', a: 'Topowe wersje kosztują w Polsce zwykle 800–1100 zł, lżejsze wersje tych serii mniej. Aktualne ceny są w zestawieniu powyżej.' },
+    ],
+  },
+  'padel/rakiety-tapii-coello-galana': {
+    sport: 'padel', kategoria: 'recenzja',
+    tytul: 'Rakiety Tapii, Coello i Galána: czym grają najlepsi padliści i ile to kosztuje',
+    seo: 'Rakieta Tapii, Coello i Galána – modele i ceny w Polsce',
+    opis: 'Jakimi rakietami grają Agustín Tapia, Arturo Coello, Alejandro Galán i inni z czołówki Premier Padel? Modele, dla kogo są i aktualne ceny w polskich sklepach.',
+    wstep: [
+      'Agustín Tapia gra rakietą Nox z serii AT10, Arturo Coello rakietą Head sygnowaną swoim nazwiskiem, a Alejandro Galán rakietą Adidas z serii Metalbone. Rakiety zawodników z czołówki to najczęściej wyszukiwane modele w padlu.',
+      'To rakiety projektowane dla zaawansowanych graczy: twardsze, z wyższym balansem. Większość serii ma jednak tańsze i bardziej komfortowe wersje. Poniżej zebraliśmy rakiety zawodników i ich wersje z aktualnymi cenami w polskich sklepach.',
+    ],
+    sekcje: [
+      { h: 'Nox AT10 (Tapia)', p: ['AT10 Genius to łza z dużym czuciem piłki, uniwersalna w ataku i obronie. Wersje 18K są twardsze i precyzyjniejsze, 12K bardziej komfortowe, Attack ma wyższy balans pod smecz.'] },
+      { h: 'Head Coello (Coello)', p: ['Rakieta numeru 1 rankingu: ofensywna, z dużą mocą przy smeczu. Head robi też wersje dla mniej zaawansowanych i juniorską Coello Junior.'] },
+      { h: 'Adidas Metalbone (Galán)', p: ['Metalbone to diament z systemem regulacji wagi. Wersja HRD+ jest twarda i najbardziej mocowa, CTRL i Team są łatwiejsze dla graczy klubowych.'] },
+      { h: 'Inni z czołówki', p: ['Juan Lebrón gra Babolat Viper, Federico Chingotto Bullpadel Neuron, Franco Stupaczuk Siux Electra. Wśród kobiet: Gemma Triay (Bullpadel Elite), Delfina Brea (Bullpadel Vertex W), Ariana Sánchez (Adidas Arrow Hit). Pełna lista jest na stronie „Czym grają zawodowcy”.'] },
+    ],
+    faq: [
+      { q: 'Jaką rakietą gra Agustín Tapia?', a: 'Rakietą Nox z serii AT10 Genius.' },
+      { q: 'Jaką rakietą gra Arturo Coello?', a: 'Rakietą Head sygnowaną swoim nazwiskiem (Head Coello).' },
+      { q: 'Jaką rakietą gra Alejandro Galán?', a: 'Rakietą Adidas z serii Metalbone.' },
+      { q: 'Czy rakieta zawodnika jest dobra dla amatora?', a: 'Topowe wersje są twarde i wymagające. Amatorom lepiej służą wersje komfortowe tych serii (np. 12K, CTRL, Team) albo modele z miękką pianką.' },
+    ],
+  },
 };

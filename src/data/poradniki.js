@@ -131,6 +131,49 @@ export function grupySpecjalne(klucz) {
       { h: 'Lżejsze rakiety uniwersalne', rakiety: wybierz(lekkie, 8) },
     ].filter((g) => g.rakiety.length);
   }
+  if (klucz === 'padel/rakieta-do-padla-dla-dziecka') {
+    const p = rakietyDlaSportu('padel');
+    return [
+      { h: 'Rakiety juniorskie (300–320 g)', rakiety: wybierz(p.filter(jestJunior), 8) },
+      { h: 'Lekkie rakiety dorosłe dla nastolatków', rakiety: wybierz(p.filter((r) => !jestJunior(r) && waga(r) <= 345 && r.liczby.k !== 'Diament' && /miękka|soft/i.test(r.liczby.r ?? '')), 6) },
+    ].filter((g) => g.rakiety.length);
+  }
+  if (klucz === 'squash/rakieta-do-squasha-dla-dziecka') {
+    const q = rakietyDlaSportu('squash');
+    return [
+      { h: 'Rakiety juniorskie', rakiety: wybierz(q.filter(jestJunior), 6) },
+      { h: 'Lekkie rakiety na start dla starszych dzieci (do 300 zł)', rakiety: wybierz(q.filter((r) => !jestJunior(r) && cenaMin(r) != null && cenaMin(r) <= 300 && r.poziom[0] === 1), 6) },
+    ].filter((g) => g.rakiety.length);
+  }
+  const seria = (sport, marka, re, n = 10, sort = (a, b) => (b.gracze.length - a.gracze.length) || (b.rok - a.rok) || cenaMin(b) - cenaMin(a)) =>
+    wybierz(rakietyDlaSportu(sport).filter((r) => r.marka === marka && re.test(r.model) && !jestJunior(r)), n, sort);
+  const taniej = (a, b) => cenaMin(a) - cenaMin(b);
+  if (klucz === 'tenis/rakieta-igi-swiatek') {
+    const t = rakietyDlaSportu('tenis').filter((r) => r.marka === 'tecnifibre' && /^Tempo/.test(r.model));
+    return [
+      { h: 'Tecnifibre Tempo dla dorosłych', rakiety: wybierz(t.filter((r) => !jestJunior(r)), 10, (a, b) => (b.gracze.length - a.gracze.length) || cenaMin(b) - cenaMin(a)) },
+      { h: 'Tempo Iga dla dzieci (19–26 cali)', rakiety: wybierz(t.filter(jestJunior), 8, (a, b) => dlugoscJunior(a) - dlugoscJunior(b)) },
+    ].filter((g) => g.rakiety.length);
+  }
+  if (klucz === 'tenis/rakieta-huberta-hurkacza') {
+    return [{ h: 'Wilson Blade v10: wszystkie wersje', rakiety: seria('tenis', 'wilson', /^Blade (98|100|104)/) }].filter((g) => g.rakiety.length);
+  }
+  if (klucz === 'tenis/rakiety-sinnera-alcaraza-djokovicia') {
+    return [
+      { h: 'Head Speed (Sinner, Djoković)', rakiety: seria('tenis', 'head', /^Speed/, 8) },
+      { h: 'Babolat Pure Aero (Alcaraz)', rakiety: seria('tenis', 'babolat', /^Pure Aero(?! Junior)/, 8) },
+    ].filter((g) => g.rakiety.length);
+  }
+  if (klucz === 'padel/rakiety-tapii-coello-galana') {
+    const KOL = ['Tapia', 'Coello', 'Galán', 'Lebrón', 'Chingotto', 'Stupaczuk', 'Triay', 'Brea', 'Sánchez', 'Josemaría', 'Salazar'];
+    const poz = (r) => { const i = KOL.findIndex((k) => r.gracze.some((g) => g.includes(k))); return i < 0 ? 99 : i; };
+    const zaw = wybierz(rakietyDlaSportu('padel').filter((r) => r.gracze.length && !jestJunior(r)), 12, (a, b) => poz(a) - poz(b) || b.rok - a.rok);
+    return [
+      { h: 'Rakiety zawodników z czołówki', rakiety: zaw },
+      { h: 'Tańsze wersje: Nox AT10', rakiety: seria('padel', 'nox', /^AT10/, 6, taniej).filter((r) => !zaw.includes(r)) },
+      { h: 'Tańsze wersje: Head Coello i Adidas Metalbone', rakiety: [...seria('padel', 'head', /Coello/, 4, taniej), ...seria('padel', 'adidas', /^Metalbone/, 4, taniej)].filter((r) => !zaw.includes(r)) },
+    ].filter((g) => g.rakiety.length);
+  }
   return [];
 }
 

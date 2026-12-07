@@ -13,7 +13,7 @@ const dzis = new Date().toLocaleDateString('pl-PL', { day: 'numeric', month: 'lo
   <div class="artykul">
     <h1>{w.tytul}</h1>
     <p class="lead">{w.opis}</p>
-    <p class="meta-wpisu">Aktualizacja: {dzis} · ceny z {d.liczbaSklepow} polskich sklepów · <a href="/jak-dzialamy/">jak tworzymy zestawienia</a></p>
+    <p class="meta-wpisu">Aktualizacja: {dzis} · ceny z {d.liczbaSklepow === 1 ? '1 polskiego sklepu' : `${d.liczbaSklepow} polskich sklepów`} · <a href="/jak-dzialamy/">jak tworzymy zestawienia</a></p>
 
     {d.skrot.length > 0 && (
       <div class="w-skrocie">
