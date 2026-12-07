@@ -604,6 +604,51 @@ export const wpisyCen = [
   ['tennispoint', 'padel', 'bullpadel', 'Hack 05 Hybrid', 2027, 1504.9, 'https://www.tennis-point.pl/products/bullpadel-hack-05-hybrid-27-rakiety-do-padla-p0000012022401'],
   ['tennispoint', 'padel', 'adidas', 'Metalbone CTRL', 2027, 1676.9, 'https://www.tennis-point.pl/products/adidas-metalbone-ctrl-2027-rakiety-do-padla-p0000013591901'],
   ['tennispoint', 'padel', 'adidas', 'Metalbone', 2027, 1676.9, 'https://www.tennis-point.pl/products/adidas-metalbone-2027-rakiety-do-padla-p0000013592601'],
+
+  // Tennis-Point (wyszukiwarka, 7.12): Pro Staff, VCORE, Blade, Head Speed padel
+  ['tennispoint', 'tenis', 'wilson', 'Pro Staff Precision Jr 19', 2025, 152.9, 'https://www.tennis-point.pl/products/wilson-pro-staff-precision-jr-19-rakieta-juniorska-00706203934000'],
+  ['tennispoint', 'padel', 'head', 'Speed One X', 2025, 616.9, 'https://www.tennis-point.pl/products/head-speed-one-x-2025-rakiety-do-padla-00606904474000'],
+  ['tennispoint', 'padel', 'head', 'Speed One', 2025, 616.9, 'https://www.tennis-point.pl/products/head-speed-one-2025-rakiety-do-padla-00606904475000'],
+  ['tennispoint', 'padel', 'head', 'Speed Pro', 2025, 645.9, 'https://www.tennis-point.pl/products/head-speed-pro-2025-rakiety-do-padla-00606904476000'],
+  ['tennispoint', 'tenis', 'yonex', 'VCORE Alpha L', 2025, 657.9, 'https://www.tennis-point.pl/products/yonex-vcore-alpha-l-uniweresalna-rakieta-nacignita-p0000004731001'],
+  ['tennispoint', 'tenis', 'wilson', 'Blade 100 v9', 2024, 729.9, 'https://www.tennis-point.pl/products/wilson-blade-100-v9-rakieta-turniejowa-nienacignite-00706604027000'],
+  ['tennispoint', 'tenis', 'wilson', 'Blade 98 16x19 v9', 2024, 729.9, 'https://www.tennis-point.pl/products/wilson-blade-98-16x19-v9-rakieta-turniejowa-nienacignite-00706604024000'],
+  ['tennispoint', 'padel', 'head', 'Speed Motion', 2027, 999.9, 'https://www.tennis-point.pl/products/head-speed-motion-2027-rakiety-do-padla-p0000012731301'],
+  ['tennispoint', 'padel', 'head', 'Speed Pro', 2027, 1199.9, 'https://www.tennis-point.pl/products/head-speed-pro-2027-rakiety-do-padla-p0000012730501'],
+
+  // Tennis-Point (wyszukiwarka, 7.12): Boom Pro, CX 200
+  ['tennispoint', 'tenis', 'dunlop', 'CX 200', 2024, 768.9, 'https://www.tennis-point.pl/products/dunlop-cx-200-rakieta-turniejowa-nienacignite-01606602344000'],
+  ['tennispoint', 'tenis', 'head', 'Boom Pro', 2024, 1053.9, 'https://www.tennis-point.pl/products/head-boom-pro-rakieta-turniejowa-nienacignite-p0000006240201'],
+
+  // Tennis-Point (wyszukiwarka, 7.12): Nox, Babolat Viper
+  ['tennispoint', 'padel', 'nox', 'Equation Soft Advanced', 2027, 534.9, 'https://www.tennis-point.pl/products/nox-equation-soft-advanced-2027-rakiety-do-padla-p0000013231301'],
+  ['tennispoint', 'padel', 'nox', 'Equation Hard Advanced', 2027, 534.9, 'https://www.tennis-point.pl/products/nox-equation-hard-advanced-2027-rakiety-do-padla-p0000013230301'],
+  ['tennispoint', 'padel', 'nox', 'Ventus Hybrid Lite 12K', 2027, 1289.9, 'https://www.tennis-point.pl/products/nox-ventus-hybrid-12k-lite-2027-rakiety-do-padla-p0000013231601'],
+  ['tennispoint', 'padel', 'babolat', 'Viper 3.1 Juan Lebrón', 2027, 1419.9, 'https://www.tennis-point.pl/products/babolat-viper-juan-lebron-31-rakiety-do-padla-p0000007450401'],
+  ['tennispoint', 'padel', 'nox', 'Ventus Attack 12K Xtrem', 2027, 1504.9, 'https://www.tennis-point.pl/products/nox-ventus-attack-12k-xtrem-2027-rakiety-do-padla-p0000013230601'],
+
+  // Padlowo str. 4–5, Intopadel str. 4 (7.12)
+  ['padlowo', 'padel', 'adidas', 'Match', 2027, 396, 'https://padlowo.pl/produkt/rakieta-do-padla-adidas-match-3-4-blue-2027/'],
+  ['padlowo', 'padel', 'adidas', 'Drive', 2027, 396, 'https://padlowo.pl/produkt/rakieta-do-padla-adidas-drive-3-4-yellow-2027/'],
+  ['padlowo', 'padel', 'head', 'Bolt', 2026, 396, 'https://padlowo.pl/produkt/rakieta-do-padla-head-bolt-2026/'],
+  ['padlowo', 'padel', 'head', 'Coello Vibe', 2026, 407, 'https://padlowo.pl/produkt/rakieta-do-padla-head-coello-vibe-2026/'],
+  ['intopadel', 'padel', 'siux', 'Electra Elite', 2026, 639, 'https://intopadel.pl/p/siux-electra-elite-2026/'],
+  ['padlowo', 'padel', 'nox', 'Nextgen Pro Attack 12K NFA', 2026, 656, 'https://padlowo.pl/produkt/rakieta-do-padla-nox-nextgen-pro-attack-12k-nfa-series-2026/'],
+  ['padlowo', 'padel', 'head', 'Coello Team', 2026, 703, 'https://padlowo.pl/produkt/rakieta-do-padla-head-coello-team-2026/'],
+  ['padlowo', 'padel', 'babolat', 'Dyna Energy', 2026, 749, 'https://padlowo.pl/produkt/rakieta-do-padla-babolat-dyna-energy/'],
+  ['padlowo', 'padel', 'adidas', 'Arrow Hit Light 3.5', 2026, 766, 'https://padlowo.pl/produkt/rakieta-do-padla-adidas-arrow-hit-light-2026-ari-sanchez/'],
+  ['padlowo', 'padel', 'head', 'Extreme Motion', 2026, 787, 'https://padlowo.pl/produkt/rakieta-do-padla-head-extreme-motion-2026/'],
+  ['intopadel', 'padel', 'siux', 'Valkiria Elite', 2026, 829, 'https://intopadel.pl/p/siux-valkiria-elite-2026/'],
+  ['padlowo', 'padel', 'bullpadel', 'Neuron 02 Edge CMF', 2027, 891, 'https://padlowo.pl/produkt/rakieta-do-padla-bullpadel-neuron-02-edge-comfort-2027-fede-chingotto-2/'],
+  ['padlowo', 'padel', 'head', 'Extreme Pro', 2026, 942, 'https://padlowo.pl/produkt/rakieta-do-padla-head-extreme-pro-2026/'],
+  ['padlowo', 'padel', 'bullpadel', 'Icon', 2027, 944, 'https://padlowo.pl/produkt/rakieta-do-padla-bullpadel-icon-2027-juan-martin-diaz/'],
+  ['padlowo', 'padel', 'head', 'Coello Pro', 2026, 1076, 'https://padlowo.pl/produkt/rakieta-do-padla-head-coello-pro-2026/'],
+  ['padlowo', 'padel', 'head', 'Coello Motion', 2026, 1077, 'https://padlowo.pl/produkt/rakieta-do-padla-head-coello-motion-2026/'],
+  ['intopadel', 'padel', 'bullpadel', 'Vertex 05 Geo', 2026, 1099, 'https://intopadel.pl/p/bullpadel-vertex-05-geo-2026/'],
+  ['padlowo', 'padel', 'bullpadel', 'Neuron 02 Edge', 2027, 1167, 'https://padlowo.pl/produkt/rakieta-do-padla-bullpadel-neuron-02-edge-2027-fede-chingotto/'],
+  ['padlowo', 'padel', 'bullpadel', 'Hack 05 Hybrid', 2027, 1194, 'https://padlowo.pl/produkt/rakieta-do-padla-bullpadel-hack-05-hybrid-2027-paquito-navarro/'],
+  ['intopadel', 'padel', 'siux', 'Diablo Pro', 2026, 1199, 'https://intopadel.pl/p/siux-diablo-pro-2026-royal-blue-tino-libaak/'],
+  ['intopadel', 'padel', 'siux', 'Pegasus Pro', 2026, 1299, 'https://intopadel.pl/p/siux-pegasus-pro-2026-lava-orange/'],
   // ---------------- PADEL ----------------
   // DoPadla.pl (listy marek, 7.12.2026). 7. pole = adres produktu.
   [DP, 'padel', 'head', 'Extreme Pro', 2025, 839, dp('rakiety-do-padla-head-extreme-pro-2025-p-78558')],

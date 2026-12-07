@@ -1,7 +1,7 @@
 // Dopasowanie nazwy produktu ze sklepu do rakiety z bazy (sport|marka|model|rok).
 // Zasady: wszystkie słowa modelu muszą wystąpić w nazwie sklepu, rok (jeśli jest w nazwie) musi się zgadzać,
 // a słowo-wariant (L, UL, Team, Lite, Junior…) w nazwie sklepu, którego nie ma w modelu, odrzuca dopasowanie.
-const WARIANTY = new Set(['l','ul','lite','light','team','jr','junior','s','ls','uls','pro','tour','mp','plus','x','xl','elite','power','control','attack','hybrid','comfort','soft','hard','woman','w','girl','lady','ss','ns','sl','hrd','edt','mini','game','ace','alpha','legend','classic','sb','misfit','concept','reverse','rg','ultralight','superlight','cloud','premier','finals','se','buenos','limited','ltd','98l','100l','97l','100ul','100s','100ls','100uls','98s','16x19','18x20','pwr','fdb','kids','26','25','23','21','19','geo','luxury','cup','evo','one','motion','vibe','x-top','neo','sls','carbon','titanium','graphite','pack','set','zestaw','testowe','testowa','dl','v2','d','100d','97d']);
+const WARIANTY = new Set(['l','ul','lite','light','team','jr','junior','s','ls','uls','pro','tour','mp','plus','x','xl','elite','power','control','attack','hybrid','comfort','soft','hard','woman','w','girl','lady','ss','ns','sl','hrd','edt','mini','game','ace','alpha','legend','classic','sb','misfit','concept','reverse','rg','ultralight','superlight','cloud','premier','noir','finals','se','buenos','limited','ltd','98l','100l','97l','100ul','100s','100ls','100uls','98s','16x19','18x20','pwr','fdb','kids','26','25','23','21','19','geo','luxury','cup','evo','one','motion','vibe','x-top','neo','sls','carbon','titanium','graphite','pack','set','zestaw','testowe','testowa','dl','v2','d','100d','97d']);
 
 export const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l')
   .replace(/[’`]/g, "'").replace(/'(\d\d)\b/g, ' 20$1 ').replace(/[()\/,+]/g, ' ')
@@ -22,6 +22,8 @@ export function dopasuj(rakiety, sport, nazwa) {
     if (!rt.every((x) => t.includes(x))) continue;
     const marka = tok(r.markaNazwa);
     if (t.some((x) => WARIANTY.has(x) && !rt.includes(x) && !marka.includes(x))) continue;
+    // liczby spoza modelu (np. 107, 98) → inna rakieta
+    if (t.some((x) => /^\d{2,3}[a-z]*$/.test(x) && !rt.includes(x) && !tok(r.model).includes(x))) continue;
     if (lata.length && !lata.includes(r.rok)) continue;
     if (rt.length > bestN) { best = r; bestN = rt.length; amb = false; }
     else if (rt.length === bestN && best && best.model === r.model) amb = true;
