@@ -36,13 +36,13 @@ const ld = {
   },
 };
 ---
-<Base title={min != null ? `${r.pelnaNazwa} – cena od ${zl(min)}, porównanie sklepów` : `${r.pelnaNazwa} – parametry, opinie i gdzie kupić`} description={`${r.pelnaNazwa}: ${min != null ? `ceny w polskich sklepach od ${zl(min)}` : 'gdzie kupić w Polsce'}, parametry i opinie. ${r.opis ?? ''}`} sport={r.sport} aktywna="rakiety" obraz={foto?.url} typ="product">
+<Base title={min != null ? `${r.pelnaNazwa} – cena od ${zl(min)}${o.length > 1 ? ', porównanie sklepów' : ', parametry'}` : `${r.pelnaNazwa} – parametry i gdzie kupić`} description={`${r.pelnaNazwa}: ${min != null ? `cena od ${zl(min)} (${o.length === 1 ? o[0].sklep.nazwa : `${o.length} sklepy`}, sprawdzono ${o[0].data})` : 'gdzie kupić w Polsce'}, parametry i podobne rakiety. ${r.opis ?? ''}`} sport={r.sport} aktywna="rakiety" obraz={foto?.url} typ="product">
   {min != null && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
   <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${r.sport}/` }, { nazwa: r.markaNazwa, url: `/${r.sport}/rakiety/${r.marka}/` }, { nazwa: r.seria, url: `/${r.sport}/rakiety/${r.marka}/${r.seriaSlug}/` }, { nazwa: `${r.model} ${r.rok}` }]} />
 
   <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px" class="produkt-uklad">
-    <div class="karta">
-      <div class="produkt"><div class="fotka" style="height:260px">{foto ? <><img src={foto.url} alt={r.pelnaNazwa} referrerpolicy="no-referrer" style="max-height:240px;max-width:100%;object-fit:contain" onerror="this.closest('.produkt').classList.add('bez-foto')" /><span class="zapas"><Ikona sport={r.sport} /></span></> : <Ikona sport={r.sport} />}</div>{foto && <a class="podpis-link" href={foto.link} target="_blank" rel="noopener nofollow" style="font-size:.78rem;color:var(--szary)">{foto.podpis}</a>}</div>
+    <div class="karta kol-param">
+      <div class="produkt foto-duze"><div class="fotka" style="height:260px">{foto ? <><img src={foto.url} alt={r.pelnaNazwa} referrerpolicy="no-referrer" style="max-height:240px;max-width:100%;object-fit:contain" onerror="this.closest('.produkt').classList.add('bez-foto')" /><span class="zapas"><Ikona sport={r.sport} /></span></> : <Ikona sport={r.sport} />}</div>{foto && <a class="podpis-link" href={foto.link} target="_blank" rel="noopener nofollow" style="font-size:.78rem;color:var(--szary)">{foto.podpis}</a>}</div>
       <h3 style="margin-top:18px">Parametry</h3>
       <table class="parametry">
         <tr><td>Marka</td><td><strong>{r.markaNazwa}</strong></td></tr>
@@ -53,8 +53,9 @@ const ld = {
       <p style="font-size:.8rem;color:var(--szary);margin-top:10px">Parametry orientacyjne. Mogą się nieznacznie różnić od danych producenta.</p>
     </div>
 
-    <div>
+    <div class="kol-info">
       <div class="karta">
+        {foto && <figure class="foto-male"><img src={foto.url} alt="" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()" /><figcaption><a href={foto.link} target="_blank" rel="noopener nofollow">{foto.podpis}</a></figcaption></figure>}
         <div class="meta" style="display:flex;gap:6px;flex-wrap:wrap"><span class="znaczek">{s.nazwa}</span><span class="znaczek akcent">{poz}</span>{r.ekspert && <span class="znaczek pomarancz">Ocena trenera</span>}</div>
         <h1 style="margin-top:10px">{r.pelnaNazwa}</h1>
         <p>{r.opis}</p>
@@ -62,8 +63,8 @@ const ld = {
         <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
           {min != null ? (
             <>
-              <div><div style="color:var(--szary);font-size:.85rem">Najniższa sprawdzona cena</div><div style="font-size:2rem;font-weight:800">{zl(min)}{o[0].kod && <s class="cena-stara">{zl(o[0].cenaRegularna)}</s>}</div>{o[0].kod && <KodRabatowy k={o[0].kod} sklep={o[0].sklep.nazwa} />}</div>
-              <a class="przycisk promo" href={o[0].link} target="_blank" rel="sponsored noopener">Kup najtaniej w {o[0].sklep.nazwa} →</a>
+              <div><div style="color:var(--szary);font-size:.85rem">{o.length > 1 ? 'Najniższa sprawdzona cena' : `Cena w ${o[0].sklep.nazwa}, sprawdzona ${o[0].data}`}</div><div style="font-size:2rem;font-weight:800">{zl(min)}{o[0].kod && <s class="cena-stara">{zl(o[0].cenaRegularna)}</s>}</div>{o[0].kod && <KodRabatowy k={o[0].kod} sklep={o[0].sklep.nazwa} />}</div>
+              <a class="przycisk promo" href={o[0].link} target="_blank" rel="sponsored noopener">{o.length > 1 ? `Kup najtaniej w ${o[0].sklep.nazwa}` : `Kup w ${o[0].sklep.nazwa}`} →</a>
             </>
           ) : (
             <>
@@ -140,5 +141,31 @@ const ld = {
     <div class="sekcja-tytul"><h2>Podobne rakiety innych marek</h2><a href={`/${r.sport}/ranking/`}>Porównaj w rankingu →</a></div>
     <div class="siatka">{podobne.map((x) => <KartaRakiety r={x} />)}</div>
   </section>
-  <style>@media (max-width: 860px) { .produkt-uklad { grid-template-columns: minmax(0,1fr) !important; } }</style>
+  {min != null && (
+    <div class="pasek-kup" aria-label="Najniższa cena">
+      <div><span>od</span> <strong>{zl(min)}</strong><small>{o[0].sklep.nazwa}</small></div>
+      <a class="przycisk promo" href={o[0].link} target="_blank" rel="sponsored noopener">Do sklepu →</a>
+    </div>
+  )}
+  <style is:global>
+    @media (max-width: 860px) {
+      body > .podpis-foto { bottom: 80px; }
+      .produkt-uklad { grid-template-columns: minmax(0,1fr) !important; }
+      .kol-info { order: -1; }
+      .foto-duze, .foto-duze + .podpis-link { display: none !important; }
+      .foto-male { float: right; width: 96px; margin: 0 0 8px 12px; text-align: center; }
+      .foto-male img { width: 96px; height: 96px; object-fit: contain; }
+      .foto-male figcaption { font-size: .68rem; }
+      .foto-male figcaption a { color: var(--szary); }
+      main, footer { padding-bottom: 72px; }
+    }
+    .foto-male { display: none; }
+    @media (max-width: 860px) { .foto-male { display: block; } }
+    .pasek-kup { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--linia); box-shadow: 0 -6px 20px rgba(0,0,0,.08); }
+    .pasek-kup span { color: var(--szary); font-size: .85rem; }
+    .pasek-kup strong { font-size: 1.25rem; font-weight: 800; }
+    .pasek-kup small { display: block; color: var(--szary); font-size: .75rem; }
+    .pasek-kup .przycisk { white-space: nowrap; }
+    @media (max-width: 860px) { .pasek-kup { display: flex; } }
+  </style>
 </Base>
