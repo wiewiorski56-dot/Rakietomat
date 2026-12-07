@@ -95,7 +95,10 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rakie
   </section>
 
   <style>
-    .start { position: relative; overflow: hidden; background: #fff; color: #16121a; padding: 76px 0 84px; }
+    .start { position: relative; background: #fff; color: #16121a; padding: 76px 0 84px; }
+    .start:focus-within { z-index: 4; }
+    .plamy { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .start::after { overflow: hidden; }
     .plamy i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .22; animation: plywaj 18s ease-in-out infinite alternate; }
     .p1 { width: 520px; height: 520px; background: #ef3b4a; left: -160px; top: -200px; }
     .p2 { width: 420px; height: 420px; background: #d4ec5e; left: 55%; top: -240px; opacity: .25 !important; animation-delay: -6s !important; }
@@ -111,7 +114,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rakie
     .szukaj.duze input { padding: 18px 20px 18px 48px; font-size: 1.1rem; border: 2px solid #16121a; box-shadow: 0 12px 40px rgba(208,25,47,.15); }
     .szukaj.duze input:focus { outline: none; border-color: #d0192f; }
     .szukaj.duze::before { left: 18px; font-size: 1.1rem; }
-    .szukaj.duze .wyniki { top: 66px; text-align: left; z-index: 10; }
+    .szukaj.duze .wyniki { top: 66px; text-align: left; z-index: 20; max-height: min(380px, 60vh); }
     .liczniki { display: flex; justify-content: center; gap: 44px; flex-wrap: wrap; margin-top: 40px; }
     .liczniki strong { display: block; font-family: 'Unbounded', sans-serif; font-size: 2rem; font-weight: 700; letter-spacing: -.04em; color: #d0192f; }
     .liczniki span { color: #6b6470; font-size: .9rem; }
