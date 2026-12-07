@@ -174,6 +174,11 @@ export function grupySpecjalne(klucz) {
       { h: 'Tańsze wersje: Head Coello i Adidas Metalbone', rakiety: [...seria('padel', 'head', /Coello/, 4, taniej), ...seria('padel', 'adidas', /^Metalbone/, 4, taniej)].filter((r) => !zaw.includes(r)) },
     ].filter((g) => g.rakiety.length);
   }
+  if (/jak-wybrac-rakiete/.test(klucz)) {
+    const sp = klucz.split('/')[0];
+    const uzyte = new Set();
+    return poziomy.map((p) => ({ h: `Polecane dla poziomu: ${p.tytul.toLowerCase()}`, rakiety: naPoziom(sp, p.id, 15).filter((r) => !uzyte.has(r)).slice(0, 5).map((r) => (uzyte.add(r), r)), link: { t: `Pełne zestawienie: rakieta dla ${p.dopelniacz} →`, u: `/${sp}/blog/poziom-${p.slug}/` } }));
+  }
   return [];
 }
 

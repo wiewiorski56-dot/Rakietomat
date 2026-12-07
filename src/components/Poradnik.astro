@@ -24,6 +24,13 @@ const dzis = new Date().toLocaleDateString('pl-PL', { day: 'numeric', month: 'lo
 
     {d.wstep.map((p) => <p>{p}</p>)}
 
+    {d.filar && (
+      <nav class="spis">
+        <strong>Spis treści</strong>
+        <ol>{d.sekcje.map((x, i) => <li><a href={`#k${i}`}>{x.h}</a></li>)}<li><a href="#polecane">Polecane rakiety dla każdego poziomu</a></li><li><a href="#poradniki">Szczegółowe poradniki</a></li></ol>
+      </nav>
+    )}
+
     {pr && (
       <>
         <p>Szukasz prezentu dla {pr.gracz}? Zebraliśmy pomysły w kilku budżetach: od drobiazgów, które zawsze się przydadzą, po rakiety, którymi grają zawodowcy. Przy rakietach podajemy najniższą cenę, którą sprawdziliśmy w polskich sklepach, więc od razu widzisz, ile realnie wydasz i gdzie kupisz najtaniej.</p>
@@ -56,16 +63,18 @@ const dzis = new Date().toLocaleDateString('pl-PL', { day: 'numeric', month: 'lo
 
     {d.uwaga && (<><h2>Co dostaniesz w tym budżecie</h2><p>{d.uwaga}</p></>)}
 
-    {d.sekcje.map((x) => (<><h2>{x.h}</h2>{x.p.map((p) => <p>{p}</p>)}</>))}
+    {d.sekcje.map((x, i) => (<><h2 id={`k${i}`}>{x.h}</h2>{x.p.map((p) => <p>{p}</p>)}</>))}
 
     {d.sciaga && (<><h2>{w.kategoria === 'budzet' ? 'Na co patrzeć przy wyborze' : 'Ściąga: na co zwrócić uwagę'}</h2><ul>{d.sciaga.map((p) => <li>{p}</li>)}</ul></>)}
   </div>
 
+  {d.filar && <div id="polecane" class="artykul"><h2>Polecane rakiety dla każdego poziomu</h2><p>Po kilka rakiet na każdy poziom, z najniższą sprawdzoną ceną w Polsce. Jeśli chcesz dopasowania do siebie, użyj <a href={`/${s.id}/dobierz/`}>dobieracza rakiety</a>: 5 pytań i lista modeli z cenami.</p></div>}
   {d.grupy.map((g) => (
     <section class="sekcja">
       <h2>{g.h}</h2>
       {g.glowna && <p class="artykul">Kolejność ustalamy według dopasowania do {w.kategoria === 'budzet' ? 'budżetu' : 'poziomu'}, popularności (liczba sklepów, rakiety zawodników) i aktualności modelu. Przy każdej rakiecie widzisz najniższą sprawdzoną cenę w Polsce.</p>}
       <Zestawienie lista={g.rakiety} />
+      {g.link && <p class="artykul"><a href={g.link.u}><strong>{g.link.t}</strong></a></p>}
     </section>
   ))}
 
@@ -86,6 +95,13 @@ const dzis = new Date().toLocaleDateString('pl-PL', { day: 'numeric', month: 'lo
       </>
     )}
 
+    {d.filar && (
+      <>
+        <h2 id="poradniki">Szczegółowe poradniki</h2>
+        <ul>{d.poradnikiSportu.map((x) => <li><a href={x.u}>{x.t}</a></li>)}</ul>
+      </>
+    )}
+
     <h2>Zobacz też</h2>
     <div class="linki-pow">{linki.map((l) => <a class="znaczek" href={l.u}>{l.t}</a>)}</div>
 
@@ -103,6 +119,9 @@ const dzis = new Date().toLocaleDateString('pl-PL', { day: 'numeric', month: 'lo
   details.faq { border-bottom: 1px solid var(--linia); padding: 10px 0; }
   details.faq summary { cursor: pointer; font-weight: 700; }
   details.faq p { margin: 8px 0 0; }
+  .spis { background: #f6f7f9; border-radius: 12px; padding: 12px 16px; margin: 14px 0; }
+  .spis ol { margin: 6px 0 0; padding-left: 20px; columns: 2; }
+  @media (max-width: 640px) { .spis ol { columns: 1; } }
   .linki-pow { display: flex; flex-wrap: wrap; gap: 8px; }
   .linki-pow a { text-decoration: none; padding: 6px 12px; }
   .jak-powstalo { margin-top: 24px; padding: 12px 16px; background: #f6f7f9; border-radius: 12px; font-size: .9rem; color: #3b4652; }
