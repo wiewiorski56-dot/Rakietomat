@@ -255,7 +255,7 @@ table.oferty td.cena:has(.kod-rabatowy) { min-width: 180px; }
 .akcesorium .wskazowka { font-size: .86rem; color: var(--szary); }
 .akcesorium .przycisk.ali { margin-top: auto; align-self: flex-start; background: #e62e04; }
 .ali-dopisek { font-size: .76rem; color: #a04a00; }
-.link-kluby { padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: .95rem; color: var(--tekst); border: 1.5px solid #e6e1e7; background: #fff; white-space: nowrap; }
-.link-kluby::before { content: '📍 '; }
-.link-kluby:hover, .link-kluby.aktywny { text-decoration: none; border-color: #d0192f; color: #d0192f; }
+.link-dobierz { padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: .95rem; color: var(--tekst); border: 1.5px solid #e6e1e7; background: #fff; white-space: nowrap; }
+.link-dobierz::before { content: '🎯 '; }
+.link-dobierz:hover, .link-dobierz.aktywny { text-decoration: none; border-color: #d0192f; color: #d0192f; }
 .opcja .opcja-opis { display: block; font-size: .78rem; font-weight: 400; opacity: .75; margin-top: 2px; }
