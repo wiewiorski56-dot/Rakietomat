@@ -27,6 +27,8 @@ export const marki = {
     { slug: 'tecnifibre', nazwa: 'Tecnifibre', kraj: 'Francja', opis: 'Seria Wall Breaker: od rakiet rekreacyjnych po mocne modele z karbonem.' },
     { slug: 'forza', nazwa: 'FZ Forza', kraj: 'Dania', opis: 'Duńska marka z serią Brace w rozsądnych cenach.' },
     { slug: 'endless', nazwa: 'Endless', kraj: 'Hiszpania', opis: 'Hiszpańska marka padlowa z seriami Magnet i Razor, dostępna m.in. w sklepie NET Padel.' },
+    { slug: 'blackcrown', nazwa: 'Black Crown', kraj: 'Hiszpania', opis: 'Hiszpańska marka z seriami Piton i Hurricane, znana z twardych, ofensywnych rakiet.' },
+    { slug: 'vibora', nazwa: 'Vibora', kraj: 'Hiszpania', opis: 'Hiszpańska marka z wężowymi seriami Black Mamba i Yarara.' },
   ],
   tenis: [
     { slug: 'babolat', nazwa: 'Babolat', kraj: 'Francja', opis: 'Pure Aero Carlosa Alcaraza, Pure Drive i Pure Strike. Moc i rotacja.' },
