@@ -4,7 +4,7 @@ import { administrator as A, dokumenty as D, sieciPartnerskie } from '../data/ad
 const spis = [
   ['administrator', 'Administrator'], ['skrot', 'W skrócie'], ['cele', 'Cele, podstawy i okres przetwarzania'],
   ['analityka', 'Google Analytics 4'], ['hosting', 'Hosting, logi i zdjęcia z serwerów sklepów'], ['afiliacja', 'Linki partnerskie i kody rabatowe'],
-  ['kontakt', 'Kontakt e-mail i współpraca'], ['social', 'Instagram i Facebook'], ['odbiorcy', 'Odbiorcy danych'],
+  ['kontakt', 'Kontakt e-mail i współpraca'], ['social', 'Instagram i Facebook'], ['katalogi', 'Listy sklepów, klubów i trenerów'], ['odbiorcy', 'Odbiorcy danych'],
   ['transfer', 'Przekazywanie danych poza EOG'], ['prawa', 'Twoje prawa'], ['inne', 'Postanowienia końcowe'],
 ];
 ---
@@ -28,10 +28,11 @@ const spis = [
     <thead><tr><th>Cel</th><th>Dane</th><th>Podstawa prawna</th><th>Jak długo</th></tr></thead>
     <tbody>
       <tr><td>Wyświetlanie strony, bezpieczeństwo i obsługa techniczna</td><td>Adres IP, data i godzina, adres strony, dane przeglądarki (logi serwera hostingowego)</td><td>Art. 6 ust. 1 lit. f RODO – prawnie uzasadniony interes: działanie i bezpieczeństwo Serwisu</td><td>Zgodnie z zasadami dostawcy hostingu (krótkookresowe logi bezpieczeństwa)</td></tr>
-      <tr><td>Zapamiętanie Twojej decyzji w sprawie cookies</td><td>Wartość „tak” / „nie” w pamięci przeglądarki</td><td>Art. 6 ust. 1 lit. c i f RODO – obowiązek uzyskania zgody i wykazania jej</td><td>Do czasu usunięcia danych strony w przeglądarce</td></tr>
+      <tr><td>Zapamiętanie Twojej decyzji w sprawie cookies</td><td>Wartość „tak” / „nie” i data decyzji w pamięci przeglądarki</td><td>Art. 6 ust. 1 lit. c i f RODO – obowiązek uzyskania zgody i wykazania jej</td><td>12 miesięcy albo do usunięcia danych strony w przeglądarce</td></tr>
       <tr><td>Statystyki odwiedzin (Google Analytics 4)</td><td>Identyfikator cookie, przybliżona lokalizacja (miasto/kraj), urządzenie, przeglądarka, odwiedzone strony, kliknięcia „Do sklepu” i „Kopiuj kod”</td><td>Art. 6 ust. 1 lit. a RODO – Twoja zgoda</td><td>{D.gaRetencja} w Google Analytics, albo do wycofania zgody</td></tr>
       <tr><td>Odpowiedź na wiadomość e-mail, zgłoszenie błędu, reklamacja</td><td>Adres e-mail, imię i nazwisko (jeśli podasz), treść wiadomości</td><td>Art. 6 ust. 1 lit. f RODO – odpowiedź na Twoją wiadomość; przy reklamacji także lit. b</td><td>Do zakończenia sprawy, potem do 3 lat (okres przedawnienia roszczeń)</td></tr>
       <tr><td>Współpraca ze sklepami, dystrybutorami, klubami i twórcami</td><td>Dane kontaktowe osób reprezentujących firmy (imię, nazwisko, służbowy e-mail, telefon), treść korespondencji</td><td>Art. 6 ust. 1 lit. f RODO – nawiązanie i prowadzenie współpracy</td><td>Na czas współpracy i do 3 lat po jej zakończeniu lub do skutecznego sprzeciwu</td></tr>
+      <tr><td>Prezentowanie sklepów, dystrybutorów, klubów i trenerów</td><td>Nazwa firmy, adres, strona www, publiczne dane kontaktowe; przy trenerach imię, nazwisko i klub</td><td>Art. 6 ust. 1 lit. f RODO – informowanie użytkowników o miejscach zakupu i gry; przy klubach partnerskich i trenerach także ich zgoda</td><td>Do czasu sprzeciwu lub zakończenia współpracy</td></tr>
       <tr><td>Rozliczenia prowizji z programów partnerskich</td><td>Nie znamy Twojej tożsamości – sieci partnerskie przekazują nam tylko zbiorcze dane o sprzedaży (np. kwota, data, sklep)</td><td>–</td><td>–</td></tr>
       <tr><td>Ustalenie, dochodzenie lub obrona roszczeń</td><td>Dane z korespondencji</td><td>Art. 6 ust. 1 lit. f RODO</td><td>Do upływu okresu przedawnienia</td></tr>
     </tbody>
@@ -69,6 +70,9 @@ const spis = [
 
   <h2 id="social">8. Instagram i Facebook</h2>
   <p>Prowadzimy profile Rakietomatu w serwisach Instagram i Facebook (Meta Platforms Ireland Ltd.). Jeśli obserwujesz profil, komentujesz lub piszesz wiadomość, przetwarzamy Twoją nazwę profilu i treści, które nam przekazujesz, w celu prowadzenia profilu i odpowiedzi (art. 6 ust. 1 lit. f RODO). W zakresie statystyk stron (Page Insights) jesteśmy współadministratorem z Meta – zasady opisuje <a href="https://www.facebook.com/legal/terms/page_controller_addendum" target="_blank" rel="noopener">porozumienie Meta</a>. Pozostałe przetwarzanie odbywa się na zasadach <a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener">polityki prywatności Meta</a>. Na stronie rakietomat.pl nie ma wtyczek ani pikseli Meta.</p>
+
+  <h2 id="katalogi">8a. Listy sklepów, klubów i trenerów</h2>
+  <p>Na stronach „Dystrybutorzy” i „Kluby” pokazujemy dane firm (nazwa, adres, strona internetowa) pochodzące z ich stron internetowych, map i publicznych katalogów. Jeśli firmę prowadzi osoba fizyczna, mogą to być jej dane osobowe. Kluby partnerskie i trenerzy pojawiają się za swoją zgodą. Możesz w każdej chwili poprosić o poprawienie lub usunięcie wpisu albo wnieść sprzeciw – napisz na <a href={`mailto:${A.email}`}>{A.email}</a>. Usuniemy wpis niezwłocznie, najpóźniej w ciągu 14 dni.</p>
 
   <h2 id="odbiorcy">9. Odbiorcy danych</h2>
   <p>Dane mogą otrzymać wyłącznie podmioty, które pomagają nam prowadzić Serwis, na podstawie umów powierzenia lub jako odrębni administratorzy: Google (Analytics, Gmail, Search Console), GitHub (hosting), OVH (domena), Meta (profile społecznościowe), a także – w opisanym wyżej zakresie – sieci partnerskie i sklepy po kliknięciu linku. Na żądanie dane mogą otrzymać uprawnione organy państwowe. Nie sprzedajemy danych osobowych.</p>

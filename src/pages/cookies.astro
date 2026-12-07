@@ -12,7 +12,7 @@ const spis = [['czym', 'Czym są cookies'], ['lista', 'Jakich cookies używamy']
   <table>
     <thead><tr><th>Nazwa</th><th>Dostawca</th><th>Rodzaj</th><th>Cel</th><th>Ważność</th></tr></thead>
     <tbody>
-      <tr><td><code>zgodaCookies</code> (localStorage)</td><td>rakietomat.pl</td><td>Niezbędne</td><td>Zapamiętuje, czy zgodziłeś się na analitykę, żeby nie pytać przy każdej wizycie</td><td>Do usunięcia danych strony</td></tr>
+      <tr><td><code>zgodaCookies</code>, <code>zgodaCookiesData</code> (localStorage)</td><td>rakietomat.pl</td><td>Niezbędne</td><td>Zapamiętują Twoją decyzję w sprawie analityki i jej datę, żeby nie pytać przy każdej wizycie</td><td>12 miesięcy, potem pytamy ponownie</td></tr>
       <tr><td><code>_ga</code></td><td>Google Analytics</td><td>Analityczne – <strong>tylko po zgodzie</strong></td><td>Rozróżnia odwiedzających na potrzeby statystyk</td><td>2 lata</td></tr>
       <tr><td><code>_ga_SG0JTLN94Q</code></td><td>Google Analytics</td><td>Analityczne – <strong>tylko po zgodzie</strong></td><td>Zapamiętuje stan sesji (liczba odsłon, czas wizyty)</td><td>2 lata</td></tr>
     </tbody>
