@@ -639,6 +639,9 @@ export const zdjecia = {
   "squash|tecnifibre|Carboflex Neo 125|2026": { zrodlo: 'sportano', url: "https://sportano.pl/img/listing_product_thumbnail/3/4/3490150248495_40-jpg/rakieta-do-squasha-tecnifibre-carboflex-neo-125-white.jpg", link: "https://sportano.pl/p/1077593/rakieta-do-squasha-tecnifibre-carboflex-neo-125-white" },
   "squash|head|Spark Team Pack|2024": { zrodlo: 'sportano', url: "https://sportano.pl/img/listing_product_thumbnail/7/2/724794949221_20-jpg/rakieta-do-squasha-okulary-pilki-head-spark-team-pack-2024.jpg", link: "https://sportano.pl/p/723248/rakieta-do-squasha-okulary-pilki-head-spark-team-pack-2024" },
   "squash|head|Spark Elite Pack|2024": { zrodlo: 'sportano', url: "https://sportano.pl/img/listing_product_thumbnail/7/2/724794949214_20-jpg/zestaw-do-squasha-head-spark-elite-pack-2024.jpg", link: "https://sportano.pl/p/437061/zestaw-do-squasha-head-spark-elite-pack-2024" },
+  "tenis|head|Speed Pro Legend|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=HSPPL5-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-HSPPL5.html" },
+  "tenis|head|Prestige Pro|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=PRPROR-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-PRPROR.html" },
+  "tenis|head|Ti S6|2024": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=TIS6-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-TIS6.html" },
 };
 
 export function zdjecie(r) {
