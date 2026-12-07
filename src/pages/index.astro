@@ -69,7 +69,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rakie
         <p>Odpowiedz na 5 pytań: jak długo grasz, ile chcesz wydać, jak grasz i czy dokucza Ci łokieć. Pokażemy rakiety, które naprawdę do Ciebie pasują, i wyjaśnimy dlaczego.</p>
       </div>
       <div class="dobierz-przyciski">
-        {listaSportow.map((s) => <a class="przycisk" style={`background:${s.id === 'squash' ? '#c2510a' : s.kolor}`} href={`/${s.id}/dobierz/`}>{s.nazwa} →</a>)}
+        {listaSportow.map((s) => <a class="przycisk" style={`background:${s.kolor}`} href={`/${s.id}/dobierz/`}>{s.nazwa} →</a>)}
       </div>
     </div>
   </section>

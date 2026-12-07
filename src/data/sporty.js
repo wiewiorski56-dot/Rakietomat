@@ -39,7 +39,7 @@ export const sporty = {
     tlo: '/img/squash/tlo-squash.webp',
     panel: '/img/squash/panel-squash.webp',
     tloOpis: 'kort do squasha z drewnianym parkietem i szklaną ścianą',
-    kolor: '#ee6a0c',
+    kolor: '#ad4708',
     kolor2: '#ffc46b',
     ciemny: '#2b1405',
     motyw: 'Pomarańczowa energia i drewniany parkiet',

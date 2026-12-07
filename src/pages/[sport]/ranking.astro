@@ -3,19 +3,21 @@ import Base from '../../layouts/Base.astro';
 import Okruszki from '../../components/Okruszki.astro';
 import { sporty, listaSportow, poziomy } from '../../data/sporty.js';
 import { rakietyDlaSportu, markiZRakietami } from '../../data/rakiety.js';
-import { oferty, cenaOrientacyjna } from '../../data/ceny.js';
-import { odpowiednik, odpowiednikTekst } from '../../data/odpowiedniki.js';
+import { daneRankingu } from '../../data/ranking.js';
 import { etykiety } from '../../data/etykiety.js';
 export function getStaticPaths() { return listaSportow.map((s) => ({ params: { sport: s.id } })); }
 const { sport } = Astro.params;
 const s = sporty[sport];
-const dane = rakietyDlaSportu(sport).map((r) => {
-  const o = oferty(r);
-  return { n: `${r.markaNazwa} ${r.model}`, rok: r.rok, m: r.markaNazwa, u: r.url, cena: cenaOrientacyjna(r), znana: o.length > 0, sklepy: o.length, kod: o[0]?.kod ? `−${o[0].kod.procent}% z kodem ${o[0].kod.kod}` : '', pz: r.poziom, p: r.parametry, e: !!r.ekspert, alt: o.length ? '' : (odpowiednik(r) ? odpowiednikTekst(odpowiednik(r)) : 'brak w sklepach PL') };
-});
+const dane = daneRankingu(sport);
+// W HTML od razu 50 najtańszych (widać bez JS i dla Google); pełne dane dociąga skrypt z /{sport}/ranking.json.
+const NA_STRONE = 50;
+const startowe = [...dane].sort((a, b) => a.cena - b.cena).slice(0, NA_STRONE);
+const zlS = (n) => n.toLocaleString('pl-PL') + ' zł';
 const marki = markiZRakietami(sport).map((m) => m.nazwa);
 const klucze = Object.keys(rakietyDlaSportu(sport)[0].parametry);
 const poz = poziomy.map((p) => p.krotko);
+const pzTxtS = (p) => p[0] === p[1] ? poz[p[0]-1] : poz[p[0]-1] + ' – ' + poz[p[1]-1];
+const naglowki = ['', 'Rakieta', 'Rok', ...klucze.slice(0, 3).map((k) => etykiety[k]), 'Poziom', 'Sklepy', 'Najtaniej'];
 ---
 <Base title={`Ranking i porównanie: ${s.rakiety}`} description={`Wszystkie ${s.rakiety} w jednej tabeli: filtruj po marce, poziomie i cenie, porównaj parametry obok siebie.`} sport={sport} aktywna="ranking">
   <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: 'Ranking i porównanie' }]} />
@@ -33,9 +35,15 @@ const poz = poziomy.map((p) => p.krotko);
     <div style="overflow-x:auto;margin-top:14px">
       <table class="oferty ranking" id="tabela">
         <thead><tr><th></th><th>Rakieta</th><th>Rok</th>{klucze.slice(0, 3).map((k) => <th>{etykiety[k]}</th>)}<th>Poziom</th><th>Sklepy</th><th>Najtaniej</th></tr></thead>
-        <tbody></tbody>
+        <tbody>{startowe.map((r) => (
+          <tr><td data-l={naglowki[0]}><input type="checkbox" data-u={r.u} aria-label="Porównaj" /></td>
+          <td data-l={naglowki[1]}><a href={r.u}><strong>{r.n}</strong></a>{r.e && <> <span class="znaczek pomarancz">Ocena trenera</span></>}</td>
+          <td data-l={naglowki[2]}>{r.rok}</td>{klucze.slice(0, 3).map((k, i) => <td data-l={naglowki[3 + i]}>{r.p[k]}</td>)}
+          <td data-l="Poziom">{pzTxtS(r.pz)}</td><td data-l="Sklepy">{r.sklepy}</td><td class="cena" data-l="Najtaniej">{r.znana ? <>{zlS(r.cena)}{r.kod && <><br/><span class="kod-mini">{r.kod}</span></>}</> : <a href={r.u} class="alt-cena">{r.alt}</a>}</td></tr>
+        ))}</tbody>
       </table>
     </div>
+    <div style="text-align:center;margin-top:12px"><button type="button" class="pokaz-wiecej" id="wiecej" hidden></button></div>
   </div>
 
   <div class="pasek-por" id="pasek-por" hidden>
@@ -77,16 +85,21 @@ const poz = poziomy.map((p) => p.krotko);
     #tab-por td { padding: 10px; vertical-align: top; }
   </style>
 
-  <script is:inline define:vars={{ dane, klucze, etykiety, poz }}>
+  <script is:inline define:vars={{ klucze, etykiety, poz, sport, NA_STRONE, liczba: dane.length }}>
     const $ = (id) => document.getElementById(id);
     const wybrane = new Set();
+    let dane = null, ile = NA_STRONE, ladowanie = null;
+    const wczytaj = () => ladowanie || (ladowanie = fetch(`/${sport}/ranking.json`).then((r) => r.json()).then((d) => { dane = d; }));
     const zl = (n) => n.toLocaleString('pl-PL') + ' zł';
     const pzTxt = (p) => p[0] === p[1] ? poz[p[0]-1] : poz[p[0]-1] + ' – ' + poz[p[1]-1];
-    function rysuj() {
+    async function rysuj() {
+      if (!dane) await wczytaj();
       const m = $('f-marka').value, pz = +$('f-poziom').value, c = +$('f-cena').value, so = $('f-sort').value;
       let lista = dane.filter((r) => (!m || r.m === m) && (!pz || (r.pz[0] <= pz && r.pz[1] >= pz)) && (!c || r.cena <= c));
       const kier = so.startsWith('-') ? -1 : 1, kl = so.replace('-', '');
       lista.sort((a, b) => (a[kl] > b[kl] ? 1 : a[kl] < b[kl] ? -1 : 0) * kier);
+      const wszystkie = lista.length; lista = lista.slice(0, ile);
+      const w = $('wiecej'); w.hidden = wszystkie <= ile; w.textContent = `Pokaż więcej (${wszystkie - ile})`;
       document.querySelector('#tabela tbody').innerHTML = lista.map((r) => `
         <tr><td><input type="checkbox" data-u="${r.u}" ${wybrane.has(r.u) ? 'checked' : ''} aria-label="Porównaj"></td>
         <td><a href="${r.u}"><strong>${r.n}</strong></a>${r.e ? ' <span class="znaczek pomarancz">Ocena trenera</span>' : ''}</td>
@@ -96,7 +109,7 @@ const poz = poziomy.map((p) => p.krotko);
       document.querySelectorAll('#tabela tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => { if (nagl[i]) td.dataset.l = nagl[i]; }));
     }
     function pasek() {
-      const w = dane.filter((r) => wybrane.has(r.u));
+      const w = (dane || []).filter((r) => wybrane.has(r.u));
       $('pasek-por').hidden = w.length === 0;
       document.body.classList.toggle('ma-pasek', w.length > 0);
       $('pasek-lista').innerHTML = w.map((r) => `<span>${r.n} ${r.rok}<button type="button" data-usun="${r.u}" aria-label="Usuń">✕</button></span>`).join('')
@@ -106,7 +119,7 @@ const poz = poziomy.map((p) => p.krotko);
     }
     function porownaj() {
       pasek();
-      const w = dane.filter((r) => wybrane.has(r.u));
+      const w = (dane || []).filter((r) => wybrane.has(r.u));
       if (w.length < 2) { $('okno-por').hidden = true; return; }
       const wiersz = (et, f) => `<tr><td>${et}</td>${w.map((r) => `<td>${f(r)}</td>`).join('')}</tr>`;
       $('tab-por').innerHTML = wiersz('', (r) => `<a href="${r.u}"><strong>${r.n} ${r.rok}</strong></a>`)
@@ -114,9 +127,11 @@ const poz = poziomy.map((p) => p.krotko);
         + klucze.map((k) => wiersz(etykiety[k], (r) => r.p[k])).join('')
         + wiersz('Poziom', (r) => pzTxt(r.pz));
     }
-    ['f-marka', 'f-poziom', 'f-cena', 'f-sort'].forEach((id) => $(id).addEventListener('change', rysuj));
-    document.querySelector('#tabela tbody').addEventListener('change', (e) => {
+    ['f-marka', 'f-poziom', 'f-cena', 'f-sort'].forEach((id) => $(id).addEventListener('change', () => { ile = NA_STRONE; rysuj(); }));
+    $('wiecej').addEventListener('click', () => { ile += NA_STRONE; rysuj(); });
+    document.querySelector('#tabela tbody').addEventListener('change', async (e) => {
       const u = e.target.dataset.u; if (!u) return;
+      if (!dane) await wczytaj();
       if (e.target.checked) { if (wybrane.size >= 3) { e.target.checked = false; return; } wybrane.add(u); } else wybrane.delete(u);
       porownaj();
     });
@@ -126,6 +141,8 @@ const poz = poziomy.map((p) => p.krotko);
     $('zamknij-por').addEventListener('click', () => { $('okno-por').hidden = true; });
     $('okno-por').addEventListener('click', (e) => { if (e.target.id === 'okno-por') $('okno-por').hidden = true; });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('okno-por').hidden = true; });
-    rysuj();
+    // Pełne dane w tle, gdy przeglądarka ma wolną chwilę; wiersze z HTML są widoczne od razu.
+    const start = () => wczytaj().then(() => { const w = $('wiecej'); if (liczba > NA_STRONE) { w.hidden = false; w.textContent = `Pokaż więcej (${liczba - NA_STRONE})`; } });
+    if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 2500 }); else setTimeout(start, 1200);
   </script>
 </Base>
