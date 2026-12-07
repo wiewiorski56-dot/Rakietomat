@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Okruszki from '../../components/Okruszki.astro';
 import { sporty, listaSportow } from '../../data/sporty.js';
 import { zawodowcy } from '../../data/rakiety.js';
-import { cenaTekst } from '../../data/ceny.js';
+import { cenaTekstPelny as cenaTekst } from '../../data/odpowiedniki.js';
 export function getStaticPaths() { return listaSportow.map((s) => ({ params: { sport: s.id } })); }
 const { sport } = Astro.params;
 const s = sporty[sport];

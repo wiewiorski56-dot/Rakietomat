@@ -3,10 +3,12 @@ import Ikona from './Ikona.astro';
 import { oferty, zl } from '../data/ceny.js';
 import { poziomy } from '../data/sporty.js';
 import { zdjecie } from '../data/zdjecia.js';
+import { odpowiednik, odpowiednikTekst } from '../data/odpowiedniki.js';
 const { r } = Astro.props;
 const o = oferty(r);
 const foto = zdjecie(r);
 const min = o[0]?.cena;
+const odp = min == null ? odpowiednik(r) : null;
 const poz = r.poziom[0] === r.poziom[1] ? poziomy[r.poziom[0]-1].krotko : `${poziomy[r.poziom[0]-1].krotko} – ${poziomy[r.poziom[1]-1].krotko}`;
 ---
 <a class="karta kafel produkt" href={r.url}>
@@ -26,6 +28,9 @@ const poz = r.poziom[0] === r.poziom[1] ? poziomy[r.poziom[0]-1].krotko : `${poz
       <div style="color:var(--szary);font-size:.85rem">w {o.length} {o.length === 1 ? 'sklepie' : 'sklepach'}</div>
     </>
   ) : (
-    <div class="cena sprawdz">Sprawdź cenę →</div>
+    <>
+      <div class="cena sprawdz">Brak w sklepach PL</div>
+      {odp && <div style="color:var(--szary);font-size:.85rem">{odpowiednikTekst(odp)}</div>}
+    </>
   )}
 </a>

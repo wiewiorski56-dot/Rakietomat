@@ -4,6 +4,7 @@ import Okruszki from '../../components/Okruszki.astro';
 import { sporty, listaSportow, poziomy, budzety } from '../../data/sporty.js';
 import { rakietyDlaSportu } from '../../data/rakiety.js';
 import { najnizszaCena, cenaOrientacyjna } from '../../data/ceny.js';
+import { odpowiednik, odpowiednikTekst } from '../../data/odpowiedniki.js';
 export function getStaticPaths() { return listaSportow.map((s) => ({ params: { sport: s.id } })); }
 const { sport } = Astro.params;
 const s = sporty[sport];
@@ -24,7 +25,7 @@ function profil(r) {
   return { styl, komfort: x.w >= 130, lekka: x.w <= 125, twarda: false };
 }
 const dane = rakietyDlaSportu(sport).map((r) => ({
-  n: `${r.markaNazwa} ${r.model}`, rok: r.rok, u: r.url, c: cenaOrientacyjna(r), cz: najnizszaCena(r) != null, pz: r.poziom, g: r.gracze.slice(0, 2), p: profil(r),
+  n: `${r.markaNazwa} ${r.model}`, rok: r.rok, u: r.url, c: cenaOrientacyjna(r), cz: najnizszaCena(r) != null, alt: najnizszaCena(r) != null ? '' : (odpowiednik(r) ? odpowiednikTekst(odpowiednik(r)) : 'brak w sklepach PL'), pz: r.poziom, g: r.gracze.slice(0, 2), p: profil(r),
   par: Object.values(r.parametry).slice(0, 3).join(' · '),
 }));
 const style = {
@@ -113,7 +114,7 @@ const style = {
       out.innerHTML = wyniki.length ? wyniki.slice(0, 6).map((r) => `
         <a class="wynik" href="${r.u}"><span class="proc">${r.pkt}%</span>
           <span><strong>${r.n} ${r.rok}</strong><small>${r.par}</small><span class="dlaczego">${r.why.join(' · ')}</span></span>
-          <span class="c">${r.cz ? 'od ' + zl(r.c) : 'sprawdź cenę'}</span></a>`).join('')
+          <span class="c">${r.cz ? 'od ' + zl(r.c) : r.alt}</span></a>`).join('')
         : '<p>Nie mamy rakiety, która spełnia wszystkie warunki. Spróbuj zwiększyć budżet.</p>';
     }
     form.addEventListener('change', licz);
