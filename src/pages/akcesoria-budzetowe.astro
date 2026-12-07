@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { listaSportow } from '../data/sporty.js';
+import { akcesoria, linkAkcesoria } from '../data/akcesoria.js';
+---
+<Base title="Budżetowe akcesoria do tenisa, padla i squasha z AliExpress" description="Owijki, tłumiki, naciągi, osłony i torby z AliExpress: gdzie da się zaoszczędzić, a gdzie lepiej kupić w polskim sklepie. Tylko akcesoria, bez rakiet.">
+  <div style="margin-top:20px;max-width:980px">
+    <h1>Budżetowe akcesoria</h1>
+    <p style="font-size:1.1rem;max-width:760px">Owijki, tłumiki czy osłony zużywają się szybko, a na AliExpress kosztują ułamek ceny ze sklepu sportowego. Zebraliśmy rzeczy, na których naprawdę da się zaoszczędzić.</p>
+    <div class="ostrzezenie-ali" role="note">
+      <strong>⚠ Tanio, ale nie z Polski.</strong> Wysyłka z Chin trwa zwykle 1–4 tygodnie, zwrot jest trudniejszy niż w polskim sklepie, a jakość bywa różna. Dlatego polecamy stąd tylko drobne akcesoria. <strong>Rakiet z AliExpress nie polecamy</strong>, bo łatwo trafić na podróbkę. Rakietę kup w polskim sklepie, a ceny porównasz u nas.
+    </div>
+    {listaSportow.map((sp) => {
+      const lista = akcesoria.filter((a) => a.sport === sp.id);
+      return lista.length > 0 && (
+        <section class="sekcja" style={`--akcent:${sp.kolor}`}>
+          <h2>{sp.nazwa}</h2>
+          <div class="siatka-akcesoria">
+            {lista.map((a) => (
+              <div class="karta akcesorium">
+                <h3>{a.nazwa}</h3>
+                <p>{a.opis}</p>
+                <p class="wskazowka">💡 {a.wskazowka}</p>
+                <a class="przycisk ali" href={linkAkcesoria(a)} target="_blank" rel="sponsored noopener nofollow">Zobacz na AliExpress →</a>
+                <span class="ali-dopisek">Wysyłka z Chin · dłuższa dostawa · trudniejszy zwrot</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+    <p style="color:var(--szary);font-size:.85rem;margin-top:24px">Linki do AliExpress to linki partnerskie: jeśli coś kupisz, możemy dostać niewielką prowizję. Nie zmienia to ceny, którą płacisz. Nie sprzedajemy tych produktów i nie odpowiadamy za wysyłkę ani zwroty.</p>
+  </div>
+</Base>

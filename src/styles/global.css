@@ -245,3 +245,13 @@ td .cena-stara { margin-left: 0; font-size: .8rem; }
 .kod-mini b { font-family: ui-monospace, monospace; }
 td.cena .kod-rabatowy.maly { display: flex; width: max-content; max-width: 170px; }
 table.oferty td.cena:has(.kod-rabatowy) { min-width: 180px; }
+
+/* Budżetowe akcesoria (AliExpress) */
+.ostrzezenie-ali { margin: 18px 0 8px; padding: 14px 18px; border-radius: 14px; background: #fff4e5; border: 1.5px solid #f5b971; color: #5c3a00; line-height: 1.5; }
+.siatka-akcesoria { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.akcesorium { display: flex; flex-direction: column; gap: 6px; }
+.akcesorium h3 { margin: 0; font-size: 1.05rem; }
+.akcesorium p { margin: 0; color: #3b4652; font-size: .94rem; }
+.akcesorium .wskazowka { font-size: .86rem; color: var(--szary); }
+.akcesorium .przycisk.ali { margin-top: auto; align-self: flex-start; background: #e62e04; }
+.ali-dopisek { font-size: .76rem; color: #a04a00; }

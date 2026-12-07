@@ -119,6 +119,7 @@ const pelnyTytul = title.includes('Rakietomat') ? title : `${title} | Rakietomat
             <li>Dobierz rakietę: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/dobierz/`}>{x.nazwa}</a></>)}</li>
             <li>Dystrybutorzy: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/dystrybutorzy/`}>{x.nazwa}</a></>)}</li>
             <li><a href="/kluby/">Kluby partnerskie: gdzie grać</a></li>
+            <li><a href="/akcesoria-budzetowe/">Budżetowe akcesoria (AliExpress)</a></li>
             <li><a href="/kontakt/">Dla sklepów</a></li>
             <li><a href="/prywatnosc/">Polityka prywatności</a>{GA && <> · <a href="#" data-ustawienia-cookies>Ustawienia cookies</a></>}</li>
           </ul>
