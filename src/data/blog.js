@@ -56,7 +56,8 @@ export function wpisy(sport) {
   }
   for (const [klucz, x] of Object.entries(specjalne)) {
     if (x.sport !== sport) continue;
-    lista.push({ sport, kategoria: x.kategoria, typ: 'specjalny', klucz, slug: klucz.split('/')[1], tytul: x.tytul, seo: x.seo, opis: x.opis });
+    const wpis = { sport, kategoria: x.kategoria, typ: 'specjalny', klucz, slug: klucz.split('/')[1], tytul: x.tytul, seo: x.seo, opis: x.opis, przypiety: !!x.filar };
+    if (x.filar) lista.unshift(wpis); else lista.push(wpis);
   }
   // Poradnik prezentowy (sezonowy) – pierwszy w kategorii budżetu.
   const pr = prezenty[sport];

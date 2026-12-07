@@ -8,6 +8,7 @@ import AlertCeny from '../../../components/AlertCeny.astro';
 import HistoriaCeny from '../../../components/HistoriaCeny.astro';
 import { paryRakiety } from '../../../data/porownania.js';
 import { poradnikiRakiety } from '../../../data/poradnik-wpis.js';
+import { filary } from '../../../data/poradniki-tresci.js';
 import { sporty, poziomy, naTrzy } from '../../../data/sporty.js';
 import { rakiety, rakietyDlaSportu } from '../../../data/rakiety.js';
 import { oferty, zl, sprawdzCene } from '../../../data/ceny.js';
@@ -131,12 +132,13 @@ const ld = {
           <div style="display:flex;gap:8px;flex-wrap:wrap">{porownania.map((x) => { const inna = x.a === r ? x.b : x.a; return <a class="przycisk" style="background:#fff;color:var(--akcent);border:1.5px solid var(--akcent)" href={x.url}>vs {inna.markaNazwa} {inna.model}</a>; })}</div>
         </div>
       )}
-      {wPoradnikach.length > 0 && (
-        <div class="karta" style="margin-top:16px">
-          <h2 style="margin-top:0">Polecamy ją w zestawieniach</h2>
-          <ul style="margin:0;padding-left:20px">{wPoradnikach.map((x) => <li><a href={x.u}>{x.t}</a></li>)}</ul>
-        </div>
-      )}
+      <div class="karta" style="margin-top:16px">
+        <h2 style="margin-top:0">{wPoradnikach.length > 0 ? 'Polecamy ją w zestawieniach' : 'Poradniki'}</h2>
+        <ul style="margin:0;padding-left:20px">
+          {wPoradnikach.map((x) => <li><a href={x.u}>{x.t}</a></li>)}
+          <li><a href={filary[r.sport]}>Jak wybrać {s.rakieta.replace('rakieta', 'rakietę')}? Przewodnik krok po kroku</a></li>
+        </ul>
+      </div>
       <div class="siatka-3" style="margin-top:16px">
         <a class="karta kafel" href={r.yt} target="_blank" rel="noopener">
           <h3>▶ Zobacz test na YouTube</h3>

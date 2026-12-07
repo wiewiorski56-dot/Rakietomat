@@ -10,14 +10,14 @@ const rok = new Date().getFullYear();
 
 export function zbudujPoradnik(w) {
   const s = sporty[w.sport];
-  let grupy = [], faq = [], wstep = [], sekcje = [], bledy = [], sciaga = null, tabela = null, uwaga = null, prezent = null;
+  let filar = false, grupy = [], faq = [], wstep = [], sekcje = [], bledy = [], sciaga = null, tabela = null, uwaga = null, prezent = null;
   if (w.typ === 'prezent') {
     prezent = prezenty[w.sport];
     grupy = grupyPrezent(w.sport);
     faq = faqPrezent(s, prezent);
   } else if (w.typ === 'specjalny') {
     const x = specjalne[w.klucz];
-    wstep = x.wstep; sekcje = x.sekcje; tabela = x.tabela ?? null; faq = x.faq;
+    wstep = x.wstep; sekcje = x.sekcje; tabela = x.tabela ?? null; faq = x.faq; filar = !!x.filar;
     grupy = grupySpecjalne(w.klucz);
   } else if (w.kategoria === 'poziom') {
     const t = tresciPoziom[w.sport][w.poziom.id];
@@ -42,12 +42,21 @@ export function zbudujPoradnik(w) {
   const skrot = w.typ === 'prezent' || w.typ === 'specjalny'
     ? grupy.filter((g) => g.rakiety.length).map((g) => ({ r: g.rakiety[0], t: g.h.replace(/ \(.*\)$/, '') })).slice(0, 5)
     : ((grupy.find((g) => g.glowna) ?? grupy[0])?.rakiety.slice(0, 3) ?? []).map((r) => ({ r }));
-  return { s, grupy, wszystkie, faq, wstep, sekcje, bledy, sciaga, tabela, uwaga, prezent, porownania, skrot, liczbaSklepow: sklepy.size };
+  // Filar: lista wszystkich poradników sportu (poziom, budżet, specjalne).
+  const poradnikiSportu = [];
+  if (filar) {
+    for (const p of poziomy) poradnikiSportu.push({ t: `Rakieta dla ${p.dopelniacz}`, u: `/${w.sport}/blog/poziom-${p.slug}/` });
+    for (const b of budzety) poradnikiSportu.push({ t: `Najlepsze ${s.rakiety} do ${b} zł`, u: `/${w.sport}/blog/rakieta-do-${b}-zl/` });
+    for (const [k, x] of Object.entries(specjalne)) if (x.sport === w.sport && !x.filar) poradnikiSportu.push({ t: x.tytul.split(':')[0], u: `/${w.sport}/blog/${k.split('/')[1]}/` });
+    if (prezenty[w.sport]) poradnikiSportu.push({ t: prezenty[w.sport].tytul.split(':')[0], u: `/${w.sport}/blog/${prezenty[w.sport].slug}/` });
+  }
+  return { filar, poradnikiSportu, s, grupy, wszystkie, faq, wstep, sekcje, bledy, sciaga, tabela, uwaga, prezent, porownania, skrot, liczbaSklepow: sklepy.size };
 }
 
 // Linki „Zobacz też” w obrębie sportu (bez nowych kategorii: tylko poziom/budżet/narzędzia).
 export function powiazane(w) {
   const sp = w.sport, l = [];
+  for (const [k, x] of Object.entries(specjalne)) if (x.sport === sp && x.filar && w.klucz !== k) l.push({ t: `📘 ${x.tytul.split('?')[0]}?`, u: `/${sp}/blog/${k.split('/')[1]}/` });
   if (w.kategoria === 'budzet' && w.budzet) {
     const i = budzety.indexOf(w.budzet);
     if (i > 0) l.push({ t: `Rakiety do ${budzety[i - 1]} zł`, u: `/${sp}/blog/rakieta-do-${budzety[i - 1]}-zl/` });
@@ -55,7 +64,7 @@ export function powiazane(w) {
   }
   for (const p of poziomy) if (!(w.kategoria === 'poziom' && w.poziom?.id === p.id)) l.push({ t: `Dla ${p.dopelniacz}`, u: `/${sp}/blog/poziom-${p.slug}/` });
   if (w.typ !== 'prezent' && prezenty[sp]) l.push({ t: `🎁 ${prezenty[sp].tytul.split(':')[0]}`, u: `/${sp}/blog/${prezenty[sp].slug}/` });
-  for (const [k, x] of Object.entries(specjalne)) if (x.sport === sp && w.klucz !== k) l.push({ t: x.tytul.split(':')[0], u: `/${sp}/blog/${k.split('/')[1]}/` });
+  for (const [k, x] of Object.entries(specjalne)) if (x.sport === sp && !x.filar && w.klucz !== k) l.push({ t: x.tytul.split(':')[0], u: `/${sp}/blog/${k.split('/')[1]}/` });
   l.push({ t: '🎯 Dobieracz rakiety', u: `/${sp}/dobierz/` }, { t: 'Ranking i filtry', u: `/${sp}/ranking/` }, { t: 'Wszystko o rakietach', u: `/${sp}/poradnik/` }, { t: 'Promocje: największe różnice cen', u: '/promocje/' });
   return l;
 }

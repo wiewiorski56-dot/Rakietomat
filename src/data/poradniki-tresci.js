@@ -535,4 +535,84 @@ export const specjalne = {
       { q: 'Czy rakieta zawodnika jest dobra dla amatora?', a: 'Topowe wersje są twarde i wymagające. Amatorom lepiej służą wersje komfortowe tych serii (np. 12K, CTRL, Team) albo modele z miękką pianką.' },
     ],
   },
+
+  'tenis/jak-wybrac-rakiete-tenisowa': {
+    sport: 'tenis', kategoria: 'poziom', filar: true,
+    tytul: 'Jak wybrać rakietę tenisową? Kompletny przewodnik 2026',
+    seo: 'Jak wybrać rakietę tenisową? Przewodnik krok po kroku (2026)',
+    opis: 'Jak wybrać rakietę tenisową krok po kroku: poziom gry, waga, główka, balans, sztywność, naciąg i rozmiar uchwytu. Z poleceniami dla każdego poziomu i aktualnymi cenami w polskich sklepach.',
+    wstep: [
+      'Rakieta tenisowa to nie tylko marka i kolor. O tym, jak gra, decyduje kilka liczb: waga, wielkość główki, balans, sztywność i wzór naciągu. Dobrze dobrana rakieta wybacza błędy i chroni rękę, źle dobrana męczy i utrudnia naukę, nawet jeśli kosztowała tysiąc złotych.',
+      'Ten przewodnik prowadzi przez wybór w siedmiu krokach. Na końcu znajdziesz polecane rakiety dla każdego poziomu z aktualnymi cenami w polskich sklepach oraz linki do szczegółowych poradników.',
+    ],
+    sekcje: [
+      { h: 'Krok 1: określ swój poziom', p: ['Początkujący (pierwsze miesiące gry, rekreacja) potrzebuje rakiety lekkiej, z dużą główką. Średnio zaawansowany (regularna gra, powtarzalny zamach) wybiera między mocą a kontrolą. Zaawansowany (liga, turnieje) dobiera rakietę pod styl i personalizuje ją. Jeśli nie wiesz, na jakim jesteś poziomie, wybierz rakietę o pół kroku łatwiejszą: to bezpieczniejszy błąd.'] },
+      { h: 'Krok 2: waga', p: ['Rakiety dla dorosłych ważą zwykle 255–320 g bez naciągu. Lekkie (255–285 g) są łatwe w prowadzeniu, ciężkie (300–320 g) stabilne przy szybkiej piłce i lepiej tłumią drgania. Większość graczy klubowych gra 285–305 g. Zasada: wybierz najcięższą rakietę, którą swobodnie prowadzisz przez cały mecz.'] },
+      { h: 'Krok 3: wielkość główki', p: ['Główka 95–98 in² daje precyzję, ale ma mniejszy sweet spot. 100 in² to standard i najlepszy kompromis. 102–110 in² wybacza najwięcej i daje moc: dobre dla początkujących i graczy rekreacyjnych.'] },
+      { h: 'Krok 4: balans', p: ['Balans podaje się w milimetrach od końca rączki (rakieta ma 685 mm). Balans w główce (powyżej ok. 330 mm) dodaje mocy lekkim rakietom. Balans w rączce (poniżej ok. 320 mm) daje zwrotność, typowy dla cięższych ram. Lekka rakieta z balansem w główce i ciężka z balansem w rączce mogą „grać” podobnie.'] },
+      { h: 'Krok 5: sztywność (RA)', p: ['Sztywność ramy mierzy się w jednostkach RA. Sztywne ramy (68–72 RA) dają darmową moc, ale przenoszą więcej drgań. Elastyczne (58–64 RA) dają czucie i komfort. Jeśli masz problemy z łokciem lub barkiem, wybieraj niższe RA i miękki naciąg.'] },
+      { h: 'Krok 6: wzór i rodzaj naciągu', p: ['Wzór 16x19 ułatwia rotację i daje moc, 18x20 daje kontrolę i trwałość naciągu. Rodzaj naciągu ma ogromne znaczenie: poliester daje kontrolę i rotację, ale jest twardy, multifilament i naturalny jelito dają komfort. Dla rekreacyjnych graczy lepszy jest miękki naciąg w średnim napięciu.'] },
+      { h: 'Krok 7: rozmiar uchwytu', p: ['Rozmiar uchwytu (L0–L5) dobierz do dłoni: zwykle kobiety 1–2, mężczyźni 2–3. Za mały uchwyt wymusza mocne ściskanie i obciąża przedramię. Jeśli jesteś pomiędzy rozmiarami, wybierz mniejszy i pogrub go owijką.'] },
+      { h: 'Ile wydać?', p: ['Na start wystarczy 300–500 zł. Najwięcej za swoją cenę dają rakiety za 600–900 zł, często poprzednie roczniki topowych serii. Topowe ramy kosztują 900–1300 zł. Ten sam model różni się ceną między sklepami nawet o kilkaset złotych, dlatego zawsze porównaj ceny.'] },
+    ],
+    faq: [
+      { q: 'Jaka rakieta tenisowa na początek?', a: 'Lekka (260–290 g), z dużą główką (100–110 in²) i średnią sztywnością, w cenie ok. 300–500 zł.' },
+      { q: 'Jaka waga rakiety tenisowej jest najlepsza?', a: 'Dla większości graczy klubowych 285–305 g. Początkujący i juniorzy lżej, zaawansowani do 320 g.' },
+      { q: 'Co oznacza 16x19 i 18x20?', a: 'To liczba strun pionowych i poziomych. 16x19 daje więcej rotacji i mocy, 18x20 więcej kontroli.' },
+      { q: 'Jak sprawdzić rozmiar uchwytu?', a: 'Rozmiar jest zwykle nadrukowany na dole rączki. Możesz też zmierzyć odległość od środkowej linii dłoni do czubka palca serdecznego: 10,5–11 cm to zwykle L2, 11–11,5 cm L3.' },
+      { q: 'Czy droższa rakieta jest lepsza?', a: 'Nie zawsze. Droższe rakiety są zwykle bardziej wymagające. Ważniejsze jest dopasowanie do poziomu i stylu gry.' },
+    ],
+  },
+  'padel/jak-wybrac-rakiete-do-padla': {
+    sport: 'padel', kategoria: 'poziom', filar: true,
+    tytul: 'Jak wybrać rakietę do padla? Kompletny przewodnik 2026',
+    seo: 'Jak wybrać rakietę do padla? Przewodnik krok po kroku (2026)',
+    opis: 'Jak wybrać rakietę do padla krok po kroku: kształt, twardość pianki, karbon, waga, balans i powierzchnia. Z poleceniami dla każdego poziomu i aktualnymi cenami w polskich sklepach.',
+    wstep: [
+      'W padlu rakieta nie ma naciągu, więc o tym, jak gra, decydują kształt, rdzeń (pianka), materiał powierzchni, waga i balans. Różnice między modelami są duże: ta sama siła uderzenia daje zupełnie inny efekt rakietą okrągłą z miękką pianką i diamentem z twardym rdzeniem.',
+      'Ten przewodnik prowadzi przez wybór w sześciu krokach. Na końcu znajdziesz polecane rakiety dla każdego poziomu z aktualnymi cenami i linki do szczegółowych poradników.',
+    ],
+    sekcje: [
+      { h: 'Krok 1: określ swój poziom i pozycję', p: ['Początkujący potrzebuje rakiety, która wybacza błędy: okrągłej, miękkiej, niezbyt ciężkiej. Średnio zaawansowany wybiera pod pozycję: gracz z prawej strony (drive) częściej się broni i buduje akcję, gracz z lewej (revés) częściej kończy punkty smeczem. Zaawansowany dobiera rakietę pod konkretne uderzenia.'] },
+      { h: 'Krok 2: kształt', p: ['Okrągła: sweet spot nisko i blisko środka, kontrola, łatwe trafienie. Dla początkujących i graczy defensywnych. Łza: sweet spot wyżej, balans mocy i kontroli. Najbardziej uniwersalna. Diament: sweet spot wysoko, maksimum mocy przy smeczu, ale mały obszar trafienia i większe obciążenie ręki.'] },
+      { h: 'Krok 3: twardość pianki', p: ['Miękka pianka (soft EVA, FOAM) daje moc przy wolnych uderzeniach i komfort dla łokcia. Średnia to kompromis. Twarda daje kontrolę i precyzję przy mocnych uderzeniach, ale wolną piłkę trzeba „dobić” własną siłą. Zasada: im wolniej i bardziej rekreacyjnie grasz, tym miększa pianka.'] },
+      { h: 'Krok 4: materiał powierzchni', p: ['Włókno szklane jest elastyczne, tańsze i wybacza błędy. Karbon (3K, 12K, 18K, 24K) jest sztywniejszy, trwalszy i precyzyjniejszy: im wyższa liczba, tym sztywniej. Szorstka powierzchnia (piaskowana, 3D) pomaga w rotacji przy bandejach i viborach.'] },
+      { h: 'Krok 5: waga i balans', p: ['Większość rakiet waży 350–375 g. Lżejsze (340–355 g) są szybsze przy siatce i polecane kobietom, juniorom i osobom z wrażliwym łokciem. Balans niski daje zwrotność, wysoki dodaje mocy, ale męczy przedramię. Część rakiet pozwala regulować wagę.'] },
+      { h: 'Krok 6: budżet', p: ['Na start wystarczy 250–500 zł. Rakiety z karbonu dla średnio zaawansowanych kosztują 600–1000 zł, topowe modele zawodników 900–1500 zł. Poprzedni rocznik bywa tańszy o kilkaset złotych przy niemal identycznych parametrach.'] },
+    ],
+    faq: [
+      { q: 'Jaka rakieta do padla na początek?', a: 'Okrągła, z miękką pianką i włóknem szklanym lub karbonem 3K, o wadze 350–365 g, w cenie ok. 250–500 zł.' },
+      { q: 'Czym różni się rakieta okrągła, łza i diament?', a: 'Okrągła daje kontrolę i łatwe trafienie, łza balans mocy i kontroli, diament maksimum mocy przy smeczu kosztem kontroli.' },
+      { q: 'Co oznacza 12K i 18K w rakiecie do padla?', a: 'Liczbę tysięcy włókien w wiązce tkaniny karbonowej. Wyższa liczba to zwykle sztywniejsza, bardziej precyzyjna powierzchnia.' },
+      { q: 'Jak często wymieniać rakietę do padla?', a: 'Przy regularnej grze (2–3 razy w tygodniu) pianka traci właściwości po ok. roku. Przy rekreacyjnej grze rakieta posłuży kilka sezonów.' },
+      { q: 'Czy droższa rakieta do padla jest lepsza?', a: 'Nie zawsze. Topowe rakiety są twarde i wymagające. Dla rekreacyjnych graczy tańsza, miękka rakieta bywa lepsza.' },
+    ],
+  },
+  'squash/jak-wybrac-rakiete-do-squasha': {
+    sport: 'squash', kategoria: 'poziom', filar: true,
+    tytul: 'Jak wybrać rakietę do squasha? Kompletny przewodnik 2026',
+    seo: 'Jak wybrać rakietę do squasha? Przewodnik krok po kroku (2026)',
+    opis: 'Jak wybrać rakietę do squasha krok po kroku: waga, balans, kształt główki, materiał i naciąg. Z poleceniami dla każdego poziomu i aktualnymi cenami w polskich sklepach.',
+    wstep: [
+      'Rakiety do squasha wyglądają podobnie, ale grają bardzo różnie. Najważniejsze parametry to waga, balans i kształt główki. Do tego materiał ramy i naciąg, który w squashu zużywa się szybciej niż w innych sportach rakietowych.',
+      'Ten przewodnik prowadzi przez wybór w pięciu krokach. Na końcu znajdziesz polecane rakiety dla każdego poziomu z aktualnymi cenami i linki do szczegółowych poradników.',
+    ],
+    sekcje: [
+      { h: 'Krok 1: określ swój poziom', p: ['Początkujący potrzebuje rakiety stabilnej i wybaczającej: cięższej (140–160 g), z dużą główką. Średnio zaawansowany przechodzi na lżejsze, szybsze rakiety (125–140 g). Zaawansowany wybiera między kontrolą a mocą i gra najlżejszymi ramami (115–130 g).'] },
+      { h: 'Krok 2: waga', p: ['Rakiety ważą od ok. 110 do 170 g. Lżejsze są szybsze przy volleyach i w obronie przy ścianie, cięższe stabilniejsze i same „przebijają” piłkę. Lekka rakieta wymaga techniki: bez niej uderzenia są niestabilne.'] },
+      { h: 'Krok 3: balans', p: ['Balans w główce dodaje mocy, w rączce daje zwrotność i precyzję przy krótkich piłkach. Popularny kompromis to lekka rakieta z balansem w główce.'] },
+      { h: 'Krok 4: kształt główki', p: ['Otwarta główka (bez mostka, struny sięgają do rączki) ma większą powierzchnię naciągu: daje moc i rotację. Zamknięta (z mostkiem) jest stabilniejsza i daje kontrolę. Główka 470–500 cm² to standard, większa wybacza więcej.'] },
+      { h: 'Krok 5: materiał i naciąg', p: ['Aluminium jest tanie i wytrzymałe, ale ciężkie. Grafit i kompozyty są lżejsze i dają lepsze czucie. Naciąg cieńszy (1,10–1,20 mm) daje czucie i rotację, grubszy trwałość. Niższe napięcie to więcej mocy, wyższe więcej kontroli.'] },
+      { h: 'Ile wydać?', p: ['Na start wystarczy 150–350 zł. Rakiety dla średnio zaawansowanych kosztują 350–650 zł, topowe modele 500–900 zł. W squashu warto mieć dwie identyczne rakiety: rama potrafi pęknąć po uderzeniu o ścianę.'] },
+    ],
+    faq: [
+      { q: 'Jaka rakieta do squasha na początek?', a: 'Rakieta 135–160 g z dużą, otwartą główką, z grafitu lub kompozytu, w cenie ok. 150–350 zł.' },
+      { q: 'Lekka czy ciężka rakieta do squasha?', a: 'Lekka (115–135 g) dla graczy z dobrą techniką, cięższa (140–160 g) dla początkujących i osób szukających stabilności.' },
+      { q: 'Otwarta czy zamknięta główka?', a: 'Otwarta daje moc i rotację, zamknięta kontrolę i stabilność.' },
+      { q: 'Jak często zmieniać naciąg w rakiecie do squasha?', a: 'Przy regularnej grze co kilka miesięcy albo gdy naciąg traci napięcie i „sprężystość”. Wiele osób gra do zerwania, ale świeży naciąg wyraźnie poprawia kontrolę.' },
+    ],
+  },
 };
+
+// Adresy przewodników-filarów (linkowane z kart rakiet, zakładek sportów i strony głównej).
+export const filary = { tenis: '/tenis/blog/jak-wybrac-rakiete-tenisowa/', padel: '/padel/blog/jak-wybrac-rakiete-do-padla/', squash: '/squash/blog/jak-wybrac-rakiete-do-squasha/' };

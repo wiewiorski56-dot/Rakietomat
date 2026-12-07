@@ -1,4 +1,5 @@
 ---
+import { filary } from '../data/poradniki-tresci.js';
 import PasekSwieta from '../components/PasekSwieta.astro';
 import Base from '../layouts/Base.astro';
 import KartaRakiety from '../components/KartaRakiety.astro';
@@ -71,6 +72,19 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rakie
       <div class="dobierz-przyciski">
         {listaSportow.map((s) => <a class="przycisk" style={`background:${s.kolor}`} href={`/${s.id}/dobierz/`}>{s.nazwa} →</a>)}
       </div>
+    </div>
+  </section>
+
+  <section class="kontener sekcja">
+    <div class="sekcja-tytul"><h2>Jak wybrać rakietę?</h2></div>
+    <div class="siatka-3">
+      {listaSportow.map((s) => (
+        <a class="karta kafel" href={filary[s.id]} style={`border-top:4px solid ${s.kolor}`}>
+          <h3>Jak wybrać {s.rakieta.replace('rakieta', 'rakietę')}</h3>
+          <p>Przewodnik krok po kroku: parametry, budżet i polecane modele dla każdego poziomu, z cenami w polskich sklepach.</p>
+          <span class="liczba">Czytaj →</span>
+        </a>
+      ))}
     </div>
   </section>
 
