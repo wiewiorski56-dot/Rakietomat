@@ -3,11 +3,12 @@ import Base from '../layouts/Base.astro';
 import KartaRakiety from '../components/KartaRakiety.astro';
 import { listaSportow } from '../data/sporty.js';
 import { rakiety, rakietyDlaSportu, markiZRakietami, zawodowcy } from '../data/rakiety.js';
-import { sklepy } from '../data/sklepy.js';
+import { oferty } from '../data/ceny.js';
 import { cenaTekstPelny as cenaTekst } from '../data/odpowiedniki.js';
 
 const liczbaGraczy = rakiety.reduce((n, r) => n + r.gracze.length, 0);
 const ponad = Math.floor(rakiety.length / 100) * 100;
+const zCena = rakiety.filter((r) => oferty(r).length > 0).length;
 const liczbaMarek = new Set(rakiety.map((r) => r.markaNazwa)).size;
 const gwiazdy = ['Jannik Sinner', 'Carlos Alcaraz', 'Iga Świątek', 'Aryna Sabalenka', 'Agustín Tapia', 'Arturo Coello', 'Alejandro Galán', 'Coco Gauff', 'Mostafa Asal', 'Nouran Gohar', 'Alexander Zverev', 'Juan Lebrón', 'Daniil Medvedev', 'Delfina Brea', 'Paul Coll', 'Hubert Hurkacz'];
 const pasek = gwiazdy.map((g) => {
@@ -23,7 +24,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rakie
     <div class="kontener start-tresc">
       <span class="start-znaczek">{ponad >= 300 && <b style="margin-right:6px">Ponad {ponad} rakiet do porównania ·</b>}<i style="width:8px;height:8px;border-radius:50%;background:#d4ec5e;display:inline-block;box-shadow:0 0 0 2px #d0192f"></i>Tenis · Padel · Squash</span>
       <h1>Znajdź rakietę.<br /><span class="gradient">Zapłać najmniej.</span></h1>
-      <p>Pierwsza polska porównywarka rakiet. Ceny z polskich sklepów, pełne parametry, dobór rakiety do Twojego poziomu i sprzęt, którym grają najlepsi na świecie.</p>
+      <p>Porównywarka rakiet do tenisa, padla i squasha. Ceny z polskich sklepów, pełne parametry, dobór rakiety do Twojego poziomu i sprzęt, którym grają najlepsi na świecie.</p>
       <div class="szukaj duze">
         <input data-szukaj type="search" placeholder="Wpisz rakietę lub zawodnika: Nox AT10, Pure Aero, Świątek…" autocomplete="off" aria-label="Szukaj rakiety" />
         <div class="wyniki"></div>
@@ -31,7 +32,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rakie
       <div class="liczniki">
         <div><strong>{rakiety.length}</strong><span>rakiet w bazie</span></div>
         <div><strong>{liczbaMarek}</strong><span>marek</span></div>
-        <div><strong>{sklepy.length}</strong><span>sklepów w Polsce</span></div>
+        <div><strong>{zCena}</strong><span>rakiet ze sprawdzoną ceną</span></div>
         <div><strong>{liczbaGraczy}</strong><span>zawodowców i ich rakiety</span></div>
       </div>
     </div>
@@ -89,7 +90,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rakie
   <section class="kontener sekcja" style="padding-bottom:64px">
     <div class="siatka-3">
       <div class="karta krok"><b>1</b><h3>Wybierz rakietę</h3><p>Marka → seria → rocznik, wyszukiwarka albo dobieracz.</p></div>
-      <div class="karta krok"><b>2</b><h3>Porównaj ceny</h3><p>Wszystkie polskie sklepy z tą rakietą, od najtańszego, z dostawą i odbiorem osobistym.</p></div>
+      <div class="karta krok"><b>2</b><h3>Porównaj ceny</h3><p>Ceny z polskich sklepów, które sprawdzamy, od najtańszej, z datą sprawdzenia.</p></div>
       <div class="karta krok"><b>3</b><h3>Kup bez dopłat</h3><p>Przechodzisz prosto do sklepu. Płacisz dokładnie tyle samo.</p></div>
     </div>
   </section>
