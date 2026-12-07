@@ -1,7 +1,7 @@
 // Budżetowe akcesoria z AliExpress (program partnerski przez Indoleads).
 // Akcesoria + tanie rakiety BEZ MARKI (na start, dla dzieci, rekreacja). NIGDY markowe modele (Babolat, Wilson, Nox...) = ryzyko podróbek. Bez cen: ceny na AliExpress zmieniają się codziennie.
 // link: deeplink z panelu Indoleads do strony `cel`. Gdy null, przycisk prowadzi przez ogólny link partnerski.
-export const ALIEXPRESS_LINK = 'https://i07o.xyz/6b16b3432b667';
+export const ALIEXPRESS_LINK = 'https://i08o.xyz/6b16b3432b667';
 
 const s = (q) => `https://www.aliexpress.com/w/wholesale-${q}.html`;
 
