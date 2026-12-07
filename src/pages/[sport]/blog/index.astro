@@ -33,8 +33,9 @@ const w = wpisy(sport);
       ) : (
       <div class="siatka-3">
         {w.filter((x) => x.kategoria === k.id).map((x) => (
-          <a class="karta kafel" href={`/${sport}/blog/${x.slug}/`} style={x.przypiety ? 'border-color:color-mix(in srgb,var(--akcent) 35%,white)' : ''}>
+          <a class="karta kafel" href={`/${sport}/blog/${x.slug}/`} style={x.przypiety || x.wyrozniony ? 'border-color:color-mix(in srgb,var(--akcent) 35%,white)' : ''}>
             {x.przypiety && <span class="znaczek akcent">Przypięty</span>}
+            {x.typ === 'prezent' && <span class="znaczek pomarancz">🎁 Na święta</span>}
             <h3 style="margin-top:8px">{x.tytul}</h3>
             {k.id !== 'recenzja' && <p>{x.opis}</p>}
           </a>

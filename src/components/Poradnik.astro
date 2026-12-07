@@ -1,0 +1,109 @@
+---
+// Treść wpisu-poradnika (poziom, budżet, prezent, specjalny). Dane: src/data/poradnik-wpis.js.
+import Zestawienie from './Zestawienie.astro';
+import { zl } from '../data/ceny.js';
+import { zbudujPoradnik, powiazane, cenaMin } from '../data/poradnik-wpis.js';
+const { w } = Astro.props;
+const d = zbudujPoradnik(w);
+const { s, prezent: pr } = d;
+const linki = powiazane(w);
+const dzis = new Date().toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<article class="karta artykul poradnik" style="max-width:none">
+  <div class="artykul">
+    <h1>{w.tytul}</h1>
+    <p class="lead">{w.opis}</p>
+    <p class="meta-wpisu">Aktualizacja: {dzis} · ceny z {d.liczbaSklepow} polskich sklepów · <a href="/jak-dzialamy/">jak tworzymy zestawienia</a></p>
+
+    {d.skrot.length > 0 && (
+      <div class="w-skrocie">
+        <strong>W skrócie:</strong>
+        <ol>{d.skrot.map(({ r, t }) => <li>{t && <>{t}: </>}<a href={r.url}>{r.pelnaNazwa}</a> – od {zl(cenaMin(r))}</li>)}</ol>
+      </div>
+    )}
+
+    {d.wstep.map((p) => <p>{p}</p>)}
+
+    {pr && (
+      <>
+        <p>Szukasz prezentu dla {pr.gracz}? Zebraliśmy pomysły w kilku budżetach: od drobiazgów, które zawsze się przydadzą, po rakiety, którymi grają zawodowcy. Przy rakietach podajemy najniższą cenę, którą sprawdziliśmy w polskich sklepach, więc od razu widzisz, ile realnie wydasz i gdzie kupisz najtaniej.</p>
+        <table class="parametry tabela-skrot">
+          <tr><td>Do 100 zł</td><td>{pr.male.slice(0, 3).map((x) => x[0].split(' (')[0]).join(', ')}</td></tr>
+          <tr><td>100–500 zł</td><td>{pr.srednie[0][0]}, bon na kort lub lekcję, rakieta na start{s.id === 'tenis' ? ' lub dla dziecka' : ''}</td></tr>
+          <tr><td>Powyżej 500 zł</td><td>Rakieta dla grającego regularnie albo rakieta zawodowca</td></tr>
+        </table>
+        <h2>Prezent do 100 zł</h2>
+        <ul>{pr.male.map(([t, o]) => <li><strong>{t}.</strong> {o}</li>)}</ul>
+        <h2>Prezent 100–500 zł (bez rakiety)</h2>
+        <ul>{pr.srednie.map(([t, o]) => <li><strong>{t}.</strong> {o}</li>)}</ul>
+        <h2>Jak kupić rakietę na prezent, gdy nie znasz parametrów?</h2>
+        <p>{pr.rozmiar}</p>
+        <p>Jeśli nie wiesz, na jakim poziomie gra obdarowywany, zapytaj jego partnera do gry albo trenera, sprawdź, jaką rakietą gra teraz (zdjęcia z kortu w telefonie bywają bezcenne), i wybierz rakietę z tego samego przedziału poziomu albo o pół kroku wyżej. Możesz też skorzystać z naszego <a href={`/${s.id}/dobierz/`}>dobieracza rakiety</a>: odpowiadasz na kilka pytań o gracza i dostajesz listę modeli z cenami.</p>
+        <p>Przy zakupie przez internet masz 14 dni na odstąpienie od umowy. Wiele sklepów wydłuża zwroty prezentów kupionych przed świętami: sprawdź regulamin sklepu przed zakupem.</p>
+      </>
+    )}
+
+    {d.tabela && (
+      <>
+        <h2>Tabela rozmiarów</h2>
+        <div style="overflow-x:auto"><table class="oferty">
+          <thead><tr>{d.tabela.naglowki.map((h) => <th>{h}</th>)}</tr></thead>
+          <tbody>{d.tabela.wiersze.map((wr) => <tr>{wr.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+        </table></div>
+        <p><small>{d.tabela.zrodlo}</small></p>
+      </>
+    )}
+
+    {d.uwaga && (<><h2>Co dostaniesz w tym budżecie</h2><p>{d.uwaga}</p></>)}
+
+    {d.sekcje.map((x) => (<><h2>{x.h}</h2>{x.p.map((p) => <p>{p}</p>)}</>))}
+
+    {d.sciaga && (<><h2>{w.kategoria === 'budzet' ? 'Na co patrzeć przy wyborze' : 'Ściąga: na co zwrócić uwagę'}</h2><ul>{d.sciaga.map((p) => <li>{p}</li>)}</ul></>)}
+  </div>
+
+  {d.grupy.map((g) => (
+    <section class="sekcja">
+      <h2>{g.h}</h2>
+      {g.glowna && <p class="artykul">Kolejność ustalamy według dopasowania do {w.kategoria === 'budzet' ? 'budżetu' : 'poziomu'}, popularności (liczba sklepów, rakiety zawodników) i aktualności modelu. Przy każdej rakiecie widzisz najniższą sprawdzoną cenę w Polsce.</p>}
+      <Zestawienie lista={g.rakiety} />
+    </section>
+  ))}
+
+  <div class="artykul">
+    {d.bledy.length > 0 && (<><h2>Najczęstsze błędy przy zakupie</h2><ul>{d.bledy.map((b) => <li>{b}</li>)}</ul></>)}
+
+    {d.porownania.length > 0 && (
+      <>
+        <h2>Porównania, które warto zobaczyć</h2>
+        <ul>{d.porownania.map((p) => <li><a href={p.url}>{p.a.markaNazwa} {p.a.model} vs {p.b.markaNazwa} {p.b.model}</a></li>)}</ul>
+      </>
+    )}
+
+    {d.faq.length > 0 && (
+      <>
+        <h2>Najczęstsze pytania</h2>
+        {d.faq.map((f) => (<details class="faq"><summary>{f.q}</summary><p>{f.a}</p></details>))}
+      </>
+    )}
+
+    <h2>Zobacz też</h2>
+    <div class="linki-pow">{linki.map((l) => <a class="znaczek" href={l.u}>{l.t}</a>)}</div>
+
+    <aside class="jak-powstalo">
+      <strong>Jak powstało to zestawienie?</strong> Rakiety wybieramy na podstawie parametrów podawanych przez producentów i poziomu, do którego kierują model. Ceny pochodzą z cenników i feedów polskich sklepów (data przy każdej cenie na karcie rakiety). Kolejność nie zależy od prowizji. Część linków może być partnerska: jeśli kupisz przez nie, sklep może zapłacić nam prowizję, a Ty nie płacisz więcej. <a href="/jak-dzialamy/">Więcej o tym, jak działamy</a>.
+    </aside>
+  </div>
+</article>
+
+<style>
+  .meta-wpisu { color: var(--szary); font-size: .88rem !important; }
+  .w-skrocie { background: color-mix(in srgb, var(--akcent) 7%, white); border: 1px solid color-mix(in srgb, var(--akcent) 25%, white); border-radius: 14px; padding: 12px 16px; margin: 14px 0; }
+  .w-skrocie ol { margin: 6px 0 0; padding-left: 20px; }
+  .tabela-skrot td:first-child { width: 30%; font-weight: 700; color: var(--tekst); }
+  details.faq { border-bottom: 1px solid var(--linia); padding: 10px 0; }
+  details.faq summary { cursor: pointer; font-weight: 700; }
+  details.faq p { margin: 8px 0 0; }
+  .linki-pow { display: flex; flex-wrap: wrap; gap: 8px; }
+  .linki-pow a { text-decoration: none; padding: 6px 12px; }
+  .jak-powstalo { margin-top: 24px; padding: 12px 16px; background: #f6f7f9; border-radius: 12px; font-size: .9rem; color: #3b4652; }
+</style>

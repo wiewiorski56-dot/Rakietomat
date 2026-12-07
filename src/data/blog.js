@@ -1,6 +1,8 @@
 import { poziomy, budzety, sporty } from './sporty.js';
 import { rakietyDlaSportu } from './rakiety.js';
 import { cenaOrientacyjna as najnizszaCena } from './ceny.js';
+import { naPoziom, wBudzecie } from './poradniki.js';
+import { prezenty, specjalne } from './poradniki-tresci.js';
 
 // Krótkie porady do wpisów „dobierz rakietę do stażu gry”, osobno dla każdego sportu.
 export const poradyPoziom = {
@@ -21,21 +23,9 @@ export const poradyPoziom = {
   },
 };
 
-export function rakietyNaPoziom(sport, poziom) {
-  return rakietyDlaSportu(sport)
-    .filter((r) => r.poziom[0] <= poziom && r.poziom[1] >= poziom)
-    .sort((a, b) => najnizszaCena(a) - najnizszaCena(b))
-    .slice(0, 6);
-}
-
-export function rakietyWBudzecie(sport, budzet) {
-  const idx = budzety.indexOf(budzet);
-  const dolny = idx > 0 ? budzety[idx - 1] * 0.75 : 0;
-  return rakietyDlaSportu(sport)
-    .filter((r) => { const c = najnizszaCena(r); return c <= budzet && c > dolny; })
-    .sort((a, b) => najnizszaCena(b) - najnizszaCena(a))
-    .slice(0, 6);
-}
+// Zestawienia: tylko rakiety z prawdziwą ceną, bez juniorskich, z różnorodnością marek (logika w poradniki.js).
+export const rakietyNaPoziom = (sport, poziom) => naPoziom(sport, poziom);
+export const rakietyWBudzecie = (sport, budzet) => wBudzecie(sport, budzet);
 
 export const kategorie = [
   { id: 'poziom', nazwa: 'Dobierz rakietę do zaawansowania' },
@@ -64,6 +54,13 @@ export function wpisy(sport) {
       opis: `${p.opis} Podpowiadamy, jakie ${s.rakiety} sprawdzą się na tym etapie.`,
     });
   }
+  for (const [klucz, x] of Object.entries(specjalne)) {
+    if (x.sport !== sport) continue;
+    lista.push({ sport, kategoria: x.kategoria, typ: 'specjalny', klucz, slug: klucz.split('/')[1], tytul: x.tytul, seo: x.seo, opis: x.opis });
+  }
+  // Poradnik prezentowy (sezonowy) – pierwszy w kategorii budżetu.
+  const pr = prezenty[sport];
+  if (pr) lista.push({ sport, kategoria: 'budzet', typ: 'prezent', slug: pr.slug, tytul: pr.tytul, seo: pr.seo, opis: pr.opis, wyrozniony: true });
   for (const b of budzety) {
     lista.push({
       sport, kategoria: 'budzet', budzet: b,

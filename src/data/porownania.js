@@ -24,12 +24,32 @@ const KLASYKI = [
   ['padel', 'nox|AT10 Genius 18K', 'adidas|Metalbone'],
   ['padel', 'babolat|Technical Viper', 'bullpadel|Hack 05'],
   ['padel', 'nox|ML10 Pro Cup', 'bullpadel|Vertex'],
+  // 7.12: kolejne pary, których ludzie szukają w Google (serie z tej samej marki i odwieczne dylematy).
+  ['tenis', 'babolat|Pure Aero', 'babolat|Pure Drive'],
+  ['tenis', 'head|Speed MP', 'head|Extreme MP'],
+  ['tenis', 'head|Speed MP', 'head|Boom MP'],
+  ['tenis', 'head|Gravity MP', 'head|Speed MP'],
+  ['tenis', 'head|Extreme MP', 'babolat|Pure Aero'],
+  ['tenis', 'wilson|Clash 100', 'wilson|Blade 100'],
+  ['tenis', 'wilson|Ultra 100', 'babolat|Pure Drive'],
+  ['tenis', 'wilson|Blade 98', 'yonex|PERCEPT 97'],
+  ['tenis', 'head|Boom MP', 'babolat|Pure Drive'],
+  ['padel', 'nox|AT10 Genius 18K', 'nox|AT10 Genius 12K'],
+  ['padel', 'head|Speed Pro', 'head|Extreme Pro'],
+  ['padel', 'bullpadel|Hack 05', 'bullpadel|Vertex 05'],
+  ['padel', 'adidas|Metalbone', 'adidas|Metalbone HRD+'],
+  ['padel', 'nox|AT10 Genius 18K', 'head|Coello'],
+  ['padel', 'babolat|Air Viper', 'babolat|Technical Viper'],
+  ['padel', 'siux|Electra', 'bullpadel|Vertex 05'],
+  ['padel', 'head|Extreme Pro', 'bullpadel|Hack 05'],
+  ['squash', 'head|Speed 135', 'head|Radical 135'],
+  ['squash', 'tecnifibre|Carboflex Neo 125', 'head|Speed 120'],
   ['squash', 'tecnifibre|Slash 120', 'tecnifibre|Carboflex Neo 120'],
   ['squash', 'head|Radical 120', 'tecnifibre|Carboflex Neo 120'],
   ['squash', 'head|Radical 135', 'tecnifibre|Slash 135'],
 ];
 
-const LIMIT = { tenis: 30, padel: 40, squash: 20 };
+const LIMIT = { tenis: 39, padel: 48, squash: 22 }; // 7.12: +klasyki, żeby nie wypadły dotychczasowe automatyczne pary
 const NA_RAKIETE = 3; // najwyżej tyle stron „vs” z jedną rakietą (oprócz klasyków)
 
 const num = (v) => parseInt(String(v), 10);
