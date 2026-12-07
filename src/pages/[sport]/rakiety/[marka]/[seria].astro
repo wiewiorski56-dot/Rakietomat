@@ -13,7 +13,7 @@ const { m, se } = Astro.props;
 const s = sporty[sport];
 const roczniki = [...new Set(se.rakiety.map((r) => r.rok))].sort((a, b) => b - a);
 ---
-<Base title={`${m.nazwa} ${se.nazwa}: wszystkie roczniki i ceny`} description={`${m.nazwa} ${se.nazwa}: porównanie roczników, parametry i ceny w polskich sklepach.`} sport={sport} aktywna="rakiety">
+<Base title={`${m.nazwa} ${se.nazwa} (${s.nazwa.toLowerCase()}): wszystkie roczniki i ceny`} description={`${s.rakiety[0].toUpperCase() + s.rakiety.slice(1)} ${m.nazwa} ${se.nazwa}: porównanie roczników, parametry i ceny w polskich sklepach.`} sport={sport} aktywna="rakiety">
   <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: m.nazwa, url: `/${sport}/rakiety/${m.slug}/` }, { nazwa: se.nazwa }]} />
   <h1>{m.nazwa} {se.nazwa}</h1>
   {roczniki.map((rok) => (

@@ -87,7 +87,7 @@ function cechySquash(x) {
   return { plusy, minusy };
 }
 
-const POZIOM_OPIS = ['', 'początkujących', 'grających od kilku miesięcy', 'średniozaawansowanych', 'zaawansowanych', 'zaawansowanych i turniejowych'];
+const POZIOM_OPIS = ['', 'początkujących', 'grających od kilku miesięcy', 'średniozaawansowanych', 'zaawansowanych', 'turniejowych'];
 
 function zbuduj(sport, wiersz) {
   const [marka, seria, model, rok, cena, poziom, x, gracze = [], opis, ekspert] = wiersz;

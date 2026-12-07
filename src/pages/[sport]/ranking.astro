@@ -30,7 +30,7 @@ const poz = poziomy.map((p) => p.krotko);
       <label>Sortuj<br/><select id="f-sort"><option value="cena">Cena rosnąco</option><option value="-cena">Cena malejąco</option><option value="-rok">Najnowsze</option><option value="n">Nazwa</option></select></label>
     </div>
     <div style="overflow-x:auto;margin-top:14px">
-      <table class="oferty" id="tabela">
+      <table class="oferty ranking" id="tabela">
         <thead><tr><th></th><th>Rakieta</th><th>Rok</th>{klucze.slice(0, 3).map((k) => <th>{etykiety[k]}</th>)}<th>Poziom</th><th>Sklepy</th><th>Najtaniej</th></tr></thead>
         <tbody></tbody>
       </table>
@@ -63,6 +63,8 @@ const poz = poziomy.map((p) => p.krotko);
         <td><a href="${r.u}"><strong>${r.n}</strong></a>${r.e ? ' <span class="znaczek pomarancz">Ocena trenera</span>' : ''}</td>
         <td>${r.rok}</td>${klucze.slice(0, 3).map((k) => `<td>${r.p[k]}</td>`).join('')}
         <td>${pzTxt(r.pz)}</td><td>${r.sklepy}</td><td class="cena">${r.znana ? zl(r.cena) : '<a href="' + r.u + '">sprawdź</a>'}</td></tr>`).join('') || '<tr><td colspan="9">Brak rakiet dla tych filtrów.</td></tr>';
+      const nagl = [...document.querySelectorAll('#tabela thead th')].map((t) => t.textContent);
+      document.querySelectorAll('#tabela tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => { if (nagl[i]) td.dataset.l = nagl[i]; }));
     }
     function porownaj() {
       const w = dane.filter((r) => wybrane.has(r.u));

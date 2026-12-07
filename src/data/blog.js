@@ -73,7 +73,8 @@ export function wpisy(sport) {
       sport, kategoria: 'recenzja', rakieta: r,
       slug: `recenzja-${r.slug}`,
       tytul: `${r.pelnaNazwa}: opis, parametry i cena`,
-      opis: r.opis,
+      seo: `${r.pelnaNazwa} (${s.rakieta}): opis, parametry i cena`,
+      opis: `${r.opis.startsWith(`${r.markaNazwa} ${r.model} `) ? r.pelnaNazwa + r.opis.slice(`${r.markaNazwa} ${r.model}`.length) : `${r.pelnaNazwa}: ${r.opis}`} Parametry, dla kogo jest ta ${s.rakieta} i aktualne ceny w polskich sklepach.`,
     });
   }
   return lista;
