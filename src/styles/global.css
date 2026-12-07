@@ -255,3 +255,20 @@ table.oferty td.cena:has(.kod-rabatowy) { min-width: 180px; }
 .akcesorium .wskazowka { font-size: .86rem; color: var(--szary); }
 .akcesorium .przycisk.ali { margin-top: auto; align-self: flex-start; background: #e62e04; }
 .ali-dopisek { font-size: .76rem; color: #a04a00; }
+
+/* Dokumenty prawne */
+.dokument-prawny { margin: 20px auto 0; max-width: 860px; line-height: 1.65; }
+.dokument-prawny h2 { margin-top: 1.8em; font-size: 1.15rem; scroll-margin-top: 90px; }
+.dokument-prawny li { margin: .3em 0; }
+.dokument-prawny table { width: 100%; border-collapse: collapse; font-size: .9rem; margin: .8em 0; }
+.dokument-prawny th, .dokument-prawny td { border: 1px solid var(--linia); padding: 6px 8px; text-align: left; vertical-align: top; }
+.dokument-prawny th { background: rgba(0,0,0,.03); }
+.dp-data { color: var(--szary); font-size: .88rem; margin-top: -.4em; }
+.dp-projekt { background: #fff8e1; border: 1.5px dashed #e0a100; color: #5a4300; border-radius: 10px; padding: 8px 12px; }
+.dp-spis { background: rgba(0,0,0,.025); border-radius: 10px; padding: 8px 14px; font-size: .92rem; }
+.dp-spis ol { margin: 0; padding-left: 1.3em; columns: 2; }
+.dp-inne { margin-top: 2em; padding-top: 1em; border-top: 1px solid var(--linia); font-size: .9rem; }
+@media (max-width: 640px) { .dp-spis ol { columns: 1; } .dokument-prawny table { font-size: .8rem; } }
+.dp-spis li { break-inside: avoid; }
+.dp-spis li:first-child { margin-top: 0; }
+@media print { .naglowek, .stopka, .baner-cookies, .dp-spis { display: none !important; } .dokument-prawny { box-shadow: none; border: 0; } }

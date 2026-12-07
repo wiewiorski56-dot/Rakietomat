@@ -1,0 +1,20 @@
+---
+// Wspólny układ stron prawnych: nagłówek, data, ostrzeżenie „projekt” i spis treści.
+import Base from '../layouts/Base.astro';
+import { dokumenty, czyProjekt } from '../data/administrator.js';
+const { title, description, spis = [] } = Astro.props;
+---
+<Base title={title} description={description}>
+  <article class="karta dokument-prawny">
+    <h1>{title}</h1>
+    <p class="dp-data">Obowiązuje od: {dokumenty.obowiazujeOd}</p>
+    {czyProjekt && <p class="dp-projekt"><strong>Projekt dokumentu.</strong> Pola w nawiasach kwadratowych zostaną uzupełnione przed publikacją.</p>}
+    {spis.length > 0 && (
+      <nav class="dp-spis" aria-label="Spis treści">
+        <ol>{spis.map(([id, nazwa]) => <li><a href={`#${id}`}>{nazwa}</a></li>)}</ol>
+      </nav>
+    )}
+    <slot />
+    <p class="dp-inne">Zobacz też: <a href="/regulamin/">Regulamin</a> · <a href="/prywatnosc/">Polityka prywatności</a> · <a href="/cookies/">Polityka cookies</a> · <a href="/jak-dzialamy/">Ceny i linki partnerskie</a></p>
+  </article>
+</Base>
