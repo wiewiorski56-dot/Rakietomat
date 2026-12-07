@@ -2,6 +2,8 @@
 // Klucz: sport|marka|model|rok (jak w bazie). Każda cena ma datę sprawdzenia.
 // Nowe ceny dopisuj tutaj; docelowo zastąpi to import feedów XML ze sklepów.
 
+import feed from './ceny-feed.json' with { type: 'json' };
+
 export const zrodlaCen = {
   sportano: { data: '5–6.12.2026' },
   padelproshop: { data: '6.12.2026' },
@@ -15,6 +17,7 @@ export const zrodlaCen = {
   intopadel: { data: '7.12.2026' },
   skleptenisisty: { data: '7.12.2026' },
   tennispoint: { data: '7.12.2026' },
+  forehand: { data: feed.data || '' },
 };
 
 const S = 'sportano', PPS = 'padelproshop', NET = 'netpadel', DP = 'dopadla', DT = 'dotenisa', ST = 'squashtime';
@@ -1081,4 +1084,6 @@ export const wpisyCen = [
   [S, 'squash', 'tecnifibre', 'Carboflex Neo 125', 2026, 709.99],
   [S, 'squash', 'head', 'Spark Team Pack', 2024, 199.99],
   [S, 'squash', 'head', 'Spark Elite Pack', 2024, 229.99],
+  // Ceny z feedów sklepów (scripts/import-feed.mjs).
+  ...feed.wpisy,
 ];
