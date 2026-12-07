@@ -23,6 +23,7 @@ export const afiliacja = {
   tenisista: null,
   skleptenisisty: null,
   padelowcy: null,
+  tennispoint: null,
 };
 
 export function linkDoSklepu(sklepId, url) {
