@@ -16,6 +16,8 @@ export const afiliacja = {
   netpadel: null,
   decathlon: null,
   dopadla: null,
+  dotenisa: null,
+  squashtime: null,
 };
 
 export function linkDoSklepu(sklepId, url) {

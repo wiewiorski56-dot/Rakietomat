@@ -7,12 +7,47 @@ export const zrodlaCen = {
   padelproshop: { data: '6.12.2026' },
   netpadel: { data: '5.12.2026' },
   dopadla: { data: '7.12.2026' },
+  dotenisa: { data: '7.12.2026' },
+  squashtime: { data: '7.12.2026' },
 };
 
-const S = 'sportano', PPS = 'padelproshop', NET = 'netpadel', DP = 'dopadla';
+const S = 'sportano', PPS = 'padelproshop', NET = 'netpadel', DP = 'dopadla', DT = 'dotenisa', ST = 'squashtime';
 const dp = (id) => `https://dopadla.pl/${id}.html`;
 
 export const wpisyCen = [
+
+  // DoTenisa.pl i SquashTime.pl (listy marek, 7.12.2026). 7. pole = adres produktu.
+  [DT, 'tenis', 'head', 'Radical Pro', 2025, 935, 'https://dotenisa.pl/rakiety-do-tenisa-head-head-radical-pro-2025-p-75937.html'],
+  [DT, 'tenis', 'head', 'Radical MP', 2025, 900, 'https://dotenisa.pl/rakiety-do-tenisa-head-head-radical-mp-2025-p-75941.html'],
+  [DT, 'tenis', 'head', 'Speed Pro', 2024, 709, 'https://dotenisa.pl/rakiety-do-tenisa-head-head-speed-pro-2024-p-69944.html'],
+  [DT, 'tenis', 'head', 'Speed Pro', 2026, 999, 'https://dotenisa.pl/rakiety-do-tenisa-head-head-speed-pro-2026-p-80712.html'],
+  [DT, 'tenis', 'head', 'Speed Team', 2026, 850, 'https://dotenisa.pl/rakiety-do-tenisa-head-head-speed-team-2026-p-80732.html'],
+  [DT, 'tenis', 'head', 'Speed Pro Legend', 2025, 950, 'https://dotenisa.pl/rakiety-do-tenisa-head-head-speed-pro-legend-2025-p-78302.html'],
+  [DT, 'tenis', 'head', 'Extreme Pro', 2026, 1019, 'https://dotenisa.pl/rakiety-do-tenisa-head-head-extreme-pro-2026-p-83421.html'],
+  [DT, 'tenis', 'head', 'Extreme MP', 2026, 939, 'https://dotenisa.pl/rakiety-do-tenisa-head-head-extreme-mp-2026-p-83425.html'],
+  [DT, 'tenis', 'head', 'Extreme MP L', 2026, 839, 'https://dotenisa.pl/rakiety-do-tenisa-head-head-extreme-mp-2026-p-83431.html'],
+  [DT, 'tenis', 'head', 'Extreme Team', 2026, 759, 'https://dotenisa.pl/rakiety-do-tenisa-head-head-extreme-team-2026-p-83436.html'],
+  [DT, 'tenis', 'head', 'Boom Team', 2026, 799, 'https://dotenisa.pl/rakiety-do-tenisa-head-head-boom-team-2026-ski-blue-p-80951.html'],
+  [DT, 'tenis', 'yonex', 'PERCEPT 97', 2023, 949, 'https://dotenisa.pl/rakiety-do-tenisa-yonex-yonex-percept-97-310g-olive-green-p-72028.html'],
+  [DT, 'tenis', 'yonex', 'PERCEPT 100', 2023, 949, 'https://dotenisa.pl/rakiety-do-tenisa-yonex-yonex-percept-100-300g-olive-green-p-70352.html'],
+  [DT, 'tenis', 'yonex', 'VCORE 100L', 2025, 989, 'https://dotenisa.pl/rakiety-do-tenisa-yonex-yonex-vcore-100l-280g-ruby-red-p-81269.html'],
+  [DT, 'tenis', 'yonex', 'VCORE Ace', 2025, 579, 'https://dotenisa.pl/rakiety-do-tenisa-yonex-yonex-vcore-ace-ruby-red-p-81276.html'],
+  [ST, 'squash', 'dunlop', 'CX 132', 2025, 665, 'https://www.squashtime.pl/rakiety-dunlop-dunlop-cx-132-p-79104.html'],
+  [ST, 'squash', 'dunlop', 'CX 120', 2025, 579, 'https://www.squashtime.pl/rakiety-dunlop-dunlop-cx-120-p-79106.html'],
+  [ST, 'squash', 'dunlop', 'CX Team 125', 2025, 319, 'https://www.squashtime.pl/rakiety-dunlop-dunlop-cx-team-125-p-79108.html'],
+  [ST, 'squash', 'dunlop', 'FX 125', 2025, 549, 'https://www.squashtime.pl/rakiety-dunlop-dunlop-fx-125-p-74134.html'],
+  [ST, 'squash', 'dunlop', 'FX 125 Pro Lite', 2025, 529, 'https://www.squashtime.pl/rakiety-dunlop-dunlop-fx-125-pro-lite-p-74133.html'],
+  [ST, 'squash', 'dunlop', 'FX Team 125', 2025, 369, 'https://www.squashtime.pl/rakiety-dunlop-dunlop-fx-team-125-p-74138.html'],
+  [ST, 'squash', 'dunlop', 'Blackstorm Carbon', 2025, 370, 'https://www.squashtime.pl/rakiety-dunlop-dunlop-blackstorm-carbon-p-74268.html'],
+  [ST, 'squash', 'dunlop', 'Blackstorm Titanium', 2024, 389, 'https://www.squashtime.pl/rakiety-dunlop-dunlop-blackstorm-titanium-p-74266.html'],
+  [ST, 'squash', 'dunlop', 'Force Ti', 2025, 109, 'https://www.squashtime.pl/rakiety-dunlop-dunlop-force-ti-p-18846.html'],
+  [ST, 'squash', 'dunlop', 'Force Lite TI', 2025, 109, 'https://www.squashtime.pl/rakiety-dunlop-dunlop-force-lite-ti-p-18845.html'],
+  [ST, 'squash', 'tecnifibre', 'Carboflex Neo 120', 2026, 699, 'https://www.squashtime.pl/rakiety-tecnifibre-tecnifibre-carboflex-neo-120-p-84563.html'],
+  [ST, 'squash', 'tecnifibre', 'Carboflex Neo NS 125', 2026, 859, 'https://www.squashtime.pl/rakiety-tecnifibre-tecnifibre-carboflex-neo-125-ns-p-84565.html'],
+  [ST, 'squash', 'tecnifibre', 'Carboflex Neo 130', 2026, 535, 'https://www.squashtime.pl/rakiety-tecnifibre-tecnifibre-carboflex-neo-130-p-84808.html'],
+  [ST, 'squash', 'tecnifibre', 'Carboflex Neo 135', 2026, 409, 'https://www.squashtime.pl/rakiety-tecnifibre-tecnifibre-carboflex-neo-135-p-84809.html'],
+  [ST, 'squash', 'tecnifibre', 'Slash 130 Power', 2026, 499, 'https://www.squashtime.pl/rakiety-tecnifibre-slash-130-power-p-78492.html'],
+  [ST, 'squash', 'tecnifibre', 'Slash 135 Power', 2026, 359, 'https://www.squashtime.pl/rakiety-tecnifibre-slash-135-power-p-78493.html'],
   // ---------------- PADEL ----------------
   // DoPadla.pl (listy marek, 7.12.2026). 7. pole = adres produktu.
   [DP, 'padel', 'head', 'Extreme Pro', 2025, 839, dp('rakiety-do-padla-head-extreme-pro-2025-p-78558')],
