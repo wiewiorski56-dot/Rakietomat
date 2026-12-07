@@ -1,0 +1,75 @@
+---
+// Okazje jednego sportu: spadki cen (vs najniższa z 30 dni) i różnice między sklepami.
+import Ikona from './Ikona.astro';
+import { spadkiCen, okazje } from '../data/okazje.js';
+import { zl } from '../data/ceny.js';
+import { zdjecie } from '../data/zdjecia.js';
+import { dataPL } from '../data/historia.js';
+interface Props { sport: string; limit?: number; naglowki?: 'h2' | 'h3' }
+const { sport, limit = 60, naglowki = 'h2' } = Astro.props;
+const H = naglowki;
+const spadki = spadkiCen(sport, limit);
+const roznice = okazje(sport, limit);
+---
+<section class="okazje-blok">
+  <H class="okazje-tytul">📉 Spadki cen</H>
+  {spadki.length === 0 ? (
+    <p class="okazje-pusto">Dziś żadna rakieta nie jest wyraźnie tańsza niż przez ostatnie 30 dni (pokazujemy spadki od 5% i 20 zł). Ceny zapisujemy codziennie, więc sprawdź jutro albo ustaw alert ceny na karcie rakiety.</p>
+  ) : (
+    <div class="siatka">
+      {spadki.map((x) => { const foto = zdjecie(x.r); return (
+        <div class="karta okazja">
+          <span class="okazja-znaczek">−{x.proc}%</span>
+          <a class="fotka" href={x.r.url}>{foto ? <img src={foto.url} alt={x.r.pelnaNazwa} loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /> : <Ikona sport={x.r.sport} />}</a>
+          <a class="nazwa" href={x.r.url}>{x.r.markaNazwa} {x.r.model} <span class="znaczek">{x.r.rok}</span></a>
+          <div class="cena">{zl(x.teraz.cena)} <small>w {x.oferta.sklep.nazwa}</small></div>
+          <div class="okazja-info">Najniższa cena {x.okres}: <s>{zl(x.min30.cena)}</s>. <strong>Taniej o {zl(x.roznica)}</strong>.</div>
+          <div class="okazja-data">najniższa wcześniej: {dataPL(x.min30.dzien)} · {x.o.length} {x.o.length === 1 ? 'sklep' : 'sklepy'}</div>
+          <div class="okazja-przyciski">
+            <a class="przycisk promo" href={x.oferta.link} target="_blank" rel="sponsored noopener" data-rakieta={x.r.pelnaNazwa}>Do sklepu →</a>
+            <a class="przycisk drugi" href={x.r.url}>Historia ceny</a>
+          </div>
+        </div>
+      ); })}
+    </div>
+  )}
+
+  <H class="okazje-tytul">⚖️ Ta sama rakieta, różne ceny</H>
+  <p class="okazje-pusto" style="margin-top:-4px">Największe różnice między najtańszym a najdroższym sklepem dla tego samego modelu. To nie jest obniżka, tylko oszczędność dzięki porównaniu.</p>
+  {roznice.length === 0 ? <p class="okazje-pusto">Na razie brak wyraźnych różnic cen.</p> : (
+    <div class="siatka">
+      {roznice.map(({ r, o, min, max, oszczednosc, proc }) => { const foto = zdjecie(r); return (
+        <div class="karta okazja">
+          <span class="okazja-znaczek szary">{proc}% różnicy</span>
+          <a class="fotka" href={r.url}>{foto ? <img src={foto.url} alt={r.pelnaNazwa} loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /> : <Ikona sport={r.sport} />}</a>
+          <a class="nazwa" href={r.url}>{r.markaNazwa} {r.model} <span class="znaczek">{r.rok}</span></a>
+          <div class="cena">{zl(min)} <small>w {o[0].sklep.nazwa}</small></div>
+          <div class="okazja-info">W {o.at(-1).sklep.nazwa}: {zl(max)}. <strong>Oszczędzasz {zl(oszczednosc)}</strong>.</div>
+          <div class="okazja-data">sprawdzono {o[0].data} · {o.length} sklepy</div>
+          <div class="okazja-przyciski">
+            <a class="przycisk promo" href={o[0].link} target="_blank" rel="sponsored noopener" data-rakieta={r.pelnaNazwa}>Do sklepu →</a>
+            <a class="przycisk drugi" href={r.url}>Wszystkie ceny</a>
+          </div>
+        </div>
+      ); })}
+    </div>
+  )}
+</section>
+<style>
+  .okazje-tytul { margin: 28px 0 12px; }
+  .okazje-pusto { color: var(--szary); max-width: 72ch; }
+  .okazja { position: relative; display: flex; flex-direction: column; gap: 6px; }
+  .okazja .fotka { display: flex; align-items: center; justify-content: center; height: 170px; }
+  .okazja .fotka img { max-height: 160px; max-width: 100%; object-fit: contain; }
+  .okazja .fotka :global(svg) { width: 110px; height: 110px; }
+  .okazja .nazwa { font-weight: 700; color: var(--tekst); }
+  .okazja .cena { font-size: 1.5rem; font-weight: 800; }
+  .okazja .cena small { font-size: .55em; font-weight: 500; color: var(--szary); }
+  .okazja-znaczek { position: absolute; top: 12px; left: 12px; background: #d0192f; color: #fff; font-weight: 800; padding: 3px 10px; border-radius: 999px; font-size: .85rem; z-index: 1; }
+  .okazja-znaczek.szary { background: #16121a; }
+  .okazja-info { font-size: .9rem; }
+  .okazja-info strong { color: #17803d; }
+  .okazja-data { font-size: .78rem; color: var(--szary); }
+  .okazja-przyciski { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+  .przycisk.drugi { background: #fff; color: var(--akcent); border: 1.5px solid var(--akcent); }
+</style>

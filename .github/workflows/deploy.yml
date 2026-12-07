@@ -5,10 +5,10 @@ on:
     branches: [claude/project-thread-v80o1r]
   workflow_dispatch:
   schedule:
-    - cron: '17 4 * * *'  # codziennie ok. 5:17 czasu polskiego: odświeżenie cen z feedów
+    - cron: '17 4 * * *'  # codziennie ok. 5:17 czasu polskiego: odświeżenie cen z feedów i historii cen
 
 permissions:
-  contents: read
+  contents: write   # zapis historii cen na gałąź dane-ceny
   pages: write
   id-token: write
 
@@ -26,15 +26,35 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Historia cen żyje na osobnej gałęzi dane-ceny (codzienne zapisy nie mieszają się z pracą nad stroną).
+      - name: Pobranie historii cen
+        run: |
+          if git fetch --depth=1 origin dane-ceny; then
+            git worktree add --detach ../dane FETCH_HEAD
+          else
+            echo "Brak gałęzi dane-ceny – zaczynamy historię od dziś"
+            git worktree add --detach ../dane HEAD
+            (cd ../dane && git checkout --orphan dane-ceny && git rm -rqf . && git clean -fdq)
+          fi
+          if [ -f ../dane/historia-cen.json ]; then cp ../dane/historia-cen.json src/data/historia-cen.json; fi
       # Ceny z feedów sklepów; adres feedu tylko w sekrecie (nie w repo).
       - run: node scripts/import-feed.mjs
         env:
           FEED_FOREHAND: ${{ secrets.FEED_FOREHAND }}
+      - name: Dopisanie dzisiejszych cen do historii
+        run: node scripts/historia-cen.mjs ../dane
+      - name: Zapis historii cen (gałąź dane-ceny)
+        run: |
+          cp src/data/historia-cen.json ../dane/historia-cen.json
+          cd ../dane
+          git add historia-cen.json okazje-dnia.json
+          if git diff --cached --quiet; then echo "Bez zmian"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Historia cen $(TZ=Europe/Warsaw date +%F)"
+          git push origin HEAD:refs/heads/dane-ceny || echo "::warning::Nie udało się zapisać historii cen"
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
-
   deploy:
     needs: build
     runs-on: ubuntu-latest
