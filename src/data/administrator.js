@@ -12,7 +12,7 @@ export const administrator = {
 };
 
 export const dokumenty = {
-  obowiazujeOd: '[DATA PUBLIKACJI – DO UZUPEŁNIENIA]',
+  obowiazujeOd: '7 grudnia 2026 r.',
   // Okres przechowywania danych w Google Analytics 4 (Administracja → Przechowywanie danych). Domyślnie 2 miesiące.
   gaRetencja: '14 miesięcy',
 };
