@@ -37,12 +37,40 @@ const poz = poziomy.map((p) => p.krotko);
     </div>
   </div>
 
-  <div class="karta" id="porownanie" style="margin-top:16px;display:none">
-    <h2>Porównanie</h2>
-    <div style="overflow-x:auto"><table class="parametry" id="tab-por"></table></div>
+  <div class="pasek-por" id="pasek-por" hidden>
+    <div class="pasek-por-w">
+      <div class="pasek-lista" id="pasek-lista"></div>
+      <div class="pasek-akcje">
+        <button type="button" class="pasek-wyczysc" id="pasek-wyczysc">Wyczyść</button>
+        <button type="button" class="przycisk promo" id="pasek-btn">Porównaj</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="okno-por" id="okno-por" hidden>
+    <div class="okno-por-w karta" role="dialog" aria-modal="true" aria-labelledby="por-tytul">
+      <div class="okno-por-n"><h2 id="por-tytul">Porównanie</h2><button type="button" class="zamknij-por" id="zamknij-por" aria-label="Zamknij">✕</button></div>
+      <div style="overflow-x:auto"><table class="parametry" id="tab-por"></table></div>
+    </div>
   </div>
 
   <style>
+    .pasek-por { position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(22,18,26,.96); color: #fff; box-shadow: 0 -8px 30px rgba(0,0,0,.25); }
+    .pasek-por-w { max-width: 1200px; margin: 0 auto; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .pasek-lista { display: flex; gap: 6px; flex-wrap: wrap; font-size: .85rem; }
+    .pasek-lista span { background: rgba(255,255,255,.12); border-radius: 999px; padding: 4px 6px 4px 12px; display: inline-flex; gap: 6px; align-items: center; }
+    .pasek-lista button { border: 0; background: rgba(255,255,255,.2); color: #fff; border-radius: 50%; width: 20px; height: 20px; cursor: pointer; font-size: .7rem; line-height: 1; }
+    .pasek-lista em { opacity: .75; font-style: normal; }
+    .pasek-akcje { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+    .pasek-wyczysc { border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; border-radius: 10px; padding: 9px 12px; font: inherit; cursor: pointer; }
+    #pasek-btn[disabled] { opacity: .5; cursor: default; }
+    .okno-por { position: fixed; inset: 0; z-index: 1000; background: rgba(10,8,14,.55); display: flex; align-items: flex-start; justify-content: center; padding: 4vh 12px; overflow-y: auto; }
+    .okno-por[hidden] { display: none; }
+    .okno-por-w { width: 100%; max-width: 1000px; background: #fff; backdrop-filter: none; }
+    .okno-por-n { display: flex; justify-content: space-between; align-items: center; }
+    .okno-por-n h2 { margin: 0; }
+    .zamknij-por { border: 0; background: #f1edf2; border-radius: 50%; width: 36px; height: 36px; cursor: pointer; }
+    body.ma-pasek { padding-bottom: 90px; }
     select { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--linia); font: inherit; min-width: 150px; margin-top: 4px; }
     label { font-size: .85rem; color: var(--szary); }
     #tab-por td { padding: 10px; vertical-align: top; }
@@ -66,10 +94,19 @@ const poz = poziomy.map((p) => p.krotko);
       const nagl = [...document.querySelectorAll('#tabela thead th')].map((t) => t.textContent);
       document.querySelectorAll('#tabela tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => { if (nagl[i]) td.dataset.l = nagl[i]; }));
     }
-    function porownaj() {
+    function pasek() {
       const w = dane.filter((r) => wybrane.has(r.u));
-      $('porownanie').style.display = w.length > 1 ? 'block' : 'none';
-      if (w.length < 2) return;
+      $('pasek-por').hidden = w.length === 0;
+      document.body.classList.toggle('ma-pasek', w.length > 0);
+      $('pasek-lista').innerHTML = w.map((r) => `<span>${r.n} ${r.rok}<button type="button" data-usun="${r.u}" aria-label="Usuń">✕</button></span>`).join('')
+        + (w.length < 2 ? '<em>zaznacz jeszcze 1–2 rakiety</em>' : w.length === 3 ? '<em>maks. 3 rakiety</em>' : '');
+      $('pasek-btn').disabled = w.length < 2;
+      $('pasek-btn').textContent = `Porównaj (${w.length}) →`;
+    }
+    function porownaj() {
+      pasek();
+      const w = dane.filter((r) => wybrane.has(r.u));
+      if (w.length < 2) { $('okno-por').hidden = true; return; }
       const wiersz = (et, f) => `<tr><td>${et}</td>${w.map((r) => `<td>${f(r)}</td>`).join('')}</tr>`;
       $('tab-por').innerHTML = wiersz('', (r) => `<a href="${r.u}"><strong>${r.n} ${r.rok}</strong></a>`)
         + wiersz('Najniższa cena', (r) => r.znana ? `<strong>${zl(r.cena)}</strong>` : 'sprawdź cenę')
@@ -82,6 +119,12 @@ const poz = poziomy.map((p) => p.krotko);
       if (e.target.checked) { if (wybrane.size >= 3) { e.target.checked = false; return; } wybrane.add(u); } else wybrane.delete(u);
       porownaj();
     });
+    $('pasek-btn').addEventListener('click', () => { porownaj(); $('okno-por').hidden = false; });
+    $('pasek-wyczysc').addEventListener('click', () => { wybrane.clear(); rysuj(); porownaj(); });
+    $('pasek-lista').addEventListener('click', (e) => { const u = e.target.dataset.usun; if (!u) return; wybrane.delete(u); rysuj(); porownaj(); });
+    $('zamknij-por').addEventListener('click', () => { $('okno-por').hidden = true; });
+    $('okno-por').addEventListener('click', (e) => { if (e.target.id === 'okno-por') $('okno-por').hidden = true; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('okno-por').hidden = true; });
     rysuj();
   </script>
 </Base>
