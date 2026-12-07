@@ -15,6 +15,7 @@ export const afiliacja = {
   padelproshop: null,
   netpadel: null,
   decathlon: null,
+  dopadla: null,
 };
 
 export function linkDoSklepu(sklepId, url) {
@@ -66,18 +67,18 @@ function adresWSklepie(sklepId, r) {
 
 // indeks cen: klucz sport|marka|model|rok -> [{sklepId, cena}]
 const indeks = new Map();
-for (const [sklepId, sport, marka, model, rok, cena] of wpisyCen) {
+for (const [sklepId, sport, marka, model, rok, cena, url] of wpisyCen) {
   const k = `${sport}|${marka}|${model}|${rok}`;
   if (!indeks.has(k)) indeks.set(k, []);
-  indeks.get(k).push({ sklepId, cena });
+  indeks.get(k).push({ sklepId, cena, url });
 }
 const klucz = (r) => `${r.sport}|${r.marka}|${r.model}|${r.rok}`;
 
 export function oferty(r) {
-  const lista = (indeks.get(klucz(r)) || []).map(({ sklepId, cena }) => {
+  const lista = (indeks.get(klucz(r)) || []).map(({ sklepId, cena, url }) => {
     const s = sklepPoId(sklepId);
     const kod = kodSklepu(sklepId, r.sport);
-    return { sklep: s, cena: kod ? poRabacie(cena, kod.procent) : cena, cenaRegularna: cena, kod, data: zrodlaCen[sklepId]?.data, dostepnosc: 'sprawdź w sklepie', dostawa: null, link: linkDoSklepu(sklepId, adresWSklepie(sklepId, r)), prawdziwa: true };
+    return { sklep: s, cena: kod ? poRabacie(cena, kod.procent) : cena, cenaRegularna: cena, kod, data: zrodlaCen[sklepId]?.data, dostepnosc: 'sprawdź w sklepie', dostawa: null, link: linkDoSklepu(sklepId, url || adresWSklepie(sklepId, r)), prawdziwa: true };
   }).filter((x) => x.sklep);
   return lista.sort((a, b) => a.cena - b.cena);
 }

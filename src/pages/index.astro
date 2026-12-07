@@ -4,7 +4,7 @@ import KartaRakiety from '../components/KartaRakiety.astro';
 import { listaSportow } from '../data/sporty.js';
 import { rakiety, rakietyDlaSportu, markiZRakietami, zawodowcy } from '../data/rakiety.js';
 import { sklepy } from '../data/sklepy.js';
-import { cenaTekst } from '../data/ceny.js';
+import { cenaTekstPelny as cenaTekst } from '../data/odpowiedniki.js';
 
 const liczbaGraczy = rakiety.reduce((n, r) => n + r.gracze.length, 0);
 const ponad = Math.floor(rakiety.length / 100) * 100;

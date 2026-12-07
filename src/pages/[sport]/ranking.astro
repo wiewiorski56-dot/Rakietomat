@@ -4,13 +4,14 @@ import Okruszki from '../../components/Okruszki.astro';
 import { sporty, listaSportow, poziomy } from '../../data/sporty.js';
 import { rakietyDlaSportu, markiZRakietami } from '../../data/rakiety.js';
 import { oferty, cenaOrientacyjna } from '../../data/ceny.js';
+import { odpowiednik, odpowiednikTekst } from '../../data/odpowiedniki.js';
 import { etykiety } from '../../data/etykiety.js';
 export function getStaticPaths() { return listaSportow.map((s) => ({ params: { sport: s.id } })); }
 const { sport } = Astro.params;
 const s = sporty[sport];
 const dane = rakietyDlaSportu(sport).map((r) => {
   const o = oferty(r);
-  return { n: `${r.markaNazwa} ${r.model}`, rok: r.rok, m: r.markaNazwa, u: r.url, cena: cenaOrientacyjna(r), znana: o.length > 0, sklepy: o.length, kod: o[0]?.kod ? `−${o[0].kod.procent}% z kodem ${o[0].kod.kod}` : '', pz: r.poziom, p: r.parametry, e: !!r.ekspert };
+  return { n: `${r.markaNazwa} ${r.model}`, rok: r.rok, m: r.markaNazwa, u: r.url, cena: cenaOrientacyjna(r), znana: o.length > 0, sklepy: o.length, kod: o[0]?.kod ? `−${o[0].kod.procent}% z kodem ${o[0].kod.kod}` : '', pz: r.poziom, p: r.parametry, e: !!r.ekspert, alt: o.length ? '' : (odpowiednik(r) ? odpowiednikTekst(odpowiednik(r)) : 'brak w sklepach PL') };
 });
 const marki = markiZRakietami(sport).map((m) => m.nazwa);
 const klucze = Object.keys(rakietyDlaSportu(sport)[0].parametry);
@@ -90,7 +91,7 @@ const poz = poziomy.map((p) => p.krotko);
         <tr><td><input type="checkbox" data-u="${r.u}" ${wybrane.has(r.u) ? 'checked' : ''} aria-label="Porównaj"></td>
         <td><a href="${r.u}"><strong>${r.n}</strong></a>${r.e ? ' <span class="znaczek pomarancz">Ocena trenera</span>' : ''}</td>
         <td>${r.rok}</td>${klucze.slice(0, 3).map((k) => `<td>${r.p[k]}</td>`).join('')}
-        <td>${pzTxt(r.pz)}</td><td>${r.sklepy}</td><td class="cena">${r.znana ? zl(r.cena) + (r.kod ? '<br><span class="kod-mini">' + r.kod + '</span>' : '') : '<a href="' + r.u + '">sprawdź</a>'}</td></tr>`).join('') || '<tr><td colspan="9">Brak rakiet dla tych filtrów.</td></tr>';
+        <td>${pzTxt(r.pz)}</td><td>${r.sklepy}</td><td class="cena">${r.znana ? zl(r.cena) + (r.kod ? '<br><span class="kod-mini">' + r.kod + '</span>' : '') : '<a href="' + r.u + '" class="alt-cena">' + r.alt + '</a>'}</td></tr>`).join('') || '<tr><td colspan="9">Brak rakiet dla tych filtrów.</td></tr>';
       const nagl = [...document.querySelectorAll('#tabela thead th')].map((t) => t.textContent);
       document.querySelectorAll('#tabela tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => { if (nagl[i]) td.dataset.l = nagl[i]; }));
     }
@@ -109,7 +110,7 @@ const poz = poziomy.map((p) => p.krotko);
       if (w.length < 2) { $('okno-por').hidden = true; return; }
       const wiersz = (et, f) => `<tr><td>${et}</td>${w.map((r) => `<td>${f(r)}</td>`).join('')}</tr>`;
       $('tab-por').innerHTML = wiersz('', (r) => `<a href="${r.u}"><strong>${r.n} ${r.rok}</strong></a>`)
-        + wiersz('Najniższa cena', (r) => r.znana ? `<strong>${zl(r.cena)}</strong>` : 'sprawdź cenę')
+        + wiersz('Najniższa cena', (r) => r.znana ? `<strong>${zl(r.cena)}</strong>` : r.alt)
         + klucze.map((k) => wiersz(etykiety[k], (r) => r.p[k])).join('')
         + wiersz('Poziom', (r) => pzTxt(r.pz));
     }

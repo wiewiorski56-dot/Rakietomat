@@ -213,7 +213,7 @@ h1, h2, h3, .nazwa, .parametry td { overflow-wrap: anywhere; }
   table.oferty:not(.ranking) td:last-child .przycisk { display: block; text-align: center; }
 }
 @media (max-width: 600px) { .przycisk { max-width: 100%; white-space: normal; text-align: center; justify-content: center; } }
-.produkt .cena.sprawdz { font-size: 1rem; color: var(--akcent); }
+.produkt .cena.sprawdz { font-size: 1rem; color: var(--szary); }
 .sprawdz-cene { margin-top: 14px; }
 .produkt .fotka img { max-height: 130px; max-width: 100%; object-fit: contain; }
 .produkt .fotka { position: relative; }
@@ -259,3 +259,11 @@ table.oferty td.cena:has(.kod-rabatowy) { min-width: 180px; }
 .link-dobierz::before { content: '🎯 '; }
 .link-dobierz:hover, .link-dobierz.aktywny { text-decoration: none; border-color: #d0192f; color: #d0192f; }
 .opcja .opcja-opis { display: block; font-size: .78rem; font-weight: 400; opacity: .75; margin-top: 2px; }
+
+/* Odpowiednik z ceną, gdy rakiety nie ma w polskich sklepach */
+.odpowiednik { display:flex; flex-direction:column; gap:2px; padding:12px 16px; border-radius:14px; border:1.5px solid var(--akcent); text-decoration:none; color:inherit; background:#fff; }
+.odpowiednik span { font-size:.78rem; color:var(--szary); text-transform:uppercase; letter-spacing:.04em; }
+.odpowiednik em { font-style:normal; font-weight:800; color:var(--akcent); font-size:1.15rem; }
+.odpowiednik:hover { box-shadow:0 6px 18px rgba(0,0,0,.08); }
+
+table.ranking a.alt-cena { font-size:.8rem; font-weight:600; color:var(--szary); }
