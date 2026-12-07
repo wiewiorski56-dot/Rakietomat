@@ -5,25 +5,19 @@ import { cenaOrientacyjna as najnizszaCena } from './ceny.js';
 // Krótkie porady do wpisów „dobierz rakietę do stażu gry”, osobno dla każdego sportu.
 export const poradyPoziom = {
   padel: {
-    1: ['Wybierz rakietę okrągłą: ma największy sweet spot i wybacza niecentralne trafienia.', 'Szukaj miękkiej pianki EVA (soft) i włókna szklanego. Taka rakieta daje moc bez wysiłku i chroni łokieć.', 'Nie przepłacaj: na start wystarczy 200–450 zł.'],
-    2: ['Okrągła lub lekka „łza” to dalej najlepszy wybór.', 'Możesz poszukać rakiety z domieszką karbonu, będzie trwalsza.', 'Waga 350–365 g jest bezpieczna dla ręki.'],
-    3: ['To moment, w którym warto wiedzieć, czy wolisz bronić z tyłu (okrągła), czy atakować przy siatce (łza).', 'Karbon 3K–12K daje lepszą kontrolę i trwałość.', 'Rakiety za 600–900 zł dają tu najwięcej za swoją cenę.'],
-    4: ['Ofensywni gracze mogą przejść na kształt łzy lub diamentu.', 'Twardsza pianka daje więcej kontroli przy mocnych uderzeniach, ale wymaga techniki.', 'Rakieta poprzedniego rocznika bywa kilkaset złotych tańsza przy niemal tych samych parametrach.'],
-    5: ['Dobierasz rakietę pod styl: diament do smeczu, łza do gry uniwersalnej, okrągła do kontroli.', 'Zwracaj uwagę na balans i możliwość regulacji wagi.', 'Przed zakupem przetestuj rakietę, różnice między modelami są tu wyraźnie odczuwalne.'],
+    1: ['Wybierz rakietę okrągłą: ma największy sweet spot i wybacza niecentralne trafienia.', 'Szukaj miękkiej pianki EVA (soft) i włókna szklanego albo domieszki karbonu. Taka rakieta daje moc bez wysiłku i chroni łokieć.', 'Waga 350–365 g jest bezpieczna dla ręki.', 'Nie przepłacaj: na start wystarczy 200–450 zł.'],
+    2: ['To moment, w którym warto wiedzieć, czy wolisz bronić z tyłu (okrągła), czy atakować przy siatce (łza).', 'Karbon 3K–12K daje lepszą kontrolę i trwałość.', 'Rakiety za 600–900 zł dają tu najwięcej za swoją cenę.', 'Rakieta poprzedniego rocznika bywa kilkaset złotych tańsza przy niemal tych samych parametrach.'],
+    3: ['Dobierasz rakietę pod styl: diament do smeczu, łza do gry uniwersalnej, okrągła do kontroli.', 'Twardsza pianka daje więcej kontroli przy mocnych uderzeniach, ale wymaga techniki.', 'Zwracaj uwagę na balans i możliwość regulacji wagi.', 'Przed zakupem przetestuj rakietę, różnice między modelami są tu wyraźnie odczuwalne.'],
   },
   tenis: {
-    1: ['Wybierz lżejszą rakietę (255–280 g) z dużą główką (105 in² i więcej).', 'Gotowa, fabrycznie naciągnięta rakieta w zupełności wystarczy.', 'Na start nie trzeba wydawać więcej niż 300–450 zł.'],
-    2: ['Rakieta 270–290 g i główka 100–105 in² to dobry kompromis.', 'Zwróć uwagę na rozmiar uchwytu: źle dobrany męczy nadgarstek.', 'Nie wybieraj jeszcze modeli „Pro” i „Tour”.'],
-    3: ['Rakiety 285–300 g z główką 100 in² to najczęstszy wybór graczy klubowych.', 'Jeśli bolą Cię łokcie, wybierz elastyczniejszą ramę (niższe RA).', 'Naciąg zacznij dobierać świadomie: poliester dla rotacji, multifilament dla komfortu.'],
-    4: ['Wybierasz między mocą (Pure Drive, Ultra) a kontrolą (Blade, Percept).', 'Waga 300–305 g daje stabilność przy szybkich piłkach.', 'Wzór naciągu 16x19 daje więcej rotacji, 18x20 więcej kontroli.'],
-    5: ['Rakiety 305–320 g z główką 95–98 in² dla pełnego zamachu.', 'Personalizacja: ołów, owijka, naciąg hybrydowy.', 'Przetestuj kilka modeli przed zakupem.'],
+    1: ['Wybierz lżejszą rakietę (255–290 g) z dużą główką (100–110 in²).', 'Gotowa, fabrycznie naciągnięta rakieta w zupełności wystarczy.', 'Zwróć uwagę na rozmiar uchwytu: źle dobrany męczy nadgarstek.', 'Na start nie trzeba wydawać więcej niż 300–450 zł. Nie wybieraj jeszcze modeli „Pro” i „Tour”.'],
+    2: ['Rakiety 285–300 g z główką 100 in² to najczęstszy wybór graczy klubowych.', 'Wybierasz między mocą (Pure Drive, Ultra) a kontrolą (Blade, Percept).', 'Jeśli bolą Cię łokcie, wybierz elastyczniejszą ramę (niższe RA).', 'Naciąg dobieraj świadomie: poliester dla rotacji, multifilament dla komfortu.'],
+    3: ['Rakiety 305–320 g z główką 95–98 in² dla pełnego zamachu.', 'Wzór naciągu 16x19 daje więcej rotacji, 18x20 więcej kontroli.', 'Personalizacja: ołów, owijka, naciąg hybrydowy.', 'Przetestuj kilka modeli przed zakupem.'],
   },
   squash: {
-    1: ['Rakieta 140–160 g wybacza błędy i jest wytrzymała.', 'Duża główka (500 cm²) ułatwia trafienie w piłkę.', 'Na start 200–300 zł w zupełności wystarczy.'],
-    2: ['Przejdź na rakietę grafitową 135–145 g.', 'Otwarty wzór naciągu daje więcej rotacji i mocy.', 'Zadbaj o dobrą owijkę.'],
-    3: ['Lżejsze rakiety (125–135 g) są szybsze przy volleyach.', 'Balans w główce daje moc, w rączce daje zwrotność.', 'Rakiety za 500–650 zł to złoty środek.'],
-    4: ['Wybieraj pod styl: kontrola (zamknięta główka) albo moc (otwarta).', 'Rakiety 120–130 g wymagają już dobrej techniki.', 'Rozważ dobry naciąg i jego regularną wymianę.'],
-    5: ['Topowe modele 120–125 g z precyzyjnym naciągiem.', 'Dobieraj naciąg i jego napięcie indywidualnie.', 'Warto mieć dwie identyczne rakiety na turnieje.'],
+    1: ['Rakieta 140–160 g wybacza błędy i jest wytrzymała. Gdy grasz regularnie, przejdź na grafitową 135–145 g.', 'Duża główka (500 cm²) ułatwia trafienie w piłkę.', 'Zadbaj o dobrą owijkę.', 'Na start 200–300 zł w zupełności wystarczy.'],
+    2: ['Lżejsze rakiety (125–135 g) są szybsze przy volleyach.', 'Balans w główce daje moc, w rączce daje zwrotność.', 'Otwarty wzór naciągu daje więcej rotacji i mocy.', 'Rakiety za 500–650 zł to złoty środek.'],
+    3: ['Wybieraj pod styl: kontrola (zamknięta główka) albo moc (otwarta).', 'Topowe modele 120–125 g wymagają dobrej techniki.', 'Dobieraj naciąg i jego napięcie indywidualnie, wymieniaj go regularnie.', 'Warto mieć dwie identyczne rakiety na turnieje.'],
   },
 };
 
@@ -52,10 +46,8 @@ export const kategorie = [
 // Tytuły pod wyszukiwania w Google (tag <title>); nagłówek H1 na stronie zostaje „ludzki”.
 const frazaPoziom = {
   1: (R) => `${R} dla początkującego: jaką wybrać na start?`,
-  2: (R) => `${R} dla początkujących po 2 miesiącach gry`,
-  3: (R) => `${R} dla średniozaawansowanych: pół roku gry`,
-  4: (R) => `${R} po roku gry: kontrola czy moc?`,
-  5: (R) => `${R} dla zaawansowanych i turniejowa`,
+  2: (R) => `${R} dla średnio zaawansowanego: kontrola czy moc?`,
+  3: (R) => `${R} dla zaawansowanego i turniejowa`,
 };
 const duza = (t) => t[0].toUpperCase() + t.slice(1);
 
