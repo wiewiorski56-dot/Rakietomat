@@ -39,7 +39,7 @@ for (const [sklep, url] of Object.entries(FEEDY)) {
     if (r) { wpisy.push([sklep, r.sport, r.marka, r.model, r.rok, cena, link]); ok++; } else nie.push(tytul);
   }
   console.log(`${sklep}: ${itemy.length} produktów, dopasowane rakiety: ${ok}, bez dopasowania: ${nie.length}`);
-  nie.slice(0, 40).forEach((n) => console.log('  —', n));
+  nie.filter((n) => /^RAKIET/i.test(n)).forEach((n) => console.log('  —', n));
 }
 if (jakikolwiek) {
   const d = new Date();
