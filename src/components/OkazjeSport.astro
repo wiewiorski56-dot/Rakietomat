@@ -11,7 +11,7 @@ const H = naglowki;
 const spadki = spadkiCen(sport, limit);
 const roznice = okazje(sport, limit);
 ---
-<section class="okazje-blok">
+<section class="okazje-blok" data-miejsce="promocje">
   <H class="okazje-tytul">📉 Spadki cen</H>
   {spadki.length === 0 ? (
     <p class="okazje-pusto">Dziś żadna rakieta nie jest wyraźnie tańsza niż przez ostatnie 30 dni (pokazujemy spadki od 5% i 20 zł). Ceny zapisujemy codziennie, więc sprawdź jutro albo ustaw alert ceny na karcie rakiety.</p>
@@ -26,7 +26,7 @@ const roznice = okazje(sport, limit);
           <div class="okazja-info">Najniższa cena {x.okres}: <s>{zl(x.min30.cena)}</s>. <strong>Taniej o {zl(x.roznica)}</strong>.</div>
           <div class="okazja-data">najniższa wcześniej: {dataPL(x.min30.dzien)} · {x.o.length} {x.o.length === 1 ? 'sklep' : 'sklepy'}</div>
           <div class="okazja-przyciski">
-            <a class="przycisk promo" href={x.oferta.link} target="_blank" rel="sponsored noopener" data-rakieta={x.r.pelnaNazwa}>Do sklepu →</a>
+            <a class="przycisk promo" href={x.oferta.link} target="_blank" rel="sponsored noopener" data-rakieta={x.r.pelnaNazwa} data-cena={x.oferta.cena}>Do sklepu →</a>
             <a class="przycisk drugi" href={x.r.url}>Historia ceny</a>
           </div>
         </div>
@@ -47,7 +47,7 @@ const roznice = okazje(sport, limit);
           <div class="okazja-info">W {o.at(-1).sklep.nazwa}: {zl(max)}. <strong>Oszczędzasz {zl(oszczednosc)}</strong>.</div>
           <div class="okazja-data">sprawdzono {o[0].data} · {o.length} sklepy</div>
           <div class="okazja-przyciski">
-            <a class="przycisk promo" href={o[0].link} target="_blank" rel="sponsored noopener" data-rakieta={r.pelnaNazwa}>Do sklepu →</a>
+            <a class="przycisk promo" href={o[0].link} target="_blank" rel="sponsored noopener" data-rakieta={r.pelnaNazwa} data-cena={o[0].cena}>Do sklepu →</a>
             <a class="przycisk drugi" href={r.url}>Wszystkie ceny</a>
           </div>
         </div>

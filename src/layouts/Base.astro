@@ -92,13 +92,8 @@ const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
       <nav class="sporty" aria-label="Sporty">
         {listaSportow.map((x) => <a href={`/${x.id}/`} class={sport === x.id ? 'aktywny' : ''}>{x.nazwa}</a>)}
       </nav>
-<<<<<<< HEAD
-      <a class={`link-dobierz${aktywna === 'dobierz' ? ' aktywny' : ''}`} href={s ? `/${s.id}/dobierz/` : '/#dobierz'}>Dobierz rakietę</a>
-      <a class={`link-dobierz link-promocje${aktywna === 'promocje' ? ' aktywny' : ''}`} href={s ? `/${s.id}/promocje/` : '/promocje/'}>Promocje</a>
-=======
       <a class={`link-dobierz${aktywna === 'dobierz' ? ' aktywny' : ''}`} href={s ? `/${s.id}/dobierz/` : '/#dobierz'} aria-label="Dobierz rakietę"><span class="etykieta">Dobierz rakietę</span></a>
-      <a class={`link-dobierz link-promocje${aktywna === 'promocje' ? ' aktywny' : ''}`} href={s ? `/promocje/#${s.id}` : '/promocje/'} aria-label="Promocje"><span class="etykieta">Promocje</span></a>
->>>>>>> origin/claude/project-thread-v80o1r
+      <a class={`link-dobierz link-promocje${aktywna === 'promocje' ? ' aktywny' : ''}`} href={s ? `/${s.id}/promocje/` : '/promocje/'} aria-label="Promocje"><span class="etykieta">Promocje</span></a>
       <div class="szukaj">
         <input data-szukaj type="search" placeholder="Szukaj rakiety lub zawodnika, np. Sinner" autocomplete="off" aria-label="Szukaj rakiety" />
         <div class="wyniki"></div>
@@ -228,9 +223,6 @@ const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
         document.addEventListener('click', function (e) {
           var a = e.target.closest('a[rel~="sponsored"]'); if (!a || !window.gtag) return;
           var h1 = document.querySelector('h1');
-<<<<<<< HEAD
-          gtag('event', 'klik_do_sklepu', { sklep: new URL(a.href).hostname.replace(/^www\./, ''), rakieta: a.dataset.rakieta || (h1 ? h1.textContent.trim() : document.title), strona: location.pathname, link_url: a.href, transport_type: 'beacon' });
-=======
           var r = a.closest('[data-rakieta]'); var m = a.closest('[data-miejsce]');
           var seg = location.pathname.split('/').filter(Boolean);
           var sportBody = (document.body.className.match(/sport-(\w+)/) || [])[1];
@@ -244,7 +236,6 @@ const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
             cena: cena, currency: cena != null ? 'PLN' : undefined,
             strona: location.pathname, link_url: a.href, transport_type: 'beacon'
           });
->>>>>>> origin/claude/project-thread-v80o1r
         });
       })();
     </script>

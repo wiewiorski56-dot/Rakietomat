@@ -26,30 +26,8 @@ const wszystkieSpadki = sekcje.reduce((a, x) => a + x.spadki, 0);
   </div>
   {sekcje.map(({ s }, i) => (
     <section class={`okazje-sekcja${i === 0 ? '' : ' ukryty'}`} data-sport={s.id} style={`--akcent:${s.kolor}`}>
-<<<<<<< HEAD
       <OkazjeSport sport={s.id} limit={12} />
       <p style="margin-top:16px"><a href={`/${s.id}/promocje/`}>Wszystkie promocje: {s.rakiety} →</a></p>
-=======
-      {lista.length === 0 ? <p>Na razie brak wyraźnych różnic cen w tym sporcie.</p> : (
-        <div class="siatka">
-          {lista.map(({ r, o, min, max, oszczednosc, proc }) => { const foto = zdjecie(r); return (
-            <div class="karta okazja" data-rakieta={r.pelnaNazwa} data-miejsce="promocje">
-              <span class="okazja-znaczek">−{proc}%</span>
-              <a class="fotka" href={r.url}>{foto ? <img src={foto.url} alt={r.pelnaNazwa} loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /> : <Ikona sport={r.sport} />}</a>
-              <a class="nazwa" href={r.url}>{r.markaNazwa} {r.model} <span class="znaczek">{r.rok}</span></a>
-              <div class="cena">{zl(min)} <small>w {o[0].sklep.nazwa}</small></div>
-              <div class="okazja-info">W innych sklepach do {zl(max)}. <strong>Oszczędzasz {zl(oszczednosc)}</strong>.</div>
-              <div class="okazja-data">sprawdzono {o[0].data} · {o.length} sklepy</div>
-              <div class="okazja-przyciski">
-                <a class="przycisk promo" data-cena={o[0].cena} href={o[0].link} target="_blank" rel="sponsored noopener">Do sklepu →</a>
-                <a class="przycisk" style="background:#fff;color:var(--akcent);border:1.5px solid var(--akcent)" href={r.url}>Wszystkie ceny</a>
-              </div>
-            </div>
-          ); })}
-        </div>
-      )}
-      <p style="margin-top:16px"><a href={`/${s.id}/ranking/`}>Wszystkie {s.rakiety} w rankingu →</a></p>
->>>>>>> origin/claude/project-thread-v80o1r
     </section>
   ))}
   <div class="karta" style="margin-top:28px;max-width:80ch">
