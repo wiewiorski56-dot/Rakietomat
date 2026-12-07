@@ -74,6 +74,15 @@ function adresWSklepie(sklepId, r) {
   }
 }
 
+// Link do listy/wyszukiwarki sklepu zamiast do konkretnego produktu (np. padelowcy.pl/rakiety).
+const linkOgolny = (u) => /\/(rakiety|search|collections\/[^/]+)\/?$|-c-\d+\.html$|[?&](q|marka|Ntt)=/.test(u);
+
+// Czy mamy adres konkretnego produktu (a nie listy/wyszukiwarki sklepu)?
+function adresProduktu(sklepId, r) {
+  const z = zdjecia[`${r.sport}|${r.marka}|${r.model}|${r.rok}`];
+  return z && z.zrodlo === sklepId && z.link ? z.link : null;
+}
+
 // indeks cen: klucz sport|marka|model|rok -> [{sklepId, cena}]
 const indeks = new Map();
 for (const [sklepId, sport, marka, model, rok, cena, url] of wpisyCen) {
@@ -87,7 +96,7 @@ export function oferty(r) {
   const lista = (indeks.get(klucz(r)) || []).map(({ sklepId, cena, url }) => {
     const s = sklepPoId(sklepId);
     const kod = kodSklepu(sklepId, r.sport);
-    return { sklep: s, cena: kod ? poRabacie(cena, kod.procent) : cena, cenaRegularna: cena, kod, data: zrodlaCen[sklepId]?.data, dostepnosc: 'sprawdź w sklepie', dostawa: null, link: linkDoSklepu(sklepId, url || adresWSklepie(sklepId, r)), prawdziwa: true };
+    return { sklep: s, cena: kod ? poRabacie(cena, kod.procent) : cena, cenaRegularna: cena, kod, data: zrodlaCen[sklepId]?.data, dostepnosc: 'sprawdź w sklepie', dostawa: null, link: linkDoSklepu(sklepId, url || adresWSklepie(sklepId, r)), bezposredni: url ? !linkOgolny(url) : !!adresProduktu(sklepId, r), prawdziwa: true };
   }).filter((x) => x.sklep);
   return lista.sort((a, b) => a.cena - b.cena);
 }

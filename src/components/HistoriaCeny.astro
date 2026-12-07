@@ -1,0 +1,44 @@
+---
+// Historia najniższej ceny rakiety (ostatnie 90 dni) + najniższa cena z 30 dni i oznaczenie spadku ceny.
+import { seria, wzgledem30dni, kluczRakiety, dataPL } from '../data/historia.js';
+import { spadekCeny } from '../data/okazje.js';
+import { zl } from '../data/ceny.js';
+interface Props { r: any }
+const { r } = Astro.props;
+const pkt = seria(kluczRakiety(r), 90).filter((p) => p.cena != null);
+const w = wzgledem30dni(kluczRakiety(r));
+const sp = spadekCeny(r);
+const W = 320, H = 70;
+let sciezka = '';
+if (pkt.length >= 2) {
+  const ceny = pkt.map((p) => p.cena);
+  const lo = Math.min(...ceny), hi = Math.max(...ceny), zakres = hi - lo || 1;
+  const xy = pkt.map((p, i) => [Math.round((i / (pkt.length - 1)) * (W - 8)) + 4, Math.round(H - 6 - ((p.cena - lo) / zakres) * (H - 16))]);
+  sciezka = xy.map(([x, y], i) => `${i ? 'L' : 'M'}${x},${y}`).join(' ');
+}
+const lo = pkt.length ? pkt.reduce((a, p) => (p.cena < a.cena ? p : a)) : null;
+const hi = pkt.length ? pkt.reduce((a, p) => (p.cena > a.cena ? p : a)) : null;
+---
+{pkt.length >= 2 && (
+  <div class="historia-ceny">
+    <div class="hc-gora">
+      <strong>Historia ceny</strong>
+      {sp && <a class="hc-spadek" href={`/${r.sport}/promocje/`}>📉 −{sp.proc}% vs najniższa {sp.okres}</a>}
+    </div>
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} preserveAspectRatio="none" role="img" aria-label={`Najniższa cena od ${dataPL(pkt[0].dzien)}: od ${zl(lo.cena)} do ${zl(hi.cena)}`}>
+      <path d={sciezka} fill="none" stroke="var(--akcent)" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+    </svg>
+    <div class="hc-dol">
+      <span>od {dataPL(pkt[0].dzien)}</span>
+      <span>min. {zl(lo.cena)} · maks. {zl(hi.cena)}</span>
+    </div>
+    {w && <p class="hc-30">Najniższa cena {w.okres}: <strong>{zl(w.min30.cena)}</strong> ({dataPL(w.min30.dzien)}).</p>}
+  </div>
+)}
+<style>
+  .historia-ceny { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--linia); border-radius: 14px; }
+  .hc-gora { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hc-spadek { background: #d0192f; color: #fff; font-weight: 700; font-size: .82rem; padding: 3px 10px; border-radius: 999px; }
+  .hc-dol { display: flex; justify-content: space-between; font-size: .78rem; color: var(--szary); }
+  .hc-30 { margin: 6px 0 0; font-size: .88rem; }
+</style>

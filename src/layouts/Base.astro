@@ -93,7 +93,7 @@ const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
         {listaSportow.map((x) => <a href={`/${x.id}/`} class={sport === x.id ? 'aktywny' : ''}>{x.nazwa}</a>)}
       </nav>
       <a class={`link-dobierz${aktywna === 'dobierz' ? ' aktywny' : ''}`} href={s ? `/${s.id}/dobierz/` : '/#dobierz'} aria-label="Dobierz rakietę"><span class="etykieta">Dobierz rakietę</span></a>
-      <a class={`link-dobierz link-promocje${aktywna === 'promocje' ? ' aktywny' : ''}`} href={s ? `/promocje/#${s.id}` : '/promocje/'} aria-label="Promocje"><span class="etykieta">Promocje</span></a>
+      <a class={`link-dobierz link-promocje${aktywna === 'promocje' ? ' aktywny' : ''}`} href={s ? `/${s.id}/promocje/` : '/promocje/'} aria-label="Promocje"><span class="etykieta">Promocje</span></a>
       <div class="szukaj">
         <input data-szukaj type="search" placeholder="Szukaj rakiety lub zawodnika, np. Sinner" autocomplete="off" aria-label="Szukaj rakiety" />
         <div class="wyniki"></div>

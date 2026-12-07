@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import Okruszki from '../../components/Okruszki.astro';
+import OkazjeSport from '../../components/OkazjeSport.astro';
+import { sporty, listaSportow } from '../../data/sporty.js';
+import { spadkiCen, okazje } from '../../data/okazje.js';
+import { zl } from '../../data/ceny.js';
+import { dzisiaj, dataPL } from '../../data/historia.js';
+export function getStaticPaths() { return listaSportow.map((s) => ({ params: { sport: s.id } })); }
+const { sport } = Astro.params;
+const s = sporty[sport];
+const spadki = spadkiCen(sport);
+const roznice = okazje(sport);
+const miesiac = new Intl.DateTimeFormat('pl-PL', { month: 'long', year: 'numeric', timeZone: 'Europe/Warsaw' }).format(new Date());
+const naj = spadki[0];
+const rak = s.rakiety.charAt(0).toUpperCase() + s.rakiety.slice(1);
+const opis = spadki.length
+  ? `${rak} w promocji (${miesiac}): ${spadki.length} modeli tańszych niż przez ostatnie 30 dni, np. ${naj.r.pelnaNazwa} za ${zl(naj.teraz.cena)}. Ceny z polskich sklepów, aktualizowane codziennie.`
+  : `${rak} w promocji (${miesiac}): gdzie ten sam model kupisz najtaniej w polskich sklepach. Codziennie zapisujemy ceny i pokazujemy prawdziwe spadki cen.`;
+const lista = [...spadki.map((x) => x.r), ...roznice.map((x) => x.r)].filter((r, i, a) => a.indexOf(r) === i).slice(0, 30);
+const ld = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: `${rak} – promocje`,
+  itemListElement: lista.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://rakietomat.pl${r.url}`, name: r.pelnaNazwa })),
+};
+---
+<Base title={`${rak} – promocje i spadki cen (${miesiac})`} description={opis} sport={sport} aktywna="promocje">
+  <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: 'Promocje' }]} />
+  <h1>{rak}: promocje i spadki cen</h1>
+  <p style="max-width:72ch">Codziennie zapisujemy ceny {s.rakiety.replace('rakiety', 'rakiet').replace('tenisowe', 'tenisowych')} w polskich sklepach. Poniżej modele, które dziś są tańsze niż przez ostatnie 30 dni, oraz te, przy których porównanie sklepów daje największą oszczędność.{dzisiaj && <> Aktualizacja: {dataPL(dzisiaj)}.</>}</p>
+  <OkazjeSport sport={sport} />
+  <div class="karta" style="margin-top:28px;max-width:80ch">
+    <h2>Jak czytać te promocje?</h2>
+    <p>Procent przy spadku ceny liczymy od <strong>najniższej ceny z poprzednich 30 dni</strong> w sklepach, które sprawdzamy, tak jak wymaga dyrektywa Omnibus. Nie porównujemy z „ceną katalogową”, więc rabaty nie są zawyżone. Gdy śledzimy model krócej niż 30 dni, piszemy, od kiedy.</p>
+    <p>Nie widzisz swojej rakiety? Na jej karcie ustaw alert ceny albo znajdź ją w <a href={`/${sport}/ranking/`}>rankingu</a> i porównaj ceny we wszystkich sklepach. Szukasz rakiety dla siebie? Skorzystaj z <a href={`/${sport}/dobierz/`}>dobieracza</a>.</p>
+    <p style="color:var(--szary);font-size:.9rem">Wiążąca jest cena w sklepie. Część linków to linki partnerskie, cena dla Ciebie się nie zmienia (<a href="/jak-dzialamy/">jak działamy</a>).</p>
+  </div>
+  <p style="margin-top:16px">{listaSportow.filter((x) => x.id !== sport).map((x) => <a style="margin-right:16px" href={`/${x.id}/promocje/`}>Promocje: {x.rakiety} →</a>)}</p>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</Base>
