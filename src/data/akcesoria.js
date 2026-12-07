@@ -27,4 +27,6 @@ export const akcesoria = [
   { sport: 'squash', id: 'torby-squash', nazwa: 'Torby i pokrowce', opis: 'Pokrowce na rakietę i proste torby sportowe za niewielkie pieniądze.', wskazowka: 'Rakieta do squasha jest dłuższa niż się wydaje (ok. 68,5 cm): sprawdź wymiary.', cel: s('squash-racket-bag'), link: null },
 ];
 
-export const linkAkcesoria = (a) => a.link || ALIEXPRESS_LINK;
+// Deeplink Indoleads: https://i08o.xyz/dpl/<id>?url=<zakodowany adres AliExpress>
+export const ALIEXPRESS_DEEPLINK = (url) => `https://i08o.xyz/dpl/6b16b3432b667?url=${encodeURIComponent(url)}`;
+export const linkAkcesoria = (a) => a.link || (a.cel ? ALIEXPRESS_DEEPLINK(a.cel) : ALIEXPRESS_LINK);
