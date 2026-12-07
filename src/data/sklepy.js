@@ -22,7 +22,7 @@ export const sklepy = [
   { id: 'padlowo', nazwa: 'Padlowo.pl', url: 'https://padlowo.pl', sporty: ['p'], online: true, miasta: [], odbior: null, afiliacja: null, opis: 'Szeroki wybór marek padlowych.' },
   { id: 'intopadel', nazwa: 'Intopadel.pl', url: 'https://intopadel.pl', sporty: ['p'], online: true, miasta: [], odbior: null, afiliacja: null, opis: 'Sklep padel z doradztwem w wyborze rakiety.' },
   { id: 'padelshop', nazwa: 'PadelShop.pl', url: 'https://www.padelshop.pl', sporty: ['p'], online: true, miasta: [], odbior: null, afiliacja: null, opis: 'Sklep padel online.' },
-  { id: 'labandeja', nazwa: 'Labandeja.pl', url: 'https://labandeja.pl', sporty: ['p'], online: true, miasta: [], odbior: null, afiliacja: null, opis: 'Sklep padel (do weryfikacji).' },
+  { id: 'labandeja', nazwa: 'Labandeja.pl', url: 'https://labandeja.pl', sporty: ['p'], online: true, miasta: [], odbior: null, afiliacja: null, opis: 'Sklep z rakietami i sprzętem do padla, m.in. Oxdog.' },
   { id: 'tennispoint', nazwa: 'Tennis-Point.pl', url: 'https://www.tennis-point.pl', sporty: ['t', 'p', 's'], online: true, miasta: [], odbior: false, afiliacja: null, opis: 'Duży sklep rakietowy (niemiecka sieć).' },
   { id: 'skleptenisa', nazwa: 'SklepTenisa.pl', url: 'https://skleptenisa.pl', sporty: ['t', 'p', 's'], online: true, miasta: [{ miasto: 'Poznań', adres: 'os. Oświecenia 59' }], odbior: null, afiliacja: null, opis: 'Tenis, squash i padel, sklep stacjonarny w Poznaniu.' },
   { id: 'tenisista', nazwa: 'Tenisista.pl', url: 'https://tenisista.pl', sporty: ['t'], online: true, miasta: [{ miasto: 'Kraków', adres: 'ul. Na Błoniach 1' }], odbior: null, afiliacja: null, opis: 'Specjalista tenis.' },
