@@ -1,0 +1,124 @@
+---
+import DokumentPrawny from '../components/DokumentPrawny.astro';
+import { administrator as A } from '../data/administrator.js';
+const spis = [
+  ['postanowienia', 'Postanowienia ogólne'], ['definicje', 'Definicje'], ['uslugi', 'Rodzaj i zakres usług'],
+  ['wymagania', 'Wymagania techniczne'], ['umowa', 'Zawarcie i rozwiązanie umowy'], ['ceny', 'Ceny i informacje o produktach'],
+  ['sklepy', 'Sklepy, linki partnerskie i kody rabatowe'], ['kolejnosc', 'Kolejność ofert i rekomendacje'],
+  ['uzytkownik', 'Obowiązki Użytkownika'], ['odpowiedzialnosc', 'Odpowiedzialność'], ['prawa', 'Prawa autorskie i zdjęcia'],
+  ['reklamacje', 'Reklamacje'], ['konsumenci', 'Konsumenci i spory'], ['zmiany', 'Zmiany regulaminu i postanowienia końcowe'],
+];
+---
+<DokumentPrawny title="Regulamin serwisu Rakietomat" description="Regulamin serwisu rakietomat.pl – porównywarki cen rakiet do tenisa, padla i squasha." spis={spis}>
+  <h2 id="postanowienia">§ 1. Postanowienia ogólne</h2>
+  <ol>
+    <li>Regulamin określa zasady korzystania z serwisu internetowego Rakietomat dostępnego pod adresem <a href="https://rakietomat.pl">rakietomat.pl</a> (dalej: „Serwis”). Jest to regulamin, o którym mowa w art. 8 ustawy z dnia 18 lipca 2002 r. o świadczeniu usług drogą elektroniczną.</li>
+    <li>Usługodawcą i właścicielem Serwisu jest {A.nazwa}{A.identyfikatory && `, ${A.identyfikatory}`}, adres: {A.adres}, e-mail: <a href={`mailto:${A.email}`}>{A.email}</a> (dalej: „Usługodawca”).</li>
+    <li>Regulamin jest dostępny bezpłatnie na stronie <a href="/regulamin/">rakietomat.pl/regulamin/</a> w formie, która pozwala go wyświetlić, pobrać, zapisać i wydrukować.</li>
+    <li>Korzystanie z Serwisu jest bezpłatne i nie wymaga zakładania konta.</li>
+  </ol>
+
+  <h2 id="definicje">§ 2. Definicje</h2>
+  <ul>
+    <li><strong>Użytkownik</strong> – każda osoba korzystająca z Serwisu.</li>
+    <li><strong>Konsument</strong> – Użytkownik będący osobą fizyczną, który korzysta z Serwisu w celu niezwiązanym bezpośrednio z jego działalnością gospodarczą lub zawodową.</li>
+    <li><strong>Sklep</strong> – niezależny od Usługodawcy sprzedawca (sklep internetowy lub stacjonarny), którego oferta, cena lub dane kontaktowe są pokazywane w Serwisie.</li>
+    <li><strong>Link partnerski</strong> – odnośnik do Sklepu zawierający identyfikator programu partnerskiego, dzięki któremu Usługodawca może otrzymać prowizję od zakupu.</li>
+  </ul>
+
+  <h2 id="uslugi">§ 3. Rodzaj i zakres usług</h2>
+  <p>Usługodawca świadczy w Serwisie bezpłatnie następujące usługi:</p>
+  <ol>
+    <li>udostępnianie bazy rakiet do tenisa, padla i squasha wraz z parametrami, opisami i zdjęciami;</li>
+    <li>porównywanie cen rakiet i akcesoriów w Sklepach oraz przekierowanie do Sklepu;</li>
+    <li>„Dobieracz” – narzędzie, które na podstawie odpowiedzi Użytkownika podpowiada pasujące rakiety (odpowiedzi nie są zapisywane ani wysyłane do Usługodawcy);</li>
+    <li>wyszukiwarka rakiet i zawodników, rankingi, zestawienia, blog i poradniki;</li>
+    <li>listy sklepów, dystrybutorów i klubów;</li>
+    <li>prezentowanie kodów rabatowych Sklepów;</li>
+    <li>kontakt z Usługodawcą przez e-mail.</li>
+  </ol>
+  <p>Serwis ma charakter wyłącznie informacyjny. <strong>Usługodawca nie jest sprzedawcą i nie jest stroną umów zawieranych między Użytkownikiem a Sklepem.</strong> Nie przyjmuje zamówień ani płatności i nie odpowiada za dostawę, zwroty, reklamacje towarów ani gwarancję.</p>
+
+  <h2 id="wymagania">§ 4. Wymagania techniczne</h2>
+  <ol>
+    <li>Do korzystania z Serwisu potrzebne jest urządzenie z dostępem do internetu i aktualna przeglądarka internetowa (np. Chrome, Firefox, Safari, Edge) z włączoną obsługą JavaScript. Bez JavaScriptu część funkcji (wyszukiwarka, Dobieracz, filtry) może nie działać.</li>
+    <li>Do kontaktu e-mail potrzebne jest aktywne konto poczty elektronicznej.</li>
+    <li>Korzystanie z internetu wiąże się z typowymi zagrożeniami (np. złośliwe oprogramowanie, phishing). Użytkownik powinien stosować aktualne oprogramowanie i ochronę antywirusową. Serwis działa wyłącznie przez szyfrowane połączenie HTTPS.</li>
+  </ol>
+
+  <h2 id="umowa">§ 5. Zawarcie i rozwiązanie umowy</h2>
+  <ol>
+    <li>Umowa o świadczenie usług opisanych w § 3 zostaje zawarta z chwilą otwarcia dowolnej strony Serwisu, na czas nieoznaczony.</li>
+    <li>Umowa rozwiązuje się, gdy Użytkownik zamknie stronę Serwisu i przestanie z niego korzystać. Użytkownik może to zrobić w każdej chwili, bez podawania przyczyny i bez kosztów.</li>
+    <li>Usługodawca może zakończyć świadczenie usług lub zmienić ich zakres, w szczególności zakończyć działalność Serwisu.</li>
+  </ol>
+
+  <h2 id="ceny">§ 6. Ceny i informacje o produktach</h2>
+  <ol>
+    <li>Ceny w Serwisie mają <strong>charakter orientacyjny</strong>. Usługodawca sprawdza je na stronach Sklepów i podaje datę sprawdzenia, ale ceny, dostępność, koszty dostawy i promocje mogą się zmienić w każdej chwili.</li>
+    <li><strong>Wiążąca jest wyłącznie cena i oferta podana przez Sklep w chwili składania zamówienia.</strong> Pokazanie ceny w Serwisie nie jest ofertą w rozumieniu Kodeksu cywilnego.</li>
+    <li>Ceny podawane są w złotych polskich i zawierają podatek VAT, jeżeli Sklep tak je prezentuje. Koszt dostawy oznaczony „wg sklepu” należy sprawdzić w Sklepie.</li>
+    <li>Gdy Serwis nie ma sprawdzonej ceny, może pokazać cenę katalogową lub orientacyjną (np. do filtrów budżetu). Jest ona wyraźnie odróżniona od cen sprawdzonych w Sklepach.</li>
+    <li>Parametry rakiet (waga, balans, rozmiar główki itp.) i opisy są orientacyjne i mogą różnić się od danych producenta lub konkretnego egzemplarza.</li>
+    <li>Jeśli zauważysz błędną cenę lub opis, napisz na <a href={`mailto:${A.email}`}>{A.email}</a>. Poprawimy to najszybciej, jak to możliwe.</li>
+  </ol>
+
+  <h2 id="sklepy">§ 7. Sklepy, linki partnerskie i kody rabatowe</h2>
+  <ol>
+    <li>Przyciski „Do sklepu”, „Kup”, „Sprawdź cenę” i podobne przekierowują do strony Sklepu. Od tej chwili obowiązuje regulamin i polityka prywatności Sklepu.</li>
+    <li>Część odnośników to Linki partnerskie (afiliacyjne). Jeśli Użytkownik kupi coś po kliknięciu, Usługodawca może otrzymać prowizję od Sklepu lub sieci partnerskiej. <strong>Użytkownik nie płaci przez to więcej.</strong> Linki te są oznaczone w kodzie strony jako sponsorowane, a zasady opisujemy na stronie <a href="/jak-dzialamy/">Ceny i linki partnerskie</a>.</li>
+    <li>Kody rabatowe pochodzą od Sklepów. O ich warunkach, ważności i łączeniu z innymi promocjami decyduje Sklep. Usługodawca nie odpowiada za odmowę realizacji kodu przez Sklep.</li>
+    <li>Oferty z AliExpress dotyczą towarów wysyłanych spoza Unii Europejskiej. Mogą wiązać się z dłuższą dostawą, trudniejszym zwrotem i dodatkowymi opłatami. Informujemy o tym przy tych ofertach.</li>
+  </ol>
+
+  <h2 id="kolejnosc">§ 8. Kolejność ofert i rekomendacje</h2>
+  <ol>
+    <li>Oferty Sklepów przy danej rakiecie są uporządkowane <strong>od najniższej ceny</strong> (z uwzględnieniem kodu rabatowego, jeśli jest dostępny). Wysokość prowizji nie wpływa na tę kolejność.</li>
+    <li>Wyniki Dobieracza, rankingi i zestawienia powstają na podstawie parametrów rakiet, poziomu gry, budżetu i opinii testerów. Zasady opisujemy na stronie <a href="/jak-dzialamy/">Ceny i linki partnerskie</a>.</li>
+    <li>Jeżeli w przyszłości pojawią się płatne wyróżnienia Sklepów lub treści sponsorowane, zostaną wyraźnie oznaczone jako „reklama” lub „wyróżnienie”.</li>
+    <li>Rekomendacje i opisy w Serwisie są opiniami. Nie zastępują porady trenera ani przymierzenia rakiety. Użytkownik sam decyduje o zakupie.</li>
+  </ol>
+
+  <h2 id="uzytkownik">§ 9. Obowiązki Użytkownika</h2>
+  <ol>
+    <li>Użytkownik korzysta z Serwisu zgodnie z prawem, Regulaminem i dobrymi obyczajami.</li>
+    <li>Zakazane jest dostarczanie treści o charakterze bezprawnym, w tym w wiadomościach wysyłanych do Usługodawcy.</li>
+    <li>Zakazane jest działanie zakłócające pracę Serwisu, w tym masowe, automatyczne pobieranie treści i bazy danych Serwisu (scraping) bez zgody Usługodawcy.</li>
+  </ol>
+
+  <h2 id="odpowiedzialnosc">§ 10. Odpowiedzialność</h2>
+  <ol>
+    <li>Usługodawca dokłada starań, aby informacje w Serwisie były aktualne i poprawne, ale nie gwarantuje ich kompletności ani aktualności w każdej chwili.</li>
+    <li>Usługodawca nie odpowiada za treści i działanie stron Sklepów i innych stron zewnętrznych, do których prowadzą linki, ani za umowy zawierane ze Sklepami.</li>
+    <li>Usługodawca może czasowo wyłączyć Serwis lub jego część (np. z powodu prac technicznych lub awarii dostawcy hostingu).</li>
+    <li>Ograniczenia odpowiedzialności nie dotyczą szkód wyrządzonych umyślnie ani nie ograniczają praw Konsumentów wynikających z przepisów, których nie można wyłączyć umową.</li>
+  </ol>
+
+  <h2 id="prawa">§ 11. Prawa autorskie i zdjęcia</h2>
+  <ol>
+    <li>Układ Serwisu, teksty, opisy, logo, grafiki i baza danych Serwisu są chronione prawem (w tym prawem autorskim i ustawą o ochronie baz danych). Kopiowanie ich w celach innych niż własny użytek osobisty wymaga zgody Usługodawcy.</li>
+    <li>Zdjęcia rakiet pochodzą ze stron Sklepów i producentów i są zawsze podpisane źródłem z odnośnikiem. Zdjęcia sportowe są publikowane za zgodą właścicieli (np. „Premier Padel”, „PADELFIP”). Nazwy i znaki towarowe producentów należą do ich właścicieli i są używane wyłącznie w celu opisania produktów.</li>
+    <li>Jeżeli jesteś właścicielem treści lub zdjęcia i nie zgadzasz się na jego pokazywanie, napisz na <a href={`mailto:${A.email}`}>{A.email}</a> – usuniemy je lub zmienimy niezwłocznie.</li>
+  </ol>
+
+  <h2 id="reklamacje">§ 12. Reklamacje</h2>
+  <ol>
+    <li>Reklamacje dotyczące działania Serwisu można zgłaszać e-mailem na <a href={`mailto:${A.email}`}>{A.email}</a> lub pisemnie na adres Usługodawcy.</li>
+    <li>Warto podać: adres e-mail do odpowiedzi, opis problemu i adres strony, której dotyczy zgłoszenie.</li>
+    <li>Usługodawca odpowiada na reklamację w terminie 14 dni od jej otrzymania, na adres, z którego ją wysłano.</li>
+    <li>Reklamacje dotyczące zakupionych towarów, dostawy i zwrotów należy kierować do Sklepu, w którym dokonano zakupu.</li>
+  </ol>
+
+  <h2 id="konsumenci">§ 13. Konsumenci i rozwiązywanie sporów</h2>
+  <ol>
+    <li>Konsument może skorzystać z pozasądowych sposobów rozpatrywania reklamacji i dochodzenia roszczeń, np. zwrócić się o pomoc do miejskiego lub powiatowego rzecznika konsumentów albo organizacji konsumenckiej. Informacje są dostępne na stronie <a href="https://prawakonsumenta.uokik.gov.pl/" target="_blank" rel="noopener">prawakonsumenta.uokik.gov.pl</a>.</li>
+    <li>Postanowienia Regulaminu nie wyłączają ani nie ograniczają praw Konsumenta wynikających z bezwzględnie obowiązujących przepisów.</li>
+  </ol>
+
+  <h2 id="zmiany">§ 14. Zmiany regulaminu i postanowienia końcowe</h2>
+  <ol>
+    <li>Usługodawca może zmienić Regulamin z ważnych przyczyn, np. zmiany przepisów, zakresu usług lub danych Usługodawcy. Zmieniony Regulamin obowiązuje od daty publikacji w Serwisie, nie wcześniej niż 7 dni od jej ogłoszenia, chyba że zmiana nie wpływa na prawa Użytkowników.</li>
+    <li>Sprawy dotyczące danych osobowych i plików cookies opisują <a href="/prywatnosc/">Polityka prywatności</a> i <a href="/cookies/">Polityka cookies</a>.</li>
+    <li>W sprawach nieuregulowanych stosuje się prawo polskie, w szczególności Kodeks cywilny i ustawę o świadczeniu usług drogą elektroniczną. Wybór prawa nie pozbawia Konsumenta ochrony przepisów państwa jego zwykłego pobytu.</li>
+  </ol>
+</DokumentPrawny>

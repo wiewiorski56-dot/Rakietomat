@@ -83,7 +83,7 @@ const ld = {
 
       <div class="karta" style="margin-top:16px">
         <h2>{o.length > 0 ? `Porównanie cen (${o.length} ${o.length === 1 ? 'sklep' : 'sklepy'})` : 'Gdzie kupić'}</h2>
-        {o.length > 0 && <p style="color:var(--szary);font-size:.9rem">Ceny sprawdzamy ręcznie na stronach sklepów. Mogą się zmienić, aktualną cenę zobaczysz po kliknięciu.{o.some((x) => x.kod) && ' Cena z kodem to cena po wpisaniu naszego kodu rabatowego w koszyku sklepu.'}</p>}
+        {o.length > 0 && <p style="color:var(--szary);font-size:.9rem">Ceny sprawdzamy ręcznie na stronach sklepów i są orientacyjne. Wiążąca jest cena w sklepie, zobaczysz ją po kliknięciu. Oferty sortujemy od najtańszej, część linków to linki partnerskie (<a href="/jak-dzialamy/">jak działamy</a>).{o.some((x) => x.kod) && ' Cena z kodem to cena po wpisaniu naszego kodu rabatowego w koszyku sklepu.'}</p>}
         {o.length > 0 && <div style="overflow-x:auto">
         <table class="oferty">
           <thead><tr><th>Sklep</th><th>Dostępność</th><th>Dostawa</th><th>Odbiór osobisty</th><th>Cena</th><th></th></tr></thead>

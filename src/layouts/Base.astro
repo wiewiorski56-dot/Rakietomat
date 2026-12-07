@@ -74,7 +74,7 @@ const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
       if (window.__gaZaladowany) return; window.__gaZaladowany = true;
       gtag('consent', 'update', { analytics_storage: 'granted' });
       var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA; document.head.appendChild(s);
-      gtag('js', new Date()); gtag('config', GA, { anonymize_ip: true });
+      gtag('js', new Date()); gtag('config', GA);
     };
     try { if (localStorage.getItem('zgodaCookies') === 'tak') window.wlaczGA(); } catch (e) {}
   </script>}
@@ -130,7 +130,8 @@ const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
             <li><a href="/kluby/">Kluby partnerskie: gdzie grać</a></li>
             <li><a href="/akcesoria-budzetowe/">Budżetowe akcesoria i rakiety (AliExpress)</a></li>
             <li><a href="/kontakt/">Dla sklepów</a></li>
-            <li><a href="/prywatnosc/">Polityka prywatności</a>{GA && <> · <a href="#" data-ustawienia-cookies>Ustawienia cookies</a></>}</li>
+            <li><a href="/regulamin/">Regulamin</a> · <a href="/prywatnosc/">Polityka prywatności</a> · <a href="/cookies/">Cookies</a>{GA && <> · <a href="#" data-ustawienia-cookies>Ustawienia cookies</a></>}</li>
+            <li><a href="/jak-dzialamy/">Jak działamy: ceny i linki partnerskie</a></li>
           </ul>
         </div>
         <div>
@@ -141,7 +142,7 @@ const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
           </ul>
         </div>
       </div>
-      <div class="dol">© {new Date().getFullYear()} Rakietomat.pl · Część linków do sklepów to linki partnerskie: jeśli kupisz przez nie rakietę, sklep może nam zapłacić prowizję. Ty nie płacisz więcej.</div>
+      <div class="dol">© {new Date().getFullYear()} Rakietomat.pl · Część linków do sklepów to linki partnerskie: jeśli kupisz przez nie rakietę, sklep może nam zapłacić prowizję. Ty nie płacisz więcej. Ceny są orientacyjne – wiążąca jest cena w sklepie. <a href="/jak-dzialamy/">Jak działamy</a></div>
     </div>
   </footer>
 
@@ -192,7 +193,7 @@ const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
   </script>
   {GA && <>
     <div id="baner-cookies" class="baner-cookies" hidden>
-      <p>Używamy plików cookies Google Analytics, żeby wiedzieć, ile osób odwiedza stronę i co jest dla nich przydatne. Włączymy je tylko za Twoją zgodą. <a href="/prywatnosc/">Polityka prywatności</a></p>
+      <p><strong>Pliki cookies.</strong> Za Twoją zgodą użyjemy cookies Google Analytics, żeby wiedzieć, ile osób odwiedza stronę i co jest dla nich przydatne. Bez zgody strona działa tak samo, a analityka się nie włącza. Zgodę zmienisz w każdej chwili w stopce („Ustawienia cookies”). <a href="/cookies/">Polityka cookies</a> · <a href="/prywatnosc/">Prywatność</a></p>
       <div><button type="button" class="przycisk" data-zgoda="tak">Akceptuję</button> <button type="button" class="przycisk jasny" data-zgoda="nie">Tylko niezbędne</button></div>
     </div>
     <script is:inline>
@@ -203,7 +204,15 @@ const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
         b.addEventListener('click', function (e) {
           var t = e.target.closest('[data-zgoda]'); if (!t) return;
           try { localStorage.setItem('zgodaCookies', t.dataset.zgoda); } catch (e) {}
-          b.hidden = true; if (t.dataset.zgoda === 'tak') window.wlaczGA();
+          b.hidden = true;
+          if (t.dataset.zgoda === 'tak') { window.wlaczGA(); return; }
+          // Wycofanie zgody: blokujemy analitykę i usuwamy cookies _ga z domeny rakietomat.pl.
+          if (window.gtag) gtag('consent', 'update', { analytics_storage: 'denied' });
+          window['ga-disable-' + window.__GA] = true;
+          document.cookie.split(';').map(function (c) { return c.split('=')[0].trim(); }).filter(function (n) { return n.indexOf('_ga') === 0; }).forEach(function (n) {
+            [location.hostname, '.' + location.hostname.replace(/^www\./, '')].forEach(function (d) { document.cookie = n + '=; Max-Age=0; path=/; domain=' + d; });
+            document.cookie = n + '=; Max-Age=0; path=/';
+          });
         });
         document.querySelectorAll('[data-ustawienia-cookies]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); b.hidden = false; }); });
         // Kliknięcia do sklepów jako zdarzenie GA4

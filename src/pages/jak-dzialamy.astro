@@ -1,0 +1,36 @@
+---
+import DokumentPrawny from '../components/DokumentPrawny.astro';
+import { administrator as A, sieciPartnerskie } from '../data/administrator.js';
+const spis = [['ceny', 'Skąd są ceny'], ['kolejnosc', 'Kolejność ofert'], ['partnerskie', 'Linki partnerskie'], ['kody', 'Kody rabatowe'], ['rekomendacje', 'Rekomendacje i dobieracz'], ['zdjecia', 'Zdjęcia'], ['bledy', 'Błąd w cenie?']];
+---
+<DokumentPrawny title="Jak działamy: ceny i linki partnerskie" description="Skąd Rakietomat bierze ceny rakiet, jak sortuje oferty sklepów i na czym zarabia. Uczciwie i bez drobnego druku." spis={spis}>
+  <p>Rakietomat to niezależna porównywarka rakiet do tenisa, padla i squasha. Nie jesteśmy sklepem i nic nie sprzedajemy. Poniżej uczciwie piszemy, skąd bierzemy ceny i na czym zarabiamy.</p>
+
+  <h2 id="ceny">Skąd są ceny</h2>
+  <ul>
+    <li>Ceny sprawdzamy na stronach sklepów i przy każdej podajemy datę sprawdzenia („sprawdzono …”).</li>
+    <li><strong>Ceny są orientacyjne.</strong> Sklepy zmieniają je często, czasem kilka razy dziennie. <strong>Wiążąca jest zawsze cena w sklepie</strong> w chwili zamówienia – zobaczysz ją po kliknięciu „Do sklepu”.</li>
+    <li>Nie przeliczamy cen z euro ani dolarów i nie wpisujemy cen zgadniętych. Gdy nie mamy sprawdzonej ceny, piszemy „Sprawdź cenę” i podajemy linki do sklepów. Do filtrów budżetu używamy wtedy ceny katalogowej.</li>
+    <li>Koszt dostawy i dostępność sprawdź w sklepie („wg sklepu”).</li>
+  </ul>
+
+  <h2 id="kolejnosc">Kolejność ofert</h2>
+  <p>Oferty przy rakiecie sortujemy <strong>od najniższej ceny</strong>. Jeżeli sklep ma kod rabatowy, liczymy cenę po kodzie. To jedyne kryterium – wysokość prowizji ani współpraca ze sklepem nie zmieniają kolejności. Gdyby kiedyś pojawiły się płatne wyróżnienia, oznaczymy je wyraźnie słowem „Reklama”.</p>
+
+  <h2 id="partnerskie">Linki partnerskie – na czym zarabiamy</h2>
+  <p>Część linków „Do sklepu” to linki partnerskie (afiliacyjne). Jeśli po kliknięciu kupisz coś w sklepie, sklep może nam zapłacić niewielką prowizję. <strong>Ty płacisz dokładnie tyle samo.</strong> Dzięki temu Rakietomat jest bezpłatny i bez reklam.</p>
+  <p>Korzystamy z programów partnerskich sklepów i sieci: {sieciPartnerskie.map((s) => s.nazwa).join(', ')}. Linki partnerskie są w kodzie strony oznaczone jako <code>rel="sponsored"</code>.</p>
+  <p>Na stronie <a href="/akcesoria-budzetowe/">budżetowych akcesoriów</a> pokazujemy produkty z AliExpress przez link partnerski. Pamiętaj: wysyłka z Chin trwa dłużej, a zwroty są trudniejsze.</p>
+
+  <h2 id="kody">Kody rabatowe</h2>
+  <p>Kody rabatowe uzgadniamy bezpośrednio ze sklepami i pokazujemy tylko te, które sklep potwierdził. Warunki kodu (ważność, łączenie z promocjami) ustala sklep. Sklep może nam płacić prowizję od zakupów z kodem – dla Ciebie to nadal po prostu rabat.</p>
+
+  <h2 id="rekomendacje">Rekomendacje i dobieracz</h2>
+  <p>Dobieracz i rankingi biorą pod uwagę parametry rakiet (waga, balans, sztywność, kształt), Twój poziom gry, styl i budżet. Polecenia w blogu opieramy na testach trenerów i recenzentów, nie na materiałach sklepów. To nasze opinie – najlepiej, jeśli przed zakupem weźmiesz rakietę do ręki lub zapytasz trenera. Parametry podajemy orientacyjnie, mogą się nieznacznie różnić od danych producenta.</p>
+
+  <h2 id="zdjecia">Zdjęcia</h2>
+  <p>Zdjęcia rakiet pochodzą ze stron sklepów i producentów i zawsze mają podpis źródła z linkiem. Zdjęcia z turniejów publikujemy za zgodą (np. „Premier Padel”, „PADELFIP”). Jeśli jesteś właścicielem zdjęcia i chcesz je usunąć, napisz – zrobimy to od razu.</p>
+
+  <h2 id="bledy">Widzisz błąd w cenie?</h2>
+  <p>Napisz na <a href={`mailto:${A.email}?subject=B%C5%82%C4%85d%20w%20cenie`}>{A.email}</a> i podaj adres strony. Poprawimy najszybciej, jak się da. Sklepy, które chcą dodać ofertę lub feed XML, zapraszamy na stronę <a href="/kontakt/">Kontakt</a>.</p>
+</DokumentPrawny>
