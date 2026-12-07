@@ -6,4 +6,6 @@ export const ekspert = {
   klub: 'Net Academy Wrocław',
   url: '', // np. https://www.instagram.com/...
   opis: 'Trener padla z Wrocławia, który testuje i ocenia rakiety.',
+  // Ujawnienie powiązań (UOKiK: brak ukrytej reklamy). Net Academy prowadzi sklep NET Padel, który jest w porównywarce.
+  powiazania: 'Net Academy prowadzi też sklep NET Padel, który znajdziesz w naszej porównywarce. Ocena to opinia trenera, a nie test laboratoryjny.',
 };

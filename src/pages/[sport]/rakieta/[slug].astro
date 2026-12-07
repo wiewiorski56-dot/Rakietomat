@@ -121,6 +121,7 @@ const ld = {
           <a class="karta kafel" href={ekspert.url || '#'} target="_blank" rel="noopener" style="border-color:#ffd2b0">
             <h3>Ocena trenera</h3>
             <p>{ekspert.imie} ({ekspert.klub}) przetestował tę rakietę. Zobacz jego opinię.</p>
+            {ekspert.powiazania && <p style="font-size:.78rem;color:var(--szary)">{ekspert.powiazania}</p>}
           </a>
         )}
         <a class="karta kafel" href={r.artykulUrl}>
