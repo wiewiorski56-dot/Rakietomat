@@ -1,11 +1,15 @@
 // Budżetowe akcesoria z AliExpress (program partnerski przez Indoleads).
-// TYLKO akcesoria, NIGDY rakiety (ryzyko podróbek). Bez cen: ceny na AliExpress zmieniają się codziennie.
+// Akcesoria + tanie rakiety BEZ MARKI (na start, dla dzieci, rekreacja). NIGDY markowe modele (Babolat, Wilson, Nox...) = ryzyko podróbek. Bez cen: ceny na AliExpress zmieniają się codziennie.
 // link: deeplink z panelu Indoleads do strony `cel`. Gdy null, przycisk prowadzi przez ogólny link partnerski.
 export const ALIEXPRESS_LINK = 'https://i07o.xyz/6b16b3432b667';
 
 const s = (q) => `https://www.aliexpress.com/w/wholesale-${q}.html`;
 
 export const akcesoria = [
+  // Rakiety bez marki (kategoria 'rakieta')
+  { sport: 'tenis', kategoria: 'rakieta', id: 'rakieta-tenis-start', nazwa: 'Rakiety na start i dla dzieci', opis: 'Proste rakiety z aluminium lub kompozytu, często w zestawie z pokrowcem i piłkami. Do odbijania na wakacjach i pierwszych lekcji.', wskazowka: 'Dla dziecka dobierz długość do wzrostu (19–25 cali). Gdy gra częściej, przejdź na rakietę z polskiego sklepu.', cel: s('tennis-racket-beginner'), link: null },
+  { sport: 'padel', kategoria: 'rakieta', id: 'rakieta-padel-start', nazwa: 'Rakiety do padla na start', opis: 'Tanie rakiety z włókna szklanego lub karbonu bez marki. Wystarczą, żeby sprawdzić, czy padel Ci się spodoba.', wskazowka: 'Szukaj okrągłego kształtu i miękkiej pianki EVA, wagi 340–360 g.', cel: s('padel-racket'), link: null },
+  { sport: 'squash', kategoria: 'rakieta', id: 'rakieta-squash-start', nazwa: 'Rakiety do squasha na start', opis: 'Lekkie rakiety z aluminium lub karbonu bez marki, czasem w zestawie z piłką.', wskazowka: 'Na start wybierz rakietę z dużą główką i piłkę z jedną niebieską lub czerwoną kropką.', cel: s('squash-racket'), link: null },
   // Tenis
   { sport: 'tenis', id: 'owijki-tenis', nazwa: 'Owijki wierzchnie (overgrip)', opis: 'Zużywają się najszybciej, więc tu oszczędność jest największa. Bierz paczki po 10–30 sztuk.', wskazowka: 'Szukaj owijek „tacky” (lepkich) albo „dry” (suchych), jeśli pocą Ci się dłonie.', cel: s('tennis-overgrip'), link: null },
   { sport: 'tenis', id: 'tlumiki-tenis', nazwa: 'Tłumiki drgań', opis: 'Małe gumki na naciąg. Kosztują grosze, a w sklepach sportowych potrafią kosztować kilkanaście złotych za sztukę.', wskazowka: 'Zestawy po kilka sztuk w różnych kolorach to najlepszy wybór.', cel: s('tennis-vibration-dampener'), link: null },

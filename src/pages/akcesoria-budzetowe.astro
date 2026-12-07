@@ -3,21 +3,22 @@ import Base from '../layouts/Base.astro';
 import { listaSportow } from '../data/sporty.js';
 import { akcesoria, linkAkcesoria } from '../data/akcesoria.js';
 ---
-<Base title="Budżetowe akcesoria do tenisa, padla i squasha z AliExpress" description="Owijki, tłumiki, naciągi, osłony i torby z AliExpress: gdzie da się zaoszczędzić, a gdzie lepiej kupić w polskim sklepie. Tylko akcesoria, bez rakiet.">
+<Base title="Budżetowe akcesoria i rakiety na start z AliExpress" description="Owijki, tłumiki, naciągi, osłony, torby i tanie rakiety bez marki na start z AliExpress: gdzie da się zaoszczędzić, a gdzie lepiej kupić w polskim sklepie.">
   <div style="margin-top:20px;max-width:980px">
-    <h1>Budżetowe akcesoria</h1>
+    <h1>Budżetowe akcesoria i rakiety na start</h1>
     <p style="font-size:1.1rem;max-width:760px">Owijki, tłumiki czy osłony zużywają się szybko, a na AliExpress kosztują ułamek ceny ze sklepu sportowego. Zebraliśmy rzeczy, na których naprawdę da się zaoszczędzić.</p>
     <div class="ostrzezenie-ali" role="note">
-      <strong>⚠ Tanio, ale nie z Polski.</strong> Wysyłka z Chin trwa zwykle 1–4 tygodnie, zwrot jest trudniejszy niż w polskim sklepie, a jakość bywa różna. Dlatego polecamy stąd tylko drobne akcesoria. <strong>Rakiet z AliExpress nie polecamy</strong>, bo łatwo trafić na podróbkę. Rakietę kup w polskim sklepie, a ceny porównasz u nas.
+      <strong>⚠ Tanio, ale nie z Polski.</strong> Wysyłka z Chin trwa zwykle 1–4 tygodnie, zwrot jest trudniejszy niż w polskim sklepie, a jakość bywa różna. Dlatego polecamy stąd drobne akcesoria i tanie rakiety bez marki na start. <strong>Markowych rakiet (Babolat, Wilson, Head, Nox i inne) z AliExpress nie kupuj</strong>, bo łatwo trafić na podróbkę. Markową rakietę kup w polskim sklepie, a ceny porównasz u nas.
     </div>
     {listaSportow.map((sp) => {
-      const lista = akcesoria.filter((a) => a.sport === sp.id);
+      const lista = akcesoria.filter((a) => a.sport === sp.id).sort((a, b) => (b.kategoria === 'rakieta') - (a.kategoria === 'rakieta'));
       return lista.length > 0 && (
         <section class="sekcja" style={`--akcent:${sp.kolor}`}>
           <h2>{sp.nazwa}</h2>
           <div class="siatka-akcesoria">
             {lista.map((a) => (
               <div class="karta akcesorium">
+                {a.kategoria === 'rakieta' && <span class="znaczek pomarancz" style="align-self:flex-start">Bez marki · na start</span>}
                 <h3>{a.nazwa}</h3>
                 <p>{a.opis}</p>
                 <p class="wskazowka">💡 {a.wskazowka}</p>
