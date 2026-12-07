@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Okruszki from '../components/Okruszki.astro';
+import Ikona from '../components/Ikona.astro';
+import { listaSportow } from '../data/sporty.js';
+import { okazje } from '../data/okazje.js';
+import { zl } from '../data/ceny.js';
+import { zdjecie } from '../data/zdjecia.js';
+const sekcje = listaSportow.map((s) => ({ s, lista: okazje(s.id) }));
+const daty = sekcje.flatMap((x) => x.lista.map((y) => y.o[0].data)).filter(Boolean);
+const ostatnia = daty.sort().at(-1);
+---
+<Base aktywna="promocje" title="Promocje i okazje na rakiety – gdzie najtaniej" description="Rakiety do tenisa, padla i squasha, przy których różnica cen między polskimi sklepami jest największa. Sprawdź, gdzie kupisz taniej, zanim przepłacisz.">
+  <Okruszki sciezka={[{ nazwa: 'Promocje' }]} />
+  <h1>🔥 Promocje i okazje</h1>
+  <p style="max-width:72ch">Ta sama rakieta potrafi kosztować w jednym sklepie kilkaset złotych mniej niż w innym. Tu są modele, przy których porównanie cen daje dziś największą oszczędność. Listę odświeżamy przy każdej aktualizacji cen{ostatnia && <> (ostatnio: {ostatnia})</>}.</p>
+  <div class="chipy" role="tablist">
+    {sekcje.map(({ s }, i) => <button class={`chip${i === 0 ? ' aktywny' : ''}`} data-sport={s.id} style={`--k:${s.kolor}`}>{s.nazwa}</button>)}
+  </div>
+  {sekcje.map(({ s, lista }, i) => (
+    <section class={`okazje-sekcja${i === 0 ? '' : ' ukryty'}`} data-sport={s.id} style={`--akcent:${s.kolor}`}>
+      {lista.length === 0 ? <p>Na razie brak wyraźnych różnic cen w tym sporcie.</p> : (
+        <div class="siatka">
+          {lista.map(({ r, o, min, max, oszczednosc, proc }) => { const foto = zdjecie(r); return (
+            <div class="karta okazja">
+              <span class="okazja-znaczek">−{proc}%</span>
+              <a class="fotka" href={r.url}>{foto ? <img src={foto.url} alt={r.pelnaNazwa} loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /> : <Ikona sport={r.sport} />}</a>
+              <a class="nazwa" href={r.url}>{r.markaNazwa} {r.model} <span class="znaczek">{r.rok}</span></a>
+              <div class="cena">{zl(min)} <small>w {o[0].sklep.nazwa}</small></div>
+              <div class="okazja-info">W innych sklepach do {zl(max)}. <strong>Oszczędzasz {zl(oszczednosc)}</strong>.</div>
+              <div class="okazja-data">sprawdzono {o[0].data} · {o.length} sklepy</div>
+              <div class="okazja-przyciski">
+                <a class="przycisk promo" href={o[0].link} target="_blank" rel="sponsored noopener">Do sklepu →</a>
+                <a class="przycisk" style="background:#fff;color:var(--akcent);border:1.5px solid var(--akcent)" href={r.url}>Wszystkie ceny</a>
+              </div>
+            </div>
+          ); })}
+        </div>
+      )}
+      <p style="margin-top:16px"><a href={`/${s.id}/ranking/`}>Wszystkie {s.rakiety} w rankingu →</a></p>
+    </section>
+  ))}
+  <p style="color:var(--szary);font-size:.85rem;margin-top:24px;max-width:80ch">Procent i oszczędność to różnica między najtańszym a najdroższym sklepem, w którym sprawdziliśmy ten sam model. To nie jest obniżka ogłoszona przez sklep. Ceny sprawdzamy ręcznie i mogą się zmienić, aktualną cenę zobaczysz po kliknięciu. Część linków to linki partnerskie, cena dla Ciebie się nie zmienia.</p>
+  <script>
+    const chipy = document.querySelectorAll<HTMLButtonElement>('.chipy .chip');
+    const pokaz = (sport: string) => {
+      if (!document.querySelector(`.okazje-sekcja[data-sport="${sport}"]`)) return;
+      chipy.forEach((c) => c.classList.toggle('aktywny', c.dataset.sport === sport));
+      document.querySelectorAll<HTMLElement>('.okazje-sekcja').forEach((s) => s.classList.toggle('ukryty', s.dataset.sport !== sport));
+    };
+    chipy.forEach((c) => c.addEventListener('click', () => { pokaz(c.dataset.sport!); history.replaceState(null, '', '#' + c.dataset.sport); }));
+    if (location.hash) pokaz(location.hash.slice(1));
+  </script>
+  <style>
+    .chipy .chip.aktywny { background: var(--k); border-color: var(--k); color: #fff; font-weight: 700; }
+    .okazja { position: relative; display: flex; flex-direction: column; gap: 6px; }
+    .okazja .fotka { display: flex; align-items: center; justify-content: center; height: 170px; }
+    .okazja .fotka img { max-height: 160px; max-width: 100%; object-fit: contain; }
+    .okazja .fotka :global(svg) { width: 110px; height: 110px; }
+    .okazja .nazwa { font-weight: 700; color: var(--tekst); }
+    .okazja .cena { font-size: 1.5rem; font-weight: 800; }
+    .okazja .cena small { font-size: .55em; font-weight: 500; color: var(--szary); }
+    .okazja-znaczek { position: absolute; top: 12px; left: 12px; background: #d0192f; color: #fff; font-weight: 800; padding: 3px 10px; border-radius: 999px; font-size: .85rem; }
+    .okazja-info { font-size: .9rem; }
+    .okazja-info strong { color: #17803d; }
+    .okazja-data { font-size: .78rem; color: var(--szary); }
+    .okazja-przyciski { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+  </style>
+</Base>
