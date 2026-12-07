@@ -18,7 +18,8 @@ const r = w.rakieta;
 const o = r ? oferty(r) : [];
 const nastepny = w.kategoria === 'poziom' && w.poziom.id < 5 ? poziomy[w.poziom.id] : null;
 ---
-<Base title={w.seo || w.tytul} description={w.opis} sport={sport} aktywna="blog">
+{/* Decyzja Michała 7.12: artykuł o rakiecie bez własnej, pełnej recenzji (r.recenzja) wskazuje kartę rakiety jako kanoniczną. */}
+<Base title={w.seo || w.tytul} description={w.opis} sport={sport} aktywna="blog" canonical={r && !r.recenzja ? r.url : undefined}>
   <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: 'Blog', url: `/${sport}/blog/` }, { nazwa: w.tytul }]} />
   <article class="karta artykul" style="max-width:none">
     <div class="artykul">
