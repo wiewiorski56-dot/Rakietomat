@@ -264,7 +264,7 @@
     "data": "2026-12-08",
     "godzina": "20:00",
     "typ": "karuzela",
-    "status": "zaakceptowane",
+    "status": "opublikowane",
     "temat": "Poznaj markę: Siux",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/marka-12-siux/slajd-1.jpg",
@@ -272,17 +272,19 @@
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/marka-12-siux/slajd-3.jpg",
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/marka-12-siux/slajd-4.jpg"
     ],
-    "opis": "Poznaj markę: SIUX (Hiszpania) 👀\n\nTwarde, mocne rakiety Stupy i Augsburgera (Electra, Fenix, Diablo).\n\n🟦 Padel: Fenix, Electra, Diablo, Valkiria\n\n💡 Siux to hiszpańska marka twardych, mocnych rakiet. Grają nią Franco Stupaczuk i Leandro Augsburger.\n\nSiux: dla tych, którzy smeczują tak, że piłka wraca dopiero po przerwie 🚀\n\nWszystkie modele Siux z cenami w polskich sklepach: link w bio → rakietomat.pl\n\nGrasz Siux? Napisz w komentarzu, jakim modelem 👇\n\n#rakietomat #siux #padel #padelpolska"
+    "opis": "Poznaj markę: SIUX (Hiszpania) 👀\n\nTwarde, mocne rakiety Stupy i Augsburgera (Electra, Fenix, Diablo).\n\n🟦 Padel: Fenix, Electra, Diablo, Valkiria\n\n💡 Siux to hiszpańska marka twardych, mocnych rakiet. Grają nią Franco Stupaczuk i Leandro Augsburger.\n\nSiux: dla tych, którzy smeczują tak, że piłka wraca dopiero po przerwie 🚀\n\nWszystkie modele Siux z cenami w polskich sklepach: link w bio → rakietomat.pl\n\nGrasz Siux? Napisz w komentarzu, jakim modelem 👇\n\n#rakietomat #siux #padel #padelpolska",
+    "media_id": "18117797989860881"
   },
   {
     "data": "2026-12-08",
     "godzina": "20:00",
     "typ": "youtube",
-    "status": "zaakceptowane",
+    "status": "błąd",
     "temat": "YouTube: Rolka z głosem: tenis, padel, squash",
     "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-8-tenis-padel-squash.mp4",
     "tytul": "Tenis, padel czy squash? Rakieta do każdego sportu #shorts",
-    "opis": "Tenis, padel czy squash? Wszystko w jednym miejscu 🎾🟦🟧\n\nPonad 500 rakiet, ceny z polskich sklepów, dobieracz i poradniki. Bezpłatnie i bez rejestracji.\n\n👉 https://rakietomat.pl \n\n#rakietomat #tenis #padel #squash #rakieta #porównywarka #shorts"
+    "opis": "Tenis, padel czy squash? Wszystko w jednym miejscu 🎾🟦🟧\n\nPonad 500 rakiet, ceny z polskich sklepów, dobieracz i poradniki. Bezpłatnie i bez rejestracji.\n\n👉 https://rakietomat.pl \n\n#rakietomat #tenis #padel #squash #rakieta #porównywarka #shorts",
+    "blad": "Windsor.ai: dzienny limit uploadów YouTube na planie próbnym (1/dzień) wyczerpany 8.12; reset o północy czasu pacyficznego. Plan Basic pozwala do 100/dzień."
   },
   {
     "data": "2026-12-08",
