@@ -104,7 +104,8 @@ function opisPadel(r) {
   z.push(ksz);
   const t = twardosc(p.rdzen);
   z.push(t === 0 ? `Rdzeń z miękkiej pianki (${p.rdzen.replace(/\s*\(.*\)/, '')}) sprawia, że piłka łatwo „wychodzi” z rakiety przy wolniejszych uderzeniach, a ręka dostaje mniej drgań. To dobry wybór dla osób, którym zależy na komforcie.`
-    : t >= 1.5 ? `Twardy rdzeń (${p.rdzen.replace(/\s*\(.*\)/, '')}) daje precyzję i moc przy szybkich, mocnych uderzeniach, ale przy wolnej grze wymaga więcej siły i techniki.`
+    : t === 1.5 ? `Średnio twardy rdzeń (${p.rdzen.replace(/\s*\(.*\)/, '')}) daje więcej precyzji niż średnia pianka, a jednocześnie nie jest tak wymagający jak twarde rakiety.`
+    : t >= 2 ? `Twardy rdzeń (${p.rdzen.replace(/\s*\(.*\)/, '')}) daje precyzję i moc przy szybkich, mocnych uderzeniach, ale przy wolnej grze wymaga więcej siły i techniki.`
     : `Rdzeń o średniej twardości (${p.rdzen.replace(/\s*\(.*\)/, '')}) to kompromis między komfortem a precyzją.`);
   const b = balansPadel(p.balans);
   z.push(b >= 1.5 ? `Balans (${p.balans.toLowerCase()}) przesuwa masę w stronę główki, co pomaga w ataku, ale spowalnia rakietę w obronie.`
