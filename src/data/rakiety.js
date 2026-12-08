@@ -150,6 +150,15 @@ for (const r of rakiety) {
 }
 
 export const rakietyDlaSportu = (sport) => rakiety.filter((r) => r.sport === sport);
+// Najniższa sprawdzona cena wśród rakiet z listy (do tytułów i opisów stron list). null = brak cen.
+export const cenaOdListy = (lista, oferty) => {
+  const ceny = lista.map((r) => oferty(r)[0]?.cena).filter((c) => c != null);
+  return ceny.length ? Math.min(...ceny) : null;
+};
+
+// „1 model”, „3 modele”, „25 modeli”.
+export const modeli = (n) => `${n} ${n === 1 ? 'model' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'modele' : 'modeli'}`;
+
 export const markiZRakietami = (sport) => marki[sport].filter((m) => rakiety.some((r) => r.sport === sport && r.marka === m.slug));
 
 export const serieMarki = (sport, marka) => {

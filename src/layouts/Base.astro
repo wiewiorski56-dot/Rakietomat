@@ -20,13 +20,14 @@ interface Props {
   jsonld?: object[];
   obraz?: string; // og:image (np. zdjęcie rakiety)
   typ?: string; // og:type
+  noindex?: boolean; // np. strona 404
   canonical?: string; // inny adres kanoniczny (np. artykuł-kopia → karta rakiety)
 }
 // Kod weryfikacyjny Google Search Console (meta tag). Puste = brak.
 const GSC = '';
 // Identyfikator Google Analytics 4 (G-XXXXXXX). Puste = brak analityki i brak banera cookies.
 const GA = 'G-SG0JTLN94Q';
-const { title, description = 'Rakietomat – porównywarka rakiet do tenisa, padla i squasha. Sprawdź, gdzie w Polsce kupisz rakietę najtaniej.', sport, aktywna, pelna = false, jsonld = [], obraz = 'https://rakietomat.pl/logo.png', typ = 'website', canonical } = Astro.props;
+const { title, description = 'Rakietomat – porównywarka rakiet do tenisa, padla i squasha. Sprawdź, gdzie w Polsce kupisz rakietę najtaniej.', sport, aktywna, pelna = false, jsonld = [], obraz = 'https://rakietomat.pl/logo.png', typ = 'website', canonical, noindex = false } = Astro.props;
 const s = sport ? sporty[sport] : null;
 const akcent = s?.kolor ?? '#d0192f';
 const akcent2 = s?.kolor2 ?? '#d4ec5e';
@@ -57,7 +58,7 @@ const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
   {GSC && <meta name="google-site-verification" content={GSC} />}
   <meta name="convertiser-verification" content="7181450a55fc6a638fac2685ad1f4a7016589182" />
   <Fragment set:html="<!-- convertiser-verification: 7181450a55fc6a638fac2685ad1f4a7016589182 -->" />
-  <link rel="canonical" href={kanoniczny} />
+  {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={kanoniczny} />}
   <meta property="og:url" content={kanoniczny} />
   <meta property="og:type" content={typ} />
   <meta property="og:site_name" content="Rakietomat" />
@@ -122,7 +123,7 @@ const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
     <div class="kontener">
       <div class="kolumny">
         <div>
-          <img src="/ikona-512.png" alt="" width="48" height="48" style="border-radius:12px;margin-bottom:10px" />
+          <img src="/apple-touch-icon.png" alt="" width="48" height="48" loading="lazy" style="border-radius:12px;margin-bottom:10px" />
           <h4>Rakietomat – porównywarka rakiet</h4>
           <p>Porównujemy ceny rakiet do tenisa, padla i squasha w polskich sklepach i pomagamy dobrać rakietę do Twojego poziomu.</p>
         </div>

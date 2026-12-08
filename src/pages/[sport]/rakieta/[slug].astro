@@ -47,8 +47,10 @@ const ld = {
     offers: o.map((x) => ({ '@type': 'Offer', price: x.cena, priceCurrency: 'PLN', url: adres, seller: { '@type': 'Organization', name: x.sklep.nazwa } })),
   },
 };
+// Ta sama nazwa w dwóch sportach (np. Dunlop Tristorm Lite) → dopisujemy sport, żeby tytuły się nie powtarzały.
+const nazwaTytul = rakiety.filter((x) => x.pelnaNazwa === r.pelnaNazwa).length > 1 ? `${r.pelnaNazwa} (${s.nazwa.toLowerCase()})` : r.pelnaNazwa;
 ---
-<Base title={min != null ? `${r.pelnaNazwa} – cena od ${zl(min)}${o.length > 1 ? ', porównanie sklepów' : ', parametry'}` : `${r.pelnaNazwa} – parametry i gdzie kupić`} description={`${r.pelnaNazwa}: ${min != null ? `cena od ${zl(min)} (${o.length === 1 ? o[0].sklep.nazwa : `${o.length} sklepy`}, sprawdzono ${o[0].data})` : 'gdzie kupić w Polsce'}, parametry i podobne rakiety. ${r.opis ?? ''}`} sport={r.sport} aktywna="rakiety" obraz={foto?.url} typ="product">
+<Base title={min != null ? `${nazwaTytul} – cena od ${zl(min)}${o.length > 1 ? ', porównanie sklepów' : ', parametry'}` : `${nazwaTytul} – parametry i gdzie kupić`} description={`${r.pelnaNazwa}: ${min != null ? `cena od ${zl(min)} (${o.length === 1 ? o[0].sklep.nazwa : `${o.length} sklepy`}, sprawdzono ${o[0].data})` : 'gdzie kupić w Polsce'}, parametry i podobne rakiety. ${r.opis ?? ''}`} sport={r.sport} aktywna="rakiety" obraz={foto?.url} typ="product">
   {min != null && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
   <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${r.sport}/` }, { nazwa: r.markaNazwa, url: `/${r.sport}/rakiety/${r.marka}/` }, { nazwa: r.seria, url: `/${r.sport}/rakiety/${r.marka}/${r.seriaSlug}/` }, { nazwa: `${r.model} ${r.rok}` }]} />
 

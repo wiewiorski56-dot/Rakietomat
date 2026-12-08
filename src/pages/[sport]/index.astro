@@ -4,14 +4,18 @@ import PasekSwieta from '../../components/PasekSwieta.astro';
 import Base from '../../layouts/Base.astro';
 import KartaRakiety from '../../components/KartaRakiety.astro';
 import { sporty, listaSportow, poziomy } from '../../data/sporty.js';
-import { markiZRakietami, rakietyDlaSportu, serieMarki } from '../../data/rakiety.js';
+import { markiZRakietami, rakietyDlaSportu, serieMarki, cenaOdListy, modeli } from '../../data/rakiety.js';
+import { oferty, zl } from '../../data/ceny.js';
 export function getStaticPaths() { return listaSportow.map((s) => ({ params: { sport: s.id } })); }
 const { sport } = Astro.params;
 const s = sporty[sport];
 const marki = markiZRakietami(sport);
+const wszystkie = rakietyDlaSportu(sport);
+const odCeny = cenaOdListy(wszystkie, oferty);
+const Rakiety = s.rakiety.charAt(0).toUpperCase() + s.rakiety.slice(1);
 const nowosci = [...rakietyDlaSportu(sport)].sort((a, b) => b.rok - a.rok).slice(0, 8);
 ---
-<Base title={`Porównywarka: ${s.rakiety}`} description={`${s.haslo}. Marki, serie, roczniki i ceny w jednym miejscu.`} sport={sport} aktywna="rakiety">
+<Base title={`${Rakiety} – porównanie cen ${wszystkie.length} modeli`} description={`${Rakiety}: ${modeli(wszystkie.length)} od ${marki.length} marek${odCeny != null ? `, ceny od ${zl(odCeny)}` : ''}. Porównaj ceny w polskich sklepach i parametry, dobierz rakietę do swojego poziomu.`} sport={sport} aktywna="rakiety">
   <section class="hero">
     <h1>{s.rakiety.charAt(0).toUpperCase() + s.rakiety.slice(1)}</h1>
     <p class="lead">{s.haslo}. Wybierz markę, potem serię i rocznik.</p>

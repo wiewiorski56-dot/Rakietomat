@@ -3,7 +3,8 @@ import Base from '../../../../layouts/Base.astro';
 import Okruszki from '../../../../components/Okruszki.astro';
 import KartaRakiety from '../../../../components/KartaRakiety.astro';
 import { sporty, listaSportow } from '../../../../data/sporty.js';
-import { markiZRakietami, serieMarki } from '../../../../data/rakiety.js';
+import { markiZRakietami, serieMarki, cenaOdListy, modeli } from '../../../../data/rakiety.js';
+import { oferty, zl } from '../../../../data/ceny.js';
 export function getStaticPaths() {
   return listaSportow.flatMap((s) => markiZRakietami(s.id).flatMap((m) =>
     serieMarki(s.id, m.slug).map((se) => ({ params: { sport: s.id, marka: m.slug, seria: se.slug }, props: { m, se } }))));
@@ -11,9 +12,10 @@ export function getStaticPaths() {
 const { sport } = Astro.params;
 const { m, se } = Astro.props;
 const s = sporty[sport];
+const odCeny = cenaOdListy(se.rakiety, oferty);
 const roczniki = [...new Set(se.rakiety.map((r) => r.rok))].sort((a, b) => b - a);
 ---
-<Base title={`${m.nazwa} ${se.nazwa} (${s.nazwa.toLowerCase()}): wszystkie roczniki i ceny`} description={`${s.rakiety[0].toUpperCase() + s.rakiety.slice(1)} ${m.nazwa} ${se.nazwa}: porównanie roczników, parametry i ceny w polskich sklepach.`} sport={sport} aktywna="rakiety">
+<Base title={`${m.nazwa} ${se.nazwa} (${s.nazwa.toLowerCase()}): wszystkie roczniki i ceny`} description={`${s.rakiety[0].toUpperCase() + s.rakiety.slice(1)} ${m.nazwa} ${se.nazwa}: ${modeli(se.rakiety.length)}${odCeny != null ? `, ceny od ${zl(odCeny)}` : ''}. Porównanie roczników (${roczniki.join(', ')}), parametry i ceny w polskich sklepach.`} sport={sport} aktywna="rakiety">
   <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: m.nazwa, url: `/${sport}/rakiety/${m.slug}/` }, { nazwa: se.nazwa }]} />
   <h1>{m.nazwa} {se.nazwa}</h1>
   {roczniki.map((rok) => (
