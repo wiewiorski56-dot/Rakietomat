@@ -43,7 +43,15 @@ const podmenu = s ? [
   { id: 'kluby', nazwa: 'Kluby', url: '/kluby/' },
 ] : [];
 // Google ucina tytuły ok. 60 znaków: przy długich tytułach (np. karta rakiety z ceną) nie doklejamy nazwy serwisu.
-const pelnyTytul = title.includes('Rakietomat') || title.length > 52 ? title : `${title} | Rakietomat`;
+const pelnyTytul = title.includes('Rakietomat') || title.length > 47 ? title : `${title} | Rakietomat`;
+// Google pokazuje ok. 155–160 znaków opisu: dłuższy skracamy na granicy zdania, a gdy się nie da, na granicy słowa.
+const skrocOpis = (t) => {
+  if (t.length <= 160) return t;
+  const zdania = t.slice(0, 158).match(/^.*[.!?](?=\s)/s)?.[0];
+  if (zdania && zdania.length >= 90) return zdania;
+  return t.slice(0, 155).replace(/[\s,;:–-]+\S*$/, '') + '…';
+};
+const opis = skrocOpis(description.replace(/\s+/g, ' ').trim());
 const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
 import { SWIATECZNY_WYGLAD } from '../data/sezon.js';
 ---
@@ -55,7 +63,7 @@ import { SWIATECZNY_WYGLAD } from '../data/sezon.js';
   <title>{pelnyTytul}</title>
   {[fOut400, fOut400ext, fUnb700, fUnb700ext].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
   {s && <link rel="preload" href={s.tlo} as="image" type="image/webp" />}
-  <meta name="description" content={description} />
+  <meta name="description" content={opis} />
   {GSC && <meta name="google-site-verification" content={GSC} />}
   <meta name="convertiser-verification" content="7181450a55fc6a638fac2685ad1f4a7016589182" />
   <Fragment set:html="<!-- convertiser-verification: 7181450a55fc6a638fac2685ad1f4a7016589182 -->" />
@@ -65,7 +73,7 @@ import { SWIATECZNY_WYGLAD } from '../data/sezon.js';
   <meta property="og:site_name" content="Rakietomat" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:title" content={pelnyTytul} />
-  <meta property="og:description" content={description} />
+  <meta property="og:description" content={opis} />
   <meta property="og:locale" content="pl_PL" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
