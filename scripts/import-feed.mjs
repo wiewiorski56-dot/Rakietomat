@@ -39,7 +39,7 @@ let jakikolwiek = false;
 const juz = new Set(); // sklep|klucz rakiety – pierwszy feed sklepu ma pierwszeństwo
 for (const { sklep, nazwa, url, format } of FEEDY) {
   if (!url) { console.log(`${nazwa}: brak adresu feedu, pomijam`); continue; }
-  const odp = await fetch(url);
+  const odp = await fetch(url.trim().replace(/&amp;/g, "&"));
   if (!odp.ok) { console.log(`${nazwa}: błąd ${odp.status}, pomijam`); continue; }
   jakikolwiek = true;
   const tekst = await odp.text();
