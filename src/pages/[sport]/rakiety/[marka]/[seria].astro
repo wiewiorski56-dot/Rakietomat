@@ -19,9 +19,10 @@ const kol = kolumnySerii(sport);
 const rady = [];
 for (const x of opis.rady) { const b = rady.find((y) => y.r === x.r); if (b) b.poziomy.push(x.poziom); else rady.push({ ...x, poziomy: [x.poziom] }); }
 const wgRoku = [...se.rakiety].sort((a, b) => b.rok - a.rok || (oferty(a)[0]?.cena ?? 1e9) - (oferty(b)[0]?.cena ?? 1e9));
+const ldLista = { '@context': 'https://schema.org', '@type': 'ItemList', name: `${m.nazwa} ${se.nazwa}`, numberOfItems: wgRoku.length, itemListElement: wgRoku.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(r.url, Astro.site).href, name: r.pelnaNazwa })) };
 const roczniki = [...new Set(se.rakiety.map((r) => r.rok))].sort((a, b) => b - a);
 ---
-<Base title={`${m.nazwa} ${se.nazwa} (${s.nazwa.toLowerCase()}): wszystkie roczniki i ceny`} description={`${s.rakiety[0].toUpperCase() + s.rakiety.slice(1)} ${m.nazwa} ${se.nazwa}: ${modeli(se.rakiety.length)}${odCeny != null ? `, ceny od ${zl(odCeny)}` : ''}. Porównanie roczników (${roczniki.join(', ')}), parametry i ceny w polskich sklepach.`} sport={sport} aktywna="rakiety">
+<Base title={`${m.nazwa} ${se.nazwa} (${s.nazwa.toLowerCase()}): wszystkie roczniki i ceny`} description={`${s.rakiety[0].toUpperCase() + s.rakiety.slice(1)} ${m.nazwa} ${se.nazwa}: ${modeli(se.rakiety.length)}${odCeny != null ? `, ceny od ${zl(odCeny)}` : ''}. Porównanie roczników (${roczniki.join(', ')}), parametry i ceny w polskich sklepach.`} sport={sport} aktywna="rakiety" jsonld={[ldLista]}>
   <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: m.nazwa, url: `/${sport}/rakiety/${m.slug}/` }, { nazwa: se.nazwa }]} />
   <h1>{m.nazwa} {se.nazwa}</h1>
   <div style="max-width:780px">{opis.akapity.map((t) => <p class="lead">{t}</p>)}</div>
