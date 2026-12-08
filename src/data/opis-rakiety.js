@@ -178,3 +178,40 @@ export function faq(r) {
 }
 
 export { zdanieRoznic };
+
+// ---------------- strony serii i marek ----------------
+const KLUCZOWE = { tenis: ['w', 'h', 'b', 'ra', 'n'], padel: ['k', 'w', 'r', 'b'], squash: ['w', 'h', 'k', 'b'] };
+export const kolumnySerii = (sport) => KLUCZOWE[sport].map((k) => ({ k, nazwa: ETYK[sport][k][0], j: ETYK[sport][k][1] }));
+const POZ_KROTKO = ['', 'początkujący', 'średnio zaawansowany', 'zaawansowany'];
+export const poziomTekst = (r) => (r.poziom[0] === r.poziom[1] ? POZ_KROTKO[r.poziom[0]] : `${POZ_KROTKO[r.poziom[0]]} – ${POZ_KROTKO[r.poziom[1]]}`);
+
+export function opisSerii(markaNazwa, se, sport) {
+  const lista = se.rakiety;
+  const roki = lista.map((r) => r.rok);
+  const zCena = lista.map((r) => ({ r, c: cenaMin(r) })).filter((x) => x.c != null).sort((a, b) => a.c - b.c);
+  const gracze = [...new Set(lista.flatMap((r) => r.gracze))];
+  const z = [];
+  const lata = Math.min(...roki) === Math.max(...roki) ? `z roku ${roki[0]}` : `z lat ${Math.min(...roki)}–${Math.max(...roki)}`;
+  z.push(`W bazie Rakietomatu seria ${markaNazwa} ${se.nazwa} to ${lista.length} ${lista.length === 1 ? 'model' : [2, 3, 4].includes(lista.length % 10) && ![12, 13, 14].includes(lista.length % 100) ? 'modele' : 'modeli'} ${lata}.`
+    + (zCena.length ? ` Ceny w polskich sklepach zaczynają się od ${zl(zCena[0].c)} (${zCena[0].r.model} ${zCena[0].r.rok})${zCena.length > 1 ? `, a najdroższa sprawdzona wersja kosztuje od ${zl(zCena[zCena.length - 1].c)}` : ''}.` : ' Na razie nie znaleźliśmy tych modeli w polskich sklepach, które sprawdzamy.'));
+  if (gracze.length) z.push(`Rakietami z tej serii grają m.in. ${gracze.slice(0, 4).join(', ')}.`);
+  // podpowiedź „którą wybrać” wg poziomu: najtańsza z ceną dla każdego poziomu początkowego
+  const rady = [];
+  for (const p of [1, 2, 3]) {
+    const k = zCena.filter((x) => x.r.poziom[0] <= p && x.r.poziom[1] >= p && !jestJunior(x.r));
+    if (k.length) rady.push({ poziom: POZ_KROTKO[p], r: k[0].r, c: k[0].c });
+  }
+  return { akapity: z, rady };
+}
+
+export function opisMarki(m, serie, sport) {
+  const lista = serie.flatMap((x) => x.rakiety);
+  const zCena = lista.map((r) => ({ r, c: cenaMin(r) })).filter((x) => x.c != null).sort((a, b) => a.c - b.c);
+  const popularne = lista.filter((r) => r.gracze.length).sort((a, b) => b.gracze.length - a.gracze.length || b.rok - a.rok).slice(0, 6);
+  const tabelaSerii = serie.map((se) => {
+    const c = se.rakiety.map(cenaMin).filter((x) => x != null);
+    const roki = se.rakiety.map((r) => r.rok);
+    return { se, n: se.rakiety.length, od: c.length ? Math.min(...c) : null, do: c.length ? Math.max(...c) : null, lata: Math.min(...roki) === Math.max(...roki) ? `${roki[0]}` : `${Math.min(...roki)}–${Math.max(...roki)}`, poziomy: [...new Set(se.rakiety.flatMap((r) => [r.poziom[0], r.poziom[1]]))].sort().map((p) => POZ_KROTKO[p]).join(', ') };
+  });
+  return { zCena: zCena.length, odCeny: zCena[0]?.c ?? null, popularne, tabelaSerii, najtansze: zCena.filter((x) => !jestJunior(x.r)).slice(0, 3) };
+}

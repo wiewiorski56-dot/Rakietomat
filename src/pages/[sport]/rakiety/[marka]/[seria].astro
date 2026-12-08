@@ -5,6 +5,7 @@ import KartaRakiety from '../../../../components/KartaRakiety.astro';
 import { sporty, listaSportow } from '../../../../data/sporty.js';
 import { markiZRakietami, serieMarki, cenaOdListy, modeli } from '../../../../data/rakiety.js';
 import { oferty, zl } from '../../../../data/ceny.js';
+import { opisSerii, kolumnySerii, poziomTekst } from '../../../../data/opis-rakiety.js';
 export function getStaticPaths() {
   return listaSportow.flatMap((s) => markiZRakietami(s.id).flatMap((m) =>
     serieMarki(s.id, m.slug).map((se) => ({ params: { sport: s.id, marka: m.slug, seria: se.slug }, props: { m, se } }))));
@@ -13,11 +14,34 @@ const { sport } = Astro.params;
 const { m, se } = Astro.props;
 const s = sporty[sport];
 const odCeny = cenaOdListy(se.rakiety, oferty);
+const opis = opisSerii(m.nazwa, se, sport);
+const kol = kolumnySerii(sport);
+const rady = [];
+for (const x of opis.rady) { const b = rady.find((y) => y.r === x.r); if (b) b.poziomy.push(x.poziom); else rady.push({ ...x, poziomy: [x.poziom] }); }
+const wgRoku = [...se.rakiety].sort((a, b) => b.rok - a.rok || (oferty(a)[0]?.cena ?? 1e9) - (oferty(b)[0]?.cena ?? 1e9));
 const roczniki = [...new Set(se.rakiety.map((r) => r.rok))].sort((a, b) => b - a);
 ---
 <Base title={`${m.nazwa} ${se.nazwa} (${s.nazwa.toLowerCase()}): wszystkie roczniki i ceny`} description={`${s.rakiety[0].toUpperCase() + s.rakiety.slice(1)} ${m.nazwa} ${se.nazwa}: ${modeli(se.rakiety.length)}${odCeny != null ? `, ceny od ${zl(odCeny)}` : ''}. Porównanie roczników (${roczniki.join(', ')}), parametry i ceny w polskich sklepach.`} sport={sport} aktywna="rakiety">
   <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: m.nazwa, url: `/${sport}/rakiety/${m.slug}/` }, { nazwa: se.nazwa }]} />
   <h1>{m.nazwa} {se.nazwa}</h1>
+  <div style="max-width:780px">{opis.akapity.map((t) => <p class="lead">{t}</p>)}</div>
+  {rady.length > 0 && se.rakiety.length > 2 && (
+    <div class="karta" style="margin-top:12px;max-width:780px">
+      <h2 style="margin-top:0">Którą {m.nazwa} {se.nazwa} wybrać?</h2>
+      <ul style="margin:0;padding-left:20px">{rady.map((x) => <li><strong>{x.poziomy.join(' i ').replace(/^./, (c) => c.toUpperCase())}:</strong> <a href={x.r.url}>{x.r.markaNazwa} {x.r.model} {x.r.rok}</a> – najtańsza z pasujących, od {zl(x.c)}</li>)}</ul>
+      <p style="font-size:.85rem;color:var(--szary);margin-bottom:0">Nie wiesz, który poziom wybrać? <a href={`/${sport}/dobierz/`}>Dobierz rakietę w 5 pytaniach</a>.</p>
+    </div>
+  )}
+  {se.rakiety.length > 1 && (
+    <section class="sekcja">
+      <div class="sekcja-tytul"><h2>Porównanie modeli {se.nazwa}</h2></div>
+      <div class="karta" style="overflow-x:auto;padding:0"><table class="oferty tabela-serii">
+        <thead><tr><th>Model</th><th>Rok</th>{kol.map((c) => <th>{c.nazwa}</th>)}<th>Poziom</th><th>Cena od</th></tr></thead>
+        <tbody>{wgRoku.map((r) => <tr><td><a href={r.url}>{r.model}</a></td><td>{r.rok}</td>{kol.map((c) => <td>{r.liczby[c.k]}{c.j && typeof r.liczby[c.k] === 'number' ? ' ' + c.j : ''}</td>)}<td>{poziomTekst(r)}</td><td class="cena">{oferty(r)[0] ? zl(oferty(r)[0].cena) : '–'}</td></tr>)}</tbody>
+      </table></div>
+      <p style="font-size:.8rem;color:var(--szary)">Parametry orientacyjne. Ceny to najniższe sprawdzone ceny w polskich sklepach.</p>
+    </section>
+  )}
   {roczniki.map((rok) => (
     <section class="sekcja">
       <div class="sekcja-tytul"><h2>Rocznik {rok}</h2></div>
