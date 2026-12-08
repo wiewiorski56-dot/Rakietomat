@@ -337,6 +337,13 @@ export const wpisyCen = [
   ['intopadel', 'padel', 'bullpadel', 'XPLO', 2026, 1199, 'https://intopadel.pl/p/bullpadel-xplo-2026/'],
 
   // Tennis-Point.pl (wyszukiwarka sklepu, 7.12.2026)
+  // Tennis-Point.pl (wyszukiwarka, 9.12.2026 w nocy): Tempo V2
+  ['tennispoint', 'tenis', 'tecnifibre', 'Tempo 275 V2', 2025, 214.9, 'https://www.tennis-point.pl/products/tecnifibre-tempo-v2-275-rakieta-turniejowa-nienacignite-01207001642000'],
+  ['tennispoint', 'tenis', 'tecnifibre', 'Tempo 270 V2', 2025, 554.9, 'https://www.tennis-point.pl/products/tecnifibre-tempo-v2-270-rakieta-turniejowa-nienacignite-01207001638000'],
+  ['tennispoint', 'tenis', 'head', 'Extreme MP', 2024, 643.9, 'https://www.tennis-point.pl/products/head-extreme-mp-2024-rakieta-turniejowa-00606704419000'],
+  ['tennispoint', 'tenis', 'head', 'Extreme Team', 2024, 648.9, 'https://www.tennis-point.pl/products/head-extreme-team-2024-rakieta-turniejowa-nienacignite-00606704421000'],
+  ['tennispoint', 'tenis', 'head', 'Extreme Pro', 2024, 989.9, 'https://www.tennis-point.pl/products/head-extreme-pro-2024-rakieta-turniejowa-nienacignite-00606704418000'],
+  ['tennispoint', 'tenis', 'tecnifibre', 'T-Fight 300S', 2025, 688.9, 'https://www.tennis-point.pl/products/tecnifibre-t-fight-300s-rakieta-turniejowa-nienacignite-01207501622000'],
   ['tennispoint', 'padel', 'wilson', 'Optix V2 Lite', 2026, 266.9, 'https://www.tennis-point.pl/products/wilson-optix-v2-lite-rakiety-do-padla-00707604268000'],
   ['tennispoint', 'padel', 'head', 'Bolt', 2026, 429.9, 'https://www.tennis-point.pl/products/head-bolt-2026-rakiety-do-padla-00607604614000'],
   ['tennispoint', 'tenis', 'wilson', 'Pro Staff Team Classic', 2025, 554.9, 'https://www.tennis-point.pl/products/wilson-pro-staff-team-classic-rakieta-turniejowa-nienacignite-00707604292000'],
@@ -349,7 +356,7 @@ export const wpisyCen = [
   ['tennispoint', 'padel', 'head', 'Extreme Motion', 2026, 725.9, 'https://www.tennis-point.pl/products/head-extreme-motion-2026-rakiety-do-padla-p0000011480201'],
   ['tennispoint', 'tenis', 'wilson', 'Pro Staff 97L v14', 2023, 728.9, 'https://www.tennis-point.pl/products/wilson-pro-staff-97l-v14-rakieta-turniejowa-nienacignite-00707004258000'],
   ['tennispoint', 'tenis', 'wilson', 'Pro Staff 97 Classic', 2025, 768.9, 'https://www.tennis-point.pl/products/wilson-pro-staff-97-classic-rakieta-turniejowa-nienacignite-00707604289000'],
-  ['tennispoint', 'tenis', 'head', 'Extreme MP L', 2026, 791.9, 'https://www.tennis-point.pl/products/head-extreme-mp-l-2026-rakieta-turniejowa-nienacignite-p0000010380701'],
+  ['tennispoint', 'tenis', 'head', 'Extreme MP L', 2026, 849.9, 'https://www.tennis-point.pl/products/head-extreme-mp-l-2026-rakieta-turniejowa-nienacignite-p0000010380701'],
   ['tennispoint', 'tenis', 'wilson', 'Blade 100L v10', 2026, 809.9, 'https://www.tennis-point.pl/products/wilson-blade-100l-v10-rakieta-turniejowa-nienacignite-00707604279000'],
   ['tennispoint', 'tenis', 'wilson', 'Blade 104 v10', 2026, 809.9, 'https://www.tennis-point.pl/products/wilson-blade-104-v10-rakieta-turniejowa-nienacignite-00707604282000'],
   ['tennispoint', 'padel', 'head', 'Extreme Pro', 2026, 809.9, 'https://www.tennis-point.pl/products/head-extreme-pro-2026-rakiety-do-padla-p0000011480301'],
@@ -360,7 +367,7 @@ export const wpisyCen = [
   ['tennispoint', 'tenis', 'babolat', 'Pure Aero Team', 2026, 896.9, 'https://www.tennis-point.pl/products/babolat-pure-aero-team-rakieta-turniejowa-nacignita-00907603225000'],
   ['tennispoint', 'tenis', 'wilson', 'Blade 100 v10', 2026, 896.9, 'https://www.tennis-point.pl/products/wilson-blade-100-v10-rakieta-turniejowa-nienacignite-00707604278000'],
   ['tennispoint', 'tenis', 'wilson', 'Blade 98 16x19 v10', 2026, 896.9, 'https://www.tennis-point.pl/products/wilson-blade-98-16x19-v10-rakieta-turniejowa-nienacignite-00707604274000'],
-  ['tennispoint', 'tenis', 'head', 'Extreme Pro', 2026, 932.9, 'https://www.tennis-point.pl/products/head-extreme-pro-2026-rakieta-turniejowa-nienacignite-p0000010380301'],
+  ['tennispoint', 'tenis', 'head', 'Extreme Pro', 2026, 939.9, 'https://www.tennis-point.pl/products/head-extreme-pro-2026-rakieta-turniejowa-nienacignite-p0000010380301'],
   ['tennispoint', 'tenis', 'babolat', 'Pure Aero 98', 2026, 939.9, 'https://www.tennis-point.pl/products/babolat-pure-aero-98-rakieta-turniejowa-nienacignite-00907603204000'],
   ['tennispoint', 'tenis', 'head', 'Speed Team', 2026, 974.9, 'https://www.tennis-point.pl/products/head-speed-team-2026-rakieta-turniejowa-nienacignite-p0000001853201'],
   ['tennispoint', 'tenis', 'head', 'Extreme MP XL', 2026, 1089.9, 'https://www.tennis-point.pl/products/head-extreme-mp-xl-2026-rakieta-turniejowa-nienacignite-p0000010380601'],
