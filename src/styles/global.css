@@ -244,7 +244,6 @@ td .cena-stara { margin-left: 0; font-size: .8rem; }
 .kod-mini { font-size: .78rem; color: #7a5600; background: #fff3cd; display: inline-block; padding: 2px 8px; border-radius: 6px; margin-top: 4px; }
 .kod-mini b { font-family: ui-monospace, monospace; }
 td.cena .kod-rabatowy.maly { display: flex; max-width: 150px; white-space: normal; }
-.znaczek.partner { white-space: nowrap; }
 table.oferty td.cena:has(.kod-rabatowy) { min-width: 150px; }
 
 /* Budżetowe akcesoria (AliExpress) */
@@ -300,4 +299,13 @@ table.ranking input[type="checkbox"] { width: 22px; height: 22px; accent-color: 
 .znaczek.akcent { color: color-mix(in srgb, var(--akcent) 85%, black); }
 main p a:not(.przycisk):not(.odpowiednik) { text-decoration: underline; text-underline-offset: 2px; }
 
-.znaczek.partner { background: #f1ecf8; color: #5b3d8a; cursor: help; }
+
+/* Sklep partnerski: dyskretny znaczek z dymkiem (ujawnienie wynagrodzenia) */
+.partner-info { display: inline-block; position: relative; margin-top: 4px; font-size: .74rem; }
+.partner-info summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border: 1px solid var(--linia); border-radius: 999px; color: var(--szary); font-weight: 600; }
+.partner-info summary::-webkit-details-marker { display: none; }
+.partner-info .i { display: inline-grid; place-items: center; width: 13px; height: 13px; border-radius: 50%; border: 1px solid currentColor; font-size: .6rem; font-style: italic; font-weight: 700; line-height: 1; }
+.partner-info .dymek { position: absolute; z-index: 5; left: 0; top: calc(100% + 6px); width: 220px; padding: 8px 10px; background: #16121a; color: #fff; border-radius: 8px; font-size: .78rem; font-weight: 400; line-height: 1.4; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+.partner-info .dymek a { color: #d4ec5e; }
+.partner-info:not([open]) .dymek { display: none; }
+@media (hover: hover) { .partner-info:hover .dymek { display: block; } }

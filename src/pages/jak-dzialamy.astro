@@ -1,7 +1,7 @@
 ---
 import DokumentPrawny from '../components/DokumentPrawny.astro';
 import { administrator as A, sieciPartnerskie } from '../data/administrator.js';
-const spis = [['ceny', 'Skąd są ceny'], ['kolejnosc', 'Kolejność ofert'], ['partnerskie', 'Linki partnerskie'], ['kody', 'Kody rabatowe'], ['rekomendacje', 'Rekomendacje i dobieracz'], ['opinie', 'Opinie i oceny'], ['zdjecia', 'Zdjęcia'], ['bledy', 'Błąd w cenie?']];
+const spis = [['ceny', 'Skąd są ceny'], ['kolejnosc', 'Kolejność ofert'], ['partnerskie', 'Jak zarabiamy'], ['kody', 'Kody rabatowe'], ['rekomendacje', 'Rekomendacje i dobieracz'], ['opinie', 'Opinie i oceny'], ['zdjecia', 'Zdjęcia'], ['bledy', 'Błąd w cenie?']];
 ---
 <DokumentPrawny title="Jak działamy: ceny i linki partnerskie" description="Skąd Rakietomat bierze ceny rakiet, jak sortuje oferty sklepów i na czym zarabia. Uczciwie i bez drobnego druku." spis={spis}>
   <p>Rakietomat to niezależna porównywarka rakiet do tenisa, padla i squasha. Nie jesteśmy sklepem i nic nie sprzedajemy. Poniżej uczciwie piszemy, skąd bierzemy ceny i na czym zarabiamy.</p>
@@ -18,8 +18,9 @@ const spis = [['ceny', 'Skąd są ceny'], ['kolejnosc', 'Kolejność ofert'], ['
   <p>Oferty przy rakiecie sortujemy <strong>od najniższej ceny</strong>. Jeżeli sklep ma kod rabatowy, liczymy cenę po kodzie. To jedyne kryterium – wysokość prowizji ani współpraca ze sklepem nie zmieniają kolejności. Gdyby kiedyś pojawiły się płatne wyróżnienia, oznaczymy je wyraźnie słowem „Reklama”.</p>
   <p>Znaczek „Najtaniej” oznacza najniższą cenę spośród sklepów, których ceny sprawdziliśmy przy tej rakiecie. Nie porównujemy wszystkich sklepów w Polsce, więc gdzieś indziej może być taniej. Listy sklepów i dystrybutorów w miastach są ułożone alfabetycznie. Zasady dodawania sklepów opisujemy na stronie <a href="/dla-sklepow/">Dla sklepów</a>.</p>
 
-  <h2 id="partnerskie">Linki partnerskie – na czym zarabiamy</h2>
+  <h2 id="partnerskie">Jak zarabiamy: linki partnerskie i sklepy partnerskie</h2>
   <p>Część linków „Do sklepu” to linki partnerskie (afiliacyjne). Jeśli po kliknięciu kupisz coś w sklepie, sklep może nam zapłacić niewielką prowizję. <strong>Ty płacisz dokładnie tyle samo.</strong> Dzięki temu Rakietomat jest bezpłatny i bez reklam.</p>
+  <p>Sklepy, z którymi mamy umowę (program partnerski albo nasz kod rabatowy), oznaczamy przy ofercie znaczkiem <strong>„Partner”</strong>. Od zakupów w tych sklepach możemy otrzymać wynagrodzenie. Znaczek nie zmienia kolejności ofert: zawsze sortujemy od najtańszej.</p>
   <p>Korzystamy z programów partnerskich sklepów i sieci: {sieciPartnerskie.map((s) => s.nazwa).join(', ')}. Linki partnerskie są w kodzie strony oznaczone jako <code>rel="sponsored"</code>.</p>
   <p>Na stronie <a href="/akcesoria-budzetowe/">budżetowych akcesoriów</a> pokazujemy produkty z AliExpress przez link partnerski. Pamiętaj: wysyłka z Chin trwa dłużej, a zwroty są trudniejsze.</p>
 
