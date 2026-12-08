@@ -1,13 +1,32 @@
-// Import cen z feedów produktowych sklepów (format Google Merchant XML).
+// Import cen z feedów produktowych sklepów (formaty: Google Merchant XML i Ceneo XML).
 // Adresy feedów są niepubliczne: podajemy je w zmiennych środowiskowych (sekret GitHub Actions), nigdy w repozytorium.
-//   FEED_FOREHAND=https://...   (sklep 'forehand')
+//   FEED_FOREHAND=https://...         (sklep 'forehand', Google Merchant)
+//   FEED_FOREHAND_CENEO=https://...   (sklep 'forehand', Ceneo – uzupełnia rakiety, których nie ma w feedzie Google)
 // Wynik: src/data/ceny-feed.json  { data: 'D.M.RRRR', wpisy: [[sklep, sport, marka, model, rok, cena, url], ...] }
 // Uruchomienie: FEED_FOREHAND=... node scripts/import-feed.mjs
 import fs from 'fs';
 import { rakiety } from '../src/data/rakiety.js';
 import { dopasuj } from './dopasuj-lib.mjs';
 
-const FEEDY = { forehand: process.env.FEED_FOREHAND };
+const FEEDY = [
+  { sklep: 'forehand', nazwa: 'forehand (Google)', url: process.env.FEED_FOREHAND, format: 'google' },
+  { sklep: 'forehand', nazwa: 'forehand (Ceneo)', url: process.env.FEED_FOREHAND_CENEO, format: 'ceneo' },
+];
+const attr = (xml, n) => { const m = xml.match(new RegExp(`\\b${n}="([^"]*)"`)); return m ? m[1] : ''; };
+const dekoduj = (t) => t.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+// Zwraca listę { tytul, typ, cena, link, dostepny } niezależnie od formatu.
+function produkty(xml, format) {
+  if (format === 'ceneo') {
+    return xml.split(/<o\s/).slice(1).map((it) => {
+      const tytul = dekoduj(tag(it, 'name'));
+      return { tytul, typ: `${dekoduj(tag(it, 'cat'))} ${tytul}`, cena: parseFloat(attr(it, 'price').replace(',', '.')), link: dekoduj(attr(it, 'url')), dostepny: attr(it, 'avail') !== '99' && attr(it, 'stock') !== '0' };
+    });
+  }
+  return xml.split(/<item>|<entry>/).slice(1).map((it) => {
+    const tytul = dekoduj(tag(it, 'title'));
+    return { tytul, typ: `${tag(it, 'product_type')} ${tytul}`, cena: parseFloat((tag(it, 'sale_price') || tag(it, 'price')).replace(',', '.')), link: dekoduj(tag(it, 'link')), dostepny: !/out[ _]of[ _]stock|niedost/i.test(tag(it, 'availability')) };
+  });
+}
 const PLIK = new URL('../src/data/ceny-feed.json', import.meta.url);
 const tag = (xml, n) => {
   const m = xml.match(new RegExp(`<(?:g:)?${n}>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</(?:g:)?${n}>`));
@@ -17,28 +36,30 @@ const SPORT = [[/padel|padl/i, 'padel'], [/squash/i, 'squash'], [/tenis|tennis/i
 
 const wpisy = [];
 let jakikolwiek = false;
-for (const [sklep, url] of Object.entries(FEEDY)) {
-  if (!url) { console.log(`${sklep}: brak adresu feedu, pomijam`); continue; }
+const juz = new Set(); // sklep|klucz rakiety – pierwszy feed sklepu ma pierwszeństwo
+for (const { sklep, nazwa, url, format } of FEEDY) {
+  if (!url) { console.log(`${nazwa}: brak adresu feedu, pomijam`); continue; }
   const odp = await fetch(url);
-  if (!odp.ok) { console.log(`${sklep}: błąd ${odp.status}, pomijam`); continue; }
+  if (!odp.ok) { console.log(`${nazwa}: błąd ${odp.status}, pomijam`); continue; }
   jakikolwiek = true;
-  const xml = await odp.text();
-  const itemy = xml.split(/<item>|<entry>/).slice(1);
-  let ok = 0;
+  const lista = produkty(await odp.text(), format);
+  let ok = 0, nowe = 0, rakiet = 0;
   const nie = [];
-  for (const it of itemy) {
-    const tytul = tag(it, 'title').replace(/&amp;/g, '&');
-    const typ = `${tag(it, 'product_type')} ${tytul}`;
-    if (!/rakiet|racket|pala/i.test(typ)) continue;
-    if (/out[ _]of[ _]stock|niedost/i.test(tag(it, 'availability'))) continue;
-    const sport = (SPORT.find(([re]) => re.test(typ)) || [])[1];
-    const cena = parseFloat((tag(it, 'sale_price') || tag(it, 'price')).replace(',', '.'));
-    const link = tag(it, 'link').replace(/&amp;/g, '&');
-    if (!sport || !(cena > 0) || !link) continue;
-    const r = dopasuj(rakiety, sport, tytul);
-    if (r) { wpisy.push([sklep, r.sport, r.marka, r.model, r.rok, cena, link]); ok++; } else nie.push(tytul);
+  for (const p of lista) {
+    if (!/rakiet|racket|pala/i.test(p.typ)) continue;
+    if (!p.dostepny) continue;
+    const sport = (SPORT.find(([re]) => re.test(p.typ)) || [])[1];
+    if (!sport || !(p.cena > 0) || !p.link) continue;
+    rakiet++;
+    const r = dopasuj(rakiety, sport, p.tytul);
+    if (!r) { nie.push(p.tytul); continue; }
+    ok++;
+    const k = `${sklep}|${r.sport}|${r.marka}|${r.model}|${r.rok}`;
+    if (juz.has(k)) continue;
+    juz.add(k); nowe++;
+    wpisy.push([sklep, r.sport, r.marka, r.model, r.rok, p.cena, p.link]);
   }
-  console.log(`${sklep}: ${itemy.length} produktów, dopasowane rakiety: ${ok}, bez dopasowania: ${nie.length}`);
+  console.log(`${nazwa}: ${lista.length} produktów, rakiet dostępnych: ${rakiet}, dopasowane: ${ok} (nowe względem wcześniejszych feedów: ${nowe}), bez dopasowania: ${nie.length}`);
   nie.filter((n) => /^RAKIET/i.test(n)).forEach((n) => console.log('  —', n));
 }
 if (jakikolwiek) {

@@ -41,6 +41,7 @@ jobs:
       - run: node scripts/import-feed.mjs
         env:
           FEED_FOREHAND: ${{ secrets.FEED_FOREHAND }}
+          FEED_FOREHAND_CENEO: ${{ secrets.FEED_FOREHAND_CENEO }}
       - name: Dopisanie dzisiejszych cen do historii
         run: node scripts/historia-cen.mjs ../dane
       - name: Zapis historii cen (gałąź dane-ceny)
