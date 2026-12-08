@@ -24,9 +24,9 @@ const Rakiety = s.rakiety.charAt(0).toUpperCase() + s.rakiety.slice(1);
   <p class="lead" style="max-width:720px">{m.opis}</p>
   <p style="max-width:780px">W bazie mamy {modeli(lista.length)} {m.nazwa} ({s.rakiety}) w {serie.length} {serie.length === 1 ? 'serii' : 'seriach'}{om.zCena ? `, z czego ${om.zCena} z aktualną ceną w polskich sklepach` : ''}.{om.najtansze.length > 0 && ` Najtańsze: ${om.najtansze.map((x) => `${x.r.model} ${x.r.rok} (od ${zl(x.c)})`).join(', ')}.`}{m.kraj && ` Kraj marki: ${m.kraj}.`}</p>
   {serie.length > 1 && (
-    <div class="karta" style="overflow-x:auto;padding:0;margin-top:12px"><table class="oferty tabela-serii">
-      <thead><tr><th>Seria</th><th>Modele</th><th>Roczniki</th><th>Poziom</th><th>Ceny</th></tr></thead>
-      <tbody>{om.tabelaSerii.map((x) => <tr><td><a href={`/${sport}/rakiety/${m.slug}/${x.se.slug}/`}>{x.se.nazwa}</a></td><td>{x.n}</td><td>{x.lata}</td><td>{x.poziomy}</td><td class="cena">{x.od != null ? (x.od === x.do ? zl(x.od) : `${zl(x.od)} – ${zl(x.do)}`) : '–'}</td></tr>)}</tbody>
+    <div class="karta" style="overflow-x:auto;padding:0;margin-top:12px"><table class="tabela-serii">
+      <thead><tr><th>Seria</th><th>Ceny</th><th>Modele</th><th>Roczniki</th><th>Poziom</th></tr></thead>
+      <tbody>{om.tabelaSerii.map((x) => <tr><td><a href={`/${sport}/rakiety/${m.slug}/${x.se.slug}/`}>{x.se.nazwa}</a></td><td class="cena">{x.od != null ? (x.od === x.do ? zl(x.od) : `${zl(x.od)} – ${zl(x.do)}`) : '–'}</td><td>{x.n}</td><td>{x.lata}</td><td>{x.poziomy}</td></tr>)}</tbody>
     </table></div>
   )}
   {om.popularne.length > 0 && (

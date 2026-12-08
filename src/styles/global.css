@@ -322,3 +322,25 @@ main p a:not(.przycisk):not(.odpowiednik) { text-decoration: underline; text-und
 .swieta .naglowek > .kontener { position: relative; z-index: 1; }
 @keyframes snieg { to { transform: translateY(110px) rotate(180deg); } }
 @media (prefers-reduced-motion: reduce) { .snieg { display: none; } }
+/* Telefon: kafelki rakiet w 2 kolumnach (krócej przewijać listy marek, serii i „podobnych”). */
+@media (max-width: 520px) {
+  .siatka { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .siatka > .karta { padding: 12px; }
+  .siatka .produkt .fotka { height: 110px; }
+  .siatka .produkt .fotka img { max-height: 96px; }
+  .siatka .produkt .fotka svg { height: 84px; }
+  .siatka .produkt .nazwa { font-size: .95rem; line-height: 1.25; }
+  .siatka .produkt .cena { font-size: 1.15rem; }
+  .siatka .produkt .meta .znaczek { font-size: .68rem; }
+}
+.tansza .znaczek { align-self: flex-start; }
+/* Tabele porównania modeli serii i serii marki (na telefonie przewijane w bok, pierwsza kolumna przyklejona). */
+.tabela-serii { width: 100%; border-collapse: collapse; }
+.tabela-serii td, .tabela-serii th { padding: 12px 10px; border-bottom: 1px solid var(--linia); text-align: left; vertical-align: middle; }
+.tabela-serii th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--szary); white-space: nowrap; }
+.tabela-serii .cena { font-weight: 800; white-space: nowrap; }
+.tabela-serii tbody tr:last-child td { border-bottom: 0; }
+@media (max-width: 720px) {
+  .tabela-serii td, .tabela-serii th { padding: 10px 8px; font-size: .85rem; white-space: nowrap; }
+  .tabela-serii td:first-child, .tabela-serii th:first-child { position: sticky; left: 0; background: #fff; white-space: normal; min-width: 120px; box-shadow: 1px 0 0 var(--linia); }
+}

@@ -35,9 +35,9 @@ const roczniki = [...new Set(se.rakiety.map((r) => r.rok))].sort((a, b) => b - a
   {se.rakiety.length > 1 && (
     <section class="sekcja">
       <div class="sekcja-tytul"><h2>Porównanie modeli {se.nazwa}</h2></div>
-      <div class="karta" style="overflow-x:auto;padding:0"><table class="oferty tabela-serii">
-        <thead><tr><th>Model</th><th>Rok</th>{kol.map((c) => <th>{c.nazwa}</th>)}<th>Poziom</th><th>Cena od</th></tr></thead>
-        <tbody>{wgRoku.map((r) => <tr><td><a href={r.url}>{r.model}</a></td><td>{r.rok}</td>{kol.map((c) => <td>{r.liczby[c.k]}{c.j && typeof r.liczby[c.k] === 'number' ? ' ' + c.j : ''}</td>)}<td>{poziomTekst(r)}</td><td class="cena">{oferty(r)[0] ? zl(oferty(r)[0].cena) : '–'}</td></tr>)}</tbody>
+      <div class="karta" style="overflow-x:auto;padding:0"><table class="tabela-serii">
+        <thead><tr><th>Model</th><th>Cena od</th><th>Rok</th>{kol.map((c) => <th>{c.nazwa}</th>)}<th>Poziom</th></tr></thead>
+        <tbody>{wgRoku.map((r) => <tr><td><a href={r.url}>{r.model}</a></td><td class="cena">{oferty(r)[0] ? zl(oferty(r)[0].cena) : '–'}</td><td>{r.rok}</td>{kol.map((c) => <td>{r.liczby[c.k]}{c.j && typeof r.liczby[c.k] === 'number' ? ' ' + c.j : ''}</td>)}<td>{poziomTekst(r)}</td></tr>)}</tbody>
       </table></div>
       <p style="font-size:.8rem;color:var(--szary)">Parametry orientacyjne. Ceny to najniższe sprawdzone ceny w polskich sklepach.</p>
     </section>
