@@ -111,7 +111,11 @@ main { flex: 1; padding: 24px 0 64px; }
 .stopka { background: #16121a; color: #c8d2de; padding: 40px 0 28px; margin-top: auto; }
 .stopka a { color: #fff; }
 .stopka .kolumny { display: grid; gap: 28px; grid-template-columns: 2fr 1fr 1fr 1fr; }
-.stopka h4 { color: #fff; margin: 0 0 10px; }
+.stopka h4, .stopka .stopka-tytul { color: #fff; margin: 0 0 10px; font-size: 1rem; }
+/* Linki w tekście muszą się odróżniać nie tylko kolorem (WCAG 1.4.1). */
+main p a:not(.przycisk), main li a:not(.przycisk), main td a:not(.przycisk), .baner-cookies p a, main aside a { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+main .okruszki a { text-decoration: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .stopka ul { list-style: none; padding: 0; margin: 0; }
 .stopka li { margin: 6px 0; }
 .stopka .dol { border-top: 1px solid #3a2a30; margin-top: 28px; padding-top: 16px; font-size: .85rem; color: #8796a8; }
@@ -253,7 +257,7 @@ table.oferty td.cena:has(.kod-rabatowy) { min-width: 150px; }
 .akcesorium h3 { margin: 0; font-size: 1.05rem; }
 .akcesorium p { margin: 0; color: #3b4652; font-size: .94rem; }
 .akcesorium .wskazowka { font-size: .86rem; color: var(--szary); }
-.akcesorium .przycisk.ali { margin-top: auto; align-self: flex-start; background: #e62e04; }
+.akcesorium .przycisk.ali { margin-top: auto; align-self: flex-start; background: #d42a03; }
 .ali-dopisek { font-size: .76rem; color: #a04a00; }
 .link-dobierz { padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: .95rem; color: var(--tekst); border: 1.5px solid #e6e1e7; background: #fff; white-space: nowrap; }
 .link-dobierz::before { content: '🎯 '; }
@@ -295,7 +299,7 @@ table.ranking a.alt-cena { font-size:.8rem; font-weight:600; color:var(--szary);
 table.ranking input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--akcent); cursor: pointer; margin: 0; }
 @media (max-width: 600px) { table.ranking td:first-child { padding: 4px !important; } }
 /* Pomarańcz squasha jako tło pod białym tekstem był za jasny (kontrast 3,1:1) – ciemniejszy odcień tylko pod tekstem */
-.sport-squash .przycisk:not(.jasny):not([style*="background:#fff"]), .panel-squash .przycisk, a.przycisk[href^="/squash/"] { background-color: #ad4708; }
+.sport-squash .przycisk:not(.jasny):not([style*="background:#fff"]), .panel-squash .przycisk, a.przycisk[href^="/squash/"]:not(.jasny) { background-color: #ad4708; }
 .znaczek.akcent { color: color-mix(in srgb, var(--akcent) 85%, black); }
 main p a:not(.przycisk):not(.odpowiednik) { text-decoration: underline; text-underline-offset: 2px; }
 

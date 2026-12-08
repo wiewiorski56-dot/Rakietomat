@@ -22,7 +22,8 @@ const tytul = { tenis: 'Czym grają zawodowcy ATP i WTA', padel: 'Czym grają na
   <h1>{tytul}</h1>
   <p>{lista.length} zawodników i zawodniczek z czołówki światowej oraz rakiety, którymi grają, z cenami w polskich sklepach. Wpisz nazwisko, żeby szybko znaleźć zawodnika.</p>
   {artykuly.length > 0 && <p>Poradniki: {artykuly.map((a, i) => <>{i > 0 && ' · '}<a href={a.u}>{a.t}</a></>)}</p>}
-  <input id="filtr" type="search" placeholder="Szukaj zawodnika lub marki…" style="padding:12px 16px;border-radius:12px;border:1px solid var(--linia);font:inherit;width:min(420px,100%);margin:8px 0 16px" />
+  <input id="filtr" type="search" aria-label="Szukaj zawodnika lub marki" placeholder="Szukaj zawodnika lub marki…" style="padding:12px 16px;border-radius:12px;border:1px solid var(--linia);font:inherit;width:min(420px,100%);margin:8px 0 16px" />
+  <h2 class="sr-only">Zawodnicy i ich rakiety</h2>
   <div class="siatka" id="lista" data-po="12">
     {lista.map(({ gracz, rakieta: r }) => (
       <a class="karta kafel" href={r.url} data-t={`${gracz} ${r.markaNazwa} ${r.model}`.toLowerCase()}>

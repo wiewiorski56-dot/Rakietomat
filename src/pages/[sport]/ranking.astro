@@ -34,7 +34,7 @@ const naglowki = ['', 'Rakieta', 'Rok', ...klucze.slice(0, 3).map((k) => etykiet
     </div>
     <div style="overflow-x:auto;margin-top:14px">
       <table class="oferty ranking" id="tabela">
-        <thead><tr><th></th><th>Rakieta</th><th>Rok</th>{klucze.slice(0, 3).map((k) => <th>{etykiety[k]}</th>)}<th>Poziom</th><th>Sklepy</th><th>Najtaniej</th></tr></thead>
+        <thead><tr><th><span class="sr-only">Porównaj</span></th><th>Rakieta</th><th>Rok</th>{klucze.slice(0, 3).map((k) => <th>{etykiety[k]}</th>)}<th>Poziom</th><th>Sklepy</th><th>Najtaniej</th></tr></thead>
         <tbody>{startowe.map((r) => (
           <tr><td data-l={naglowki[0]}><input type="checkbox" data-u={r.u} aria-label="Porównaj" /></td>
           <td data-l={naglowki[1]}><a href={r.u}><strong>{r.n}</strong></a>{r.e && <> <span class="znaczek pomarancz">Ocena trenera</span></>}</td>

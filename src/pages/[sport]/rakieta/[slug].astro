@@ -113,7 +113,7 @@ const nazwaTytul = rakiety.filter((x) => x.pelnaNazwa === r.pelnaNazwa).length >
         {o.length > 0 && <p style="color:var(--szary);font-size:.9rem">Ceny sprawdzamy ręcznie na stronach sklepów i są orientacyjne. Wiążąca jest cena w sklepie, zobaczysz ją po kliknięciu. Oferty sortujemy od najtańszej, część linków to linki partnerskie (<a href="/jak-dzialamy/">jak działamy</a>).{o.some((x) => x.kod) && ' Cena z kodem to cena po wpisaniu naszego kodu rabatowego w koszyku sklepu.'}</p>}
         {o.length > 0 && <div style="overflow-x:auto">
         <table class="oferty">
-          <thead><tr><th>Sklep</th><th>Dostępność</th><th>Dostawa</th><th>Odbiór osobisty</th><th>Cena</th><th></th></tr></thead>
+          <thead><tr><th>Sklep</th><th>Dostępność</th><th>Dostawa</th><th>Odbiór osobisty</th><th>Cena</th><th><span class="sr-only">Link do sklepu</span></th></tr></thead>
           <tbody>
             {o.map((x, i) => (
               <tr class={i === 0 ? 'najtaniej' : ''}>

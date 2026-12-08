@@ -100,7 +100,7 @@ import { SWIATECZNY_WYGLAD } from '../data/sezon.js';
 <body style={`--akcent:${akcent};--akcent2:${akcent2};--ciemny:${ciemny}`} class={`${s ? `sport-${s.id}` : 'glowna'}${SWIATECZNY_WYGLAD ? ' swieta' : ''}`}>
   {s && <div class="tlo-kortu" style={`background-image:url(${s.tlo})`} aria-hidden="true"></div>}
   {s && <div class="mgla" aria-hidden="true"></div>}
-  {s?.podpis && <div class="podpis-foto">{s.podpis}</div>}
+  {s?.podpis && <aside class="podpis-foto" aria-label="Źródło zdjęcia w tle">{s.podpis}</aside>}
 
   <header class="naglowek">
     {SWIATECZNY_WYGLAD && <div class="snieg" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <span style={`left:${(i * 7.3 + 3) % 100}%;animation-delay:${-(i * 1.7) % 12}s;animation-duration:${10 + (i % 5) * 2}s;font-size:${8 + (i % 3) * 3}px`}>❄</span>)}</div>}
@@ -118,7 +118,7 @@ import { SWIATECZNY_WYGLAD } from '../data/sezon.js';
     </div>
     {s && (
       <div class="podmenu">
-        <nav class="kontener rzad" style="display:flex;align-items:center">
+        <nav class="kontener rzad" style="display:flex;align-items:center" aria-label={`Menu: ${s.nazwa}`}>
           {podmenu.map((p) => <a href={p.url} class={aktywna === p.id ? 'aktywny' : ''}>{p.nazwa}</a>)}
         </nav>
       </div>
@@ -134,15 +134,15 @@ import { SWIATECZNY_WYGLAD } from '../data/sezon.js';
       <div class="kolumny">
         <div>
           <img src="/apple-touch-icon.png" alt="" width="48" height="48" loading="lazy" style="border-radius:12px;margin-bottom:10px" />
-          <h4>Rakietomat – porównywarka rakiet</h4>
+          <h2 class="stopka-tytul">Rakietomat – porównywarka rakiet</h2>
           <p>Porównujemy ceny rakiet do tenisa, padla i squasha w polskich sklepach i pomagamy dobrać rakietę do Twojego poziomu.</p>
         </div>
         <div>
-          <h4>Sporty</h4>
+          <h2 class="stopka-tytul">Sporty</h2>
           <ul>{listaSportow.map((x) => <li><a href={`/${x.id}/`}>{x.nazwa}</a></li>)}</ul>
         </div>
         <div>
-          <h4>Na skróty</h4>
+          <h2 class="stopka-tytul">Na skróty</h2>
           <ul>
             <li>Blog: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/blog/`}>{x.nazwa}</a></>)}</li>
             <li><a href="/promocje/">Promocje i okazje</a> · <a href="/promocje-tygodnia/">Promocje tygodnia</a></li>
@@ -156,7 +156,7 @@ import { SWIATECZNY_WYGLAD } from '../data/sezon.js';
           </ul>
         </div>
         <div>
-          <h4>Kontakt</h4>
+          <h2 class="stopka-tytul">Kontakt</h2>
           <ul>
             <li><a href="mailto:kontakt@rakietomat.pl">kontakt@rakietomat.pl</a></li>
             <li><a href="/kontakt/">Formularz i współpraca</a></li>
@@ -213,7 +213,7 @@ import { SWIATECZNY_WYGLAD } from '../data/sezon.js';
     })();
   </script>
   {GA && <>
-    <div id="baner-cookies" class="baner-cookies" hidden>
+    <div id="baner-cookies" class="baner-cookies" role="region" aria-label="Zgoda na cookies" hidden>
       <p><strong>Pliki cookies.</strong> Za Twoją zgodą użyjemy cookies Google Analytics, żeby wiedzieć, ile osób odwiedza stronę i co jest dla nich przydatne. Bez zgody strona działa tak samo, a analityka się nie włącza. Zgodę zmienisz w każdej chwili w stopce („Ustawienia cookies”). <a href="/cookies/">Polityka cookies</a> · <a href="/prywatnosc/">Prywatność</a></p>
       <div><button type="button" class="przycisk" data-zgoda="tak">Akceptuję</button> <button type="button" class="przycisk jasny" data-zgoda="nie">Tylko niezbędne</button></div>
     </div>
