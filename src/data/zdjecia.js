@@ -702,7 +702,7 @@ export const zdjecia = {
   "tenis|wilson|Blade Jr 26 v10|2026": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=WB26J1-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-WB26J1.html" },
   "tenis|wilson|Blade Jr 25 v9|2024": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=WB25J-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-WB25J.html" },
   "tenis|wilson|Ultra Jr 25 v5|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=WU255R-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-WU255R.html" },
-  "tenis|wilson|Clash 25 Junior|2022": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=WC25V2-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-WC25V2.html" },
+  "tenis|wilson|Clash Jr 25 v2|2022": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=WC25V2-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-WC25V2.html" },
   "tenis|yonex|EZONE Ace|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=EZACBB-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-EZACBB.html" },
   "tenis|yonex|EZONE Alpha L|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=EZAPLR-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-EZAPLR.html" },
   "tenis|yonex|VCORE 95|2025": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=VC958G-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-VC958G.html" },
