@@ -249,9 +249,10 @@ const jsonld = [{
           <span class="c">${r.cz ? 'od ' + zl(r.c) : esc(r.alt)}</span></a>`).join('') : '';
       quiz.hidden = true; sekcja.hidden = false; pasek.style.width = '100%';
       const q = new URLSearchParams(a).toString();
-      history.replaceState(null, '', location.pathname + '?' + q);
+      // Odpowiedzi trzymamy w części # adresu: nie trafiają do serwera ani do Google Analytics (pytanie o ból ręki to dane o zdrowiu).
+      history.replaceState(null, '', location.pathname + '#' + q);
       sekcja.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      if (window.gtag) gtag('event', 'dobieracz_wynik', { sport, zrodlo, poziom: a.poziom, styl: a.styl, kontuzja: a.kontuzja, budzet: a.budzet, waga: a.waga, top1: top[0] ? top[0].n : '' });
+      if (window.gtag) gtag('event', 'dobieracz_wynik', { sport, zrodlo, top1: top[0] ? top[0].n : '' });
     }
 
     // Wybór odpowiedzi (myszą, dotykiem lub klawiaturą) przechodzi do kolejnego pytania.
@@ -283,8 +284,8 @@ const jsonld = [{
       if (a && art && window.gtag && a.rel.indexOf('sponsored') < 0) gtag('event', 'dobieracz_wybor', { sport, pozycja: art.dataset.poz ? +art.dataset.poz : 0, rakieta: (art.querySelector('h3, strong') || {}).textContent || '' });
     });
 
-    // Wyniki z linku (np. udostępnionego): ?poziom=1&styl=2&kontuzja=nie&budzet=800&waga=obojetne
-    const qs = new URLSearchParams(location.search);
+    // Wyniki z linku (np. udostępnionego): #poziom=1&styl=2&kontuzja=nie&budzet=800&waga=obojetne
+    const qs = new URLSearchParams(location.hash.slice(1));
     if (POLA.every((p) => qs.get(p) && form.querySelector(`input[name="${p}"][value="${CSS.escape(qs.get(p))}"]`))) {
       for (const p of POLA) form.querySelector(`input[name="${p}"][value="${CSS.escape(qs.get(p))}"]`).checked = true;
       pokazWyniki(odpowiedzi(), 'link');

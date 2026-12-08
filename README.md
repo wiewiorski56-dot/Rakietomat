@@ -27,7 +27,7 @@ Strona jest w pełni statyczna (Astro), więc można ją wgrać na dowolny hosti
 - `/{sport}/` – marki i najnowsze modele
 - `/{sport}/rakiety/{marka}/` i `/{sport}/rakiety/{marka}/{seria}/` – serie i roczniki
 - `/{sport}/rakieta/{model}/` – karta rakiety: ceny w sklepach, parametry, YouTube, ocena trenera
-- `/{sport}/dobierz/` – quiz doboru rakiety (5 pytań po kolei: poziom, styl, kontuzje, budżet, waga) → 3 rakiety z najlepszą ceną i kodem rabatowym; wyniki w adresie (?poziom=…) do udostępniania
+- `/{sport}/dobierz/` – quiz doboru rakiety (5 pytań po kolei: poziom, styl, kontuzje, budżet, waga) → 3 rakiety z najlepszą ceną i kodem rabatowym; wyniki w adresie (#poziom=…, poza GA) do udostępniania
 - `/{sport}/zawodowcy/` – czym grają zawodowcy (ATP/WTA, Premier Padel, PSA)
 - `/{sport}/ranking/` – tabela wszystkich rakiet z filtrami i porównaniem do 3 modeli
 - `/{sport}/blog/` – dobór wg zaawansowania (5 przypiętych), wg budżetu (300–1500 zł), opis każdej rakiety
