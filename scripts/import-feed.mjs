@@ -39,12 +39,13 @@ let jakikolwiek = false;
 const juz = new Set(); // sklep|klucz rakiety – pierwszy feed sklepu ma pierwszeństwo
 for (const { sklep, nazwa, url, format } of FEEDY) {
   if (!url) { console.log(`${nazwa}: brak adresu feedu, pomijam`); continue; }
-  const odp = await fetch(url.trim().replace(/&amp;/g, "&"));
+  const adres = url.trim().replace(/&amp;/g, '&');
+  const odp = await fetch(adres, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; RakietomatFeed/1.0; +https://rakietomat.pl)', Accept: 'application/xml,text/xml,*/*' } });
   if (!odp.ok) { console.log(`${nazwa}: błąd ${odp.status}, pomijam`); continue; }
   jakikolwiek = true;
   const tekst = await odp.text();
   const lista = produkty(tekst, format);
-  if (!lista.length) console.log(`${nazwa}: pusty wynik, ${tekst.length} znaków, typ ${odp.headers.get('content-type')}, początek: ${JSON.stringify(tekst.slice(0, 300).replace(/https?:\/\/\S+/g, '<URL>'))}`);
+  if (!lista.length) console.log(`${nazwa}: pusty wynik (adres: ${adres.length} znaków, ma klucz=: ${/klucz=\w{10,}/.test(adres)}, status ${odp.status}), ${tekst.length} znaków, typ ${odp.headers.get('content-type')}, początek: ${JSON.stringify(tekst.slice(0, 300).replace(/https?:\/\/\S+/g, '<URL>'))}`);
   let ok = 0, nowe = 0, rakiet = 0;
   const nie = [];
   for (const p of lista) {
