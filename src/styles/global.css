@@ -309,3 +309,12 @@ main p a:not(.przycisk):not(.odpowiednik) { text-decoration: underline; text-und
 .partner-info .dymek a { color: #d4ec5e; }
 .partner-info:not([open]) .dymek { display: none; }
 @media (hover: hover) { .partner-info:hover .dymek { display: block; } }
+
+/* Święta (SWIATECZNY_WYGLAD w sezon.js): czapka na logo i kilka śnieżynek w nagłówku */
+.swieta .logo { position: relative; }
+.swieta .logo .czapka { position: absolute; left: -15px; top: -10px; width: 32px; height: 24px; transform: rotate(-28deg); pointer-events: none; filter: drop-shadow(0 1px 1px rgba(0,0,0,.12)); }
+.snieg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.snieg span { position: absolute; top: -14px; color: #9fb4c8; opacity: .5; animation: snieg linear infinite; }
+.swieta .naglowek > .kontener { position: relative; z-index: 1; }
+@keyframes snieg { to { transform: translateY(110px) rotate(180deg); } }
+@media (prefers-reduced-motion: reduce) { .snieg { display: none; } }

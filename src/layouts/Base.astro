@@ -45,6 +45,7 @@ const podmenu = s ? [
 // Google ucina tytuły ok. 60 znaków: przy długich tytułach (np. karta rakiety z ceną) nie doklejamy nazwy serwisu.
 const pelnyTytul = title.includes('Rakietomat') || title.length > 52 ? title : `${title} | Rakietomat`;
 const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
+import { SWIATECZNY_WYGLAD } from '../data/sezon.js';
 ---
 <!doctype html>
 <html lang="pl">
@@ -88,14 +89,15 @@ const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
     if (window.__zgodaWazna() === 'tak') window.wlaczGA();
   </script>}
 </head>
-<body style={`--akcent:${akcent};--akcent2:${akcent2};--ciemny:${ciemny}`} class={s ? `sport-${s.id}` : 'glowna'}>
+<body style={`--akcent:${akcent};--akcent2:${akcent2};--ciemny:${ciemny}`} class={`${s ? `sport-${s.id}` : 'glowna'}${SWIATECZNY_WYGLAD ? ' swieta' : ''}`}>
   {s && <div class="tlo-kortu" style={`background-image:url(${s.tlo})`} aria-hidden="true"></div>}
   {s && <div class="mgla" aria-hidden="true"></div>}
   {s?.podpis && <div class="podpis-foto">{s.podpis}</div>}
 
   <header class="naglowek">
+    {SWIATECZNY_WYGLAD && <div class="snieg" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <span style={`left:${(i * 7.3 + 3) % 100}%;animation-delay:${-(i * 1.7) % 12}s;animation-duration:${10 + (i % 5) * 2}s;font-size:${8 + (i % 3) * 3}px`}>❄</span>)}</div>}
     <div class="kontener rzad">
-      <a class="logo" href="/" aria-label="Rakietomat – porównywarka rakiet"><picture><source srcset="/logo-poziome.webp" type="image/webp" /><img src="/logo-poziome.png" alt="Rakietomat – porównywarka rakiet" width="252" height="40" /></picture></a>
+      <a class="logo" href="/" aria-label="Rakietomat – porównywarka rakiet"><picture><source srcset="/logo-poziome.webp" type="image/webp" /><img src="/logo-poziome.png" alt="Rakietomat – porównywarka rakiet" width="252" height="40" /></picture>{SWIATECZNY_WYGLAD && <svg class="czapka" viewBox="0 0 64 48" aria-hidden="true"><path d="M8 38 C14 18 30 6 46 8 C52 9 56 14 58 22 C54 18 48 17 44 20 C38 24 36 32 36 38 Z" fill="#d0192f"/><path d="M46 8 C52 9 56 14 58 22 C55 19 51 18 48 19 Z" fill="#9e0f24"/><rect x="4" y="34" width="38" height="10" rx="5" fill="#fff" stroke="#e8e2e4"/><circle cx="58" cy="24" r="5.5" fill="#fff" stroke="#e8e2e4"/></svg>}</a>
       <nav class="sporty" aria-label="Sporty">
         {listaSportow.map((x) => <a href={`/${x.id}/`} class={sport === x.id ? 'aktywny' : ''}>{x.nazwa}</a>)}
       </nav>
