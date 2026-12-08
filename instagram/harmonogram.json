@@ -320,6 +320,20 @@
   },
   {
     "data": "2026-12-09",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+  },
+  {
+    "data": "2026-12-09",
+    "godzina": "17:00",
+    "typ": "promocje_tygodnia",
+    "status": "zaakceptowane",
+    "temat": "Promocje tygodnia (karuzela, co środę) z rakietomat.pl/promocje-tygodnia.json, ceny sprawdzone przed publikacją"
+  },
+  {
+    "data": "2026-12-09",
     "godzina": "18:30",
     "typ": "karuzela",
     "status": "zaakceptowane",
@@ -376,6 +390,13 @@
   },
   {
     "data": "2026-12-10",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+  },
+  {
+    "data": "2026-12-10",
     "godzina": "18:30",
     "typ": "karuzela",
     "status": "zaakceptowane",
@@ -420,6 +441,13 @@
     "status": "zaakceptowane",
     "sport": "squash",
     "model": "Carboflex 125 X-Top"
+  },
+  {
+    "data": "2026-12-11",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-11",
@@ -480,6 +508,13 @@
   },
   {
     "data": "2026-12-12",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+  },
+  {
+    "data": "2026-12-12",
     "godzina": "18:30",
     "typ": "karuzela",
     "status": "zaakceptowane",
@@ -533,6 +568,13 @@
     "temat": "Rolka z głosem: padel, kształty",
     "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-5-padel-ksztalty.mp4",
     "opis": "Diament, łza czy okrągła? 💎\n\nOkrągła: najwięcej kontroli, najlepsza na start. Łza: złoty środek. Diament: moc do smeczu, ale trudniejsza.\n\nZapisz na później 📌\n\n👉 rakietomat.pl (link w bio)\n\n#padel #padelpolska #rakietadopadla #poradnik #rakietomat"
+  },
+  {
+    "data": "2026-12-13",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-13",
@@ -592,6 +634,13 @@
   },
   {
     "data": "2026-12-14",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+  },
+  {
+    "data": "2026-12-14",
     "godzina": "18:30",
     "typ": "karuzela",
     "status": "zaakceptowane",
@@ -645,6 +694,13 @@
     "temat": "Rolka z głosem: sklepy w mieście",
     "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-6-padel-sklepy-w-miescie.mp4",
     "opis": "Chcesz dotknąć rakietę przed zakupem? 🏬\n\nNa Rakietomacie znajdziesz sklepy stacjonarne w swoim mieście: adres, marki i odbiór osobisty. Masz sklep? Dodaj go za darmo.\n\n👉 rakietomat.pl (link w bio)\n\n#padel #sklep #wroclaw #rakietomat"
+  },
+  {
+    "data": "2026-12-15",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-15",
@@ -704,6 +760,20 @@
   },
   {
     "data": "2026-12-16",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+  },
+  {
+    "data": "2026-12-16",
+    "godzina": "17:00",
+    "typ": "promocje_tygodnia",
+    "status": "zaakceptowane",
+    "temat": "Promocje tygodnia (karuzela, co środę) z rakietomat.pl/promocje-tygodnia.json, ceny sprawdzone przed publikacją"
+  },
+  {
+    "data": "2026-12-16",
     "godzina": "18:30",
     "typ": "karuzela",
     "status": "zaakceptowane",
@@ -757,6 +827,13 @@
     "temat": "Rolka promo: dobieracz",
     "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/rolka-2-dobieracz.mp4",
     "opis": "5 pytań i wiesz, jaką rakietę kupić 🎯\n\nDobieracz Rakietomatu dopasuje rakietę do Twojego poziomu, budżetu i stylu gry, a potem pokaże, gdzie jest najtaniej. Tenis 🎾 padel 🟦 squash 🟧\n\nNapisz w komentarzu, co Ci wyszło 👇\n\n👉 rakietomat.pl (link w bio)\n\n#rakietomat #padel #tenis #squash #rakietadopadla #rakietatenisowa"
+  },
+  {
+    "data": "2026-12-17",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-17",
@@ -816,6 +893,13 @@
   },
   {
     "data": "2026-12-18",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+  },
+  {
+    "data": "2026-12-18",
     "godzina": "18:30",
     "typ": "karuzela",
     "status": "zaakceptowane",
@@ -860,6 +944,13 @@
     "status": "zaakceptowane",
     "sport": "padel",
     "model": "Air Viper"
+  },
+  {
+    "data": "2026-12-19",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-19",
@@ -911,6 +1002,13 @@
   },
   {
     "data": "2026-12-20",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+  },
+  {
+    "data": "2026-12-20",
     "godzina": "18:30",
     "typ": "karuzela",
     "status": "zaakceptowane",
@@ -956,6 +1054,13 @@
     "status": "zaakceptowane",
     "sport": "tenis",
     "model": "T-Fight 305 Isoflex"
+  },
+  {
+    "data": "2026-12-21",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-21",
@@ -1007,6 +1112,13 @@
   },
   {
     "data": "2026-12-22",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+  },
+  {
+    "data": "2026-12-22",
     "godzina": "18:30",
     "typ": "karuzela",
     "status": "zaakceptowane",
@@ -1039,101 +1151,10 @@
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-14-padel/relacja-post.jpg"
   },
   {
-    "data": "2026-12-09",
-    "godzina": "14:00",
-    "typ": "okazja_dnia",
+    "data": "2026-12-23",
+    "godzina": "17:00",
+    "typ": "promocje_tygodnia",
     "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
-  },
-  {
-    "data": "2026-12-10",
-    "godzina": "14:00",
-    "typ": "okazja_dnia",
-    "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
-  },
-  {
-    "data": "2026-12-11",
-    "godzina": "14:00",
-    "typ": "okazja_dnia",
-    "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
-  },
-  {
-    "data": "2026-12-12",
-    "godzina": "14:00",
-    "typ": "okazja_dnia",
-    "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
-  },
-  {
-    "data": "2026-12-13",
-    "godzina": "14:00",
-    "typ": "okazja_dnia",
-    "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
-  },
-  {
-    "data": "2026-12-14",
-    "godzina": "14:00",
-    "typ": "okazja_dnia",
-    "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
-  },
-  {
-    "data": "2026-12-15",
-    "godzina": "14:00",
-    "typ": "okazja_dnia",
-    "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
-  },
-  {
-    "data": "2026-12-16",
-    "godzina": "14:00",
-    "typ": "okazja_dnia",
-    "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
-  },
-  {
-    "data": "2026-12-17",
-    "godzina": "14:00",
-    "typ": "okazja_dnia",
-    "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
-  },
-  {
-    "data": "2026-12-18",
-    "godzina": "14:00",
-    "typ": "okazja_dnia",
-    "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
-  },
-  {
-    "data": "2026-12-19",
-    "godzina": "14:00",
-    "typ": "okazja_dnia",
-    "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
-  },
-  {
-    "data": "2026-12-20",
-    "godzina": "14:00",
-    "typ": "okazja_dnia",
-    "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
-  },
-  {
-    "data": "2026-12-21",
-    "godzina": "14:00",
-    "typ": "okazja_dnia",
-    "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
-  },
-  {
-    "data": "2026-12-22",
-    "godzina": "14:00",
-    "typ": "okazja_dnia",
-    "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+    "temat": "Promocje tygodnia (karuzela, co środę) z rakietomat.pl/promocje-tygodnia.json, ceny sprawdzone przed publikacją"
   }
 ]
