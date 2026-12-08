@@ -42,7 +42,9 @@ for (const { sklep, nazwa, url, format } of FEEDY) {
   const odp = await fetch(url);
   if (!odp.ok) { console.log(`${nazwa}: błąd ${odp.status}, pomijam`); continue; }
   jakikolwiek = true;
-  const lista = produkty(await odp.text(), format);
+  const tekst = await odp.text();
+  const lista = produkty(tekst, format);
+  if (!lista.length) console.log(`${nazwa}: pusty wynik, ${tekst.length} znaków, typ ${odp.headers.get('content-type')}, początek: ${JSON.stringify(tekst.slice(0, 300).replace(/https?:\/\/\S+/g, '<URL>'))}`);
   let ok = 0, nowe = 0, rakiet = 0;
   const nie = [];
   for (const p of lista) {
