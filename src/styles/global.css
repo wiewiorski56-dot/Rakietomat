@@ -243,8 +243,9 @@ td .cena-stara { margin-left: 0; font-size: .8rem; }
 .kod-rabatowy.maly .kod-kopiuj { font-size: .72rem; padding: 2px 6px; }
 .kod-mini { font-size: .78rem; color: #7a5600; background: #fff3cd; display: inline-block; padding: 2px 8px; border-radius: 6px; margin-top: 4px; }
 .kod-mini b { font-family: ui-monospace, monospace; }
-td.cena .kod-rabatowy.maly { display: flex; width: max-content; max-width: 170px; }
-table.oferty td.cena:has(.kod-rabatowy) { min-width: 180px; }
+td.cena .kod-rabatowy.maly { display: flex; max-width: 150px; white-space: normal; }
+.znaczek.partner { white-space: nowrap; }
+table.oferty td.cena:has(.kod-rabatowy) { min-width: 150px; }
 
 /* Budżetowe akcesoria (AliExpress) */
 .ostrzezenie-ali { margin: 18px 0 8px; padding: 14px 18px; border-radius: 14px; background: #fff4e5; border: 1.5px solid #f5b971; color: #5c3a00; line-height: 1.5; }
@@ -298,3 +299,5 @@ table.ranking input[type="checkbox"] { width: 22px; height: 22px; accent-color: 
 .sport-squash .przycisk:not(.jasny):not([style*="background:#fff"]), .panel-squash .przycisk, a.przycisk[href^="/squash/"] { background-color: #ad4708; }
 .znaczek.akcent { color: color-mix(in srgb, var(--akcent) 85%, black); }
 main p a:not(.przycisk):not(.odpowiednik) { text-decoration: underline; text-underline-offset: 2px; }
+
+.znaczek.partner { background: #f1ecf8; color: #5b3d8a; cursor: help; }

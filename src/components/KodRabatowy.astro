@@ -7,7 +7,7 @@ const wazny = k.waznyDo ? new Date(k.waznyDo).toLocaleDateString('pl-PL') : null
   <span class="kod-proc">−{k.procent}%</span>
   <span class="kod-tekst">{maly ? 'kod' : `z kodem${sklep ? ' w ' + sklep : ''}`} <b>{k.kod}</b></span>
   <button type="button" class="kod-kopiuj" data-kod={k.kod} aria-label={`Kopiuj kod ${k.kod}`}>Kopiuj</button>
-  {!maly && (wazny || k.uwagi) && <span class="kod-uwagi">{[wazny && `ważny do ${wazny}`, k.uwagi].filter(Boolean).join(' · ')}</span>}
+  {(wazny || k.uwagi) && <span class="kod-uwagi">{[wazny && `ważny do ${wazny}`, k.uwagi].filter(Boolean).join(' · ')}</span>}
 </div>
 <script is:inline>
   if (!window.__kodKopiuj) {

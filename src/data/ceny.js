@@ -41,6 +41,8 @@ export function linkDoSklepu(sklepId, url) {
 // Pola: kod, procent, sporty (opcjonalnie, np. ['tenis']), waznyDo (opcjonalnie, 'RRRR-MM-DD'), bezMarek (opcjonalnie, np. ['oxdog'] – marki z polityką cen, bez ceny z kodem), uwagi (opcjonalnie).
 // Przykład: sportano: { kod: 'RAKIETOMAT', procent: 5, waznyDo: '2027-06-30', uwagi: 'nie łączy się z innymi promocjami' },
 export const kodyRabatowe = {
+  // Forehand.pl: kod aktywny od 8.12.2026 (potwierdzenie mailem M. Wieczorek), wszystkie kategorie.
+  forehand: { kod: 'RAKIETOMAT', procent: 5, uwagi: 'na cały sklep, łączy się z promocjami' },
 };
 
 // Marki pilnujące cen (MAP): na ich rakietach nigdy nie pokazujemy ceny z kodem.

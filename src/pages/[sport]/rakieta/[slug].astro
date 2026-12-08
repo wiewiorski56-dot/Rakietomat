@@ -103,7 +103,7 @@ const ld = {
           <tbody>
             {o.map((x, i) => (
               <tr class={i === 0 ? 'najtaniej' : ''}>
-                <td><span class="sklep-nazwa">{x.sklep.nazwa}</span>{i === 0 && o.length > 1 && <><br/><span class="znaczek zielony">Najtaniej</span></>}<br/><span style="font-size:.78rem;color:var(--szary)">sprawdzono {x.data}</span></td>
+                <td><span class="sklep-nazwa">{x.sklep.nazwa}</span>{i === 0 && o.length > 1 && <><br/><span class="znaczek zielony">Najtaniej</span></>}{x.sklep.partner && <><br/><span class="znaczek partner" title="Partner Rakietomatu: otrzymujemy prowizję od zakupów z naszym kodem. Nie zmienia to kolejności ofert.">{x.sklep.partner}</span></>}<br/><span style="font-size:.78rem;color:var(--szary)">sprawdzono {x.data}</span></td>
                 <td>{x.dostepnosc}</td>
                 <td>{x.dostawa == null ? 'wg sklepu' : x.dostawa === 0 ? 'darmowa' : zl(x.dostawa)}</td>
                 <td>{x.sklep.odbior ? (x.sklep.miasta.map((m) => m.miasto).join(', ') || 'tak') : '–'}</td>
