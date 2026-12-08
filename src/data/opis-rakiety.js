@@ -35,7 +35,8 @@ function odleglosc(a, b) {
   return d;
 }
 
-const kandydaci = (r) => rakietyDlaSportu(r.sport).filter((x) => x !== r && jestJunior(x) === jestJunior(r));
+const damska = (r) => /\b(woman|women|lady|girl)\b/i.test(r.model);
+const kandydaci = (r) => rakietyDlaSportu(r.sport).filter((x) => x !== r && jestJunior(x) === jestJunior(r) && (damska(r) || !damska(x)));
 
 // Podobne rakiety innych marek: najbliższe parametrami, max 1 na markę, z ceną przed tymi bez ceny, nowsze przed starymi.
 export function podobneRakiety(r, n = 4) {
