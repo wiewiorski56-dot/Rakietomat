@@ -12,6 +12,7 @@ const wszystkieSpadki = sekcje.reduce((a, x) => a + x.spadki, 0);
   <Okruszki sciezka={[{ nazwa: 'Promocje' }]} />
   <h1>🔥 Promocje i spadki cen rakiet</h1>
   <p style="max-width:72ch">Codziennie zapisujemy ceny rakiet w polskich sklepach. Tu widzisz modele, które <strong>dziś są tańsze niż najniższa cena z ostatnich 30 dni</strong>, i te, przy których porównanie sklepów daje największą oszczędność.{dzisiaj && <> Ostatnia aktualizacja: {dataPL(dzisiaj)}.</>}</p>
+  <a class="karta pt-baner" href="/promocje-tygodnia/"><strong>🗓️ Promocje tygodnia</strong><span>Co środę wybieramy najlepsze okazje ze wszystkich sportów →</span></a>
   <div class="sporty-okazje">
     {sekcje.map(({ s, spadki, roznice }) => (
       <a class="karta sport-okazja" href={`/${s.id}/promocje/`} style={`--k:${s.kolor}`}>
@@ -48,6 +49,8 @@ const wszystkieSpadki = sekcje.reduce((a, x) => a + x.spadki, 0);
   </script>
   <style>
     .chipy .chip.aktywny { background: var(--k); border-color: var(--k); color: #fff; font-weight: 700; }
+    .pt-baner { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; margin-top: 14px; color: var(--tekst); border: 1.5px solid var(--czerwony, #d0192f); }
+    .pt-baner span { color: var(--szary); }
     .sporty-okazje { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 18px 0; }
     .sport-okazja { display: flex; flex-direction: column; gap: 4px; border-top: 5px solid var(--k); color: var(--tekst); }
     .sport-okazja strong { font-size: 1.2rem; color: var(--k); }

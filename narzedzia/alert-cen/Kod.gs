@@ -6,7 +6,9 @@
  *  - doPost: przyjmuje zapis z formularza na rakietomat.pl, dopisuje wiersz do arkusza i wysyła mail z linkiem potwierdzającym (double opt-in),
  *  - doGet: obsługuje linki „potwierdź” i „wypisz się”,
  *  - sprawdzCeny: raz dziennie czyta https://rakietomat.pl/ceny-alerty.json i wysyła maile, gdy cena spadła do progu,
- *  - usuwa niepotwierdzone zapisy po 7 dniach, wypisane adresy i wysłane alerty (bez newslettera) po 30 dniach (RODO).
+ *  - usuwa niepotwierdzone zapisy po 7 dniach, wypisane adresy i wysłane alerty (bez newslettera) po 30 dniach (RODO),
+ *  - opinie graczy: doPost z typ=opinia zapisuje opinię do arkusza „Opinie” (do moderacji, mail do Rakietomatu),
+ *    doGet ?a=opinie zwraca opinie z „TAK” w kolumnie „Publikuj” (pobiera je strona przy publikacji).
  * Instrukcja wdrożenia: narzedzia/alert-cen/INSTRUKCJA.md
  */
 
@@ -36,6 +38,7 @@ function link_(akcja, token) { return ScriptApp.getService().getUrl() + '?a=' + 
 // ---------- zapis z formularza ----------
 function doPost(e) {
   var p = (e && e.parameter) || {};
+  if (p.typ === 'opinia') return zapiszOpinie_(p);
   var email = String(p.email || '').trim().toLowerCase();
   var slug = String(p.slug || '');
   var prog = Number(p.prog);
@@ -84,6 +87,7 @@ function wyslijPotwierdzenie_(email, nazwa, token) {
 // ---------- linki z maili ----------
 function doGet(e) {
   var a = e && e.parameter && e.parameter.a, t = e && e.parameter && e.parameter.t;
+  if (a === 'opinie') return listaOpinii_();
   if (!t || !/^[a-f0-9]{32}$/.test(t)) return strona_('Nieprawidłowy link.');
   var sh = arkusz_(), w = wiersze_(sh);
   var idx = -1;
@@ -128,6 +132,16 @@ function sprawdzCeny() {
     sh.getRange(i + 2, K.wyslano + 1).setValue(teraz);
   }
   doUsuniecia.reverse().forEach(function (n) { sh.deleteRow(n); });
+  usunOdrzuconeOpinie_();
+}
+// Odrzucone opinie (NIE w „Publikuj”) usuwamy po 30 dniach (polityka prywatności, pkt 6b).
+function usunOdrzuconeOpinie_() {
+  var sh = arkuszOpinii_(), n = sh.getLastRow();
+  if (n < 2) return;
+  var w = sh.getRange(2, 1, n - 1, NAGLOWKI_OPINII.length).getValues(), teraz = new Date();
+  for (var i = w.length - 1; i >= 0; i--) {
+    if (String(w[i][KO.publikuj]).trim().toUpperCase() === 'NIE' && teraz - new Date(w[i][KO.data]) > 30 * 86400000) sh.deleteRow(i + 2);
+  }
 }
 function wyslijAlert_(r, cena, sklep, adres) {
   var bylo = Number(r[K.cena]);
@@ -144,6 +158,71 @@ function wyslijAlert_(r, cena, sklep, adres) {
 // Uruchom raz z edytora (przycisk ▶ przy funkcji „instaluj”). Tworzy arkusz „Alerty” i codzienne sprawdzanie o 9:00.
 function instaluj() {
   arkusz_();
+  arkuszOpinii_();
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'sprawdzCeny') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('sprawdzCeny').timeBased().everyDays(1).atHour(9).inTimezone('Europe/Warsaw').create();
+}
+
+// ---------- opinie graczy ----------
+// Arkusz „Opinie”: jeden wiersz = jedna opinia. Moderacja: wpisz TAK w kolumnie „Publikuj”, żeby opinia pojawiła się
+// na stronie przy najbliższej publikacji (codziennie ok. 5:17 albo po każdej zmianie strony), NIE = odrzucona.
+// „Odpowiedź Rakietomatu” (opcjonalnie) wyświetla się pod opinią.
+var NAGLOWKI_OPINII = ['Data', 'Sport', 'Rakieta (slug)', 'Nazwa', 'Podpis', 'Ocena', 'Poziom', 'Jak długo gra', 'Opinia', 'Publikuj', 'Odpowiedź Rakietomatu', 'Strona'];
+var KO = { data: 0, sport: 1, slug: 2, nazwa: 3, podpis: 4, ocena: 5, poziom: 6, staz: 7, tekst: 8, publikuj: 9, odp: 10, strona: 11 };
+var MAX_OPINII_NA_GODZINE = 30;
+var POWIADOM_O_OPINII = 'rakietomatpl@gmail.com';
+
+function arkuszOpinii_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName('Opinie') || ss.insertSheet('Opinie');
+  if (sh.getLastRow() === 0) { sh.appendRow(NAGLOWKI_OPINII); sh.setFrozenRows(1); }
+  return sh;
+}
+function zapiszOpinie_(p) {
+  var slug = String(p.slug || ''), sport = String(p.sport || '');
+  var podpis = String(p.podpis || '').replace(/\s+/g, ' ').trim();
+  var tekst = String(p.tekst || '').replace(/\r/g, '').replace(/\n{3,}/g, '\n\n').trim();
+  var ocena = Number(p.ocena);
+  if (!/^[a-z0-9-]{3,140}$/.test(slug) || !/^(tenis|padel|squash)$/.test(sport)) return odp_('zle-dane');
+  if (podpis.length < 2 || podpis.length > 30 || !(ocena >= 1 && ocena <= 5) || tekst.length < 30 || tekst.length > 1200) return odp_('zle-dane');
+  if (p.zasady !== 'tak') return odp_('zle-dane');
+  // Antyspam: pułapka, zbyt szybkie wysłanie, linki i adresy e-mail w treści (resztę wyłapuje moderacja).
+  if (p.www || Number(p.czas) < 8) return odp_('ok');
+  if (/https?:|www\.|\.(com|net|eu|xyz|ru|info|shop)\b|[a-z0-9-]\.pl\/|@/i.test(tekst + ' ' + podpis)) return odp_('linki');
+  var cache = CacheService.getScriptCache();
+  var licznik = Number(cache.get('opinie') || 0);
+  if (licznik >= MAX_OPINII_NA_GODZINE) return odp_('limit');
+  cache.put('opinie', String(licznik + 1), 3600);
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var sh = arkuszOpinii_();
+    var n = sh.getLastRow();
+    var w = n < 2 ? [] : sh.getRange(2, 1, n - 1, NAGLOWKI_OPINII.length).getValues();
+    for (var i = 0; i < w.length; i++) if (w[i][KO.slug] === slug && String(w[i][KO.tekst]) === tekst) return odp_('ok'); // duplikat
+    var nazwa = String(p.nazwa || slug).slice(0, 120);
+    var poziom = ['1', '2', '3'].indexOf(String(p.poziom)) >= 0 ? Number(p.poziom) : '';
+    var staz = ['krotko', 'srednio', 'dlugo'].indexOf(String(p.staz)) >= 0 ? p.staz : '';
+    // Apostrof na początku: arkusz nie potraktuje treści jak formuły.
+    sh.appendRow([new Date(), sport, slug, nazwa, "'" + podpis, ocena, poziom, staz, "'" + tekst, '', '', String(p.strona || '').slice(0, 200)]);
+  } finally { lock.releaseLock(); }
+  if (MailApp.getRemainingDailyQuota() > 20) {
+    MailApp.sendEmail({ to: POWIADOM_O_OPINII, subject: 'Nowa opinia do moderacji: ' + String(p.nazwa || slug).slice(0, 80), name: NADAWCA,
+      htmlBody: '<p><b>' + esc_(podpis) + '</b> (' + ocena + '/5) o <b>' + esc_(p.nazwa || slug) + '</b>:</p><blockquote>' + esc_(tekst).replace(/\n/g, '<br>') + '</blockquote>'
+        + '<p>Żeby opublikować, wpisz <b>TAK</b> w kolumnie „Publikuj” w arkuszu „Opinie” (<a href="' + SpreadsheetApp.getActiveSpreadsheet().getUrl() + '">otwórz arkusz</a>).</p>' });
+  }
+  return odp_('ok');
+}
+function listaOpinii_() {
+  var sh = arkuszOpinii_(), n = sh.getLastRow();
+  var w = n < 2 ? [] : sh.getRange(2, 1, n - 1, NAGLOWKI_OPINII.length).getValues();
+  var wynik = {};
+  w.forEach(function (r) {
+    if (String(r[KO.publikuj]).trim().toUpperCase() !== 'TAK') return;
+    var k = r[KO.sport] + '/' + r[KO.slug];
+    (wynik[k] = wynik[k] || []).push({
+      n: String(r[KO.podpis]), o: Number(r[KO.ocena]), p: r[KO.poziom] || null, s: r[KO.staz] || null, t: String(r[KO.tekst]),
+      d: Utilities.formatDate(new Date(r[KO.data]), 'Europe/Warsaw', 'yyyy-MM-dd'), odp: r[KO.odp] ? String(r[KO.odp]) : undefined,
+    });
+  });
+  return ContentService.createTextOutput(JSON.stringify({ opinie: wynik })).setMimeType(ContentService.MimeType.JSON);
 }

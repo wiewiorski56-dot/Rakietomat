@@ -135,7 +135,7 @@ const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
           <h4>Na skróty</h4>
           <ul>
             <li>Blog: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/blog/`}>{x.nazwa}</a></>)}</li>
-            <li><a href="/promocje/">Promocje i okazje</a></li>
+            <li><a href="/promocje/">Promocje i okazje</a> · <a href="/promocje-tygodnia/">Promocje tygodnia</a></li>
             <li>Dobierz rakietę: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/dobierz/`}>{x.nazwa}</a></>)}</li>
             <li>Dystrybutorzy: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/dystrybutorzy/`}>{x.nazwa}</a></>)}</li>
             <li><a href="/kluby/">Kluby partnerskie: gdzie grać</a></li>

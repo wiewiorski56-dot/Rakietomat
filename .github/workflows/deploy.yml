@@ -42,6 +42,8 @@ jobs:
         env:
           FEED_FOREHAND: ${{ secrets.FEED_FOREHAND }}
           FEED_FOREHAND_CENEO: ${{ secrets.FEED_FOREHAND_CENEO }}
+      # Zatwierdzone opinie graczy z arkusza (Apps Script); gdy funkcja wyłączona – nic nie robi.
+      - run: node scripts/import-opinie.mjs
       - name: Dopisanie dzisiejszych cen do historii
         run: node scripts/historia-cen.mjs ../dane
       - name: Zapis historii cen (gałąź dane-ceny)

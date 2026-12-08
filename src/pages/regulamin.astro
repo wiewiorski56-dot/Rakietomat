@@ -2,11 +2,12 @@
 import DokumentPrawny from '../components/DokumentPrawny.astro';
 import { administrator as A } from '../data/administrator.js';
 import { ALERT_WIDOCZNY as ALERT } from '../data/alerty.js';
+import { OPINIE_WIDOCZNE as OPINIE } from '../data/opinie.js';
 const spis = [
   ['postanowienia', 'Postanowienia ogólne'], ['definicje', 'Definicje'], ['uslugi', 'Rodzaj i zakres usług'],
   ['wymagania', 'Wymagania techniczne'], ['umowa', 'Zawarcie i rozwiązanie umowy'], ['ceny', 'Ceny i informacje o produktach'],
   ['sklepy', 'Sklepy, linki partnerskie i kody rabatowe'], ['kolejnosc', 'Kolejność ofert i rekomendacje'],
-  ['uzytkownik', 'Obowiązki Użytkownika'], ['odpowiedzialnosc', 'Odpowiedzialność'], ['prawa', 'Prawa autorskie i zdjęcia'],
+  ['uzytkownik', 'Obowiązki Użytkownika'], ...(OPINIE ? [['opinie', 'Opinie graczy']] : []), ['odpowiedzialnosc', 'Odpowiedzialność'], ['prawa', 'Prawa autorskie i zdjęcia'],
   ['reklamacje', 'Reklamacje'], ['konsumenci', 'Konsumenci i spory'], ['zmiany', 'Zmiany regulaminu i postanowienia końcowe'],
 ];
 ---
@@ -78,7 +79,9 @@ const spis = [
     <li>Oferty Sklepów przy danej rakiecie są uporządkowane <strong>od najniższej ceny</strong> (z uwzględnieniem kodu rabatowego, jeśli jest dostępny). Wysokość prowizji nie wpływa na tę kolejność.</li>
     <li>Wyniki Dobieracza, rankingi i zestawienia powstają na podstawie parametrów rakiet, poziomu gry, budżetu i opinii testerów. Zasady opisujemy na stronie <a href="/jak-dzialamy/">Ceny i linki partnerskie</a>.</li>
     <li>Jeżeli w przyszłości pojawią się płatne wyróżnienia Sklepów lub treści sponsorowane, zostaną wyraźnie oznaczone jako „reklama” lub „wyróżnienie”.</li>
-    <li>Serwis nie publikuje opinii konsumentów o produktach. Oceny trenerów są podpisane i opatrzone informacją o ich powiązaniach ze Sklepami. Zasady opisuje strona <a href="/jak-dzialamy/#opinie">Opinie i oceny</a>.</li>
+    {OPINIE
+      ? <li>Pod rakietami Serwis publikuje opinie graczy na zasadach z <a href="#opinie">§ 9a</a>. Oceny trenerów są podpisane i opatrzone informacją o ich powiązaniach ze Sklepami. Zasady opisuje strona <a href="/jak-dzialamy/#opinie">Opinie i oceny</a>.</li>
+      : <li>Serwis nie publikuje opinii konsumentów o produktach. Oceny trenerów są podpisane i opatrzone informacją o ich powiązaniach ze Sklepami. Zasady opisuje strona <a href="/jak-dzialamy/#opinie">Opinie i oceny</a>.</li>}
     <li>Zasady prezentowania Sklepów i współpracy z nimi określa dokument <a href="/dla-sklepow/">Zasady dla sklepów</a>.</li>
     <li>Rekomendacje i opisy w Serwisie są opiniami. Nie zastępują porady trenera ani przymierzenia rakiety. Użytkownik sam decyduje o zakupie.</li>
   </ol>
@@ -89,6 +92,19 @@ const spis = [
     <li>Zakazane jest dostarczanie treści o charakterze bezprawnym, w tym w wiadomościach wysyłanych do Usługodawcy.</li>
     <li>Zakazane jest działanie zakłócające pracę Serwisu, w tym masowe, automatyczne pobieranie treści i bazy danych Serwisu (scraping) bez zgody Usługodawcy.</li>
   </ol>
+
+  {OPINIE && <>
+    <h2 id="opinie">§ 9a. Opinie graczy</h2>
+    <ol>
+      <li>Pod kartą rakiety Użytkownik może dodać opinię: ocenę w skali 1–5, podpis (imię lub pseudonim), poziom gry, czas gry rakietą i treść. Dodanie opinii jest bezpłatne i nie wymaga konta ani podania adresu e-mail.</li>
+      <li>Opinię może dodać osoba, która grała daną rakietą (kupiona, pożyczona lub testowa). Użytkownik potwierdza to, zaznaczając pole przy formularzu. Serwis <strong>nie weryfikuje, czy autor kupił rakietę</strong>, i oznacza to przy opiniach.</li>
+      <li>Każdą opinię Usługodawca czyta przed publikacją. Publikujemy opinie pozytywne i negatywne. Nie publikujemy treści: bezprawnych, obraźliwych, wulgarnych, reklamowych, zawierających linki lub dane osobowe (np. nazwiska, telefony, adresy e-mail), niedotyczących rakiety, a także opinii napisanych na zlecenie lub w zamian za korzyść od Sklepu, marki lub ich konkurencji.</li>
+      <li>Zakazane jest zamieszczanie fałszywych opinii i zlecanie ich innym osobom. Usługodawca nie płaci za opinie, nie zamawia ich i nie zmienia ich treści. Może jedynie poprawić oczywiste literówki lub ukryć fragment z danymi osobowymi.</li>
+      <li>Średnia ocena przy rakiecie to średnia arytmetyczna wszystkich opublikowanych ocen tej rakiety. Opinie wyświetlamy od najnowszej.</li>
+      <li>Autor udziela Usługodawcy nieodpłatnej, niewyłącznej licencji na publikację opinii w Serwisie i jego profilach społecznościowych (z podpisem autora), bez ograniczeń terytorialnych, na czas publikacji. Autor może w każdej chwili poprosić o usunięcie opinii, pisząc na <a href={`mailto:${A.email}`}>{A.email}</a> (z podaniem rakiety, podpisu i daty).</li>
+      <li>Każdy może zgłosić opinię, którą uważa za bezprawną lub niezgodną z Regulaminem, pisząc na <a href={`mailto:${A.email}`}>{A.email}</a>. Zgłoszenie powinno wskazywać opinię i uzasadnienie. Rozpatrujemy je niezwłocznie, najpóźniej w ciągu 14 dni, i informujemy zgłaszającego o decyzji.</li>
+    </ol>
+  </>}
 
   <h2 id="odpowiedzialnosc">§ 10. Odpowiedzialność</h2>
   <ol>
