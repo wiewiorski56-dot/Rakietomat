@@ -14,10 +14,11 @@ const zCena = rakiety.filter((r) => oferty(r).length > 0).length;
 const liczbaMarek = new Set(rakiety.map((r) => r.markaNazwa)).size;
 const gwiazdy = ['Jannik Sinner', 'Carlos Alcaraz', 'Iga Świątek', 'Aryna Sabalenka', 'Agustín Tapia', 'Arturo Coello', 'Alejandro Galán', 'Coco Gauff', 'Mostafa Asal', 'Nouran Gohar', 'Alexander Zverev', 'Juan Lebrón', 'Daniil Medvedev', 'Delfina Brea', 'Paul Coll', 'Hubert Hurkacz'];
 const pasek = gwiazdy.map((g) => {
-  const r = rakiety.find((x) => x.gracze.includes(g));
+  // Rakieta zawodnika: najpierw ta z ceną w polskim sklepie, potem najnowsza (żeby na stronie głównej nie było „Brak w sklepach”).
+  const r = rakiety.filter((x) => x.gracze.includes(g)).sort((a, b) => (oferty(b).length > 0) - (oferty(a).length > 0) || b.rok - a.rok)[0];
   return r && { gracz: g, r };
 }).filter(Boolean);
-const polecane = ['tenis', 'padel', 'squash'].flatMap((s) => rakietyDlaSportu(s).filter((r) => r.gracze.length).slice(0, 4));
+const polecane = ['tenis', 'padel', 'squash'].flatMap((s) => rakietyDlaSportu(s).filter((r) => r.gracze.length && oferty(r).length > 0).slice(0, 4));
 const ld = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rakietomat', alternateName: 'Rakietomat – porównywarka rakiet', url: 'https://rakietomat.pl/', inLanguage: 'pl-PL' },
   { '@context': 'https://schema.org', '@type': 'Organization', name: 'Rakietomat', url: 'https://rakietomat.pl/', logo: 'https://rakietomat.pl/logo.png', email: 'kontakt@rakietomat.pl', sameAs: ['https://www.instagram.com/rakietomat/'] },
