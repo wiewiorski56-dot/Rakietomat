@@ -10,7 +10,7 @@ const s = sporty[sport];
 const lista = paryDlaSportu(sport);
 const krotka = (r) => `${r.markaNazwa} ${r.model}`;
 ---
-<Base title={`Porównania rakiet ${s.dopelniacz}: X vs Y`} description={`${lista.length} porównań popularnych rakiet ${s.dopelniacz} „X vs Y”: parametry obok siebie, dla kogo jest każda i ceny w polskich sklepach.`} sport={sport} aktywna="ranking">
+<Base title={`Porównania ${{ tenis: 'rakiet tenisowych', padel: 'rakiet do padla', squash: 'rakiet do squasha' }[sport]}: ${lista.length} par X vs Y`} description={`${lista.length} porównań popularnych rakiet ${s.dopelniacz} „X vs Y”: parametry obok siebie, dla kogo jest każda i ceny w polskich sklepach.`} sport={sport} aktywna="ranking">
   <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: 'Porównania' }]} />
   <h1>Porównania rakiet {s.dopelniacz}</h1>
   <p style="max-width:70ch">Najczęściej porównywane pary rakiet: parametry obok siebie, podpowiedź, która pasuje do Twojej gry, i najniższe ceny w polskich sklepach. Chcesz zestawić inne modele? Użyj <a href={`/${sport}/ranking/`}>rankingu i porównywarki</a>.</p>

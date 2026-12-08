@@ -19,9 +19,9 @@ const poz = poziomy.map((p) => p.krotko);
 const pzTxtS = (p) => p[0] === p[1] ? poz[p[0]-1] : poz[p[0]-1] + ' – ' + poz[p[1]-1];
 const naglowki = ['', 'Rakieta', 'Rok', ...klucze.slice(0, 3).map((k) => etykiety[k]), 'Poziom', 'Sklepy', 'Najtaniej'];
 ---
-<Base title={`Ranking i porównanie: ${s.rakiety}`} description={`Wszystkie ${s.rakiety} w jednej tabeli: filtruj po marce, poziomie i cenie, porównaj parametry obok siebie.`} sport={sport} aktywna="ranking">
+<Base title={`Porównanie ${{ tenis: 'rakiet tenisowych', padel: 'rakiet do padla', squash: 'rakiet do squasha' }[sport]} ${new Date().getFullYear()}: tabela ${dane.length} modeli z cenami`} description={`Wszystkie ${s.rakiety} (${dane.length} modeli) w jednej tabeli: filtruj po marce, poziomie i cenie, sortuj od najtańszej i porównaj do 3 rakiet obok siebie.`} sport={sport} aktywna="ranking">
   <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: 'Ranking i porównanie' }]} />
-  <h1>Ranking: {s.rakiety}</h1>
+  <h1>Ranking i porównanie: {s.rakiety}</h1>
   <p>Zaznacz do 3 rakiet, żeby porównać je obok siebie. Gotowe zestawienia popularnych par znajdziesz w <a href={`/${sport}/porownania/`}>porównaniach „X vs Y”</a>.</p>
   <p style="color:var(--szary);font-size:.9rem">Ceny sprawdzamy ręcznie w polskich sklepach. Przy rakietach bez sprawdzonej ceny sortujemy według ceny katalogowej.</p>
 
