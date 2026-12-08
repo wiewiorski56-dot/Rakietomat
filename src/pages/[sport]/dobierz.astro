@@ -3,101 +3,181 @@ import Base from '../../layouts/Base.astro';
 import Okruszki from '../../components/Okruszki.astro';
 import { sporty, listaSportow, poziomy, budzety } from '../../data/sporty.js';
 import { rakietyDlaSportu } from '../../data/rakiety.js';
-import { najnizszaCena, cenaOrientacyjna } from '../../data/ceny.js';
+import { oferty, cenaOrientacyjna } from '../../data/ceny.js';
 import { odpowiednik, odpowiednikTekst } from '../../data/odpowiedniki.js';
+import { zdjecie } from '../../data/zdjecia.js';
 export function getStaticPaths() { return listaSportow.map((s) => ({ params: { sport: s.id } })); }
 const { sport } = Astro.params;
 const s = sporty[sport];
 
-// Profil każdej rakiety: styl 1 = kontrola, 2 = uniwersalna, 3 = moc; komfort = przyjazna dla ręki; lekka.
+// Profil każdej rakiety: styl 1 = kontrola, 2 = uniwersalna, 3 = moc; komfort = przyjazna dla ręki;
+// lekka = łatwa w prowadzeniu; ciezka = stabilna, z masą; twarda = sztywna (niewskazana przy bólu ręki).
 function profil(r) {
   const x = r.liczby;
   if (sport === 'padel') {
     const styl = { 'Okrągła': 1, 'Łza': 2, 'Diament': 3 }[x.k] ?? 2;
     const wagaMin = parseInt(x.w);
-    return { styl, komfort: /miękka/.test(x.r), lekka: wagaMin <= 350, twarda: /twarda/.test(x.r) };
+    return { styl, komfort: /miękka/.test(x.r), lekka: wagaMin <= 350, ciezka: wagaMin >= 365, twarda: /twarda/.test(x.r) };
   }
   if (sport === 'tenis') {
     const styl = x.ra >= 68 || x.h >= 104 ? 3 : (x.ra <= 62 || x.n === '18x20' || x.h <= 97) ? 1 : 2;
-    return { styl, komfort: x.ra <= 63, lekka: x.w <= 285, twarda: x.ra >= 68 };
+    return { styl, komfort: x.ra <= 63, lekka: x.w <= 285, ciezka: x.w >= 305, twarda: x.ra >= 68 };
   }
   const styl = x.k === 'Otwarty' && x.b !== 'Niski' ? 3 : x.k === 'Zamknięty' && x.b === 'Niski' ? 1 : 2;
-  return { styl, komfort: x.w >= 130, lekka: x.w <= 125, twarda: false };
+  return { styl, komfort: x.w >= 130, lekka: x.w <= 125, ciezka: x.w >= 135, twarda: false };
 }
 // Dobieracz jest dla dorosłych: rakiety juniorskie (Junior, Jr, rozmiary 19–26 cali) pomijamy.
 const juniorska = (r) => /\bjunior\b|\bjr\b/i.test(r.model) || (sport === 'tenis' && /\b(19|21|23|25|26)\b/.test(r.model));
-const dane = rakietyDlaSportu(sport).filter((r) => !juniorska(r)).map((r) => ({
-  n: `${r.markaNazwa} ${r.model}`, rok: r.rok, u: r.url, c: cenaOrientacyjna(r), cz: najnizszaCena(r) != null, alt: najnizszaCena(r) != null ? '' : (odpowiednik(r) ? odpowiednikTekst(odpowiednik(r)) : 'brak w sklepach PL'), pz: r.poziom, g: r.gracze.slice(0, 2), p: profil(r),
-  par: Object.values(r.parametry).slice(0, 3).join(' · '),
-}));
+const dane = rakietyDlaSportu(sport).filter((r) => !juniorska(r)).map((r) => {
+  const o = oferty(r);
+  const best = o[0];
+  const z = zdjecie(r);
+  return {
+    n: `${r.markaNazwa} ${r.model}`, rok: r.rok, u: r.url, c: cenaOrientacyjna(r), cz: !!best,
+    alt: best ? '' : (odpowiednik(r) ? odpowiednikTekst(odpowiednik(r)) : 'brak w sklepach PL'),
+    pz: r.poziom, g: r.gracze.slice(0, 2), p: profil(r),
+    par: Object.values(r.parametry).slice(0, 3).join(' · '),
+    img: z ? z.url : null, fot: z ? z.podpis : null,
+    o: best ? {
+      sk: best.sklep.nazwa, bez: !!best.bezposredni, c: best.cena, cr: best.cenaRegularna, l: best.link, partner: !!best.sklep.partner,
+      kod: best.kod ? { kod: best.kod.kod, proc: best.kod.procent } : null,
+    } : null,
+    ls: o.length,
+  };
+});
 const style = {
   padel: ['Bronię z tyłu kortu, stawiam na kontrolę', 'Gram wszystko po trochu', 'Atakuję przy siatce, kończę smeczem'],
   tenis: ['Kontrola i czucie piłki', 'Uniwersalnie: trochę mocy, trochę kontroli', 'Chcę darmowej mocy i głębokich piłek'],
   squash: ['Precyzja i kontrola, gram przy ścianach', 'Uniwersalnie', 'Moc i agresywne uderzenia'],
 }[sport];
+const pytania = [
+  { id: 'poziom', tytul: 'Jaki masz poziom?', opcje: poziomy.map((p) => ({ v: String(p.id), t: p.tytul, o: p.opis })) },
+  { id: 'styl', tytul: 'Jak grasz?', opcje: [...style.map((t, i) => ({ v: String(i + 1), t })), { v: '2', t: 'Nie wiem jeszcze', o: 'Dobierzemy rakietę uniwersalną.' }] },
+  { id: 'kontuzja', tytul: 'Czy coś Cię boli po grze?', opcje: [
+    { v: 'nie', t: 'Nie, wszystko OK' },
+    { v: 'lokiec', t: 'Łokieć', o: 'Np. „łokieć tenisisty”. Szukamy miękkich, tłumiących drgania rakiet.' },
+    { v: 'nadgarstek', t: 'Nadgarstek lub bark', o: 'Szukamy lżejszych i bardziej komfortowych rakiet.' },
+  ] },
+  { id: 'budzet', tytul: 'Ile chcesz wydać?', opcje: [...budzety.map((b) => ({ v: String(b), t: `do ${b} zł` })), { v: '99999', t: 'Bez limitu' }] },
+  { id: 'waga', tytul: 'Jaką rakietę wolisz?', opcje: [
+    { v: 'lekka', t: 'Lżejszą', o: 'Łatwiejsza w prowadzeniu i szybsza przy siatce.' },
+    { v: 'stabilna', t: 'Cięższą, stabilną', o: 'Więcej masy za piłką, mniej drgań.' },
+    { v: 'obojetne', t: 'Nie wiem / bez znaczenia' },
+  ] },
+];
+const jsonld = [{
+  '@context': 'https://schema.org', '@type': 'WebApplication', name: `Dobieracz rakiet do ${s.dopelniacz} – Rakietomat`,
+  applicationCategory: 'SportsApplication', operatingSystem: 'Any', url: `https://rakietomat.pl/${sport}/dobierz/`,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'PLN' },
+}];
 ---
-<Base title={`Dobierz rakietę do ${s.dopelniacz}: dobieracz w 5 pytaniach`} description={`Odpowiedz na 5 pytań, a Rakietomat dobierze ${s.rakiety.replace('rakiety', 'rakiety')} do Twojego poziomu, stylu gry i budżetu.`} sport={sport} aktywna="dobierz">
+<Base title={`Dobierz rakietę do ${s.dopelniacz}: quiz w 5 pytaniach`} description={`Odpowiedz na 5 pytań (poziom, styl gry, kontuzje, budżet, waga), a Rakietomat wskaże 3 rakiety do ${s.dopelniacz} z najlepszą ceną w polskich sklepach.`} sport={sport} aktywna="dobierz" jsonld={jsonld}>
   <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: 'Dobierz rakietę' }]} />
-  <div class="dob">
-    <div class="karta dob-pytania">
-      <h1>Dobierz rakietę do {s.dopelniacz}</h1>
-      <p>5 pytań, zero marketingu. Wyniki liczymy z parametrów rakiet z naszej bazy.</p>
-      <form id="form">
-        <fieldset><legend>1. Jaki masz poziom?</legend>
-          {poziomy.map((p, i) => <label class="opcja"><input type="radio" name="poziom" value={p.id} checked={i === 0} /><span>{p.tytul}<small class="opcja-opis">{p.opis}</small></span></label>)}
+  <div class="karta quiz" id="quiz">
+    <h1>Dobierz rakietę do {s.dopelniacz}</h1>
+    <p class="quiz-lead">5 pytań, zero marketingu. Wskażemy 3 rakiety z naszej bazy z najlepszą ceną w polskich sklepach.</p>
+    <div class="quiz-pasek" aria-hidden="true"><span id="pasek"></span></div>
+    <form id="form" onsubmit="return false">
+      {pytania.map((q, i) => (
+        <fieldset class="krok" data-krok={i} hidden={i !== 0}>
+          <legend><span class="nr">Pytanie {i + 1} z {pytania.length}</span>{q.tytul}</legend>
+          <div class="opcje">
+            {q.opcje.map((op) => (
+              <label class="opcja"><input type="radio" name={q.id} value={op.v} /><span><b>{op.t}</b>{op.o && <small>{op.o}</small>}</span></label>
+            ))}
+          </div>
+          {i > 0 && <button type="button" class="wstecz">← Wstecz</button>}
         </fieldset>
-        <fieldset><legend>2. Ile chcesz wydać?</legend>
-          {budzety.map((b, i) => <label class="opcja"><input type="radio" name="budzet" value={b} checked={i === 2} /><span>do {b} zł</span></label>)}
-          <label class="opcja"><input type="radio" name="budzet" value="99999" /><span>bez limitu</span></label>
-        </fieldset>
-        <fieldset><legend>3. Jak grasz?</legend>
-          {style.map((t, i) => <label class="opcja"><input type="radio" name="styl" value={i + 1} checked={i === 1} /><span>{t}</span></label>)}
-        </fieldset>
-        <fieldset><legend>4. Czy boli Cię łokieć lub nadgarstek?</legend>
-          <label class="opcja"><input type="radio" name="lokiec" value="1" /><span>Tak, czasem</span></label>
-          <label class="opcja"><input type="radio" name="lokiec" value="0" checked /><span>Nie</span></label>
-        </fieldset>
-        <fieldset><legend>5. Jaką wagę wolisz?</legend>
-          <label class="opcja"><input type="radio" name="waga" value="lekka" /><span>Lżejszą, łatwiejszą w prowadzeniu</span></label>
-          <label class="opcja"><input type="radio" name="waga" value="obojetne" checked /><span>Nie wiem / bez znaczenia</span></label>
-        </fieldset>
-      </form>
-    </div>
-    <div>
-      <div class="karta" style="position:sticky;top:130px">
-        <h2>Twoje dopasowanie</h2>
-        <div id="wyniki-dob"></div>
-      </div>
-    </div>
+      ))}
+    </form>
+    <noscript><p>Dobieracz wymaga włączonego JavaScriptu. Możesz też przejrzeć <a href={`/${sport}/ranking/`}>ranking wszystkich rakiet</a>.</p></noscript>
   </div>
 
+  <section id="wyniki" class="karta" hidden>
+    <div class="wyniki-nag">
+      <h2>Twoje 3 najlepsze dopasowania</h2>
+      <p id="podsumowanie" class="szary"></p>
+      <div class="wyniki-akcje"><button type="button" class="przycisk jasny" id="zmien">Zmień odpowiedzi</button> <button type="button" class="przycisk jasny" id="kopiuj-link">Skopiuj link do wyników</button></div>
+    </div>
+    <div id="top3" class="top3"></div>
+    <div id="wiecej"></div>
+    <p class="szary male">Dopasowanie liczymy z parametrów rakiet (poziom, kształt lub sztywność, waga). Ceny pochodzą ze sklepów i mogą się zmienić – aktualną cenę zawsze widać w sklepie. <a href="/jak-dzialamy/#partnerskie">Jak zarabiamy</a></p>
+  </section>
+
   <style is:global>
-    .dob { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-    fieldset { border: 0; padding: 0; margin: 18px 0 0; }
-    legend { font-weight: 800; margin-bottom: 8px; }
-    .opcja { display: inline-block; margin: 0 6px 8px 0; cursor: pointer; }
+    .quiz { max-width: 760px; margin: 0 auto; }
+    .quiz-lead { color: var(--szary); }
+    .quiz-pasek { height: 6px; background: var(--linia); border-radius: 6px; overflow: hidden; margin: 14px 0 6px; }
+    .quiz-pasek span { display: block; height: 100%; width: 0; background: var(--akcent); transition: width .25s; }
+    .krok { border: 0; padding: 0; margin: 14px 0 0; }
+    .krok legend { font-weight: 800; font-size: 1.25rem; margin-bottom: 12px; }
+    .krok .nr { display: block; font-size: .8rem; font-weight: 600; color: var(--szary); text-transform: uppercase; letter-spacing: .04em; }
+    .opcje { display: grid; gap: 10px; }
+    .opcja { cursor: pointer; display: block; }
     .opcja input { position: absolute; opacity: 0; }
-    .opcja span { display: inline-block; padding: 9px 14px; border-radius: 12px; border: 1px solid var(--linia); background: #fff; transition: all .15s; }
-    .opcja input:checked + span { background: var(--akcent); color: #fff; border-color: var(--akcent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--akcent2) 60%, transparent); }
-    .opcja input:focus-visible + span { outline: 2px solid var(--akcent); }
+    .opcja span { display: block; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--linia); background: #fff; transition: all .15s; }
+    .opcja small { display: block; color: var(--szary); font-size: .85rem; margin-top: 2px; }
+    .opcja:hover span { border-color: var(--akcent); }
+    .opcja input:checked + span { background: var(--akcent); color: #fff; border-color: var(--akcent); }
+    .opcja input:checked + span small { color: #fff; opacity: .85; }
+    .opcja input:focus-visible + span { outline: 2px solid var(--akcent); outline-offset: 2px; }
+    .wstecz { margin-top: 14px; background: none; border: 0; color: var(--szary); cursor: pointer; font: inherit; padding: 6px 0; }
+    #wyniki { margin-top: 10px; scroll-margin-top: 150px; }
+    #quiz { scroll-margin-top: 150px; }
+    .wyniki-nag h2 { margin-bottom: 4px; }
+    .wyniki-akcje { margin: 10px 0 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .szary { color: var(--szary); } .male { font-size: .85rem; margin-top: 18px; }
+    .top3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .typ { background: #fff; border: 1px solid var(--linia); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; position: relative; }
+    .typ.pierwszy { border: 2px solid var(--akcent); }
+    .typ .miejsce { position: absolute; top: 12px; left: 12px; background: var(--akcent); color: #fff; border-radius: 999px; padding: 2px 10px; font-size: .8rem; font-weight: 700; }
+    .typ .proc { position: absolute; top: 12px; right: 12px; font-weight: 800; color: var(--akcent); }
+    .typ .foto { height: 170px; display: grid; place-items: center; margin-top: 22px; }
+    .typ .foto img { max-height: 170px; max-width: 100%; object-fit: contain; }
+    .typ .foto .brak { font-size: 3rem; opacity: .3; }
+    .typ .fot { font-size: .7rem; color: var(--szary); text-align: center; }
+    .typ h3 { margin: 4px 0 0; font-size: 1.05rem; }
+    .typ h3 a { color: var(--tekst); }
+    .typ .par { font-size: .82rem; color: var(--szary); }
+    .typ .why { font-size: .85rem; color: var(--akcent); }
+    .typ .cena { font-size: 1.35rem; font-weight: 800; margin-top: auto; }
+    .typ .cena small { display: block; font-size: .8rem; font-weight: 500; color: var(--szary); }
+    .typ .kod { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .85rem; background: #fff6e0; border: 1px dashed #e0b23a; border-radius: 10px; padding: 6px 8px; }
+    .typ .kod button { border: 0; background: var(--akcent); color: #fff; border-radius: 8px; padding: 3px 8px; cursor: pointer; font: inherit; font-size: .8rem; }
+    .typ .partner { font-size: .72rem; color: var(--szary); }
+    .typ .przyciski { display: flex; flex-direction: column; gap: 6px; }
+    .typ .przyciski .przycisk { justify-content: center; }
+    #wiecej h3 { margin: 26px 0 6px; }
     .wynik { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--linia); color: var(--tekst); }
     .wynik:hover { text-decoration: none; background: #f7f9fc; }
-    .wynik .proc { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .85rem; background: var(--akcent); color: #fff; }
+    .wynik .p { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .85rem; background: var(--akcent); color: #fff; }
     .wynik small { color: var(--szary); display: block; }
-    .wynik .dlaczego { font-size: .82rem; color: var(--akcent); }
     .wynik .c { font-weight: 800; white-space: nowrap; }
-    .dob-wstep { font-size: .85rem; color: var(--szary); margin: 0 0 6px; }
-    @media (max-width: 860px) { .dob { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .top3 { grid-template-columns: 1fr; } }
   </style>
 
-  <script is:inline define:vars={{ dane }}>
+  <script is:inline define:vars={{ dane, ile: pytania.length }}>
     const form = document.getElementById('form');
-    const out = document.getElementById('wyniki-dob');
-    const zl = (n) => n.toLocaleString('pl-PL') + ' zł';
+    const kroki = [...form.querySelectorAll('.krok')];
+    const pasek = document.getElementById('pasek');
+    const quiz = document.getElementById('quiz');
+    const sekcja = document.getElementById('wyniki');
+    const sport = location.pathname.split('/')[1];
+    const zl = (n) => n.toLocaleString('pl-PL', { maximumFractionDigits: 2 }) + ' zł';
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const opisStylu = ['', 'kontrolna', 'uniwersalna', 'nastawiona na moc'];
-    function licz() {
-      const f = new FormData(form);
-      const poz = +f.get('poziom'), budzet = +f.get('budzet'), styl = +f.get('styl'), lokiec = f.get('lokiec') === '1', lekka = f.get('waga') === 'lekka';
+    const POLA = ['poziom', 'styl', 'kontuzja', 'budzet', 'waga'];
+    let krok = 0;
+
+    function pokazKrok(i) {
+      krok = i;
+      kroki.forEach((k, j) => { k.hidden = j !== i; });
+      pasek.style.width = (i / ile * 100) + '%';
+    }
+    function odpowiedzi() { const f = new FormData(form); const o = {}; for (const p of POLA) o[p] = f.get(p); return o; }
+
+    function licz(a) {
+      const poz = +a.poziom, budzet = +a.budzet, styl = +a.styl, kont = a.kontuzja, waga = a.waga;
       const wyniki = [];
       for (const r of dane) {
         if (r.c > budzet) continue;
@@ -107,24 +187,107 @@ const style = {
         if (odl === 0) why.push('pasuje do Twojego poziomu'); else pkt -= 25;
         const ds = Math.abs(r.p.styl - styl);
         pkt -= ds * 18; if (ds === 0) why.push(opisStylu[r.p.styl]);
-        if (lokiec) { if (r.p.komfort) { pkt += 6; why.push('przyjazna dla ręki'); } else if (r.p.twarda) pkt -= 22; else pkt -= 8; }
-        if (lekka) { if (r.p.lekka) { pkt += 6; why.push('lekka'); } else pkt -= 6; }
+        if (kont === 'lokiec') { if (r.p.komfort) { pkt += 8; why.push('miękka, oszczędza łokieć'); } else if (r.p.twarda) pkt -= 24; else pkt -= 8; }
+        if (kont === 'nadgarstek') {
+          if (r.p.ciezka) pkt -= 12; else if (r.p.lekka) { pkt += 4; why.push('lekka, mniej obciąża rękę'); }
+          if (r.p.komfort) pkt += 4; else if (r.p.twarda) pkt -= 10;
+        }
+        if (waga === 'lekka') { if (r.p.lekka) { pkt += 6; if (kont !== 'nadgarstek') why.push('lekka'); } else if (r.p.ciezka) pkt -= 10; else pkt -= 4; }
+        if (waga === 'stabilna') { if (r.p.ciezka) { pkt += 6; why.push('stabilna'); } else if (r.p.lekka) pkt -= 10; else pkt -= 2; }
         if (budzet < 99999) pkt -= Math.max(0, (budzet - r.c) / budzet) * 8; // lepiej wykorzystać budżet
-        if (!r.cz) pkt -= 6; // bez sprawdzonej ceny trudniej kupić: niżej w wynikach
+        if (!r.cz) pkt -= 6;
+        if (r.ls >= 2) pkt += 1; // da się porównać ceny
+        if (r.img) pkt += 1; // ze zdjęciem łatwiej wybrać
         if (r.g.length) why.push('gra nią ' + r.g[0]);
-        wyniki.push({ ...r, pkt: Math.max(1, Math.min(99, Math.round(pkt))), why });
+        wyniki.push({ ...r, raw: pkt, pkt: Math.max(1, Math.min(98, Math.round(pkt / 116 * 100))), why });
       }
-      wyniki.sort((a, b) => b.pkt - a.pkt || (b.cz - a.cz) || a.c - b.c);
-      const naglowek = zmiany === 0 ? '<p class="dob-wstep">Przykładowe propozycje dla domyślnych odpowiedzi. Zaznacz swoje, a lista się zmieni.</p>' : '';
-      out.innerHTML = naglowek + (wyniki.length ? wyniki.slice(0, 6).map((r, i) => `
-        <a class="wynik" href="${r.u}" data-poz="${i + 1}"><span class="proc">${r.pkt}%</span>
-          <span><strong>${r.n} ${r.rok}</strong><small>${r.par}</small><span class="dlaczego">${r.why.join(' · ')}</span></span>
-          <span class="c">${r.cz ? 'od ' + zl(r.c) : r.alt}</span></a>`).join('')
-        : '<p>Nie mamy rakiety, która spełnia wszystkie warunki. Spróbuj zwiększyć budżet.</p>');
+      wyniki.sort((x, y) => y.raw - x.raw || (y.cz - x.cz) || x.c - y.c);
+      // Top 3: najpierw rakiety, które da się dziś kupić w polskim sklepie.
+      const zCena = wyniki.filter((r) => r.cz);
+      const top = zCena.slice(0, 3);
+      for (const r of wyniki) { if (top.length >= 3) break; if (!top.includes(r)) top.push(r); }
+      const reszta = wyniki.filter((r) => !top.includes(r)).slice(0, 5);
+      return { top, reszta };
     }
-    let zmiany = 0;
-    form.addEventListener('change', () => { zmiany++; licz(); if (zmiany === 3 && window.gtag) gtag('event', 'dobieracz_odpowiedzi', { sport: location.pathname.split('/')[1] }); });
-    out.addEventListener('click', (e) => { const a = e.target.closest('a.wynik'); if (a && window.gtag) gtag('event', 'dobieracz_wybor', { sport: location.pathname.split('/')[1], pozycja: +a.dataset.poz, rakieta: a.querySelector('strong').textContent, po_odpowiedziach: zmiany > 0 }); });
-    licz();
+
+    function karta(r, i) {
+      const o = r.o;
+      const foto = r.img ? `<img src="${esc(r.img)}" alt="${esc(r.n + ' ' + r.rok)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'brak',textContent:'🎾'}))">` : '<span class="brak">🎾</span>';
+      let cena, kod = '', kup = '', partner = '';
+      if (o) {
+        cena = `<div class="cena">${zl(o.c)}<small>najtaniej w ${esc(o.sk)}${r.ls > 1 ? ` · porównano ${r.ls} sklep${r.ls < 5 ? 'y' : 'ów'}` : ''}</small></div>`;
+        if (o.kod) kod = `<div class="kod">−${o.kod.proc}% z kodem <b>${esc(o.kod.kod)}</b> <button type="button" data-kod="${esc(o.kod.kod)}">Kopiuj</button><span class="szary">(cena bez kodu ${zl(o.cr)})</span></div>`;
+        kup = `<a class="przycisk promo" href="${esc(o.l)}" target="_blank" rel="sponsored noopener" data-miejsce="dobieracz" data-rakieta="${esc(r.n + ' ' + r.rok)}" data-cena="${o.c}">${o.bez ? 'Kup w' : 'Zobacz w'} ${esc(o.sk)} →</a>`;
+        if (o.partner) partner = '<span class="partner">Sklep partnerski – <a href="/jak-dzialamy/#partnerskie">jak zarabiamy</a></span>';
+      } else {
+        cena = `<div class="cena"><small>${esc(r.alt)}</small></div>`;
+      }
+      return `<article class="typ${i === 0 ? ' pierwszy' : ''}" data-poz="${i + 1}">
+        <span class="miejsce">${i === 0 ? 'Najlepsze dopasowanie' : '#' + (i + 1)}</span><span class="proc">${r.pkt}%</span>
+        <div class="foto">${foto}</div>${r.fot ? `<div class="fot">${esc(r.fot)}</div>` : ''}
+        <h3><a href="${r.u}">${esc(r.n)} ${r.rok}</a></h3>
+        <div class="par">${esc(r.par)}</div>
+        <div class="why">${r.why.map(esc).join(' · ')}</div>
+        ${cena}${kod}
+        <div class="przyciski">${kup}<a class="przycisk jasny" href="${r.u}">Porównaj ceny i parametry</a></div>${partner}
+      </article>`;
+    }
+
+    function podsumuj(a) {
+      const t = (id) => { const i = form.querySelector(`input[name="${id}"][value="${a[id]}"]:checked`) || form.querySelector(`input[name="${id}"][value="${a[id]}"]`); return i ? i.closest('label').querySelector('b').textContent : ''; };
+      return POLA.map(t).filter(Boolean).join(' · ');
+    }
+
+    function pokazWyniki(a, zrodlo) {
+      const { top, reszta } = licz(a);
+      document.getElementById('podsumowanie').textContent = podsumuj(a);
+      document.getElementById('top3').innerHTML = top.length ? top.map(karta).join('')
+        : '<p>Nie mamy rakiety, która spełnia wszystkie warunki. Spróbuj zwiększyć budżet albo zmienić poziom.</p>';
+      document.getElementById('wiecej').innerHTML = reszta.length ? '<h3>Kolejne propozycje</h3>' + reszta.map((r) => `
+        <a class="wynik" href="${r.u}"><span class="p">${r.pkt}%</span>
+          <span><strong>${esc(r.n)} ${r.rok}</strong><small>${esc(r.par)}</small></span>
+          <span class="c">${r.cz ? 'od ' + zl(r.c) : esc(r.alt)}</span></a>`).join('') : '';
+      quiz.hidden = true; sekcja.hidden = false; pasek.style.width = '100%';
+      const q = new URLSearchParams(a).toString();
+      history.replaceState(null, '', location.pathname + '?' + q);
+      sekcja.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (window.gtag) gtag('event', 'dobieracz_wynik', { sport, zrodlo, poziom: a.poziom, styl: a.styl, kontuzja: a.kontuzja, budzet: a.budzet, waga: a.waga, top1: top[0] ? top[0].n : '' });
+    }
+
+    // Wybór odpowiedzi (myszą, dotykiem lub klawiaturą) przechodzi do kolejnego pytania.
+    let czeka = false;
+    form.addEventListener('click', (e) => {
+      const inp = e.target;
+      if (!inp.matches || !inp.matches('input[type="radio"]') || czeka) return;
+      const i = +inp.closest('.krok').dataset.krok;
+      if (i !== krok) return;
+      if (i === 0 && window.gtag) gtag('event', 'dobieracz_start', { sport });
+      czeka = true;
+      setTimeout(() => { czeka = false; if (i < ile - 1) pokazKrok(i + 1); else pokazWyniki(odpowiedzi(), 'quiz'); }, 180);
+    });
+    form.querySelectorAll('.wstecz').forEach((b) => b.addEventListener('click', () => pokazKrok(Math.max(0, krok - 1))));
+    document.getElementById('zmien').addEventListener('click', () => { sekcja.hidden = true; quiz.hidden = false; pokazKrok(0); quiz.scrollIntoView({ block: 'start' }); });
+    document.getElementById('kopiuj-link').addEventListener('click', (e) => {
+      const b = e.currentTarget; const ok = () => { b.textContent = 'Skopiowano ✓'; setTimeout(() => { b.textContent = 'Skopiuj link do wyników'; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(ok, ok); else ok();
+    });
+    sekcja.addEventListener('click', (e) => {
+      const k = e.target.closest('button[data-kod]');
+      if (k) {
+        const kod = k.dataset.kod; const ok = () => { k.textContent = 'Skopiowano ✓'; setTimeout(() => { k.textContent = 'Kopiuj'; }, 2000); };
+        if (navigator.clipboard) navigator.clipboard.writeText(kod).then(ok, ok); else ok();
+        if (window.gtag) gtag('event', 'kopiuj_kod', { kod, strona: location.pathname });
+        return;
+      }
+      const a = e.target.closest('a'); const art = e.target.closest('article.typ, a.wynik');
+      if (a && art && window.gtag && a.rel.indexOf('sponsored') < 0) gtag('event', 'dobieracz_wybor', { sport, pozycja: art.dataset.poz ? +art.dataset.poz : 0, rakieta: (art.querySelector('h3, strong') || {}).textContent || '' });
+    });
+
+    // Wyniki z linku (np. udostępnionego): ?poziom=1&styl=2&kontuzja=nie&budzet=800&waga=obojetne
+    const qs = new URLSearchParams(location.search);
+    if (POLA.every((p) => qs.get(p) && form.querySelector(`input[name="${p}"][value="${CSS.escape(qs.get(p))}"]`))) {
+      for (const p of POLA) form.querySelector(`input[name="${p}"][value="${CSS.escape(qs.get(p))}"]`).checked = true;
+      pokazWyniki(odpowiedzi(), 'link');
+    } else pokazKrok(0);
   </script>
 </Base>
