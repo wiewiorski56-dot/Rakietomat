@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { listaSportow } from '../data/sporty.js';
+import { filary } from '../data/poradniki-tresci.js';
+---
+<Base title="Nie ma takiej strony" description="Tej strony nie ma w Rakietomacie. Wyszukaj rakietę albo wybierz sport." noindex>
+  <section class="sekcja" style="max-width:720px">
+    <h1>Nie ma takiej strony</h1>
+    <p class="lead">Ta rakieta lub artykuł mógł zmienić adres. Wpisz nazwę rakiety albo zawodnika w wyszukiwarkę na górze strony albo zacznij od sportu:</p>
+    <div class="siatka-3" style="margin-top:16px">
+      {listaSportow.map((x) => (
+        <div class="karta kafel">
+          <h3><a href={`/${x.id}/`}>{x.nazwa}</a></h3>
+          <p><a href={`/${x.id}/dobierz/`}>Dobierz rakietę</a> · <a href={`/${x.id}/ranking/`}>Ranking</a> · <a href={filary[x.id]}>Jak wybrać</a></p>
+        </div>
+      ))}
+    </div>
+    <p style="margin-top:16px"><a class="przycisk promo" href="/">Strona główna →</a></p>
+  </section>
+</Base>
