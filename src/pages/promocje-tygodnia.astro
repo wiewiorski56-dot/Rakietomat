@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Okruszki from '../components/Okruszki.astro';
+import Ikona from '../components/Ikona.astro';
+import { promocjeTygodnia } from '../data/promocje-tygodnia.js';
+import { sporty } from '../data/sporty.js';
+import { zl } from '../data/ceny.js';
+import { zdjecie } from '../data/zdjecia.js';
+import { dzisiaj, dataPL } from '../data/historia.js';
+const { wydanie, pierwsze, lista } = promocjeTygodnia();
+const spadki = lista.filter((x) => x.rodzaj === 'spadek').length;
+const dataWydania = new Date(wydanie + 'T12:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
+const jsonld = [{
+  '@context': 'https://schema.org', '@type': 'ItemList', name: `Promocje tygodnia na rakiety – ${dataWydania}`,
+  itemListElement: lista.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://rakietomat.pl${x.r.url}`, name: x.r.pelnaNazwa })),
+}];
+---
+<Base aktywna="promocje" title={`Promocje tygodnia na rakiety (${dataPL(wydanie)}) – tenis, padel, squash`} description="Co środę wybieramy najlepsze okazje na rakiety do tenisa, padla i squasha w polskich sklepach: prawdziwe spadki cen względem 30 dni i największe różnice między sklepami." jsonld={jsonld}>
+  <Okruszki sciezka={[{ nazwa: 'Promocje', url: '/promocje/' }, { nazwa: 'Promocje tygodnia' }]} />
+  <h1>🗓️ Promocje tygodnia</h1>
+  <p class="pt-lead">{pierwsze ? <>Pierwsze wydanie: <strong>środa, {dataWydania}</strong>. Poniżej podgląd na dziś.</> : <>Wydanie ze środy, <strong>{dataWydania}</strong>.</>} Co tydzień wybieramy {lista.length > 0 ? lista.length : 'najlepsze'} okazji ze wszystkich sportów.
+    Ceny aktualizujemy codziennie{dzisiaj && <> (ostatnio {dataPL(dzisiaj)})</>}: jeśli promocja się skończy, rakieta znika z listy.</p>
+
+  {lista.length === 0 ? <p class="karta">W tym tygodniu nie mamy wyraźnych okazji. Zajrzyj w przyszłą środę albo ustaw alert ceny na karcie rakiety.</p> : (
+    <ol class="pt-lista">
+      {lista.map((x, i) => { const foto = zdjecie(x.r); const s = sporty[x.r.sport]; return (
+        <li class="karta pt" style={`--k:${s.kolor}`}>
+          <span class="pt-nr">{i + 1}</span>
+          <a class="pt-foto" href={x.r.url}>{foto ? <img src={foto.url} alt={x.r.pelnaNazwa} loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /> : <Ikona sport={x.r.sport} />}</a>
+          <div class="pt-tresc">
+            <span class="pt-sport">{s.nazwa}</span>
+            <a class="pt-nazwa" href={x.r.url}>{x.r.markaNazwa} {x.r.model} {x.r.rok}</a>
+            <div class="pt-cena">{zl(x.cena)} <small>w {x.oferta.sklep.nazwa}{x.oferta.kod && ` z kodem ${x.oferta.kod.kod}`}</small></div>
+            {x.rodzaj === 'spadek'
+              ? <div class="pt-info"><span class="pt-znak">−{x.proc}%</span> Najniższa cena {x.okres}: <s>{zl(x.odniesienie)}</s>. Taniej o <strong>{zl(x.roznica)}</strong>.</div>
+              : <div class="pt-info"><span class="pt-znak szary">różnica {x.proc}%</span> W {x.sklepDrogi}: {zl(x.odniesienie)}. Porównując sklepy, oszczędzasz <strong>{zl(x.roznica)}</strong>.</div>}
+          </div>
+          <div class="pt-przyciski">
+            <a class="przycisk promo" href={x.oferta.link} target="_blank" rel="sponsored noopener" data-miejsce="promocje_tygodnia" data-rakieta={x.r.pelnaNazwa} data-cena={x.cena}>Do sklepu →</a>
+            <a class="przycisk jasny" href={x.r.url}>Wszystkie ceny</a>
+          </div>
+        </li>
+      ); })}
+    </ol>
+  )}
+
+  <div class="karta pt-jak">
+    <h2>Jak wybieramy promocje tygodnia?</h2>
+    <p><strong>Spadek ceny</strong>{spadki === 0 && ' (w tym tygodniu brak)'}: najniższa dzisiejsza cena modelu jest niższa od najniższej ceny z poprzednich 30 dni, o co najmniej 5% i 20 zł. Procent liczymy od tej najniższej ceny, nie od „ceny katalogowej”.</p>
+    <p><strong>Różnica między sklepami</strong>: to nie jest obniżka, tylko oszczędność dzięki porównaniu tego samego modelu w różnych sklepach.</p>
+    <p>Najwyżej {6} rakiet z jednego sportu. Kolejność: najpierw spadki cen, potem różnice, od największej oszczędności w złotówkach. Sklep nie płaci za miejsce na liście. Wiążąca jest cena w sklepie. Część linków to linki partnerskie (<a href="/jak-dzialamy/#partnerskie">jak zarabiamy</a>).</p>
+    <p><a href="/promocje/">Wszystkie dzisiejsze promocje →</a></p>
+  </div>
+
+  <style>
+    .pt-lead { max-width: 72ch; }
+    .pt-lista { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 12px; }
+    .pt { display: grid; grid-template-columns: 34px 110px 1fr auto; gap: 16px; align-items: center; border-left: 5px solid var(--k); }
+    .pt-nr { font-size: 1.4rem; font-weight: 800; color: var(--k); text-align: center; }
+    .pt-foto { height: 110px; display: grid; place-items: center; }
+    .pt-foto img { max-height: 110px; max-width: 100%; object-fit: contain; }
+    .pt-sport { font-size: .75rem; font-weight: 700; text-transform: uppercase; color: var(--k); letter-spacing: .04em; }
+    .pt-nazwa { display: block; font-weight: 800; font-size: 1.05rem; color: var(--tekst); }
+    .pt-cena { font-size: 1.3rem; font-weight: 800; margin-top: 4px; }
+    .pt-cena small { font-size: .85rem; font-weight: 500; color: var(--szary); }
+    .pt-info { font-size: .9rem; margin-top: 4px; }
+    .pt-znak { display: inline-block; background: var(--czerwony-grad, #d0192f); color: #fff; border-radius: 999px; padding: 1px 8px; font-weight: 700; font-size: .8rem; margin-right: 4px; }
+    .pt-znak.szary { background: #667085; }
+    .pt-przyciski { display: flex; flex-direction: column; gap: 6px; }
+    .pt-jak { margin-top: 24px; max-width: 80ch; }
+    @media (max-width: 760px) {
+      .pt { grid-template-columns: 26px 80px 1fr; gap: 10px; }
+      .pt-foto { height: 80px; } .pt-foto img { max-height: 80px; }
+      .pt-przyciski { grid-column: 1 / -1; flex-direction: row; }
+      .pt-przyciski .przycisk { flex: 1; justify-content: center; }
+    }
+  </style>
+</Base>
