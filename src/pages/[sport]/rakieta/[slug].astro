@@ -5,6 +5,8 @@ import Ikona from '../../../components/Ikona.astro';
 import KartaRakiety from '../../../components/KartaRakiety.astro';
 import KodRabatowy from '../../../components/KodRabatowy.astro';
 import AlertCeny from '../../../components/AlertCeny.astro';
+import Opinie from '../../../components/Opinie.astro';
+import { opinieRakiety, sredniaOcena } from '../../../data/opinie.js';
 import HistoriaCeny from '../../../components/HistoriaCeny.astro';
 import { paryRakiety } from '../../../data/porownania.js';
 import { poradnikiRakiety } from '../../../data/poradnik-wpis.js';
@@ -45,7 +47,10 @@ const ld = {
   offers: {
     '@type': 'AggregateOffer', priceCurrency: 'PLN', lowPrice: min, highPrice: max, offerCount: o.length, url: adres,
     offers: o.map((x) => ({ '@type': 'Offer', price: x.cena, priceCurrency: 'PLN', url: adres, seller: { '@type': 'Organization', name: x.sklep.nazwa } })),
-  },
+  },  ...(opinieRakiety(r).length ? {
+    aggregateRating: { '@type': 'AggregateRating', ratingValue: sredniaOcena(opinieRakiety(r)), reviewCount: opinieRakiety(r).length, bestRating: 5, worstRating: 1 },
+    review: opinieRakiety(r).slice(0, 5).map((x) => ({ '@type': 'Review', author: { '@type': 'Person', name: x.n }, datePublished: x.d, reviewBody: x.t, reviewRating: { '@type': 'Rating', ratingValue: x.o, bestRating: 5 } })),
+  } : {}),
 };
 // Ta sama nazwa w dwóch sportach (np. Dunlop Tristorm Lite) → dopisujemy sport, żeby tytuły się nie powtarzały.
 const nazwaTytul = rakiety.filter((x) => x.pelnaNazwa === r.pelnaNazwa).length > 1 ? `${r.pelnaNazwa} (${s.nazwa.toLowerCase()})` : r.pelnaNazwa;
@@ -128,6 +133,7 @@ const nazwaTytul = rakiety.filter((x) => x.pelnaNazwa === r.pelnaNazwa).length >
       </div>
 
       <AlertCeny r={r} />
+      <Opinie r={r} />
       {porownania.length > 0 && (
         <div class="karta" style="margin-top:16px">
           <h2 style="margin-top:0">Porównaj z…</h2>

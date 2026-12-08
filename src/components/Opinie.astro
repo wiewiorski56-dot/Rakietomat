@@ -1,0 +1,105 @@
+---
+// Opinie graczy pod kartą rakiety + formularz „Grałeś tą rakietą? Daj swoją opinię”.
+// Całość ukryta, dopóki OPINIE_WIDOCZNE = false (patrz src/data/opinie.js).
+import { OPINIE_URL, OPINIE_WIDOCZNE, opinieRakiety, sredniaOcena, STAZ } from '../data/opinie.js';
+import { poziomy } from '../data/sporty.js';
+const { r } = Astro.props;
+const lista = opinieRakiety(r);
+const srednia = sredniaOcena(lista);
+const gwiazdki = (n) => '★★★★★'.slice(0, Math.round(n)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(n));
+const data = (d) => d ? new Date(d + 'T12:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+---
+{(OPINIE_WIDOCZNE || lista.length > 0) && (
+  <section class="karta opinie" id="opinie">
+    <h2 style="margin-top:0">Opinie graczy{lista.length > 0 && <span class="op-srednia"> · <span aria-hidden="true">{gwiazdki(srednia)}</span> {srednia.toLocaleString('pl-PL')}/5 ({lista.length})</span>}</h2>
+    {lista.length > 0 ? (
+      <ul class="op-lista">
+        {lista.map((o) => (
+          <li>
+            <div class="op-glowa"><span class="op-gw" aria-label={`Ocena ${o.o} na 5`}>{gwiazdki(o.o)}</span> <b>{o.n}</b>
+              <span class="op-meta">{[o.p && poziomy.find((p) => p.id === o.p)?.krotko, o.s && `gra nią ${STAZ[o.s]}`, data(o.d)].filter(Boolean).join(' · ')}</span></div>
+            <p>{o.t}</p>
+            {o.odp && <p class="op-odp"><b>Rakietomat:</b> {o.odp}</p>}
+          </li>
+        ))}
+      </ul>
+    ) : <p class="op-pusto">Nikt jeszcze nie ocenił tej rakiety. Bądź pierwszy!</p>}
+    <p class="op-info">Opinie piszą gracze. Każdą czytamy przed publikacją i publikujemy pozytywne i negatywne. Nie sprawdzamy, czy autor kupił rakietę. <a href="/jak-dzialamy/#opinie">Zasady opinii</a></p>
+
+    {OPINIE_WIDOCZNE && (
+      <details class="op-dodaj">
+        <summary class="przycisk promo">Grałeś tą rakietą? Daj swoją opinię</summary>
+        <form class="op-form" data-url={OPINIE_URL} data-slug={r.slug} data-sport={r.sport} data-nazwa={r.pelnaNazwa}>
+          <fieldset class="op-gwiazdki"><legend>Twoja ocena</legend>
+            {[5, 4, 3, 2, 1].map((n) => <label><input type="radio" name="ocena" value={n} required /><span>{'★'.repeat(n)}</span></label>)}
+          </fieldset>
+          <div class="op-wiersz">
+            <label>Podpis (imię lub pseudonim)<input name="podpis" required minlength="2" maxlength="30" autocomplete="nickname" placeholder="np. Kasia z Wrocławia" /></label>
+            <label>Twój poziom<select name="poziom">{poziomy.map((p) => <option value={p.id}>{p.krotko}</option>)}</select></label>
+            <label>Jak długo nią grasz?<select name="staz">{Object.entries(STAZ).map(([k, v]) => <option value={k}>{v}</option>)}</select></label>
+          </div>
+          <label>Twoja opinia (min. 30 znaków)<textarea name="tekst" required minlength="30" maxlength="1200" rows="5" placeholder="Jak się nią gra? Moc, kontrola, komfort, dla kogo ją polecasz, a dla kogo nie?"></textarea></label>
+          <input type="text" name="www" tabindex="-1" autocomplete="off" class="op-pulapka" aria-hidden="true" />
+          <label class="op-zgoda"><input type="checkbox" name="zasady" value="tak" required /> Grałem tą rakietą, to moja własna opinia i akceptuję <a href="/regulamin/#opinie" target="_blank">zasady publikacji opinii</a>. Nie podaję w treści danych osobowych.</label>
+          <button class="przycisk promo" type="submit">Wyślij opinię</button>
+          <p class="op-wynik" role="status" hidden></p>
+          <p class="op-male">Podpis, ocena i treść będą widoczne publicznie po moderacji. Nie zbieramy adresu e-mail. Szczegóły w <a href="/prywatnosc/#opinie">polityce prywatności</a>.</p>
+        </form>
+      </details>
+    )}
+  </section>
+)}
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.op-form').forEach((f) => {
+    const start = Date.now();
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const wynik = f.querySelector<HTMLElement>('.op-wynik')!;
+      const d = new FormData(f);
+      const pokaz = (t: string, ok = false) => { wynik.hidden = false; wynik.textContent = t; wynik.classList.toggle('ok', ok); };
+      const tekst = String(d.get('tekst') || '').trim();
+      if (/https?:|www\.|@/i.test(tekst + ' ' + d.get('podpis'))) { pokaz('Usuń z opinii linki i adresy e-mail – takich nie publikujemy.'); return; }
+      const body = new URLSearchParams({ typ: 'opinia', slug: f.dataset.slug!, sport: f.dataset.sport!, nazwa: f.dataset.nazwa!, podpis: String(d.get('podpis') || '').trim(), ocena: String(d.get('ocena') || ''), poziom: String(d.get('poziom') || ''), staz: String(d.get('staz') || ''), tekst, zasady: d.get('zasady') ? 'tak' : '', www: String(d.get('www') || ''), czas: String(Math.round((Date.now() - start) / 1000)), strona: location.pathname });
+      const btn = f.querySelector('button')!; btn.disabled = true;
+      try {
+        if (f.dataset.url) await fetch(f.dataset.url, { method: 'POST', mode: 'no-cors', body });
+        pokaz('Dziękujemy! Opinia pojawi się na stronie po sprawdzeniu, zwykle w ciągu 1–2 dni.', true);
+        f.classList.add('wyslany');
+        // @ts-ignore
+        if (window.gtag) gtag('event', 'opinia_wyslana', { sport: f.dataset.sport });
+      } catch { pokaz('Nie udało się wysłać. Spróbuj za chwilę.'); btn.disabled = false; }
+    });
+  });
+</script>
+<style>
+  .opinie { margin-top: 16px; }
+  .op-srednia { font-size: 1rem; font-weight: 600; color: var(--szary); }
+  .op-srednia span, .op-gw { color: #e0a800; letter-spacing: 1px; }
+  .op-lista { list-style: none; padding: 0; margin: 0; }
+  .op-lista li { padding: 12px 0; border-bottom: 1px solid var(--linia); }
+  .op-lista p { margin: 6px 0 0; white-space: pre-line; }
+  .op-meta { color: var(--szary); font-size: .85rem; margin-left: 6px; }
+  .op-odp { background: #f5f7fa; border-radius: 8px; padding: 8px 10px; font-size: .9rem; }
+  .op-pusto { color: var(--szary); }
+  .op-info, .op-male { font-size: .78rem; color: var(--szary); margin: 10px 0 0; }
+  .op-dodaj { margin-top: 14px; }
+  .op-dodaj summary { list-style: none; display: inline-flex; }
+  .op-dodaj summary::-webkit-details-marker { display: none; }
+  .op-form { display: grid; gap: 12px; margin-top: 14px; }
+  .op-form label { display: grid; gap: 4px; font-size: .9rem; font-weight: 600; }
+  .op-form input:not([type=radio]):not([type=checkbox]), .op-form select, .op-form textarea { padding: 9px 11px; border: 1px solid var(--linia); border-radius: 10px; font: inherit; font-weight: 400; }
+  .op-wiersz { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; }
+  .op-gwiazdki { border: 0; padding: 0; margin: 0; display: flex; gap: 6px; flex-wrap: wrap; }
+  .op-gwiazdki legend { font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
+  .op-gwiazdki label { display: inline-block; cursor: pointer; }
+  .op-gwiazdki input { position: absolute; opacity: 0; }
+  .op-gwiazdki span { display: inline-block; padding: 6px 10px; border: 1px solid var(--linia); border-radius: 10px; color: #e0a800; background: #fff; }
+  .op-gwiazdki input:checked + span { border-color: #e0a800; background: #fff8e0; box-shadow: 0 0 0 2px #f5d77a; }
+  .op-gwiazdki input:focus-visible + span { outline: 2px solid var(--akcent); }
+  .op-form .op-zgoda { display: block; font-weight: 400; font-size: .85rem; }
+  .op-pulapka { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .op-wynik { margin: 0; font-weight: 700; color: #b3261e; }
+  .op-wynik.ok { color: var(--zielony, #17803d); }
+  .op-form.wyslany > :not(.op-wynik) { display: none; }
+  @media (max-width: 700px) { .op-wiersz { grid-template-columns: 1fr; } }
+</style>

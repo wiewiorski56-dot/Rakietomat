@@ -1,6 +1,7 @@
 ---
 import DokumentPrawny from '../components/DokumentPrawny.astro';
 import { administrator as A, sieciPartnerskie } from '../data/administrator.js';
+import { OPINIE_WIDOCZNE as OPINIE } from '../data/opinie.js';
 const spis = [['ceny', 'Skąd są ceny'], ['kolejnosc', 'Kolejność ofert'], ['partnerskie', 'Jak zarabiamy'], ['kody', 'Kody rabatowe'], ['rekomendacje', 'Rekomendacje i dobieracz'], ['opinie', 'Opinie i oceny'], ['zdjecia', 'Zdjęcia'], ['bledy', 'Błąd w cenie?']];
 ---
 <DokumentPrawny title="Jak działamy: ceny i linki partnerskie" description="Skąd Rakietomat bierze ceny rakiet, jak sortuje oferty sklepów i na czym zarabia. Uczciwie i bez drobnego druku." spis={spis}>
@@ -33,7 +34,9 @@ const spis = [['ceny', 'Skąd są ceny'], ['kolejnosc', 'Kolejność ofert'], ['
 
   <h2 id="opinie">Opinie i oceny</h2>
   <ul>
-    <li>Nie zbieramy i nie publikujemy opinii klientów sklepów, więc nie weryfikujemy zakupów. Gdy to się zmieni, opiszemy tu, jak sprawdzamy, czy opinie pochodzą od osób, które kupiły produkt.</li>
+    {OPINIE
+      ? <li><strong>Opinie graczy</strong> pod rakietami dodają użytkownicy, którzy grali daną rakietą. Każdą czytamy przed publikacją i publikujemy zarówno pozytywne, jak i negatywne. <strong>Nie sprawdzamy, czy autor kupił rakietę</strong> (nie mamy dostępu do zamówień w sklepach), dlatego nie nazywamy ich „zweryfikowanymi”. Odrzucamy spam, reklamy, linki, dane osobowe i opinie na zlecenie. Nie płacimy za opinie i nie zmieniamy ich treści. Średnia to zwykła średnia wszystkich opublikowanych ocen. Szczegóły: <a href="/regulamin/#opinie">§ 9a regulaminu</a>.</li>
+      : <li>Nie zbieramy i nie publikujemy opinii klientów sklepów, więc nie weryfikujemy zakupów. Gdy to się zmieni, opiszemy tu, jak sprawdzamy, czy opinie pochodzą od osób, które kupiły produkt.</li>}
     <li>„Ocena trenera” to opinia konkretnego, podpisanego trenera po przetestowaniu rakiety. Przy ocenie podajemy jego powiązania ze sklepami, jeśli je ma.</li>
     <li>Linki „Zobacz test na YouTube” prowadzą do wyników wyszukiwania na YouTube. Nie odpowiadamy za treść cudzych recenzji i nie płacimy za nie.</li>
     <li>Nie publikujemy płatnych recenzji. Jeżeli kiedyś treść powstanie we współpracy z marką lub sklepem, oznaczymy ją na początku jako „Reklama” lub „Materiał sponsorowany”.</li>
