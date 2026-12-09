@@ -314,6 +314,16 @@
   },
   {
     "data": "2026-12-09",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "opublikowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
+    "rakieta": "Head Extreme MP 2024",
+    "media_id": "18013056165006349",
+    "uwaga": "opublikowane 17:10 (opóźnione); cena 643,90 zł sprawdzona w Tennis-Point"
+  },
+  {
+    "data": "2026-12-09",
     "godzina": "15:30",
     "typ": "rolka",
     "status": "opublikowane",
@@ -322,16 +332,6 @@
     "opis": "Top 4 rakiety do padla 🔥 Nox AT10, Bullpadel Vertex 05, Head Coello i Babolat Viper.\n\nTa sama rakieta potrafi mieć różną cenę w różnych sklepach. Na Rakietomacie widzisz wszystkie obok siebie.\n\nKtóra jest Twoja? 👇\n\n👉 rakietomat.pl (link w bio)\n\n#padel #padelpolska #nox #bullpadel #head #babolat #rakietomat",
     "media_id": "18065408288798851",
     "uwaga": "opublikowane 17:00 (opóźnione)"
-  },
-  {
-    "data": "2026-12-09",
-    "godzina": "14:00",
-    "typ": "okazja_dnia",
-    "status": "opublikowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
-    "rakieta": "Head Extreme MP 2024",
-    "media_id": "18013056165006349",
-    "uwaga": "opublikowane 17:10 (opóźnione); cena 643,90 zł sprawdzona w Tennis-Point"
   },
   {
     "data": "2026-12-09",
@@ -395,7 +395,7 @@
   },
   {
     "data": "2026-12-10",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "padel",
@@ -419,7 +419,7 @@
   },
   {
     "data": "2026-12-10",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "TAPIA vs COELLO",
@@ -458,7 +458,7 @@
   },
   {
     "data": "2026-12-11",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "squash",
@@ -473,7 +473,7 @@
   },
   {
     "data": "2026-12-11",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "ASAL vs ELÍAS",
@@ -513,7 +513,7 @@
   },
   {
     "data": "2026-12-12",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "tenis",
@@ -537,7 +537,7 @@
   },
   {
     "data": "2026-12-12",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "IGA vs BLADE",
@@ -576,7 +576,7 @@
   },
   {
     "data": "2026-12-13",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "padel",
@@ -600,7 +600,7 @@
   },
   {
     "data": "2026-12-13",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "GALÁN vs LEBRÓN",
@@ -639,7 +639,7 @@
   },
   {
     "data": "2026-12-14",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "squash",
@@ -663,7 +663,7 @@
   },
   {
     "data": "2026-12-14",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "GOHAR vs EL HAMMAMY",
@@ -702,7 +702,7 @@
   },
   {
     "data": "2026-12-15",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "tenis",
@@ -726,7 +726,7 @@
   },
   {
     "data": "2026-12-15",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "FRITZ vs ZVEREV",
@@ -765,7 +765,7 @@
   },
   {
     "data": "2026-12-16",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "padel",
@@ -797,6 +797,16 @@
   {
     "data": "2026-12-16",
     "godzina": "18:30",
+    "typ": "youtube",
+    "status": "zaakceptowane",
+    "temat": "YouTube: Rolka z głosem: pierwsza rakieta tenisowa",
+    "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-3-tenis-pierwsza-rakieta.mp4",
+    "tytul": "Pierwsza rakieta do tenisa: jak wybrać? #shorts",
+    "opis": "Zaczynasz grać w tenisa? Nie przepłacaj 💸\n\nNa start wystarczy lekka rakieta z dużą główką. Mamy zestawienie rakiet do 500 zł i dobieracz: 5 pytań i masz rakiety dopasowane do siebie.\n\n👉 https://rakietomat.pl \n\n#tenis #rakietatenisowa #poczatkujacy #rakietomat #shorts"
+  },
+  {
+    "data": "2026-12-16",
+    "godzina": "20:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "CHINGOTTO vs TELLO",
@@ -808,16 +818,6 @@
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-08-padel/slajd-5.jpg"
     ],
     "opis": "CHINGOTTO vs TELLO 🟦 Bullpadel kontra Bullpadel.\n\n🅰️ Bullpadel Neuron 02 Edge (gra nią Federico Chingotto)\nok. 1149 zł · zaawansowani → turniejowi\n\n🅱️ Bullpadel Vertex 05 (gra nią Juan Tello, Pablo Cardona)\nok. 1149 zł · zaawansowani → turniejowi\n\nNeuron 02 Edge Chingotto to łza ze średnim balansem: zwrotna, do szybkich wymian przy siatce i gry na kontrolę. Vertex 05 Tello to diament z wysokim balansem i twardszą pianką: więcej mocy przy smeczu, mniejszy sweet spot.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nNeuron czy Vertex? Głosuj w komentarzu 👇\n\n#rakietomat #padel #padelpolska #rakietadopadla #padellife #padeltennis #premierpadel"
-  },
-  {
-    "data": "2026-12-16",
-    "godzina": "18:30",
-    "typ": "youtube",
-    "status": "zaakceptowane",
-    "temat": "YouTube: Rolka z głosem: pierwsza rakieta tenisowa",
-    "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-3-tenis-pierwsza-rakieta.mp4",
-    "tytul": "Pierwsza rakieta do tenisa: jak wybrać? #shorts",
-    "opis": "Zaczynasz grać w tenisa? Nie przepłacaj 💸\n\nNa start wystarczy lekka rakieta z dużą główką. Mamy zestawienie rakiet do 500 zł i dobieracz: 5 pytań i masz rakiety dopasowane do siebie.\n\n👉 https://rakietomat.pl \n\n#tenis #rakietatenisowa #poczatkujacy #rakietomat #shorts"
   },
   {
     "data": "2026-12-16",
@@ -835,7 +835,7 @@
   },
   {
     "data": "2026-12-17",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "squash",
@@ -859,7 +859,7 @@
   },
   {
     "data": "2026-12-17",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "COLL vs HARROW",
@@ -898,7 +898,7 @@
   },
   {
     "data": "2026-12-18",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "tenis",
@@ -922,7 +922,7 @@
   },
   {
     "data": "2026-12-18",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "MOC vs KOMFORT",
@@ -961,7 +961,7 @@
   },
   {
     "data": "2026-12-19",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "padel",
@@ -976,7 +976,7 @@
   },
   {
     "data": "2026-12-19",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "SÁNCHEZ vs JOSEMARÍA",
@@ -1016,7 +1016,7 @@
   },
   {
     "data": "2026-12-20",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "squash",
@@ -1031,7 +1031,7 @@
   },
   {
     "data": "2026-12-20",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "NA START",
@@ -1071,7 +1071,7 @@
   },
   {
     "data": "2026-12-21",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "tenis",
@@ -1086,7 +1086,7 @@
   },
   {
     "data": "2026-12-21",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "NA START",
@@ -1126,7 +1126,7 @@
   },
   {
     "data": "2026-12-22",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "padel",
@@ -1141,7 +1141,7 @@
   },
   {
     "data": "2026-12-22",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "NA START",
