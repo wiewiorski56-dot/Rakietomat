@@ -298,50 +298,47 @@
     "data": "2026-12-09",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "wstrzymane",
+    "status": "pominięte",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-01-tenis/relacja-rano.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "uwaga": "9.12: przerwa przez ograniczenie konta"
   },
   {
     "data": "2026-12-09",
     "godzina": "11:00",
     "typ": "rakieta_dnia",
-    "status": "wstrzymane",
+    "status": "pominięte",
     "sport": "tenis",
     "model": "EZONE 98",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "uwaga": "9.12: przerwa przez ograniczenie konta"
   },
   {
     "data": "2026-12-09",
-    "godzina": "12:30",
+    "godzina": "15:30",
     "typ": "rolka",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "temat": "Rolka z głosem: padel top 4",
     "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-4-padel-top-4.mp4",
-    "opis": "Top 4 rakiety do padla 🔥 Nox AT10, Bullpadel Vertex 05, Head Coello i Babolat Viper.\n\nTa sama rakieta potrafi mieć różną cenę w różnych sklepach. Na Rakietomacie widzisz wszystkie obok siebie.\n\nKtóra jest Twoja? 👇\n\n👉 rakietomat.pl (link w bio)\n\n#padel #padelpolska #nox #bullpadel #head #babolat #rakietomat",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "opis": "Top 4 rakiety do padla 🔥 Nox AT10, Bullpadel Vertex 05, Head Coello i Babolat Viper.\n\nTa sama rakieta potrafi mieć różną cenę w różnych sklepach. Na Rakietomacie widzisz wszystkie obok siebie.\n\nKtóra jest Twoja? 👇\n\n👉 rakietomat.pl (link w bio)\n\n#padel #padelpolska #nox #bullpadel #head #babolat #rakietomat"
   },
   {
     "data": "2026-12-09",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "wstrzymane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-09",
     "godzina": "17:00",
     "typ": "promocje_tygodnia",
-    "status": "wstrzymane",
-    "temat": "Promocje tygodnia (karuzela, co środę) z rakietomat.pl/promocje-tygodnia.json, ceny sprawdzone przed publikacją",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "temat": "Promocje tygodnia (karuzela, co środę) z rakietomat.pl/promocje-tygodnia.json, ceny sprawdzone przed publikacją"
   },
   {
     "data": "2026-12-09",
     "godzina": "18:30",
     "typ": "karuzela",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "temat": "ALCARAZ vs SINNER",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-01-tenis/slajd-1.jpg",
@@ -350,8 +347,7 @@
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-01-tenis/slajd-4.jpg",
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-01-tenis/slajd-5.jpg"
     ],
-    "opis": "ALCARAZ vs SINNER 🎾 Czym grają dwaj najlepsi tenisiści świata?\n\n🅰️ Babolat Pure Aero 98 (gra nią Carlos Alcaraz, Arthur Fils)\nok. 1149 zł · zaawansowani → turniejowi\n\n🅱️ Head Speed Pro (gra nią Jannik Sinner, Novak Djokovic, Rafael Jódar)\nok. 1099 zł · zaawansowani → turniejowi\n\nPure Aero 98 to rakieta do agresywnego topspinu: naciąg 16x20 i sztywniejsza rama (67 RA) dają dużo rotacji i mocy. Speed Pro jest cięższy (310 g) i ma gęsty naciąg 18x20, więc daje kontrolę przy płaskich, szybkich uderzeniach i jest bardziej komfortowy (62 RA). Obie są dla zaawansowanych.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nTeam Carlos czy Team Jannik? Napisz w komentarzu 👇\n\n#rakietomat #tenis #tenisziemny #rakietatenisowa #tenispolska #tennis #tennisracket",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "opis": "ALCARAZ vs SINNER 🎾 Czym grają dwaj najlepsi tenisiści świata?\n\n🅰️ Babolat Pure Aero 98 (gra nią Carlos Alcaraz, Arthur Fils)\nok. 1149 zł · zaawansowani → turniejowi\n\n🅱️ Head Speed Pro (gra nią Jannik Sinner, Novak Djokovic, Rafael Jódar)\nok. 1099 zł · zaawansowani → turniejowi\n\nPure Aero 98 to rakieta do agresywnego topspinu: naciąg 16x20 i sztywniejsza rama (67 RA) dają dużo rotacji i mocy. Speed Pro jest cięższy (310 g) i ma gęsty naciąg 18x20, więc daje kontrolę przy płaskich, szybkich uderzeniach i jest bardziej komfortowy (62 RA). Obie są dla zaawansowanych.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nTeam Carlos czy Team Jannik? Napisz w komentarzu 👇\n\n#rakietomat #tenis #tenisziemny #rakietatenisowa #tenispolska #tennis #tennisracket"
   },
   {
     "data": "2026-12-09",
@@ -367,50 +363,45 @@
     "data": "2026-12-09",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-01-tenis/relacja-gwiazdy.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-01-tenis/relacja-gwiazdy.jpg"
   },
   {
     "data": "2026-12-10",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-02-padel/relacja-rano.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-02-padel/relacja-rano.jpg"
   },
   {
     "data": "2026-12-10",
     "godzina": "11:00",
     "typ": "rakieta_dnia",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "sport": "padel",
-    "model": "Hack 04 Hybrid",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "model": "Hack 04 Hybrid"
   },
   {
     "data": "2026-12-10",
     "godzina": "12:30",
     "typ": "rolka",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "temat": "Rolka z głosem: tenis top 4",
     "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-1-tenis-top-4.mp4",
-    "opis": "Cztery rakiety, którymi gra pół świata 🎾 Babolat Pure Aero, Wilson Blade, Head Speed i Yonex Ezone.\n\nPrzy każdej sprawdzisz parametry i ceny w polskich sklepach.\n\nKtórą wybierasz? 👇\n\n👉 rakietomat.pl (link w bio)\n\n#tenis #rakietatenisowa #babolat #wilson #head #yonex #rakietomat",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "opis": "Cztery rakiety, którymi gra pół świata 🎾 Babolat Pure Aero, Wilson Blade, Head Speed i Yonex Ezone.\n\nPrzy każdej sprawdzisz parametry i ceny w polskich sklepach.\n\nKtórą wybierasz? 👇\n\n👉 rakietomat.pl (link w bio)\n\n#tenis #rakietatenisowa #babolat #wilson #head #yonex #rakietomat"
   },
   {
     "data": "2026-12-10",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "wstrzymane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-10",
     "godzina": "18:30",
     "typ": "karuzela",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "temat": "TAPIA vs COELLO",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-02-padel/slajd-1.jpg",
@@ -419,8 +410,7 @@
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-02-padel/slajd-4.jpg",
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-02-padel/slajd-5.jpg"
     ],
-    "opis": "TAPIA vs COELLO 🟦 Rakiety dwóch najlepszych padlistów świata.\n\n🅰️ Nox AT10 Genius 12K Alum Xtrem (gra nią Agustín Tapia)\nok. 1149 zł · średnio zaawansowani → turniejowi\n\n🅱️ Head Coello Pro (gra nią Arturo Coello)\nok. 1199 zł · zaawansowani → turniejowi\n\nAT10 Tapii to łza ze średnim balansem i średnio twardą pianką: uniwersalna, z dużym czuciem piłki, da się nią grać już od średniego poziomu. Coello Pro to diament z wysokim balansem i twardą pianką: ogromna moc przy smeczu, ale wymaga techniki i mocniej męczy rękę.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nKontrola i czucie czy moc przy smeczu? Którą bierzesz? 👇\n\n#rakietomat #padel #padelpolska #rakietadopadla #padellife #padeltennis #premierpadel",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "opis": "TAPIA vs COELLO 🟦 Rakiety dwóch najlepszych padlistów świata.\n\n🅰️ Nox AT10 Genius 12K Alum Xtrem (gra nią Agustín Tapia)\nok. 1149 zł · średnio zaawansowani → turniejowi\n\n🅱️ Head Coello Pro (gra nią Arturo Coello)\nok. 1199 zł · zaawansowani → turniejowi\n\nAT10 Tapii to łza ze średnim balansem i średnio twardą pianką: uniwersalna, z dużym czuciem piłki, da się nią grać już od średniego poziomu. Coello Pro to diament z wysokim balansem i twardą pianką: ogromna moc przy smeczu, ale wymaga techniki i mocniej męczy rękę.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nKontrola i czucie czy moc przy smeczu? Którą bierzesz? 👇\n\n#rakietomat #padel #padelpolska #rakietadopadla #padellife #padeltennis #premierpadel"
   },
   {
     "data": "2026-12-10",
@@ -436,40 +426,36 @@
     "data": "2026-12-10",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-02-padel/relacja-gwiazdy.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-02-padel/relacja-gwiazdy.jpg"
   },
   {
     "data": "2026-12-11",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-03-squash/relacja-rano.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-03-squash/relacja-rano.jpg"
   },
   {
     "data": "2026-12-11",
     "godzina": "11:00",
     "typ": "rakieta_dnia",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "sport": "squash",
-    "model": "Carboflex 125 X-Top",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "model": "Carboflex 125 X-Top"
   },
   {
     "data": "2026-12-11",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "wstrzymane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-11",
     "godzina": "18:30",
     "typ": "karuzela",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "temat": "ASAL vs ELÍAS",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-03-squash/slajd-1.jpg",
@@ -478,8 +464,7 @@
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-03-squash/slajd-4.jpg",
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-03-squash/slajd-5.jpg"
     ],
-    "opis": "ASAL vs ELÍAS 🟧 Rakiety dwóch gwiazd PSA.\n\n🅰️ Tecnifibre Slash 120 (gra nią Mostafa Asal)\nok. 749 zł · zaawansowani → turniejowi\n\n🅱️ Dunlop CX 132 (gra nią Diego Elías)\nok. 699 zł · zaawansowani → turniejowi\n\nSlash 120 Asala jest bardzo lekki (120 g), ma zamkniętą, małą główkę (460 cm²) i daje dużą precyzję i szybkość przy volleyach. CX 132 Elíasa jest cięższy (132 g), ma otwartą główkę 500 cm² i gęsty naciąg 16x19, więc łatwiej nim o moc i stabilność.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nLekka i szybka czy cięższa i stabilna? Jaką rakietą grasz? 👇\n\n#rakietomat #squash #squashpolska #rakietadosquasha #squashlife #psasquash",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "opis": "ASAL vs ELÍAS 🟧 Rakiety dwóch gwiazd PSA.\n\n🅰️ Tecnifibre Slash 120 (gra nią Mostafa Asal)\nok. 749 zł · zaawansowani → turniejowi\n\n🅱️ Dunlop CX 132 (gra nią Diego Elías)\nok. 699 zł · zaawansowani → turniejowi\n\nSlash 120 Asala jest bardzo lekki (120 g), ma zamkniętą, małą główkę (460 cm²) i daje dużą precyzję i szybkość przy volleyach. CX 132 Elíasa jest cięższy (132 g), ma otwartą główkę 500 cm² i gęsty naciąg 16x19, więc łatwiej nim o moc i stabilność.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nLekka i szybka czy cięższa i stabilna? Jaką rakietą grasz? 👇\n\n#rakietomat #squash #squashpolska #rakietadosquasha #squashlife #psasquash"
   },
   {
     "data": "2026-12-11",
@@ -496,50 +481,45 @@
     "data": "2026-12-11",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-03-squash/relacja-post.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-03-squash/relacja-post.jpg"
   },
   {
     "data": "2026-12-12",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-04-tenis/relacja-rano.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-04-tenis/relacja-rano.jpg"
   },
   {
     "data": "2026-12-12",
     "godzina": "11:00",
     "typ": "rakieta_dnia",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "sport": "tenis",
-    "model": "Pro Staff 97 v14",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "model": "Pro Staff 97 v14"
   },
   {
     "data": "2026-12-12",
     "godzina": "12:30",
     "typ": "rolka",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "temat": "Rolka z głosem: squash, na co patrzeć",
     "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-7-squash-na-co-patrzec.mp4",
-    "opis": "Rakieta do squasha: na co patrzeć? 🟧\n\nWaga: lżejsza jest szybsza, cięższa daje moc. Balans: na główkę to moc, na rączkę kontrola. Tecnifibre, Head, Dunlop porównasz obok siebie.\n\n👉 rakietomat.pl (link w bio)\n\n#squash #squashpolska #tecnifibre #dunlop #head #rakietomat",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "opis": "Rakieta do squasha: na co patrzeć? 🟧\n\nWaga: lżejsza jest szybsza, cięższa daje moc. Balans: na główkę to moc, na rączkę kontrola. Tecnifibre, Head, Dunlop porównasz obok siebie.\n\n👉 rakietomat.pl (link w bio)\n\n#squash #squashpolska #tecnifibre #dunlop #head #rakietomat"
   },
   {
     "data": "2026-12-12",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "wstrzymane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-12",
     "godzina": "18:30",
     "typ": "karuzela",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "temat": "IGA vs BLADE",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-04-tenis/slajd-1.jpg",
@@ -548,8 +528,7 @@
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-04-tenis/slajd-4.jpg",
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-04-tenis/slajd-5.jpg"
     ],
-    "opis": "IGA vs BLADE 🎾 Rakieta Igi Świątek kontra najpopularniejsza rama w czołówce ATP (Hurkacz, Sabalenka, Tsitsipas).\n\n🅰️ Tecnifibre Tempo 298 Iga (gra nią Iga Świątek)\nok. 999 zł · średnio zaawansowani → turniejowi\n\n🅱️ Wilson Blade 98 16x19 v9 (gra nią Hubert Hurkacz, Aryna Sabalenka, Stefanos Tsitsipas)\nok. 1049 zł · zaawansowani → turniejowi\n\nObie mają główkę 98 in² i elastyczną ramę (62 RA). Tempo 298 jest lżejsza (298 g), więc szybciej się nią macha i łatwiej ją opanować. Blade 98 waży 305 g i daje więcej stabilności przy mocnych piłkach. Tempo pasuje już graczom średnio zaawansowanym, Blade raczej zaawansowanym.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nGrasz jak Iga czy jak Hubi? 👇\n\n#rakietomat #tenis #tenisziemny #rakietatenisowa #tenispolska #tennis #tennisracket",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "opis": "IGA vs BLADE 🎾 Rakieta Igi Świątek kontra najpopularniejsza rama w czołówce ATP (Hurkacz, Sabalenka, Tsitsipas).\n\n🅰️ Tecnifibre Tempo 298 Iga (gra nią Iga Świątek)\nok. 999 zł · średnio zaawansowani → turniejowi\n\n🅱️ Wilson Blade 98 16x19 v9 (gra nią Hubert Hurkacz, Aryna Sabalenka, Stefanos Tsitsipas)\nok. 1049 zł · zaawansowani → turniejowi\n\nObie mają główkę 98 in² i elastyczną ramę (62 RA). Tempo 298 jest lżejsza (298 g), więc szybciej się nią macha i łatwiej ją opanować. Blade 98 waży 305 g i daje więcej stabilności przy mocnych piłkach. Tempo pasuje już graczom średnio zaawansowanym, Blade raczej zaawansowanym.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nGrasz jak Iga czy jak Hubi? 👇\n\n#rakietomat #tenis #tenisziemny #rakietatenisowa #tenispolska #tennis #tennisracket"
   },
   {
     "data": "2026-12-12",
@@ -565,50 +544,45 @@
     "data": "2026-12-12",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-04-tenis/relacja-gwiazdy.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-04-tenis/relacja-gwiazdy.jpg"
   },
   {
     "data": "2026-12-13",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-05-padel/relacja-rano.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-05-padel/relacja-rano.jpg"
   },
   {
     "data": "2026-12-13",
     "godzina": "11:00",
     "typ": "rakieta_dnia",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "sport": "padel",
-    "model": "Electra ST5 Pro",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "model": "Electra ST5 Pro"
   },
   {
     "data": "2026-12-13",
     "godzina": "12:30",
     "typ": "rolka",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "temat": "Rolka z głosem: padel, kształty",
     "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-5-padel-ksztalty.mp4",
-    "opis": "Diament, łza czy okrągła? 💎\n\nOkrągła: najwięcej kontroli, najlepsza na start. Łza: złoty środek. Diament: moc do smeczu, ale trudniejsza.\n\nZapisz na później 📌\n\n👉 rakietomat.pl (link w bio)\n\n#padel #padelpolska #rakietadopadla #poradnik #rakietomat",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "opis": "Diament, łza czy okrągła? 💎\n\nOkrągła: najwięcej kontroli, najlepsza na start. Łza: złoty środek. Diament: moc do smeczu, ale trudniejsza.\n\nZapisz na później 📌\n\n👉 rakietomat.pl (link w bio)\n\n#padel #padelpolska #rakietadopadla #poradnik #rakietomat"
   },
   {
     "data": "2026-12-13",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "wstrzymane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-13",
     "godzina": "18:30",
     "typ": "karuzela",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "temat": "GALÁN vs LEBRÓN",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-05-padel/slajd-1.jpg",
@@ -617,8 +591,7 @@
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-05-padel/slajd-4.jpg",
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-05-padel/slajd-5.jpg"
     ],
-    "opis": "GALÁN vs LEBRÓN 🟦 Dwa diamenty dla tych, którzy kochają smecz.\n\n🅰️ Adidas Metalbone HRD+ 3.5 (gra nią Alejandro Galán)\nok. 1299 zł · turniejowi\n\n🅱️ Babolat Viper 3.0 Juan Lebrón (gra nią Juan Lebrón)\nok. 1199 zł · zaawansowani → turniejowi\n\nObie to diamenty z wysokim balansem. Metalbone HRD+ ma bardzo twardą piankę, karbon 18K i odważniki do regulacji wagi: to rakieta tylko dla bardzo zaawansowanych. Viper Lebróna jest trochę cięższy (360–380 g), z twardą pianką i karbonem 3K, czyli ciut więcej czucia przy tej samej agresji.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nIle razy w meczu smeczujesz po x3? 😅 Napisz w komentarzu 👇\n\n#rakietomat #padel #padelpolska #rakietadopadla #padellife #padeltennis #premierpadel",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "opis": "GALÁN vs LEBRÓN 🟦 Dwa diamenty dla tych, którzy kochają smecz.\n\n🅰️ Adidas Metalbone HRD+ 3.5 (gra nią Alejandro Galán)\nok. 1299 zł · turniejowi\n\n🅱️ Babolat Viper 3.0 Juan Lebrón (gra nią Juan Lebrón)\nok. 1199 zł · zaawansowani → turniejowi\n\nObie to diamenty z wysokim balansem. Metalbone HRD+ ma bardzo twardą piankę, karbon 18K i odważniki do regulacji wagi: to rakieta tylko dla bardzo zaawansowanych. Viper Lebróna jest trochę cięższy (360–380 g), z twardą pianką i karbonem 3K, czyli ciut więcej czucia przy tej samej agresji.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nIle razy w meczu smeczujesz po x3? 😅 Napisz w komentarzu 👇\n\n#rakietomat #padel #padelpolska #rakietadopadla #padellife #padeltennis #premierpadel"
   },
   {
     "data": "2026-12-13",
@@ -634,50 +607,45 @@
     "data": "2026-12-13",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-05-padel/relacja-gwiazdy.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-05-padel/relacja-gwiazdy.jpg"
   },
   {
     "data": "2026-12-14",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-06-squash/relacja-rano.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-06-squash/relacja-rano.jpg"
   },
   {
     "data": "2026-12-14",
     "godzina": "11:00",
     "typ": "rakieta_dnia",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "sport": "squash",
-    "model": "Sonic Core Pro 130",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "model": "Sonic Core Pro 130"
   },
   {
     "data": "2026-12-14",
     "godzina": "12:30",
     "typ": "rolka",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "temat": "Rolka z głosem: czym grają zawodowcy",
     "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-2-tenis-czym-graja-zawodowcy.mp4",
-    "opis": "Chcesz grać jak Alcaraz? 🏆\n\nNa Rakietomacie sprawdzisz, czym grają Alcaraz, Sinner, Świątek i inni: parametry, dla kogo jest rakieta i ceny w polskich sklepach.\n\n👉 rakietomat.pl (link w bio)\n\n#tenis #alcaraz #sinner #swiatek #rakietatenisowa #rakietomat",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "opis": "Chcesz grać jak Alcaraz? 🏆\n\nNa Rakietomacie sprawdzisz, czym grają Alcaraz, Sinner, Świątek i inni: parametry, dla kogo jest rakieta i ceny w polskich sklepach.\n\n👉 rakietomat.pl (link w bio)\n\n#tenis #alcaraz #sinner #swiatek #rakietatenisowa #rakietomat"
   },
   {
     "data": "2026-12-14",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "wstrzymane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-14",
     "godzina": "18:30",
     "typ": "karuzela",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "temat": "GOHAR vs EL HAMMAMY",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-06-squash/slajd-1.jpg",
@@ -686,8 +654,7 @@
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-06-squash/slajd-4.jpg",
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-06-squash/slajd-5.jpg"
     ],
-    "opis": "GOHAR vs EL HAMMAMY 🟧 Rakiety liderek kobiecego squasha.\n\n🅰️ Tecnifibre Carboflex 120 X-Top V2 (gra nią Nouran Gohar)\nok. 749 zł · zaawansowani → turniejowi\n\n🅱️ Head Speed 135 (gra nią Hania El Hammamy)\nok. 549 zł · kilka miesięcy gry → turniejowi\n\nCarboflex 120 Gohar jest bardzo lekki (120 g), z otwartą główką: dynamiczny, z łatwą rotacją, ale wymaga techniki. Speed 135 El Hammamy waży 135 g, ma zamkniętą główkę i daje stabilność i kontrolę. Jest też wyraźnie tańszy i nada się już od drugiego sezonu gry.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nKtóra bardziej pasuje do Twojej gry? 👇\n\n#rakietomat #squash #squashpolska #rakietadosquasha #squashlife #psasquash",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "opis": "GOHAR vs EL HAMMAMY 🟧 Rakiety liderek kobiecego squasha.\n\n🅰️ Tecnifibre Carboflex 120 X-Top V2 (gra nią Nouran Gohar)\nok. 749 zł · zaawansowani → turniejowi\n\n🅱️ Head Speed 135 (gra nią Hania El Hammamy)\nok. 549 zł · kilka miesięcy gry → turniejowi\n\nCarboflex 120 Gohar jest bardzo lekki (120 g), z otwartą główką: dynamiczny, z łatwą rotacją, ale wymaga techniki. Speed 135 El Hammamy waży 135 g, ma zamkniętą główkę i daje stabilność i kontrolę. Jest też wyraźnie tańszy i nada się już od drugiego sezonu gry.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nKtóra bardziej pasuje do Twojej gry? 👇\n\n#rakietomat #squash #squashpolska #rakietadosquasha #squashlife #psasquash"
   },
   {
     "data": "2026-12-14",
@@ -703,50 +670,45 @@
     "data": "2026-12-14",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-06-squash/relacja-post.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-06-squash/relacja-post.jpg"
   },
   {
     "data": "2026-12-15",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-07-tenis/relacja-rano.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-07-tenis/relacja-rano.jpg"
   },
   {
     "data": "2026-12-15",
     "godzina": "11:00",
     "typ": "rakieta_dnia",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "sport": "tenis",
-    "model": "VCORE 98",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "model": "VCORE 98"
   },
   {
     "data": "2026-12-15",
     "godzina": "12:30",
     "typ": "rolka",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "temat": "Rolka z głosem: sklepy w mieście",
     "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-6-padel-sklepy-w-miescie.mp4",
-    "opis": "Chcesz dotknąć rakietę przed zakupem? 🏬\n\nNa Rakietomacie znajdziesz sklepy stacjonarne w swoim mieście: adres, marki i odbiór osobisty. Masz sklep? Dodaj go za darmo.\n\n👉 rakietomat.pl (link w bio)\n\n#padel #sklep #wroclaw #rakietomat",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "opis": "Chcesz dotknąć rakietę przed zakupem? 🏬\n\nNa Rakietomacie znajdziesz sklepy stacjonarne w swoim mieście: adres, marki i odbiór osobisty. Masz sklep? Dodaj go za darmo.\n\n👉 rakietomat.pl (link w bio)\n\n#padel #sklep #wroclaw #rakietomat"
   },
   {
     "data": "2026-12-15",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "wstrzymane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-15",
     "godzina": "18:30",
     "typ": "karuzela",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "temat": "FRITZ vs ZVEREV",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-07-tenis/slajd-1.jpg",
@@ -755,8 +717,7 @@
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-07-tenis/slajd-4.jpg",
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-07-tenis/slajd-5.jpg"
     ],
-    "opis": "FRITZ vs ZVEREV 🎾 Dwie rakiety Heada, dwa różne charaktery.\n\n🅰️ Head Radical Pro (gra nią Taylor Fritz, Flavio Cobolli, Matteo Arnaldi)\nok. 1099 zł · zaawansowani → turniejowi\n\n🅱️ Head Gravity Pro (gra nią Alexander Zverev, Andrey Rublev)\nok. 1099 zł · zaawansowani → turniejowi\n\nObie ważą 315 g. Radical Pro ma główkę 98 in², naciąg 16x19 i sztywność 64 RA: precyzja i łatwa rotacja. Gravity Pro ma większą główkę 100 in², gęsty naciąg 18x20 i bardzo elastyczną ramę (59 RA): świetne czucie i kontrola, ale trudniej o topspin.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nRadical czy Gravity? Który Head jest Twój? 👇\n\n#rakietomat #tenis #tenisziemny #rakietatenisowa #tenispolska #tennis #tennisracket",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "opis": "FRITZ vs ZVEREV 🎾 Dwie rakiety Heada, dwa różne charaktery.\n\n🅰️ Head Radical Pro (gra nią Taylor Fritz, Flavio Cobolli, Matteo Arnaldi)\nok. 1099 zł · zaawansowani → turniejowi\n\n🅱️ Head Gravity Pro (gra nią Alexander Zverev, Andrey Rublev)\nok. 1099 zł · zaawansowani → turniejowi\n\nObie ważą 315 g. Radical Pro ma główkę 98 in², naciąg 16x19 i sztywność 64 RA: precyzja i łatwa rotacja. Gravity Pro ma większą główkę 100 in², gęsty naciąg 18x20 i bardzo elastyczną ramę (59 RA): świetne czucie i kontrola, ale trudniej o topspin.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nRadical czy Gravity? Który Head jest Twój? 👇\n\n#rakietomat #tenis #tenisziemny #rakietatenisowa #tenispolska #tennis #tennisracket"
   },
   {
     "data": "2026-12-15",
@@ -772,58 +733,52 @@
     "data": "2026-12-15",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-07-tenis/relacja-gwiazdy.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-07-tenis/relacja-gwiazdy.jpg"
   },
   {
     "data": "2026-12-16",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-08-padel/relacja-rano.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-08-padel/relacja-rano.jpg"
   },
   {
     "data": "2026-12-16",
     "godzina": "11:00",
     "typ": "rakieta_dnia",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "sport": "padel",
-    "model": "ML10 Pro Cup Luxury",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "model": "ML10 Pro Cup Luxury"
   },
   {
     "data": "2026-12-16",
     "godzina": "12:30",
     "typ": "rolka",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "temat": "Rolka z głosem: pierwsza rakieta tenisowa",
     "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-3-tenis-pierwsza-rakieta.mp4",
-    "opis": "Zaczynasz grać w tenisa? Nie przepłacaj 💸\n\nNa start wystarczy lekka rakieta z dużą główką. Mamy zestawienie rakiet do 500 zł i dobieracz: 5 pytań i masz rakiety dopasowane do siebie.\n\n👉 rakietomat.pl (link w bio)\n\n#tenis #rakietatenisowa #poczatkujacy #rakietomat",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "opis": "Zaczynasz grać w tenisa? Nie przepłacaj 💸\n\nNa start wystarczy lekka rakieta z dużą główką. Mamy zestawienie rakiet do 500 zł i dobieracz: 5 pytań i masz rakiety dopasowane do siebie.\n\n👉 rakietomat.pl (link w bio)\n\n#tenis #rakietatenisowa #poczatkujacy #rakietomat"
   },
   {
     "data": "2026-12-16",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "wstrzymane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-16",
     "godzina": "17:00",
     "typ": "promocje_tygodnia",
-    "status": "wstrzymane",
-    "temat": "Promocje tygodnia (karuzela, co środę) z rakietomat.pl/promocje-tygodnia.json, ceny sprawdzone przed publikacją",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "temat": "Promocje tygodnia (karuzela, co środę) z rakietomat.pl/promocje-tygodnia.json, ceny sprawdzone przed publikacją"
   },
   {
     "data": "2026-12-16",
     "godzina": "18:30",
     "typ": "karuzela",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "temat": "CHINGOTTO vs TELLO",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-08-padel/slajd-1.jpg",
@@ -832,8 +787,7 @@
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-08-padel/slajd-4.jpg",
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-08-padel/slajd-5.jpg"
     ],
-    "opis": "CHINGOTTO vs TELLO 🟦 Bullpadel kontra Bullpadel.\n\n🅰️ Bullpadel Neuron 02 Edge (gra nią Federico Chingotto)\nok. 1149 zł · zaawansowani → turniejowi\n\n🅱️ Bullpadel Vertex 05 (gra nią Juan Tello, Pablo Cardona)\nok. 1149 zł · zaawansowani → turniejowi\n\nNeuron 02 Edge Chingotto to łza ze średnim balansem: zwrotna, do szybkich wymian przy siatce i gry na kontrolę. Vertex 05 Tello to diament z wysokim balansem i twardszą pianką: więcej mocy przy smeczu, mniejszy sweet spot.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nNeuron czy Vertex? Głosuj w komentarzu 👇\n\n#rakietomat #padel #padelpolska #rakietadopadla #padellife #padeltennis #premierpadel",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "opis": "CHINGOTTO vs TELLO 🟦 Bullpadel kontra Bullpadel.\n\n🅰️ Bullpadel Neuron 02 Edge (gra nią Federico Chingotto)\nok. 1149 zł · zaawansowani → turniejowi\n\n🅱️ Bullpadel Vertex 05 (gra nią Juan Tello, Pablo Cardona)\nok. 1149 zł · zaawansowani → turniejowi\n\nNeuron 02 Edge Chingotto to łza ze średnim balansem: zwrotna, do szybkich wymian przy siatce i gry na kontrolę. Vertex 05 Tello to diament z wysokim balansem i twardszą pianką: więcej mocy przy smeczu, mniejszy sweet spot.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nNeuron czy Vertex? Głosuj w komentarzu 👇\n\n#rakietomat #padel #padelpolska #rakietadopadla #padellife #padeltennis #premierpadel"
   },
   {
     "data": "2026-12-16",
@@ -849,50 +803,45 @@
     "data": "2026-12-16",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-08-padel/relacja-gwiazdy.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-08-padel/relacja-gwiazdy.jpg"
   },
   {
     "data": "2026-12-17",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-09-squash/relacja-rano.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-09-squash/relacja-rano.jpg"
   },
   {
     "data": "2026-12-17",
     "godzina": "11:00",
     "typ": "rakieta_dnia",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "sport": "squash",
-    "model": "Speed 120",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "model": "Speed 120"
   },
   {
     "data": "2026-12-17",
     "godzina": "12:30",
     "typ": "rolka",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "temat": "Rolka promo: dobieracz",
     "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/rolka-2-dobieracz.mp4",
-    "opis": "5 pytań i wiesz, jaką rakietę kupić 🎯\n\nDobieracz Rakietomatu dopasuje rakietę do Twojego poziomu, budżetu i stylu gry, a potem pokaże, gdzie jest najtaniej. Tenis 🎾 padel 🟦 squash 🟧\n\nNapisz w komentarzu, co Ci wyszło 👇\n\n👉 rakietomat.pl (link w bio)\n\n#rakietomat #padel #tenis #squash #rakietadopadla #rakietatenisowa",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "opis": "5 pytań i wiesz, jaką rakietę kupić 🎯\n\nDobieracz Rakietomatu dopasuje rakietę do Twojego poziomu, budżetu i stylu gry, a potem pokaże, gdzie jest najtaniej. Tenis 🎾 padel 🟦 squash 🟧\n\nNapisz w komentarzu, co Ci wyszło 👇\n\n👉 rakietomat.pl (link w bio)\n\n#rakietomat #padel #tenis #squash #rakietadopadla #rakietatenisowa"
   },
   {
     "data": "2026-12-17",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "wstrzymane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-17",
     "godzina": "18:30",
     "typ": "karuzela",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "temat": "COLL vs HARROW",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-09-squash/slajd-1.jpg",
@@ -901,8 +850,7 @@
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-09-squash/slajd-4.jpg",
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-09-squash/slajd-5.jpg"
     ],
-    "opis": "COLL vs HARROW 🟧 Dwie rakiety dla graczy, którzy grają na kontrolę.\n\n🅰️ Head Radical 135 SB (gra nią Paul Coll)\nok. 599 zł · średnio zaawansowani → turniejowi\n\n🅱️ Harrow Vapor 125\nok. 799 zł · zaawansowani → turniejowi\n\nRadical 135 SB Paula Colla waży 135 g i ma balans w rączce: zwrotna i stabilna zarazem, dla graczy od średniego poziomu. Harrow Vapor 125 jest lżejszy (125 g) i ma trochę mniejszą główkę (490 cm²): jeszcze szybszy i precyzyjniejszy, ale wymaga dobrej techniki.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nZnasz Harrow? Grał ktoś? 👇\n\n#rakietomat #squash #squashpolska #rakietadosquasha #squashlife #psasquash",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "opis": "COLL vs HARROW 🟧 Dwie rakiety dla graczy, którzy grają na kontrolę.\n\n🅰️ Head Radical 135 SB (gra nią Paul Coll)\nok. 599 zł · średnio zaawansowani → turniejowi\n\n🅱️ Harrow Vapor 125\nok. 799 zł · zaawansowani → turniejowi\n\nRadical 135 SB Paula Colla waży 135 g i ma balans w rączce: zwrotna i stabilna zarazem, dla graczy od średniego poziomu. Harrow Vapor 125 jest lżejszy (125 g) i ma trochę mniejszą główkę (490 cm²): jeszcze szybszy i precyzyjniejszy, ale wymaga dobrej techniki.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nZnasz Harrow? Grał ktoś? 👇\n\n#rakietomat #squash #squashpolska #rakietadosquasha #squashlife #psasquash"
   },
   {
     "data": "2026-12-17",
@@ -918,50 +866,45 @@
     "data": "2026-12-17",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-09-squash/relacja-post.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-09-squash/relacja-post.jpg"
   },
   {
     "data": "2026-12-18",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-10-tenis/relacja-rano.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-10-tenis/relacja-rano.jpg"
   },
   {
     "data": "2026-12-18",
     "godzina": "11:00",
     "typ": "rakieta_dnia",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "sport": "tenis",
-    "model": "Boom MP",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "model": "Boom MP"
   },
   {
     "data": "2026-12-18",
     "godzina": "12:30",
     "typ": "rolka",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "temat": "Rolka promo: zawodowcy i poradniki",
     "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/rolka-3-zawodowcy-i-poradniki.mp4",
-    "opis": "Czym grają najlepsi? 🏆\n\nSprawdź rakiety zawodowców tenisa, padla i squasha i zobacz, gdzie kupisz je najtaniej. Do tego poradniki: rakieta do 300, 500, 800 zł i więcej.\n\nCzyją rakietę sprawdzić następną? Napisz 👇\n\n👉 rakietomat.pl (link w bio)\n\n#rakietomat #tenis #padel #squash #igaswiatek #rakietatenisowa",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "opis": "Czym grają najlepsi? 🏆\n\nSprawdź rakiety zawodowców tenisa, padla i squasha i zobacz, gdzie kupisz je najtaniej. Do tego poradniki: rakieta do 300, 500, 800 zł i więcej.\n\nCzyją rakietę sprawdzić następną? Napisz 👇\n\n👉 rakietomat.pl (link w bio)\n\n#rakietomat #tenis #padel #squash #igaswiatek #rakietatenisowa"
   },
   {
     "data": "2026-12-18",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "wstrzymane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-18",
     "godzina": "18:30",
     "typ": "karuzela",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "temat": "MOC vs KOMFORT",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-10-tenis/slajd-1.jpg",
@@ -970,8 +913,7 @@
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-10-tenis/slajd-4.jpg",
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-10-tenis/slajd-5.jpg"
     ],
-    "opis": "MOC vs KOMFORT 🎾 Dwie „setki” dla graczy rekreacyjnych i klubowych.\n\n🅰️ Babolat Pure Drive (gra nią James Duckworth, Giovanni Mpetshi Perricard)\nok. 999 zł · średnio zaawansowani → turniejowi\n\n🅱️ Wilson Clash 100 v3\nok. 999 zł · kilka miesięcy gry → zaawansowani\n\nPure Drive to sztywna rama (71 RA), która daje dużo darmowej mocy, ale mniej oszczędza łokieć. Clash 100 to jedna z najbardziej elastycznych ram na rynku (55 RA): świetny komfort i czucie, dobra przy problemach z łokciem. Obie mają główkę 100 in² i ważą około 300 g.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nBolał Cię kiedyś łokieć od tenisa? 👇\n\n#rakietomat #tenis #tenisziemny #rakietatenisowa #tenispolska #tennis #tennisracket",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "opis": "MOC vs KOMFORT 🎾 Dwie „setki” dla graczy rekreacyjnych i klubowych.\n\n🅰️ Babolat Pure Drive (gra nią James Duckworth, Giovanni Mpetshi Perricard)\nok. 999 zł · średnio zaawansowani → turniejowi\n\n🅱️ Wilson Clash 100 v3\nok. 999 zł · kilka miesięcy gry → zaawansowani\n\nPure Drive to sztywna rama (71 RA), która daje dużo darmowej mocy, ale mniej oszczędza łokieć. Clash 100 to jedna z najbardziej elastycznych ram na rynku (55 RA): świetny komfort i czucie, dobra przy problemach z łokciem. Obie mają główkę 100 in² i ważą około 300 g.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nBolał Cię kiedyś łokieć od tenisa? 👇\n\n#rakietomat #tenis #tenisziemny #rakietatenisowa #tenispolska #tennis #tennisracket"
   },
   {
     "data": "2026-12-18",
@@ -987,40 +929,36 @@
     "data": "2026-12-18",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-10-tenis/relacja-gwiazdy.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-10-tenis/relacja-gwiazdy.jpg"
   },
   {
     "data": "2026-12-19",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-11-padel/relacja-rano.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-11-padel/relacja-rano.jpg"
   },
   {
     "data": "2026-12-19",
     "godzina": "11:00",
     "typ": "rakieta_dnia",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "sport": "padel",
-    "model": "Air Viper",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "model": "Air Viper"
   },
   {
     "data": "2026-12-19",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "wstrzymane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-19",
     "godzina": "18:30",
     "typ": "karuzela",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "temat": "SÁNCHEZ vs JOSEMARÍA",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-11-padel/slajd-1.jpg",
@@ -1029,8 +967,7 @@
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-11-padel/slajd-4.jpg",
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-11-padel/slajd-5.jpg"
     ],
-    "opis": "SÁNCHEZ vs JOSEMARÍA 🟦 Rakiety dwóch zawodniczek z czołówki Premier Padel.\n\n🅰️ Adidas Arrow Hit Pro EDT (gra nią Ariana Sánchez)\nok. 1049 zł · zaawansowani → turniejowi\n\n🅱️ Head Extreme Motion (gra nią Paula Josemaría)\nok. 799 zł · średnio zaawansowani → zaawansowani\n\nObie to łzy, czyli rakiety uniwersalne. Arrow Hit Pro EDT ma karbon 12K i średnio wysoki balans: dla zaawansowanych. Extreme Motion jest lżejsza (350–365 g), ma włókno szklane z karbonem i jest wyraźnie tańsza: dobry wybór dla średnio zaawansowanych.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nGracie z kimś w parze na stałe? Oznacz partnera 👇\n\n#rakietomat #padel #padelpolska #rakietadopadla #padellife #padeltennis #premierpadel",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "opis": "SÁNCHEZ vs JOSEMARÍA 🟦 Rakiety dwóch zawodniczek z czołówki Premier Padel.\n\n🅰️ Adidas Arrow Hit Pro EDT (gra nią Ariana Sánchez)\nok. 1049 zł · zaawansowani → turniejowi\n\n🅱️ Head Extreme Motion (gra nią Paula Josemaría)\nok. 799 zł · średnio zaawansowani → zaawansowani\n\nObie to łzy, czyli rakiety uniwersalne. Arrow Hit Pro EDT ma karbon 12K i średnio wysoki balans: dla zaawansowanych. Extreme Motion jest lżejsza (350–365 g), ma włókno szklane z karbonem i jest wyraźnie tańsza: dobry wybór dla średnio zaawansowanych.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nGracie z kimś w parze na stałe? Oznacz partnera 👇\n\n#rakietomat #padel #padelpolska #rakietadopadla #padellife #padeltennis #premierpadel"
   },
   {
     "data": "2026-12-19",
@@ -1047,40 +984,36 @@
     "data": "2026-12-19",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-11-padel/relacja-post.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-11-padel/relacja-post.jpg"
   },
   {
     "data": "2026-12-20",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-12-squash/relacja-rano.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-12-squash/relacja-rano.jpg"
   },
   {
     "data": "2026-12-20",
     "godzina": "11:00",
     "typ": "rakieta_dnia",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "sport": "squash",
-    "model": "Suprem 125",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "model": "Suprem 125"
   },
   {
     "data": "2026-12-20",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "wstrzymane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-20",
     "godzina": "18:30",
     "typ": "karuzela",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "temat": "NA START",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-12-squash/slajd-1.jpg",
@@ -1089,8 +1022,7 @@
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-12-squash/slajd-4.jpg",
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-12-squash/slajd-5.jpg"
     ],
-    "opis": "NA START 🟧 Pierwsza rakieta do squasha do 300 zł.\n\n🅰️ Dunlop Blackstorm Titanium\nok. 299 zł · początkujący → kilka miesięcy gry\n\n🅱️ Head Cyber Pro\nok. 229 zł · początkujący\n\nCyber Pro jest najtańsza i najcięższa (150 g): stabilna i wybaczająca błędy, idealna na pierwsze wyjścia na kort. Blackstorm Titanium waży 135 g, jest szybsza i wytrzyma dłużej, więc lepiej pasuje, jeśli wiesz już, że squash zostanie z Tobą na dłużej.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nIle kosztowała Twoja pierwsza rakieta? 👇\n\n#rakietomat #squash #squashpolska #rakietadosquasha #squashlife #psasquash",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "opis": "NA START 🟧 Pierwsza rakieta do squasha do 300 zł.\n\n🅰️ Dunlop Blackstorm Titanium\nok. 299 zł · początkujący → kilka miesięcy gry\n\n🅱️ Head Cyber Pro\nok. 229 zł · początkujący\n\nCyber Pro jest najtańsza i najcięższa (150 g): stabilna i wybaczająca błędy, idealna na pierwsze wyjścia na kort. Blackstorm Titanium waży 135 g, jest szybsza i wytrzyma dłużej, więc lepiej pasuje, jeśli wiesz już, że squash zostanie z Tobą na dłużej.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nIle kosztowała Twoja pierwsza rakieta? 👇\n\n#rakietomat #squash #squashpolska #rakietadosquasha #squashlife #psasquash"
   },
   {
     "data": "2026-12-20",
@@ -1107,40 +1039,36 @@
     "data": "2026-12-20",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-12-squash/relacja-post.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-12-squash/relacja-post.jpg"
   },
   {
     "data": "2026-12-21",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-13-tenis/relacja-rano.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-13-tenis/relacja-rano.jpg"
   },
   {
     "data": "2026-12-21",
     "godzina": "11:00",
     "typ": "rakieta_dnia",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "sport": "tenis",
-    "model": "T-Fight 305 Isoflex",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "model": "T-Fight 305 Isoflex"
   },
   {
     "data": "2026-12-21",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "wstrzymane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-21",
     "godzina": "18:30",
     "typ": "karuzela",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "temat": "NA START",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-13-tenis/slajd-1.jpg",
@@ -1149,8 +1077,7 @@
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-13-tenis/slajd-4.jpg",
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-13-tenis/slajd-5.jpg"
     ],
-    "opis": "NA START 🎾 Pierwsza rakieta tenisowa do 450 zł.\n\n🅰️ Babolat Boost Drive\nok. 429 zł · początkujący → kilka miesięcy gry\n\n🅱️ Artengo TR500 Graphite\nok. 299 zł · początkujący → kilka miesięcy gry\n\nObie są lekkie, mają dużą główkę 105 in² i dużo mocy z ramy, więc wybaczają błędy. Boost Drive jest lżejszy (260 g) i fabrycznie naciągnięty. TR500 Graphite jest tańsza, trochę cięższa (275 g), przez co stabilniejsza przy szybszych piłkach.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nOd jakiej rakiety zaczynałeś/zaczynałaś? 👇\n\n#rakietomat #tenis #tenisziemny #rakietatenisowa #tenispolska #tennis #tennisracket",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "opis": "NA START 🎾 Pierwsza rakieta tenisowa do 450 zł.\n\n🅰️ Babolat Boost Drive\nok. 429 zł · początkujący → kilka miesięcy gry\n\n🅱️ Artengo TR500 Graphite\nok. 299 zł · początkujący → kilka miesięcy gry\n\nObie są lekkie, mają dużą główkę 105 in² i dużo mocy z ramy, więc wybaczają błędy. Boost Drive jest lżejszy (260 g) i fabrycznie naciągnięty. TR500 Graphite jest tańsza, trochę cięższa (275 g), przez co stabilniejsza przy szybszych piłkach.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nOd jakiej rakiety zaczynałeś/zaczynałaś? 👇\n\n#rakietomat #tenis #tenisziemny #rakietatenisowa #tenispolska #tennis #tennisracket"
   },
   {
     "data": "2026-12-21",
@@ -1167,40 +1094,36 @@
     "data": "2026-12-21",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-13-tenis/relacja-gwiazdy.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-13-tenis/relacja-gwiazdy.jpg"
   },
   {
     "data": "2026-12-22",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-14-padel/relacja-rano.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-14-padel/relacja-rano.jpg"
   },
   {
     "data": "2026-12-22",
     "godzina": "11:00",
     "typ": "rakieta_dnia",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "sport": "padel",
-    "model": "Speed Motion",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "model": "Speed Motion"
   },
   {
     "data": "2026-12-22",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "wstrzymane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-22",
     "godzina": "18:30",
     "typ": "karuzela",
-    "status": "wstrzymane",
+    "status": "zaakceptowane",
     "temat": "NA START",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-14-padel/slajd-1.jpg",
@@ -1209,8 +1132,7 @@
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-14-padel/slajd-4.jpg",
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-14-padel/slajd-5.jpg"
     ],
-    "opis": "NA START 🟦 Pierwsza rakieta do padla do 400 zł.\n\n🅰️ Nox X-One Evo\nok. 349 zł · początkujący → kilka miesięcy gry\n\n🅱️ Adidas Drive 3.3\nok. 399 zł · początkujący → kilka miesięcy gry\n\nObie są okrągłe, z miękką pianką i włóknem szklanym: duży sweet spot, łatwa kontrola i komfort dla łokcia. X-One Evo jest trochę lżejszy i tańszy. Drive 3.3 jest odrobinę cięższy, więc daje ciut więcej stabilności. Na pierwsze miesiące gry obie są dobrym wyborem.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nKto z Was zaczyna przygodę z padlem? 🙋 Napisz w komentarzu 👇\n\n#rakietomat #padel #padelpolska #rakietadopadla #padellife #padeltennis #premierpadel",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "opis": "NA START 🟦 Pierwsza rakieta do padla do 400 zł.\n\n🅰️ Nox X-One Evo\nok. 349 zł · początkujący → kilka miesięcy gry\n\n🅱️ Adidas Drive 3.3\nok. 399 zł · początkujący → kilka miesięcy gry\n\nObie są okrągłe, z miękką pianką i włóknem szklanym: duży sweet spot, łatwa kontrola i komfort dla łokcia. X-One Evo jest trochę lżejszy i tańszy. Drive 3.3 jest odrobinę cięższy, więc daje ciut więcej stabilności. Na pierwsze miesiące gry obie są dobrym wyborem.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nKto z Was zaczyna przygodę z padlem? 🙋 Napisz w komentarzu 👇\n\n#rakietomat #padel #padelpolska #rakietadopadla #padellife #padeltennis #premierpadel"
   },
   {
     "data": "2026-12-22",
@@ -1227,16 +1149,14 @@
     "data": "2026-12-22",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "wstrzymane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-14-padel/relacja-post.jpg",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-14-padel/relacja-post.jpg"
   },
   {
     "data": "2026-12-23",
     "godzina": "17:00",
     "typ": "promocje_tygodnia",
-    "status": "wstrzymane",
-    "temat": "Promocje tygodnia (karuzela, co środę) z rakietomat.pl/promocje-tygodnia.json, ceny sprawdzone przed publikacją",
-    "uwaga": "9.12: Instagram ograniczył konto – wstrzymane do decyzji Michała"
+    "status": "zaakceptowane",
+    "temat": "Promocje tygodnia (karuzela, co środę) z rakietomat.pl/promocje-tygodnia.json, ceny sprawdzone przed publikacją"
   }
 ]
