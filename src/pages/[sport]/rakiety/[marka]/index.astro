@@ -5,6 +5,7 @@ import KartaRakiety from '../../../../components/KartaRakiety.astro';
 import { sporty, listaSportow } from '../../../../data/sporty.js';
 import { markiZRakietami, serieMarki, cenaOdListy, modeli } from '../../../../data/rakiety.js';
 import { oferty, zl } from '../../../../data/ceny.js';
+import { opisMarki } from '../../../../data/opis-rakiety.js';
 export function getStaticPaths() {
   return listaSportow.flatMap((s) => markiZRakietami(s.id).map((m) => ({ params: { sport: s.id, marka: m.slug }, props: { m } })));
 }
@@ -14,12 +15,27 @@ const s = sporty[sport];
 const serie = serieMarki(sport, m.slug);
 const lista = serie.flatMap((x) => x.rakiety);
 const odCeny = cenaOdListy(lista, oferty);
+const om = opisMarki(m, serie, sport);
+const ldLista = { '@context': 'https://schema.org', '@type': 'ItemList', name: `${s.rakiety} ${m.nazwa}`, numberOfItems: serie.length, itemListElement: serie.map((se, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/${sport}/rakiety/${m.slug}/${se.slug}/`, Astro.site).href, name: `${m.nazwa} ${se.nazwa}` })) };
 const Rakiety = s.rakiety.charAt(0).toUpperCase() + s.rakiety.slice(1);
 ---
-<Base title={`${Rakiety} ${m.nazwa}${odCeny != null ? ` – ceny od ${zl(odCeny)}` : ': modele i ceny'}`} description={`${Rakiety} ${m.nazwa}: ${modeli(lista.length)} w ${serie.length} ${serie.length === 1 ? 'serii' : 'seriach'} (${serie.slice(0, 4).map((x) => x.nazwa).join(', ')}${serie.length > 4 ? '…' : ''})${odCeny != null ? `, ceny od ${zl(odCeny)}` : ''}. Parametry, roczniki i porównanie cen w polskich sklepach.`} sport={sport} aktywna="rakiety">
+<Base title={`${Rakiety} ${m.nazwa}${odCeny != null ? ` – ceny od ${zl(odCeny)}` : ': modele i ceny'}`} description={`${Rakiety} ${m.nazwa}: ${modeli(lista.length)} w ${serie.length} ${serie.length === 1 ? 'serii' : 'seriach'} (${serie.slice(0, 4).map((x) => x.nazwa).join(', ')}${serie.length > 4 ? '…' : ''})${odCeny != null ? `, ceny od ${zl(odCeny)}` : ''}. Parametry, roczniki i porównanie cen w polskich sklepach.`} sport={sport} aktywna="rakiety" jsonld={[ldLista]}>
   <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: m.nazwa }]} />
   <h1>{s.rakiety.charAt(0).toUpperCase() + s.rakiety.slice(1)} {m.nazwa}</h1>
   <p class="lead" style="max-width:720px">{m.opis}</p>
+  <p style="max-width:780px">W bazie mamy {modeli(lista.length)} {m.nazwa} ({s.rakiety}) w {serie.length} {serie.length === 1 ? 'serii' : 'seriach'}{om.zCena ? `, z czego ${om.zCena} z aktualną ceną w polskich sklepach` : ''}.{om.najtansze.length > 0 && ` Najtańsze: ${om.najtansze.map((x) => `${x.r.model} ${x.r.rok} (od ${zl(x.c)})`).join(', ')}.`}{m.kraj && ` Kraj marki: ${m.kraj}.`}</p>
+  {serie.length > 1 && (
+    <div class="karta" style="overflow-x:auto;padding:0;margin-top:12px"><table class="tabela-serii">
+      <thead><tr><th>Seria</th><th>Ceny</th><th>Modele</th><th>Roczniki</th><th>Poziom</th></tr></thead>
+      <tbody>{om.tabelaSerii.map((x) => <tr><td><a href={`/${sport}/rakiety/${m.slug}/${x.se.slug}/`}>{x.se.nazwa}</a></td><td class="cena">{x.od != null ? (x.od === x.do ? zl(x.od) : `${zl(x.od)} – ${zl(x.do)}`) : '–'}</td><td>{x.n}</td><td>{x.lata}</td><td>{x.poziomy}</td></tr>)}</tbody>
+    </table></div>
+  )}
+  {om.popularne.length > 0 && (
+    <section class="sekcja">
+      <div class="sekcja-tytul"><h2>Rakiety {m.nazwa}, którymi grają zawodowcy</h2><a href={`/${sport}/zawodowcy/`}>Wszyscy zawodowcy →</a></div>
+      <ul style="margin:0;padding-left:20px">{om.popularne.map((r) => <li><a href={r.url}>{r.markaNazwa} {r.model} {r.rok}</a>: {r.gracze.slice(0, 3).join(', ')}</li>)}</ul>
+    </section>
+  )}
   {serie.map((se) => (
     <section class="sekcja">
       <div class="sekcja-tytul"><h2>Seria {se.nazwa}</h2><a href={`/${sport}/rakiety/${m.slug}/${se.slug}/`}>Wszystkie roczniki →</a></div>

@@ -27,7 +27,7 @@ const ld = {
         <button type="button" data-sport="p">Padel</button>
         <button type="button" data-sport="s">Squash</button>
       </div>
-      <svg class="mapa-pl" viewBox={`-4 -4 ${MAPA_W + 8} ${MAPA_H + 8}`} role="img" aria-label="Mapa Polski z podziałem na województwa">
+      <svg class="mapa-pl" viewBox={`-4 -4 ${MAPA_W + 8} ${MAPA_H + 8}`} role="group" aria-label="Mapa Polski z podziałem na województwa">
         {wojewodztwa.map((w) => (
           <a href={`#${w.id}`} data-woj={w.id} aria-label={`${w.nazwa}: ${ile[w.id]} klubów`}>
             <path d={w.d} class="woj" style={`--n:${ile[w.id] / max}`}><title>{w.nazwa}</title></path>
@@ -147,7 +147,7 @@ const ld = {
   .sport-filtr button.aktywny { background: #16121a; color: #fff; border-color: #16121a; }
   .woj-wybor { display: flex; gap: 8px; align-items: center; font-weight: 600; font-size: .92rem; margin-top: 6px; }
   .woj-wybor select { flex: 1; padding: 8px 10px; border-radius: 10px; border: 1px solid #e6e1e7; font: inherit; background: #fff; }
-  .mapa-zrodlo { font-size: .72rem; color: #8a8290; margin: 8px 0 0; }
+  .mapa-zrodlo { font-size: .72rem; color: #6b6472; margin: 8px 0 0; }
   .panel-woj h2 { margin: 0 0 6px; }
   .panel-naglowek { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
   .zamknij { border: 0; background: #f1edf2; border-radius: 50%; width: 32px; height: 32px; cursor: pointer; font-size: .9rem; }

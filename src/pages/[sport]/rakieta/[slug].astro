@@ -18,6 +18,7 @@ import { odpowiednik, rodzaj } from '../../../data/odpowiedniki.js';
 import { etykiety } from '../../../data/etykiety.js';
 import { ekspert } from '../../../data/eksperci.js';
 import { zdjecie } from '../../../data/zdjecia.js';
+import { podobneRakiety, tanszaAlternatywa, jakGra, faq, innyRocznik, roznice } from '../../../data/opis-rakiety.js';
 export function getStaticPaths() { return rakiety.map((r) => ({ params: { sport: r.sport, slug: r.slug }, props: { r } })); }
 const { r } = Astro.props;
 const s = sporty[r.sport];
@@ -30,7 +31,12 @@ const odp = o.length ? null : odpowiednik(r);
 const foto = zdjecie(r);
 const porownania = paryRakiety(r);
 const inneRoczniki = rakietyDlaSportu(r.sport).filter((x) => x.marka === r.marka && x.seria === r.seria && x !== r);
-const podobne = rakietyDlaSportu(r.sport).filter((x) => x.marka !== r.marka && x.poziom[0] <= r.poziom[1] && x.poziom[1] >= r.poziom[0]).slice(0, 4);
+const podobne = podobneRakiety(r, 4);
+const tansza = tanszaAlternatywa(r);
+const opisGry = jakGra(r);
+const pytania = faq(r);
+const rocznik = roznice(r, innyRocznik(r));
+const ldFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: pytania.map((q) => ({ '@type': 'Question', name: q.p, acceptedAnswer: { '@type': 'Answer', text: q.o } })) };
 const poz = `${poziomy[r.poziom[0]-1].krotko}${r.poziom[0] !== r.poziom[1] ? ' – ' + poziomy[r.poziom[1]-1].krotko : ''}`;
 const adres = new URL(r.url, Astro.site).href;
 // Poradniki zamiast kopii karty na blogu (kopia ma canonical na tę kartę): wpis budżetowy i wpis dla poziomu.
@@ -57,6 +63,7 @@ const nazwaTytul = rakiety.filter((x) => x.pelnaNazwa === r.pelnaNazwa).length >
 ---
 <Base title={min != null ? `${nazwaTytul} – cena od ${zl(min)}${o.length > 1 ? ', porównanie sklepów' : ', parametry'}` : `${nazwaTytul} – parametry i gdzie kupić`} description={`${r.pelnaNazwa}: ${min != null ? `cena od ${zl(min)} (${o.length === 1 ? o[0].sklep.nazwa : `${o.length} sklepy`}, sprawdzono ${o[0].data})` : 'gdzie kupić w Polsce'}, parametry i podobne rakiety. ${r.opis ?? ''}`} sport={r.sport} aktywna="rakiety" obraz={foto?.url} typ="product">
   {min != null && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+  <script type="application/ld+json" set:html={JSON.stringify(ldFaq)} />
   <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${r.sport}/` }, { nazwa: r.markaNazwa, url: `/${r.sport}/rakiety/${r.marka}/` }, { nazwa: r.seria, url: `/${r.sport}/rakiety/${r.marka}/${r.seriaSlug}/` }, { nazwa: `${r.model} ${r.rok}` }]} />
 
   <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px" class="produkt-uklad">
@@ -106,7 +113,7 @@ const nazwaTytul = rakiety.filter((x) => x.pelnaNazwa === r.pelnaNazwa).length >
         {o.length > 0 && <p style="color:var(--szary);font-size:.9rem">Ceny sprawdzamy ręcznie na stronach sklepów i są orientacyjne. Wiążąca jest cena w sklepie, zobaczysz ją po kliknięciu. Oferty sortujemy od najtańszej, część linków to linki partnerskie (<a href="/jak-dzialamy/">jak działamy</a>).{o.some((x) => x.kod) && ' Cena z kodem to cena po wpisaniu naszego kodu rabatowego w koszyku sklepu.'}</p>}
         {o.length > 0 && <div style="overflow-x:auto">
         <table class="oferty">
-          <thead><tr><th>Sklep</th><th>Dostępność</th><th>Dostawa</th><th>Odbiór osobisty</th><th>Cena</th><th></th></tr></thead>
+          <thead><tr><th>Sklep</th><th>Dostępność</th><th>Dostawa</th><th>Odbiór osobisty</th><th>Cena</th><th><span class="sr-only">Link do sklepu</span></th></tr></thead>
           <tbody>
             {o.map((x, i) => (
               <tr class={i === 0 ? 'najtaniej' : ''}>
@@ -132,7 +139,29 @@ const nazwaTytul = rakiety.filter((x) => x.pelnaNazwa === r.pelnaNazwa).length >
         )}
       </div>
 
+      {tansza && (
+        <a class="karta tansza" href={tansza.r.url} data-miejsce="karta_tansza">
+          <span class="znaczek zielony">Tańsza alternatywa</span>
+          <strong>{tansza.r.pelnaNazwa}</strong>
+          <span>Podobne parametry, od <b>{zl(tansza.cena)}</b> (taniej o {zl(tansza.oszczednosc)}) →</span>
+        </a>
+      )}
       <AlertCeny r={r} />
+      <div class="karta" style="margin-top:16px">
+        <h2 style="margin-top:0">Jak gra {r.markaNazwa} {r.model}? Dla kogo?</h2>
+        {opisGry.map((t) => <p>{t}</p>)}
+        {rocznik && rocznik.wiersze.length > 0 && (
+          <>
+            <h3>{r.model}: {r.rok} vs {rocznik.inny.rok}</h3>
+            <div style="overflow-x:auto"><table class="parametry">
+              <tr><td></td><td><strong>{r.rok}</strong></td><td><a href={rocznik.inny.url}>{rocznik.inny.rok}</a></td></tr>
+              {rocznik.wiersze.map((w) => <tr><td>{w.nazwa}</td><td>{w.a}</td><td>{w.b}</td></tr>)}
+              {(rocznik.ca != null || rocznik.cb != null) && <tr><td>Cena od</td><td>{rocznik.ca != null ? zl(rocznik.ca) : '–'}</td><td>{rocznik.cb != null ? zl(rocznik.cb) : '–'}</td></tr>}
+            </table></div>
+          </>
+        )}
+        <p style="font-size:.8rem;color:var(--szary)">Opis powstał na podstawie parametrów (orientacyjnych), a nie testu na korcie. Jak rakieta gra w praktyce, zobaczysz w testach na YouTube poniżej.</p>
+      </div>
       <Opinie r={r} />
       {porownania.length > 0 && (
         <div class="karta" style="margin-top:16px">
@@ -178,6 +207,10 @@ const nazwaTytul = rakiety.filter((x) => x.pelnaNazwa === r.pelnaNazwa).length >
     </div>
   </div>
 
+  <section class="sekcja faq-rakiety">
+    <div class="sekcja-tytul"><h2>Najczęstsze pytania o {r.markaNazwa} {r.model}</h2></div>
+    <div class="karta">{pytania.map((q) => <details open><summary><h3>{q.p}</h3></summary><p>{q.o}</p></details>)}</div>
+  </section>
   {inneRoczniki.length > 0 && (
     <section class="sekcja">
       <div class="sekcja-tytul"><h2>Inne wersje serii {r.seria}</h2></div>
@@ -208,6 +241,17 @@ const nazwaTytul = rakiety.filter((x) => x.pelnaNazwa === r.pelnaNazwa).length >
     }
     .foto-male { display: none; }
     @media (max-width: 860px) { .foto-male { display: block; } }
+    .kol-param { align-self: start; }
+    .tansza { display: flex; flex-direction: column; gap: 4px; margin-top: 16px; text-decoration: none; color: var(--tekst); border: 1.5px solid #b7e4c7; }
+    .tansza strong { font-size: 1.05rem; }
+    .tansza span:last-child { color: var(--szary); }
+    .tansza:hover { border-color: var(--zielony); }
+    .faq-rakiety details { border-bottom: 1px solid var(--linia); padding: 6px 0; }
+    .faq-rakiety details:last-child { border-bottom: 0; }
+    .faq-rakiety summary { cursor: pointer; list-style: none; }
+    .faq-rakiety summary::-webkit-details-marker { display: none; }
+    .faq-rakiety summary h3 { display: inline; font-size: 1rem; margin: 0; }
+    .faq-rakiety details p { margin: 6px 0 4px; }
     .pasek-kup { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--linia); box-shadow: 0 -6px 20px rgba(0,0,0,.08); }
     .pasek-kup span { color: var(--szary); font-size: .85rem; }
     .pasek-kup strong { font-size: 1.25rem; font-weight: 800; }

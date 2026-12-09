@@ -26,7 +26,7 @@ const jsonld = [{
       {lista.map((x, i) => { const foto = zdjecie(x.r); const s = sporty[x.r.sport]; return (
         <li class="karta pt" style={`--k:${s.kolor}`}>
           <span class="pt-nr">{i + 1}</span>
-          <a class="pt-foto" href={x.r.url}>{foto ? <img src={foto.url} alt={x.r.pelnaNazwa} loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /> : <Ikona sport={x.r.sport} />}</a>
+          <a class="pt-foto" href={x.r.url} aria-label={x.r.pelnaNazwa}>{foto ? <img src={foto.url} alt={x.r.pelnaNazwa} loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /> : <Ikona sport={x.r.sport} />}</a>
           <div class="pt-tresc">
             <span class="pt-sport">{s.nazwa}</span>
             <a class="pt-nazwa" href={x.r.url}>{x.r.markaNazwa} {x.r.model} {x.r.rok}</a>

@@ -13,7 +13,7 @@ const ozn = bezOznaczen ? new Map() : oznaczenia(lista);
     const foto = zdjecie(r);
     return (
       <li class="karta zest-poz">
-        <a class="zest-foto" href={r.url}>
+        <a class="zest-foto" href={r.url} aria-label={r.pelnaNazwa}>
           {foto ? <img src={foto.url} alt={`${r.markaNazwa} ${r.model}`} loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('bez-foto')" /> : null}
           <span class="zapas"><Ikona sport={r.sport} /></span>
         </a>

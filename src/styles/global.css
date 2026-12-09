@@ -60,7 +60,8 @@ main { flex: 1; padding: 24px 0 64px; }
 .siatka { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .siatka-3 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
 .sekcja { margin-top: 36px; }
-.sekcja-tytul { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.sekcja-tytul { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.sekcja-tytul h2 { margin-bottom: 0; }
 .sekcja-tytul a { font-weight: 600; font-size: .95rem; }
 .okruszki { font-size: .88rem; color: var(--szary); margin-bottom: 14px; }
 .okruszki a { color: var(--szary); }
@@ -111,7 +112,11 @@ main { flex: 1; padding: 24px 0 64px; }
 .stopka { background: #16121a; color: #c8d2de; padding: 40px 0 28px; margin-top: auto; }
 .stopka a { color: #fff; }
 .stopka .kolumny { display: grid; gap: 28px; grid-template-columns: 2fr 1fr 1fr 1fr; }
-.stopka h4 { color: #fff; margin: 0 0 10px; }
+.stopka h4, .stopka .stopka-tytul { color: #fff; margin: 0 0 10px; font-size: 1rem; }
+/* Linki w tekście muszą się odróżniać nie tylko kolorem (WCAG 1.4.1). */
+main p a:not(.przycisk), main li a:not(.przycisk), main td a:not(.przycisk), .baner-cookies p a, main aside a { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+main .okruszki a { text-decoration: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .stopka ul { list-style: none; padding: 0; margin: 0; }
 .stopka li { margin: 6px 0; }
 .stopka .dol { border-top: 1px solid #3a2a30; margin-top: 28px; padding-top: 16px; font-size: .85rem; color: #8796a8; }
@@ -253,7 +258,7 @@ table.oferty td.cena:has(.kod-rabatowy) { min-width: 150px; }
 .akcesorium h3 { margin: 0; font-size: 1.05rem; }
 .akcesorium p { margin: 0; color: #3b4652; font-size: .94rem; }
 .akcesorium .wskazowka { font-size: .86rem; color: var(--szary); }
-.akcesorium .przycisk.ali { margin-top: auto; align-self: flex-start; background: #e62e04; }
+.akcesorium .przycisk.ali { margin-top: auto; align-self: flex-start; background: #d42a03; }
 .ali-dopisek { font-size: .76rem; color: #a04a00; }
 .link-dobierz { padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: .95rem; color: var(--tekst); border: 1.5px solid #e6e1e7; background: #fff; white-space: nowrap; }
 .link-dobierz::before { content: '🎯 '; }
@@ -295,7 +300,7 @@ table.ranking a.alt-cena { font-size:.8rem; font-weight:600; color:var(--szary);
 table.ranking input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--akcent); cursor: pointer; margin: 0; }
 @media (max-width: 600px) { table.ranking td:first-child { padding: 4px !important; } }
 /* Pomarańcz squasha jako tło pod białym tekstem był za jasny (kontrast 3,1:1) – ciemniejszy odcień tylko pod tekstem */
-.sport-squash .przycisk:not(.jasny):not([style*="background:#fff"]), .panel-squash .przycisk, a.przycisk[href^="/squash/"] { background-color: #ad4708; }
+.sport-squash .przycisk:not(.jasny):not([style*="background:#fff"]), .panel-squash .przycisk, a.przycisk[href^="/squash/"]:not(.jasny) { background-color: #ad4708; }
 .znaczek.akcent { color: color-mix(in srgb, var(--akcent) 85%, black); }
 main p a:not(.przycisk):not(.odpowiednik) { text-decoration: underline; text-underline-offset: 2px; }
 
@@ -318,3 +323,25 @@ main p a:not(.przycisk):not(.odpowiednik) { text-decoration: underline; text-und
 .swieta .naglowek > .kontener { position: relative; z-index: 1; }
 @keyframes snieg { to { transform: translateY(110px) rotate(180deg); } }
 @media (prefers-reduced-motion: reduce) { .snieg { display: none; } }
+/* Telefon: kafelki rakiet w 2 kolumnach (krócej przewijać listy marek, serii i „podobnych”). */
+@media (max-width: 520px) {
+  .siatka { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .siatka > .karta { padding: 12px; }
+  .siatka .produkt .fotka { height: 110px; }
+  .siatka .produkt .fotka img { max-height: 96px; }
+  .siatka .produkt .fotka svg { height: 84px; }
+  .siatka .produkt .nazwa { font-size: .95rem; line-height: 1.25; }
+  .siatka .produkt .cena { font-size: 1.15rem; }
+  .siatka .produkt .meta .znaczek { font-size: .68rem; }
+}
+.tansza .znaczek { align-self: flex-start; }
+/* Tabele porównania modeli serii i serii marki (na telefonie przewijane w bok, pierwsza kolumna przyklejona). */
+.tabela-serii { width: 100%; border-collapse: collapse; }
+.tabela-serii td, .tabela-serii th { padding: 12px 10px; border-bottom: 1px solid var(--linia); text-align: left; vertical-align: middle; }
+.tabela-serii th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--szary); white-space: nowrap; }
+.tabela-serii .cena { font-weight: 800; white-space: nowrap; }
+.tabela-serii tbody tr:last-child td { border-bottom: 0; }
+@media (max-width: 720px) {
+  .tabela-serii td, .tabela-serii th { padding: 10px 8px; font-size: .85rem; white-space: nowrap; }
+  .tabela-serii td:first-child, .tabela-serii th:first-child { position: sticky; left: 0; background: #fff; white-space: normal; min-width: 120px; box-shadow: 1px 0 0 var(--linia); }
+}
