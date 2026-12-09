@@ -337,8 +337,19 @@
     "data": "2026-12-09",
     "godzina": "17:00",
     "typ": "promocje_tygodnia",
-    "status": "zaakceptowane",
-    "temat": "Promocje tygodnia (karuzela, co środę) z rakietomat.pl/promocje-tygodnia.json, ceny sprawdzone przed publikacją"
+    "status": "opublikowane",
+    "temat": "Promocje tygodnia (karuzela, co środę) z rakietomat.pl/promocje-tygodnia.json, ceny sprawdzone przed publikacją",
+    "media_id": "17977902063190500",
+    "rakiety": [
+      "Head Extreme MP 2024",
+      "Wilson Pro Staff 97 v14 2023",
+      "Nox Ventus Attack 12K Xtrem 2027",
+      "Head Radical MP 2025",
+      "Siux Pegasus Pro 2026",
+      "Babolat Pure Aero Lite 2026",
+      "Bullpadel Vertex 05 W 2027"
+    ],
+    "uwaga": "opublikowane 17:30; JSON odczytany przez WebFetch (rakietomat.pl zablokowany w sieci środowiska); pominięte: Tempo 270 (cena wyższa), Nox AT10 Genius i Siux Fenix Pro (brak w magazynie), Neuron 02 (strona nieczytelna/bez rocznika), Pure Drive (sklep pokazuje inny rocznik)"
   },
   {
     "data": "2026-12-09",
