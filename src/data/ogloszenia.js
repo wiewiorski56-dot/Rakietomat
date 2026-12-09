@@ -7,7 +7,7 @@ import { ALERT_URL } from './alerty.js';
 import zapisane from './ogloszenia.json' with { type: 'json' };
 
 // Włącznik całej funkcji (strony, link w menu i stopce, sekcje w regulaminie i polityce prywatności). Wymaga też ALERT_URL.
-export const OGLOSZENIA_WLACZONE = false;
+export const OGLOSZENIA_WLACZONE = true; // Michał zatwierdził 9.12; strona pokaże dział, gdy ALERT_URL będzie ustawiony
 export const OGLOSZENIA_URL = OGLOSZENIA_WLACZONE ? ALERT_URL : '';
 // Podgląd lokalny (z przykładowymi ogłoszeniami): PUBLIC_PODGLAD_ALERTU=1 npm run build
 export const PODGLAD_OGLOSZEN = !OGLOSZENIA_URL && import.meta.env?.PUBLIC_PODGLAD_ALERTU === '1';
