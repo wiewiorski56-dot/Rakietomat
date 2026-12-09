@@ -6,14 +6,15 @@ import { listaSportow } from '../../../data/sporty.js';
 import { OGLOSZENIA_URL, OGLOSZENIA_WIDOCZNE, STANY, DNI_WAZNOSCI } from '../../../data/ogloszenia.js';
 export function getStaticPaths() { return OGLOSZENIA_WIDOCZNE ? [{ params: { s: undefined } }] : []; }
 ---
-<Base title="Dodaj ogłoszenie: sprzedaj używaną rakietę" description="Sprzedaj używaną rakietę do tenisa, padla lub squasha. Za darmo, bez zakładania konta. Kupujący piszą przez Rakietomat, Twój e-mail zostaje ukryty.">
+<Base title="Dodaj ogłoszenie: sprzedaj używaną rakietę" description="Sprzedajesz rakietę na Vinted, Allegro lub OLX? Dodaj ogłoszenie na Rakietomacie za darmo i bez konta, z linkiem do swojej oferty.">
   <Okruszki sciezka={[{ nazwa: 'Używane rakiety', url: '/uzywane/' }, { nazwa: 'Dodaj ogłoszenie' }]} />
   <h1>Sprzedaj rakietę</h1>
+  <p class="lead" style="max-width:70ch">Wystaw rakietę na Vinted, Allegro, Allegro Lokalnie albo OLX, a potem dodaj ją tutaj z linkiem do oferty. Pokażemy ją graczom, którzy szukają rakiety do {listaSportow.map((s) => s.dopelniacz).join(', ').replace(/, ([^,]*)$/, ' i $1')}, także przy karcie tego modelu.</p>
   <ol class="d-kroki">
     <li><b>Wypełnij formularz</b> i dodaj zdjęcia. Bez konta i bez hasła.</li>
     <li><b>Kliknij link w mailu</b>, żeby potwierdzić, że to Ty.</li>
     <li><b>Sprawdzamy ogłoszenie</b> (zwykle kilka godzin) i publikujemy na {DNI_WAZNOSCI} dni.</li>
-    <li><b>Kupujący piszą przez Rakietomat</b>, a wiadomości trafiają na Twój e-mail. Twój adres nie jest widoczny na stronie.</li>
+    <li><b>Kupujący klikają „Kup na Vinted / Allegro / OLX”</b> i kupują u Ciebie w tym serwisie. Twój e-mail nie jest widoczny na stronie.</li>
   </ol>
 
   <form class="karta d-form" data-url={OGLOSZENIA_URL} novalidate>
@@ -26,6 +27,9 @@ export function getStaticPaths() { return OGLOSZENIA_WIDOCZNE ? [{ params: { s: 
       <div class="d-podpowiedzi" hidden></div>
       <small class="d-wybrany" hidden></small>
     </label>
+    <label>Link do Twojej oferty na Vinted, Allegro, Allegro Lokalnie lub OLX
+      <input name="link" type="url" required maxlength="400" inputmode="url" placeholder="https://www.vinted.pl/items/…" />
+      <small>Skopiuj adres oferty z przeglądarki albo przyciskiem „Udostępnij” w aplikacji.</small></label>
     <label>Tytuł ogłoszenia<input name="tytul" required minlength="5" maxlength="80" placeholder="np. Babolat Pure Drive 2023, G2, nowy naciąg" /></label>
 
     <div class="d-wiersz">
@@ -36,7 +40,7 @@ export function getStaticPaths() { return OGLOSZENIA_WIDOCZNE ? [{ params: { s: 
     <label class="d-check"><input type="checkbox" name="neg" value="tak" /> <span>Cena do negocjacji</span></label>
 
     <label>Opis<textarea name="opis" required minlength="20" maxlength="1500" rows="6" placeholder="Jak długo grana? Pęknięcia, otarcia, naciąg, owijka, pokrowiec w zestawie? Dlaczego sprzedajesz?"></textarea>
-      <small>Nie wpisuj telefonu, e-maila ani linków – kupujący napiszą przez formularz pod ogłoszeniem.</small></label>
+      <small>Nie wpisuj telefonu, e-maila ani linków – kupujący skontaktują się z Tobą w serwisie, w którym masz ofertę.</small></label>
 
     <div class="d-wiersz">
       <label>Miasto<input name="miasto" required minlength="2" maxlength="40" autocomplete="address-level2" placeholder="np. Wrocław" /></label>
@@ -49,7 +53,7 @@ export function getStaticPaths() { return OGLOSZENIA_WIDOCZNE ? [{ params: { s: 
     <fieldset class="d-zdjecia"><legend>Zdjęcia (1–5, pierwsze będzie główne)</legend>
       <label class="przycisk jasny d-wybierz">📷 Dodaj zdjęcia<input type="file" accept="image/*" multiple hidden /></label>
       <div class="d-miniatury"></div>
-      <small>Zrób własne zdjęcia sprzedawanej rakiety: całość, główka z bliska, rączka. Zmniejszamy je w Twojej przeglądarce i usuwamy z nich ukryte dane (np. lokalizację GPS).</small>
+      <small>Dodaj te same zdjęcia co w ofercie (własne, nie ze sklepu): całość, główka z bliska, rączka. Zmniejszamy je w Twojej przeglądarce i usuwamy z nich ukryte dane (np. lokalizację GPS).</small>
     </fieldset>
 
     <div class="d-wiersz">
@@ -59,7 +63,7 @@ export function getStaticPaths() { return OGLOSZENIA_WIDOCZNE ? [{ params: { s: 
 
     <input type="text" name="www" tabindex="-1" autocomplete="off" class="d-pulapka" aria-hidden="true" />
     <label class="d-check d-zgoda"><input type="checkbox" name="prywatny" value="tak" required /> <span>Jestem osobą prywatną i sprzedaję własną rakietę (nie prowadzę sprzedaży w ramach firmy).</span></label>
-    <label class="d-check d-zgoda"><input type="checkbox" name="zasady" value="tak" required /> <span>Akceptuję <a href="/regulamin/#ogloszenia" target="_blank">zasady ogłoszeń</a> i wiem, że Rakietomat przekaże mi na e-mail wiadomości od kupujących (<a href="/prywatnosc/#ogloszenia" target="_blank">prywatność</a>).</span></label>
+    <label class="d-check d-zgoda"><input type="checkbox" name="zasady" value="tak" required /> <span>Akceptuję <a href="/regulamin/#ogloszenia" target="_blank">zasady ogłoszeń</a> i wiem, że e-mail służy tylko do potwierdzenia i zarządzania ogłoszeniem (<a href="/prywatnosc/#ogloszenia" target="_blank">prywatność</a>).</span></label>
     <button class="przycisk d-wyslij" type="submit">Dodaj ogłoszenie</button>
     <p class="d-wynik" role="status" hidden></p>
   </form>
@@ -132,16 +136,18 @@ export function getStaticPaths() { return OGLOSZENIA_WIDOCZNE ? [{ params: { s: 
       const d = new FormData(f);
       if (d.get('odbior') !== 'tak' && d.get('wysylka') !== 'tak') { pokaz('Zaznacz odbiór osobisty albo wysyłkę.'); return; }
       if (!zdjecia.length) { pokaz('Dodaj co najmniej jedno zdjęcie rakiety.'); return; }
+      const link = String(d.get('link') || '').trim();
+      if (!/^https:\/\/(www\.|m\.)?(vinted\.pl|allegro\.pl|allegrolokalnie\.pl|olx\.pl)\/\S{5,}/i.test(link)) { pokaz('Wklej link do oferty na vinted.pl, allegro.pl, allegrolokalnie.pl lub olx.pl (zaczyna się od https://).'); return; }
       const tekst = `${d.get('tytul')} ${d.get('opis')} ${d.get('podpis')}`;
       if (/https?:|www\.|@|(\+?48[\s-]?)?\b\d{3}[\s-]?\d{3}[\s-]?\d{3}\b/i.test(tekst)) { pokaz('Usuń z tytułu i opisu telefon, e-mail i linki. Kupujący napiszą przez formularz pod ogłoszeniem.'); return; }
       const body = new URLSearchParams({ typ: 'ogl-nowe', sport: sport(), slug: wybrany?.s || '', model: wybrany?.n || String(d.get('model') || '').trim(), czas: String(Math.round((Date.now() - start) / 1000)), strona: location.pathname });
-      ['tytul', 'cena', 'stan', 'uchwyt', 'neg', 'opis', 'miasto', 'odbior', 'wysylka', 'podpis', 'email', 'www', 'prywatny', 'zasady'].forEach((k) => body.set(k, String(d.get(k) || '').trim()));
+      ['link', 'tytul', 'cena', 'stan', 'uchwyt', 'neg', 'opis', 'miasto', 'odbior', 'wysylka', 'podpis', 'email', 'www', 'prywatny', 'zasady'].forEach((k) => body.set(k, String(d.get(k) || '').trim()));
       zdjecia.forEach((z, i) => body.set('zdj' + i, z.replace(/^data:image\/jpeg;base64,/, '')));
       const btn = f.querySelector<HTMLButtonElement>('.d-wyslij')!; btn.disabled = true; btn.textContent = 'Wysyłam…';
       try {
         if (f.dataset.url) await fetch(f.dataset.url, { method: 'POST', mode: 'no-cors', body });
         f.classList.add('wyslany');
-        pokaz(`Prawie gotowe! Wysłaliśmy maila na ${d.get('email')}. Kliknij w nim „Potwierdzam ogłoszenie”. Nie widzisz maila? Sprawdź folder Spam i Oferty.`, true);
+        pokaz(`Prawie gotowe! Wysłaliśmy maila na ${d.get('email')}. Kliknij w nim „Potwierdzam ogłoszenie”, a my sprawdzimy ogłoszenie i link. Nie widzisz maila? Sprawdź folder Spam i Oferty.`, true);
         // @ts-ignore
         if (window.gtag) gtag('event', 'ogloszenie_dodane', { sport: sport() });
       } catch { pokaz('Nie udało się wysłać. Sprawdź internet i spróbuj ponownie.'); btn.disabled = false; btn.textContent = 'Dodaj ogłoszenie'; }

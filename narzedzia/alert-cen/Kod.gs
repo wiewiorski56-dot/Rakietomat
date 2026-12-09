@@ -41,7 +41,6 @@ function doPost(e) {
   var p = (e && e.parameter) || {};
   if (p.typ === 'opinia') return zapiszOpinie_(p);
   if (p.typ === 'ogl-nowe') return zapiszOgloszenie_(p); // Ogloszenia.gs
-  if (p.typ === 'ogl-wiadomosc') return wiadomoscOgl_(p);
   var email = String(p.email || '').trim().toLowerCase();
   var slug = String(p.slug || '');
   var prog = Number(p.prog);

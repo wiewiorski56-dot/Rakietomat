@@ -9,8 +9,8 @@
  *  3. Po kliknięciu linku ogłoszenie czeka na moderację (status „do moderacji”), a na rakietomatpl@gmail.com przychodzi mail
  *     z przyciskami „Publikuj” / „Odrzuć”. (AUTOPUBLIKACJA = true pomija moderację: publikujemy od razu po potwierdzeniu.)
  *  4. Opublikowane ogłoszenie wisi 30 dni. 3 dni przed końcem sprzedający dostaje mail „Przedłuż”.
- *  5. Kupujący pisze przez formularz pod ogłoszeniem. Skrypt wysyła wiadomość na e-mail sprzedającego z „Odpowiedz do” = e-mail kupującego.
- *     Sprzedający odpowiada zwykłym „Odpowiedz” w poczcie. Adres sprzedającego kupujący pozna dopiero, gdy sprzedający odpisze.
+ *  5. Ogłoszenie zawiera link do oferty sprzedającego na Vinted, Allegro, Allegro Lokalnie lub OLX. Kupujący klika „Kup na …”
+ *     i kupuje tam (płatność, wysyłka, kontakt i ochrona kupującego po stronie tego serwisu). My nie przekazujemy wiadomości ani pieniędzy.
  *  6. Sprzątanie (RODO): niepotwierdzone po 3 dniach, zakończone/wygasłe/odrzucone po 30 dniach – razem ze zdjęciami.
  */
 
@@ -18,9 +18,9 @@ var OGL_AUTOPUBLIKACJA = false;
 var OGL_DNI_WAZNOSCI = 30;
 var OGL_MAX_AKTYWNYCH_NA_ADRES = 5;
 var OGL_MAX_NOWYCH_NA_GODZINE = 20;
-var OGL_MAX_WIADOMOSCI_NA_GODZINE = 40;
-var OGL_MAX_WIADOMOSCI_NA_OGLOSZENIE = 8; // na 6 godzin
 var OGL_REZERWA_MAILI = 25; // tyle dziennego limitu Gmaila zostawiamy dla alertów cen i potwierdzeń
+// Serwisy, do których można linkować ofertę (host → nazwa na przycisku).
+var OGL_SERWISY = { 'vinted.pl': 'Vinted', 'allegro.pl': 'Allegro', 'allegrolokalnie.pl': 'Allegro Lokalnie', 'olx.pl': 'OLX' };
 var OGL_MODERATOR = 'rakietomatpl@gmail.com';
 var OGL_FOLDER = 'Rakietomat – zdjęcia ogłoszeń';
 var OGL_STANY = { nowa: 'Nowa, nieużywana', 'jak-nowa': 'Jak nowa', dobry: 'Dobry, ślady użytkowania', uzywana: 'Mocno używana' };
@@ -30,14 +30,15 @@ var OGL_POWODY = {
   dane: 'ogłoszenie zawiera dane kontaktowe, linki lub dane osobowe innych osób w treści albo na zdjęciach',
   zdjecia: 'zdjęcia nie pokazują sprzedawanej rakiety albo nie są Twoimi zdjęciami',
   cena: 'cena lub opis są nierzetelne albo wprowadzają w błąd',
+  link: 'link nie prowadzi do aktywnej oferty tej rakiety na Vinted, Allegro, Allegro Lokalnie lub OLX',
   spam: 'ogłoszenie jest powielone, wygląda na spam albo próbę oszustwa',
 };
 var NAGLOWKI_OGL = ['ID', 'Data', 'Email', 'Token', 'Status', 'Sport', 'Rakieta (slug)', 'Marka i model', 'Tytuł', 'Stan', 'Cena', 'Do negocjacji',
   'Miasto', 'Wysyłka', 'Odbiór osobisty', 'Uchwyt', 'Opis', 'Zdjęcia (Dysk)', 'Podpis', 'Potwierdzono', 'Opublikowano', 'Wygasa', 'Przypomniano', 'Zakończono',
-  'Wiadomości', 'Ostatnia wiadomość', 'Powód odrzucenia', 'Strona'];
+  'Link do oferty', 'Serwis', 'Powód odrzucenia', 'Strona'];
 var KG = {};
 NAGLOWKI_OGL.forEach(function (n, i) { KG[['id', 'data', 'email', 'token', 'status', 'sport', 'slug', 'model', 'tytul', 'stan', 'cena', 'neg', 'miasto', 'wysylka', 'odbior',
-  'uchwyt', 'opis', 'zdjecia', 'podpis', 'potw', 'opubl', 'wygasa', 'przyp', 'konc', 'wiad', 'ostWiad', 'powod', 'strona'][i]] = i; });
+  'uchwyt', 'opis', 'zdjecia', 'podpis', 'potw', 'opubl', 'wygasa', 'przyp', 'konc', 'link', 'serwis', 'powod', 'strona'][i]] = i; });
 
 function arkuszOgl_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -79,6 +80,15 @@ function przycisk_(href, tekst, kolor) {
   return '<a href="' + href + '" style="display:inline-block;background:' + (kolor || '#d0192f') + ';color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold;margin:4px 6px 4px 0">' + tekst + '</a>';
 }
 
+// Link do oferty: tylko https i znane serwisy; usuwamy parametry (śledzenie, polecenia), zostaje sam adres oferty.
+function sprawdzLink_(u) {
+  var m = String(u || '').trim().match(/^https:\/\/((?:www\.|m\.)?([a-z0-9.-]+))(\/[^\s?#]*)/i);
+  if (!m || m[3].length < 6 || m[3].length > 300) return null;
+  var host = m[2].toLowerCase(), serwis = OGL_SERWISY[host];
+  if (!serwis) return null;
+  return { url: 'https://' + m[1].toLowerCase() + m[3], serwis: serwis };
+}
+
 // ---------- nowe ogłoszenie ----------
 function zapiszOgloszenie_(p) {
   var email = String(p.email || '').trim().toLowerCase();
@@ -93,6 +103,8 @@ function zapiszOgloszenie_(p) {
   if (tytul.length < 5 || opis.length < 20 || miasto.length < 2 || podpis.length < 2 || !(cena >= 10 && cena <= 5000)) return odp_('zle-dane');
   if (p.zasady !== 'tak' || p.prywatny !== 'tak') return odp_('zle-dane');
   if (p.wysylka !== 'tak' && p.odbior !== 'tak') return odp_('zle-dane');
+  var link = sprawdzLink_(p.link);
+  if (!link) return odp_('zly-link');
   // Antyspam: pułapka i zbyt szybkie wysłanie (boty) – udajemy sukces.
   if (p.www || Number(p.czas) < 15) return odp_('ok');
   if (LINK_RE.test(tytul + ' ' + opis + ' ' + podpis + ' ' + miasto) || KONTAKT_RE.test(tytul + ' ' + opis + ' ' + podpis)) return odp_('kontakt-w-tresci');
@@ -133,7 +145,7 @@ function zapiszOgloszenie_(p) {
     // Apostrof na początku pól tekstowych: arkusz nie potraktuje treści jak formuły.
     sh.appendRow([id, new Date(), email, token, 'niepotwierdzone', sport, slug, "'" + model, "'" + tytul, p.stan, cena, p.neg === 'tak' ? 'tak' : 'nie',
       "'" + miasto, p.wysylka === 'tak' ? 'tak' : 'nie', p.odbior === 'tak' ? 'tak' : 'nie', uchwyt, "'" + opis, ids.join(','), "'" + podpis,
-      '', '', '', '', '', 0, '', '', String(p.strona || '').slice(0, 200)]);
+      '', '', '', '', '', link.url, link.serwis, '', String(p.strona || '').slice(0, 200)]);
   } finally { lock.releaseLock(); }
 
   MailApp.sendEmail({ to: email, name: NADAWCA, replyTo: ODPOWIEDZ_DO, subject: 'Potwierdź ogłoszenie: ' + tytul,
@@ -141,50 +153,13 @@ function zapiszOgloszenie_(p) {
       + '<p>Kliknij, żeby potwierdzić, że to Ty. ' + (OGL_AUTOPUBLIKACJA ? 'Ogłoszenie od razu pojawi się na stronie.' : 'Potem szybko je sprawdzimy (zwykle w ciągu kilku godzin) i opublikujemy.') + '</p>'
       + '<p>' + przycisk_(linkOgl_('ogl-potw', 't=' + token), 'Potwierdzam ogłoszenie') + '</p>'
       + '<p>Zachowaj tego maila: pod tym linkiem możesz też w każdej chwili <a href="' + linkOgl_('ogl', 't=' + token) + '">zakończyć lub usunąć ogłoszenie</a>.</p>'
-      + '<p>Twój adres e-mail nie będzie widoczny na stronie. Wiadomości od kupujących przekażemy na ten adres.</p>'
+      + '<p>Twój adres e-mail nie będzie widoczny na stronie. Kupujący przejdą do Twojej oferty na ' + link.serwis + ' i tam kupią rakietę.</p>'
       + '<p style="color:#667">Jeśli to nie Ty, zignoruj tę wiadomość. Bez potwierdzenia usuniemy ogłoszenie i zdjęcia po 3 dniach.</p>') });
   return odp_('ok');
 }
 function folderOgl_() {
   var it = DriveApp.getFoldersByName(OGL_FOLDER);
   return it.hasNext() ? it.next() : DriveApp.createFolder(OGL_FOLDER);
-}
-
-// ---------- wiadomość od kupującego ----------
-function wiadomoscOgl_(p) {
-  var id = String(p.id || ''), email = String(p.email || '').trim().toLowerCase();
-  var imie = czysty_(p.imie, 40).replace(/\n/g, ' '), tekst = czysty_(p.tekst, 1500);
-  if (!/^[a-f0-9]{8}$/.test(id)) return odp_('zle-dane');
-  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(email) || email.length > 120) return odp_('zly-email');
-  if (imie.length < 2 || tekst.length < 10 || p.zasady !== 'tak') return odp_('zle-dane');
-  if (p.www || Number(p.czas) < 5) return odp_('ok');
-  // Linków nie przepuszczamy: to najczęstszy sposób oszustw („kurier”, „płatność”, „odbierz pieniądze”).
-  if (LINK_RE.test(tekst + ' ' + imie)) return odp_('linki');
-  // Limity: łącznie na godzinę, od jednego kupującego na godzinę i do jednego ogłoszenia (okno 6 h – maks. czas pamięci podręcznej).
-  if (!licznik_('ogl-wiad', OGL_MAX_WIADOMOSCI_NA_GODZINE) || !licznik_('ogl-wiad-' + email, 5)) return odp_('limit');
-  var c = CacheService.getScriptCache(), kl = 'ogl-do-' + id, ile = Number(c.get(kl) || 0);
-  if (ile >= OGL_MAX_WIADOMOSCI_NA_OGLOSZENIE) return odp_('limit');
-  if (!moznaWyslac_(1)) return odp_('limit');
-
-  var lock = LockService.getScriptLock(); lock.waitLock(20000);
-  var r;
-  try {
-    var sh = arkuszOgl_(), w = wierszeOgl_(sh), i = znajdzOgl_(w, 'id', id);
-    if (i < 0 || w[i][KG.status] !== 'aktywne') return odp_('nieaktywne');
-    r = w[i];
-    if (r[KG.email] === email) return odp_('zle-dane');
-    ustawOgl_(sh, i, 'wiad', Number(r[KG.wiad] || 0) + 1);
-    ustawOgl_(sh, i, 'ostWiad', new Date());
-  } finally { lock.releaseLock(); }
-  c.put(kl, String(ile + 1), 21600);
-
-  MailApp.sendEmail({ to: r[KG.email], name: imie + ' przez Rakietomat', replyTo: email, subject: 'Pytanie o Twoje ogłoszenie: ' + r[KG.tytul],
-    htmlBody: tekstOgl_('<p><b>' + esc_(imie) + '</b> pisze w sprawie ogłoszenia <a href="' + STRONA + '/uzywane/#o-' + id + '"><b>' + esc_(r[KG.tytul]) + '</b></a> (' + r[KG.cena] + ' zł):</p>'
-      + '<blockquote style="border-left:4px solid #d0192f;margin:12px 0;padding:8px 14px;background:#faf7f8">' + esc_(tekst).replace(/\n/g, '<br>') + '</blockquote>'
-      + '<p><b>Żeby odpowiedzieć, kliknij po prostu „Odpowiedz”</b> – wiadomość trafi do ' + esc_(imie) + ' (' + esc_(email) + '). Od tej chwili kupujący zobaczy Twój adres e-mail.</p>'
-      + '<div style="background:#fff8e0;border-radius:8px;padding:10px 14px;font-size:14px"><b>Uważaj na oszustów.</b> Nie klikaj w linki do „odbioru płatności”, „kuriera” czy „weryfikacji konta” i nie podawaj danych karty ani kodów BLIK. Rakietomat nie pośredniczy w płatnościach ani wysyłce. Najbezpieczniej: odbiór osobisty albo wysyłka po otrzymaniu przelewu na Twoje konto.</div>'
-      + '<p>Sprzedane? ' + przycisk_(linkOgl_('ogl', 't=' + r[KG.token]), 'Zakończ ogłoszenie', '#16121a') + '</p>') });
-  return odp_('ok');
 }
 
 // ---------- linki z maili ----------
@@ -245,7 +220,8 @@ function powiadomModeratora_(r) {
   var odrzuc = Object.keys(OGL_POWODY).map(function (pw) { return '<li><a href="' + linkOgl_('ogl-mod', 'id=' + id + '&k=' + k + '&d=nie&p=' + pw) + '">Odrzuć: ' + OGL_POWODY[pw] + '</a></li>'; }).join('');
   MailApp.sendEmail({ to: OGL_MODERATOR, name: NADAWCA, subject: 'Ogłoszenie do moderacji: ' + r[KG.tytul] + ' – ' + r[KG.cena] + ' zł',
     htmlBody: tekstOgl_('<p><b>' + esc_(r[KG.tytul]) + '</b> · ' + r[KG.cena] + ' zł · ' + esc_(OGL_STANY[r[KG.stan]] || '') + ' · ' + esc_(r[KG.miasto]) + ' · ' + r[KG.sport]
-      + (r[KG.model] ? '<br>Model z bazy: ' + esc_(r[KG.model]) : '') + '<br>Podpis: ' + esc_(r[KG.podpis]) + '</p>'
+      + (r[KG.model] ? '<br>Model z bazy: ' + esc_(r[KG.model]) : '') + '<br>Podpis: ' + esc_(r[KG.podpis])
+      + '<br>Oferta: <a href="' + esc_(r[KG.link]) + '">' + esc_(r[KG.serwis]) + ': ' + esc_(r[KG.link]) + '</a> (sprawdź, czy działa i pokazuje tę rakietę)</p>'
       + '<blockquote style="border-left:4px solid #ddd;margin:0;padding:6px 12px">' + esc_(r[KG.opis]).replace(/\n/g, '<br>') + '</blockquote><p>' + zdj + '</p>'
       + '<p>' + przycisk_(linkOgl_('ogl-mod', 'id=' + id + '&k=' + k + '&d=tak'), 'Publikuj', '#17803d') + '</p><ul style="font-size:13px">' + odrzuc + '</ul>') });
 }
@@ -279,7 +255,7 @@ function publikuj_(sh, i) {
   if (moznaWyslac_(1)) MailApp.sendEmail({ to: r[KG.email], name: NADAWCA, replyTo: ODPOWIEDZ_DO, subject: 'Ogłoszenie opublikowane: ' + r[KG.tytul],
     htmlBody: tekstOgl_('<p>Cześć ' + esc_(r[KG.podpis]) + '!</p><p>Twoje ogłoszenie <b>' + esc_(r[KG.tytul]) + '</b> jest już na stronie i będzie widoczne do ' + dataPl_(wygasa) + '.</p>'
       + '<p>' + przycisk_(STRONA + '/uzywane/#o-' + r[KG.id], 'Zobacz ogłoszenie') + '</p>'
-      + '<p>Wiadomości od kupujących przyjdą na ten adres jako zwykłe maile – odpowiadasz przyciskiem „Odpowiedz”. Gdy sprzedasz rakietę, <a href="' + linkOgl_('ogl', 't=' + r[KG.token]) + '">zakończ ogłoszenie</a>.</p>') });
+      + '<p>Przycisk „Kup na ' + esc_(r[KG.serwis]) + '” prowadzi kupujących do Twojej oferty. Gdy sprzedasz rakietę (także poza ' + esc_(r[KG.serwis]) + '), <a href="' + linkOgl_('ogl', 't=' + r[KG.token]) + '">zakończ ogłoszenie</a>, żeby nikt nie trafiał na nieaktualną ofertę.</p>') });
 }
 
 // ---------- lista dla strony (bez e-maili i tokenów) ----------
@@ -288,7 +264,7 @@ function listaOgl_() {
   var lista = w.filter(function (r) { return r[KG.status] === 'aktywne' && (!r[KG.wygasa] || new Date(r[KG.wygasa]) > teraz); }).map(function (r) {
     return { id: String(r[KG.id]), sport: r[KG.sport], slug: r[KG.slug] || undefined, model: String(r[KG.model]) || undefined, tytul: String(r[KG.tytul]), stan: r[KG.stan],
       cena: Number(r[KG.cena]), neg: r[KG.neg] === 'tak', miasto: String(r[KG.miasto]), wysylka: r[KG.wysylka] === 'tak', odbior: r[KG.odbior] === 'tak',
-      uchwyt: r[KG.uchwyt] ? String(r[KG.uchwyt]) : undefined, opis: String(r[KG.opis]), zdjecia: String(r[KG.zdjecia] || '').split(',').filter(String),
+      uchwyt: r[KG.uchwyt] ? String(r[KG.uchwyt]) : undefined, link: String(r[KG.link]), serwis: String(r[KG.serwis]), opis: String(r[KG.opis]), zdjecia: String(r[KG.zdjecia] || '').split(',').filter(String),
       podpis: String(r[KG.podpis]), data: Utilities.formatDate(new Date(r[KG.opubl] || r[KG.data]), 'Europe/Warsaw', 'yyyy-MM-dd') };
   }).sort(function (a, b) { return b.data.localeCompare(a.data); });
   return ContentService.createTextOutput(JSON.stringify({ ogloszenia: lista })).setMimeType(ContentService.MimeType.JSON);
@@ -317,10 +293,6 @@ function ogloszeniaCodziennie() {
     }
   }
   for (var j = doUsuniecia.length - 1; j >= 0; j--) { usunZdjecia_(w[doUsuniecia[j]]); sh.deleteRow(doUsuniecia[j] + 2); }
-  // Kopie przekazanych wiadomości kupujących w „Wysłanych” usuwamy po 30 dniach (polityka prywatności, pkt 6c).
-  try {
-    GmailApp.search('in:sent subject:"Pytanie o Twoje ogłoszenie" older_than:30d', 0, 100).forEach(function (t) { t.moveToTrash(); });
-  } catch (e) { console.log('Sprzątanie Wysłanych: ' + e); }
 }
 function usunZdjecia_(r) {
   String(r[KG.zdjecia] || '').split(',').filter(String).forEach(function (f) { try { DriveApp.getFileById(f).setTrashed(true); } catch (e) {} });

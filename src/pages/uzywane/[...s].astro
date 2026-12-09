@@ -22,13 +22,13 @@ const ld = {
     offers: { '@type': 'Offer', price: o.cena, priceCurrency: 'PLN', itemCondition: o.stan === 'nowa' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition', availability: 'https://schema.org/InStock' } } })),
 };
 ---
-<Base title="Używane rakiety: tenis, padel, squash – ogłoszenia" description="Kup lub sprzedaj używaną rakietę do tenisa, padla albo squasha. Ogłoszenia od graczy z całej Polski, bez zakładania konta. Twój e-mail zostaje ukryty." jsonld={ogloszenia.length ? [ld] : []}>
+<Base title="Używane rakiety: tenis, padel, squash – ogłoszenia" description="Używane rakiety do tenisa, padla i squasha od graczy z całej Polski, z linkami do ofert na Vinted, Allegro i OLX. Sprzedajesz? Dodaj ogłoszenie bez zakładania konta." jsonld={ogloszenia.length ? [ld] : []}>
   <Okruszki sciezka={[{ nazwa: 'Używane rakiety' }]} />
   <section class="u-start">
     <div>
       <span class="znaczek akcent">Nowość · Ogłoszenia graczy</span>
       <h1>Używane rakiety</h1>
-      <p class="lead">Rakiety od graczy dla graczy. Dodajesz ogłoszenie <strong>bez zakładania konta</strong>, a kupujący piszą do Ciebie przez Rakietomat: Twój e-mail nie jest widoczny na stronie.</p>
+      <p class="lead">Rakiety od graczy dla graczy, zebrane w jednym miejscu. Sprzedajesz na Vinted, Allegro albo OLX? Dodaj ogłoszenie u nas <strong>bez zakładania konta</strong> i z linkiem do swojej oferty, a trafi do osób, które szukają właśnie rakiety.</p>
     </div>
     <a class="przycisk u-dodaj" href="/uzywane/dodaj/">+ Dodaj ogłoszenie za darmo</a>
   </section>
@@ -55,6 +55,7 @@ const ld = {
           <strong class="u-tytul">{o.tytul}</strong>
           <span class="u-cena">{zl(o.cena)}{o.neg && <small> · do negocjacji</small>}</span>
           <span class="u-meta">{STANY[o.stan]} · {o.miasto}{o.wysylka && ' · wysyłka'}</span>
+          <span class="u-serwis">na {o.serwis}</span>
         </a>
       </li>
     ))}
@@ -64,44 +65,31 @@ const ld = {
   <dialog class="u-okno" aria-label="Ogłoszenie">
     <button type="button" class="u-zamknij" aria-label="Zamknij">✕</button>
     <div class="u-tresc"></div>
-    <form class="u-kontakt" data-url={OGLOSZENIA_URL}>
-      <h3>Napisz do sprzedającego</h3>
-      <div class="u-wiersz">
-        <label>Twoje imię<input name="imie" required minlength="2" maxlength="40" autocomplete="given-name" /></label>
-        <label>Twój e-mail (do odpowiedzi)<input name="email" type="email" required maxlength="120" autocomplete="email" /></label>
-      </div>
-      <label>Wiadomość<textarea name="tekst" required minlength="10" maxlength="1500" rows="4" placeholder="Dzień dobry, czy rakieta jest aktualna? Kiedy mogę ją odebrać?"></textarea></label>
-      <input type="text" name="www" tabindex="-1" autocomplete="off" class="u-pulapka" aria-hidden="true" />
-      <label class="u-zgoda"><input type="checkbox" name="zasady" value="tak" required /> Zgadzam się, żeby Rakietomat przekazał moje imię, e-mail i wiadomość sprzedającemu (<a href="/prywatnosc/#ogloszenia" target="_blank">prywatność</a>).</label>
-      <button class="przycisk" type="submit">Wyślij wiadomość</button>
-      <p class="u-wynik" role="status" hidden></p>
-      <p class="u-male">Sprzedający dostanie Twoją wiadomość mailem i odpowie bezpośrednio na Twój adres. Linków w wiadomościach nie przekazujemy (ochrona przed oszustwami).</p>
-    </form>
   </dialog>
 
   <section class="karta u-bezpiecznie" id="bezpiecznie">
     <h2>Kupuj i sprzedawaj bezpiecznie</h2>
     <ul>
-      <li><strong>Najlepiej odbiór osobisty</strong> – obejrzyj rakietę, sprawdź ramę (pęknięcia przy główce i rączce) i rozmiar uchwytu.</li>
-      <li><strong>Nie klikaj w linki</strong> do „odbioru płatności”, „kuriera” czy „weryfikacji konta”, nawet jeśli wyglądają jak InPost, OLX lub bank. Rakietomat <strong>nie pośredniczy w płatnościach ani wysyłce</strong> i nigdy nie wysyła takich linków.</li>
+      <li><strong>Kupujesz w serwisie, w którym wystawiona jest oferta</strong> (Vinted, Allegro, Allegro Lokalnie lub OLX). Płać tylko przez ten serwis, wtedy działa jego ochrona kupującego. Rakietomat nie pośredniczy w płatnościach, wysyłce ani kontakcie.</li>
+      <li><strong>Przy odbiorze osobistym</strong> obejrzyj rakietę, sprawdź ramę (pęknięcia przy główce i rączce) i rozmiar uchwytu.</li>
+      <li><strong>Nie wychodź z serwisu na prośbę sprzedającego</strong> (WhatsApp, przelew „poza Vinted”, link do „kuriera” czy „odbioru płatności”). To najczęstszy sposób oszustwa.</li>
       <li>Nie podawaj danych karty, kodów BLIK ani haseł. Nie płać zaliczek osobom, których nie znasz.</li>
-      <li>Kupujesz od osoby prywatnej: nie przysługuje Ci prawo zwrotu w 14 dni jak w sklepie. Ustal stan rakiety przed zapłatą.</li>
+      <li>Kupujesz od osoby prywatnej: nie przysługuje Ci prawo zwrotu w 14 dni jak w sklepie. Zasady zwrotów i reklamacji ustala serwis, w którym kupujesz.</li>
       <li>Zastanawiasz się, czy cena jest dobra? Przy wielu ogłoszeniach pokazujemy, ile kosztuje nowa rakieta w polskich sklepach.</li>
       <li>Coś jest nie tak z ogłoszeniem? Kliknij <em>Zgłoś</em> pod ogłoszeniem. Sprawdzimy je w ciągu 24 godzin.</li>
     </ul>
-    <p class="u-male">Rakietomat publikuje ogłoszenia osób prywatnych i nie jest stroną transakcji. Ogłoszenia są widoczne {DNI_WAZNOSCI} dni. <a href="/regulamin/#ogloszenia">Zasady ogłoszeń</a></p>
+    <p class="u-male">Rakietomat publikuje ogłoszenia osób prywatnych z linkami do ich ofert i nie jest stroną transakcji. Ogłoszenie mogło się zdezaktualizować: aktualna jest oferta w serwisie sprzedaży. Ogłoszenia są widoczne {DNI_WAZNOSCI} dni. <a href="/regulamin/#ogloszenia">Zasady ogłoszeń</a></p>
   </section>
 
   <script is:inline type="application/json" id="u-dane" set:html={JSON.stringify({ ogloszenia, nowe, kolory, nazwy, stany: STANY }).replace(/</g, '\\u003c')}></script>
   <script>
-    type O = { id: string; sport: string; slug?: string; model?: string; tytul: string; stan: string; cena: number; neg: boolean; miasto: string; wysylka: boolean; odbior: boolean; uchwyt?: string; opis: string; zdjecia: string[]; podpis: string; data: string };
+    type O = { id: string; sport: string; slug?: string; model?: string; tytul: string; stan: string; cena: number; neg: boolean; miasto: string; wysylka: boolean; odbior: boolean; uchwyt?: string; opis: string; zdjecia: string[]; podpis: string; data: string; link: string; serwis: string };
     const D = JSON.parse(document.getElementById('u-dane')!.textContent!);
     let lista: O[] = D.ogloszenia;
     let nowe: Record<string, { u: string; n: string; c: number | null }> = D.nowe;
     const siatka = document.querySelector<HTMLUListElement>('.u-siatka')!;
     const okno = document.querySelector<HTMLDialogElement>('.u-okno')!;
     const tresc = okno.querySelector<HTMLElement>('.u-tresc')!;
-    const form = okno.querySelector<HTMLFormElement>('.u-kontakt')!;
     const URL_SKRYPTU = siatka.dataset.url || '';
     const zdj = (z: string, s = 800) => (/^https?:/.test(z) ? z : `https://drive.google.com/thumbnail?id=${encodeURIComponent(z)}&sz=w${s}`);
     const zl = (n: number) => `${Number(n).toLocaleString('pl-PL')} zł`;
@@ -115,7 +103,7 @@ const ld = {
       const f = el('span', 'u-foto'); const img = el('img') as HTMLImageElement; img.src = zdj(o.zdjecia[0], 500); img.alt = o.tytul; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer'; f.append(img);
       const s = el('span', 'u-sport', D.nazwy[o.sport]); s.style.setProperty('--k', D.kolory[o.sport]);
       const c = el('span', 'u-cena', zl(o.cena)); if (o.neg) c.append(el('small', '', ' · do negocjacji'));
-      a.append(f, s, el('strong', 'u-tytul', o.tytul), c, el('span', 'u-meta', `${D.stany[o.stan] || ''} · ${o.miasto}${o.wysylka ? ' · wysyłka' : ''}`));
+      a.append(f, s, el('strong', 'u-tytul', o.tytul), c, el('span', 'u-meta', `${D.stany[o.stan] || ''} · ${o.miasto}${o.wysylka ? ' · wysyłka' : ''}`), el('span', 'u-serwis', `na ${o.serwis}`));
       li.append(a); return li;
     }
 
@@ -154,10 +142,16 @@ const ld = {
       if (n) { const p = el('p', 'u-nowa'); const a = el('a', '', n.n) as HTMLAnchorElement; a.href = n.u; p.append('Model z naszej bazy: ', a, n.c ? ` · nowa w polskich sklepach od ${zl(n.c)}` : ''); tresc.append(p); }
       else if (o.model) tresc.append(el('p', 'u-nowa', 'Model: ' + o.model));
       const zglos = el('a', 'u-zglos', 'Zgłoś ogłoszenie') as HTMLAnchorElement;
-      zglos.href = `mailto:kontakt@rakietomat.pl?subject=${encodeURIComponent('Zgłoszenie ogłoszenia ' + o.id)}&body=${encodeURIComponent('Ogłoszenie: ' + location.origin + '/uzywane/#o-' + o.id + '\nDlaczego zgłaszasz (np. podróbka, oszustwo, cudze zdjęcia):\n')}`;
-      tresc.append(opis, zglos);
-      form.dataset.id = o.id; form.classList.remove('wyslany'); form.reset(); form.querySelector<HTMLElement>('.u-wynik')!.hidden = true; form.querySelector('button')!.disabled = false;
-      form.dataset.start = String(Date.now());
+      zglos.href = `mailto:kontakt@rakietomat.pl?subject=${encodeURIComponent('Zgłoszenie ogłoszenia ' + o.id)}&body=${encodeURIComponent('Ogłoszenie: ' + location.origin + '/uzywane/#o-' + o.id + '\nDlaczego zgłaszasz (np. oferta nieaktualna, podróbka, oszustwo, cudze zdjęcia):\n')}`;
+      // Link do oferty: tylko https na znane serwisy (sprawdza też skrypt i moderacja).
+      const kup = el('a', 'przycisk u-kup', `Kup na ${o.serwis} →`) as HTMLAnchorElement;
+      if (/^https:\/\/(www\.|m\.)?(vinted\.pl|allegro\.pl|allegrolokalnie\.pl|olx\.pl)\//.test(o.link)) { kup.href = o.link; kup.target = '_blank'; kup.rel = 'nofollow ugc noopener'; }
+      kup.addEventListener('click', () => {
+        // @ts-ignore
+        if (window.gtag) gtag('event', 'ogloszenie_klik', { sport: o.sport, serwis: o.serwis });
+      });
+      const uwaga = el('p', 'u-male', `Płatność, wysyłka i kontakt ze sprzedającym odbywają się na ${o.serwis}. Rakietomat nie jest stroną transakcji.`);
+      tresc.append(opis, kup, uwaga, zglos);
       if (!okno.open) okno.showModal();
       // @ts-ignore
       if (window.gtag) gtag('event', 'ogloszenie_otwarte', { sport: o.sport });
@@ -167,23 +161,6 @@ const ld = {
     okno.addEventListener('close', () => { if (location.hash.startsWith('#o-')) history.pushState(null, '', location.pathname + location.search); });
     okno.querySelector('.u-zamknij')!.addEventListener('click', () => okno.close());
     okno.addEventListener('click', (e) => { if (e.target === okno) okno.close(); });
-
-    // Wiadomość do sprzedającego
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const wynik = form.querySelector<HTMLElement>('.u-wynik')!, d = new FormData(form);
-      const pokaz = (t: string, ok = false) => { wynik.hidden = false; wynik.textContent = t; wynik.classList.toggle('ok', ok); };
-      const tekst = String(d.get('tekst') || '').trim();
-      if (/https?:|www\./i.test(tekst)) { pokaz('Usuń linki z wiadomości – nie przekazujemy ich (ochrona przed oszustwami).'); return; }
-      const btn = form.querySelector('button')!; btn.disabled = true;
-      const body = new URLSearchParams({ typ: 'ogl-wiadomosc', id: form.dataset.id!, imie: String(d.get('imie') || '').trim(), email: String(d.get('email') || '').trim(), tekst, zasady: d.get('zasady') ? 'tak' : '', www: String(d.get('www') || ''), czas: String(Math.round((Date.now() - +form.dataset.start!) / 1000)) });
-      try {
-        if (URL_SKRYPTU) await fetch(URL_SKRYPTU, { method: 'POST', mode: 'no-cors', body });
-        pokaz('Wysłane! Sprzedający odpowie na Twój e-mail. Sprawdź też folder Spam.', true); form.classList.add('wyslany');
-        // @ts-ignore
-        if (window.gtag) gtag('event', 'ogloszenie_wiadomosc');
-      } catch { pokaz('Nie udało się wysłać. Spróbuj za chwilę.'); btn.disabled = false; }
-    });
 
     const zAdresu = new URLSearchParams(location.search).get('sport');
     if (zAdresu) document.querySelector<HTMLButtonElement>(`.u-filtry .chip[data-sport="${zAdresu.replace(/[^a-z]/g, '')}"]`)?.click();
@@ -235,16 +212,9 @@ const ld = {
     .u-opis { white-space: pre-line; }
     .u-nowa { background: #f5f7fa; border-radius: 10px; padding: 8px 12px; font-size: .92rem; }
     .u-zglos { font-size: .8rem; color: var(--szary); }
-    .u-kontakt { display: grid; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--linia); }
-    .u-kontakt h3 { margin: 0; }
-    .u-kontakt label { display: grid; gap: 4px; font-size: .9rem; font-weight: 600; }
-    .u-kontakt input:not([type=checkbox]), .u-kontakt textarea { padding: 9px 11px; border: 1px solid var(--linia); border-radius: 10px; font: inherit; font-weight: 400; }
-    .u-wiersz { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .u-kontakt .u-zgoda { display: block; font-weight: 400; font-size: .82rem; }
-    .u-pulapka { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-    .u-wynik { margin: 0; font-weight: 700; color: #b3261e; }
-    .u-wynik.ok { color: #17803d; }
-    .u-kontakt.wyslany > :not(.u-wynik):not(h3) { display: none; }
+    .u-serwis { font-size: .78rem; font-weight: 700; color: var(--szary); margin-top: auto; }
+    .u-kup { margin: 6px 0 4px; font-size: 1.05rem; }
+    .u-zglos { display: inline-block; margin-top: 8px; }
     .u-male { font-size: .78rem; color: var(--szary); margin: 0; }
     .u-bezpiecznie { margin-top: 30px; max-width: 86ch; }
     .u-bezpiecznie li { margin: 6px 0; }

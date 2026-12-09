@@ -1,5 +1,6 @@
 // Ogłoszenia używanych rakiet („Używane”): /uzywane/ (katalog) i /uzywane/dodaj/ (formularz).
-// Zapis, potwierdzenie mailem, moderacja, przekazywanie wiadomości i wygasanie: narzedzia/alert-cen/Ogloszenia.gs
+// Ogłoszenie = zdjęcia, opis, cena i link do oferty sprzedającego na Vinted/Allegro/Allegro Lokalnie/OLX (tam płatność, wysyłka, kontakt).
+// Zapis, potwierdzenie mailem, moderacja i wygasanie: narzedzia/alert-cen/Ogloszenia.gs
 // (ten sam projekt Apps Script co alert ceny i opinie, czyli ten sam adres ALERT_URL).
 // Lista ogłoszeń: przy publikacji strony scripts/import-ogloszenia.mjs zapisuje src/data/ogloszenia.json (SEO),
 // a katalog w przeglądarce dociąga aktualną listę prosto ze skryptu (nowe ogłoszenia widać od razu, bez czekania na publikację).
@@ -14,6 +15,10 @@ export const PODGLAD_OGLOSZEN = !OGLOSZENIA_URL && import.meta.env?.PUBLIC_PODGL
 export const OGLOSZENIA_WIDOCZNE = !!OGLOSZENIA_URL || PODGLAD_OGLOSZEN;
 
 export const DNI_WAZNOSCI = 30;
+// Serwisy, do których można linkować (musi się zgadzać z OGL_SERWISY w Ogloszenia.gs).
+export const SERWISY = { 'vinted.pl': 'Vinted', 'allegro.pl': 'Allegro', 'allegrolokalnie.pl': 'Allegro Lokalnie', 'olx.pl': 'OLX' };
+// Link „Kup na …”. Tu można później podpiąć program partnerski (np. Allegro), tak jak linkDoSklepu() w ceny.js.
+export const linkOgloszenia = (o) => o.link;
 export const STANY = { nowa: 'Nowa, nieużywana', 'jak-nowa': 'Jak nowa', dobry: 'Dobry, ślady użytkowania', uzywana: 'Mocno używana' };
 
 // Zdjęcie: adres Dysku Google (id pliku) albo pełny adres (tylko przykłady w podglądzie).
@@ -22,13 +27,13 @@ export const adresZdjecia = (z, szer = 800) => (/^https?:/.test(z) ? z : `https:
 const PRZYKLADY = [
   { id: 'a1b2c3d4', sport: 'tenis', slug: 'babolat-pure-drive-2025', model: 'Babolat Pure Drive 2025', tytul: 'Babolat Pure Drive 2025, G2, naciąg RPM Blast', stan: 'dobry', cena: 520, neg: true, miasto: 'Wrocław', wysylka: true, odbior: true, uchwyt: 'G2',
     opis: 'Grana ok. pół roku, 2 razy w tygodniu. Rama bez pęknięć, drobne otarcia na górze główki (widać na zdjęciu). Naciąg Babolat RPM Blast 24 kg, założony miesiąc temu. Sprzedaję, bo przechodzę na lżejszą rakietę.',
-    zdjecia: ['https://sportano.pl/img/listing_product_thumbnail/3/3/3324922165553_20-jpg/rakieta-tenisowa-babolat-pure-drive-gen11-blue.jpg'], podpis: 'Kuba', data: '2026-12-09' },
+    zdjecia: ['https://sportano.pl/img/listing_product_thumbnail/3/3/3324922165553_20-jpg/rakieta-tenisowa-babolat-pure-drive-gen11-blue.jpg'], podpis: 'Kuba', data: '2026-12-09', link: 'https://www.vinted.pl/items/0000000-przyklad', serwis: 'Vinted' },
   { id: 'e5f6a7b8', sport: 'padel', slug: 'bullpadel-flow-legend-2026', model: 'Bullpadel Flow Legend 2026', tytul: 'Bullpadel Flow Legend – zagrana 5 razy', stan: 'jak-nowa', cena: 690, neg: false, miasto: 'Warszawa', wysylka: true, odbior: false,
-    opis: 'Kupiona w listopadzie, zagrana pięć razy. Za ciężka dla mnie, stąd sprzedaż. Pokrowiec w zestawie. Wysyłka InPost po przelewie.',
-    zdjecia: ['https://sportano.pl/img/listing_product_thumbnail/8/4/8445402974122_40-jpg/rakieta-do-padla-bullpadel-flow-legend.jpg'], podpis: 'Ola', data: '2026-12-08' },
+    opis: 'Kupiona w listopadzie, zagrana pięć razy. Za ciężka dla mnie, stąd sprzedaż. Pokrowiec w zestawie. Wysyłka Allegro Smart.',
+    zdjecia: ['https://sportano.pl/img/listing_product_thumbnail/8/4/8445402974122_40-jpg/rakieta-do-padla-bullpadel-flow-legend.jpg'], podpis: 'Ola', data: '2026-12-08', link: 'https://allegro.pl/oferta/przyklad-0000000', serwis: 'Allegro' },
   { id: 'c9d0e1f2', sport: 'squash', slug: 'black-knight-hex-blaze-2025', model: 'Black Knight Hex Blaze 2025', tytul: 'Black Knight Hex Blaze, nowy naciąg', stan: 'dobry', cena: 260, neg: true, miasto: 'Kraków', wysylka: false, odbior: true,
-    opis: 'Rakieta w dobrym stanie, nowa owijka i naciąg. Odbiór osobisty w Krakowie (Kazimierz) albo przy klubie na Zabłociu.',
-    zdjecia: ['https://sportano.pl/img/listing_product_thumbnail/6/2/628069890471_20-jpg/rakieta-do-squasha-black-knight-hex-blaze.jpg'], podpis: 'Marek', data: '2026-12-07' },
+    opis: 'Rakieta w dobrym stanie, nowa owijka i naciąg. Odbiór osobisty w Krakowie, szczegóły na OLX.',
+    zdjecia: ['https://sportano.pl/img/listing_product_thumbnail/6/2/628069890471_20-jpg/rakieta-do-squasha-black-knight-hex-blaze.jpg'], podpis: 'Marek', data: '2026-12-07', link: 'https://www.olx.pl/d/oferta/przyklad-CID0.html', serwis: 'OLX' },
 ];
 
 export const ogloszenia = PODGLAD_OGLOSZEN ? PRZYKLADY : (zapisane.ogloszenia || []);
