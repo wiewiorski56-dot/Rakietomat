@@ -306,10 +306,11 @@
     "data": "2026-12-09",
     "godzina": "11:00",
     "typ": "rakieta_dnia",
-    "status": "pominięte",
+    "status": "opublikowane",
     "sport": "tenis",
     "model": "EZONE 98",
-    "uwaga": "9.12: przerwa przez ograniczenie konta"
+    "uwaga": "opublikowane 14:20 (po przerwie); cena tylko Tennis-Point (DoTenisa ma wersję 2026)",
+    "media_id": "18114646862223242"
   },
   {
     "data": "2026-12-09",
