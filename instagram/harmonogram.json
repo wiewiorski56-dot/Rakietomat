@@ -327,9 +327,11 @@
     "data": "2026-12-09",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "zaakceptowane",
+    "status": "opublikowane",
     "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
-    "rakieta": "Head Extreme MP 2024"
+    "rakieta": "Head Extreme MP 2024",
+    "media_id": "18013056165006349",
+    "uwaga": "opublikowane 17:10 (opóźnione); cena 643,90 zł sprawdzona w Tennis-Point"
   },
   {
     "data": "2026-12-09",
