@@ -39,3 +39,7 @@ Jak to działa:
 - Ochrona: pułapka na boty, minimalny czas wypełniania, blokada telefonów/e-maili/linków w treści, limity (20 nowych ogłoszeń na godzinę, 5 aktywnych ogłoszeń na adres), rezerwa 25 maili dziennie dla alertów.
 - Usunięcie ogłoszenia ręcznie: zmień „Status” w arkuszu na `zakonczone` (zniknie ze strony od razu).
 - Limit Gmaila (ok. 100 maili/dzień na zwykłym koncie) wystarczy na start. Każde ogłoszenie to ok. 3–4 maile (potwierdzenie, moderacja, publikacja, przypomnienie). Przy większym ruchu: Google Workspace (1500/dzień) albo zewnętrzna wysyłka.
+
+## Wersja samodzielna (script.google.com, np. z telefonu)
+
+Skrypt działa też bez arkusza: przy pierwszym uruchomieniu **instaluj** sam tworzy arkusz „Rakietomat – formularze” na Dysku (adres w Dzienniku wykonania). Najprościej wkleić jeden plik `do-wklejenia.gs` (= `Kod.gs` + `Ogloszenia.gs`; po zmianie któregoś: `cat Kod.gs Ogloszenia.gs` z nagłówkiem → `do-wklejenia.gs`).

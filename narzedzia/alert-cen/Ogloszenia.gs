@@ -41,7 +41,7 @@ NAGLOWKI_OGL.forEach(function (n, i) { KG[['id', 'data', 'email', 'token', 'stat
   'uchwyt', 'opis', 'zdjecia', 'podpis', 'potw', 'opubl', 'wygasa', 'przyp', 'konc', 'link', 'serwis', 'powod', 'strona'][i]] = i; });
 
 function arkuszOgl_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = arkuszGlowny_();
   var sh = ss.getSheetByName('Ogloszenia') || ss.insertSheet('Ogloszenia');
   if (sh.getLastRow() === 0) { sh.appendRow(NAGLOWKI_OGL); sh.setFrozenRows(1); }
   return sh;
