@@ -41,6 +41,7 @@ const podmenu = s ? [
   { id: 'poradnik', nazwa: 'Wszystko o rakietach', url: `/${s.id}/poradnik/` },
   { id: 'dystrybutorzy', nazwa: 'Dystrybutorzy', url: `/${s.id}/dystrybutorzy/` },
   { id: 'kluby', nazwa: 'Kluby', url: '/kluby/' },
+  ...(OGLOSZENIA_WIDOCZNE ? [{ id: 'uzywane', nazwa: 'Używane', url: `/uzywane/?sport=${s.id}` }] : []),
 ] : [];
 // Google ucina tytuły ok. 60 znaków: przy długich tytułach (np. karta rakiety z ceną) nie doklejamy nazwy serwisu.
 const pelnyTytul = title.includes('Rakietomat') || title.length > 47 ? title : `${title} | Rakietomat`;
@@ -54,6 +55,7 @@ const skrocOpis = (t) => {
 const opis = skrocOpis(description.replace(/\s+/g, ' ').trim());
 const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
 import { SWIATECZNY_WYGLAD } from '../data/sezon.js';
+import { OGLOSZENIA_WIDOCZNE } from '../data/ogloszenia.js';
 ---
 <!doctype html>
 <html lang="pl">
@@ -149,6 +151,7 @@ import { SWIATECZNY_WYGLAD } from '../data/sezon.js';
             <li>Dobierz rakietę: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/dobierz/`}>{x.nazwa}</a></>)}</li>
             <li>Dystrybutorzy: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/dystrybutorzy/`}>{x.nazwa}</a></>)}</li>
             <li><a href="/kluby/">Kluby partnerskie: gdzie grać</a></li>
+            {OGLOSZENIA_WIDOCZNE && <li><a href="/uzywane/">Używane rakiety: ogłoszenia</a> · <a href="/uzywane/dodaj/">Sprzedaj rakietę</a></li>}
             <li><a href="/akcesoria-budzetowe/">Budżetowe akcesoria i rakiety (AliExpress)</a></li>
             <li><a href="/kontakt/">Dla sklepów</a></li>
             <li><a href="/regulamin/">Regulamin</a> · <a href="/prywatnosc/">Polityka prywatności</a> · <a href="/cookies/">Cookies</a>{GA && <> · <a href="#" data-ustawienia-cookies>Ustawienia cookies</a></>}</li>

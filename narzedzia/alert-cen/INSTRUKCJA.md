@@ -24,3 +24,18 @@ Skrypt obsługuje też opinie pod rakietami („Grałeś tą rakietą? Daj swoj�
 - Publikujemy też negatywne opinie. Odrzucamy: spam, reklamy, linki, wulgaryzmy, dane osobowe, opinie niedotyczące rakiety lub pisane na zlecenie (szczegóły: regulamin § 9a).
 - Po aktualizacji kodu: **Wdróż → Zarządzaj wdrożeniami → edytuj → Nowa wersja** i raz uruchom **instaluj**.
 - Włączenie na stronie: `OPINIE_WLACZONE = true` w `src/data/opinie.js` (wymaga ustawionego `ALERT_URL`).
+
+## Ogłoszenia używanych rakiet (ten sam skrypt, drugi plik)
+
+1. W edytorze Apps Script kliknij **+ → Skrypt**, nazwij plik **Ogloszenia** i wklej całą zawartość `Ogloszenia.gs`. Podmień też `Kod.gs` na nową wersję. Zapisz.
+2. Uruchom raz **instaluj** (▶). Google zapyta o nowe uprawnienia: **Dysk** (zdjęcia ogłoszeń w folderze „Rakietomat – zdjęcia ogłoszeń”) i **Gmail** (sprzątanie kopii przekazanych wiadomości po 30 dniach). Powstanie zakładka **Ogloszenia** i codzienne zadanie o 8:00.
+3. **Wdróż → Zarządzaj wdrożeniami → edytuj → Nowa wersja** (adres /exec się nie zmienia).
+4. Włączenie na stronie: `OGLOSZENIA_WLACZONE = true` w `src/data/ogloszenia.js` (wymaga `ALERT_URL`).
+
+Jak to działa:
+- Sprzedający dodaje ogłoszenie bez konta → dostaje mail „Potwierdź ogłoszenie” → po kliknięciu na **rakietomatpl@gmail.com** przychodzi mail „Ogłoszenie do moderacji” ze zdjęciami i przyciskami **Publikuj** / **Odrzuć: powód** (sprzedający dostaje wtedy uzasadnienie – wymóg aktu o usługach cyfrowych). Bez moderacji: `OGL_AUTOPUBLIKACJA = true` w `Ogloszenia.gs`.
+- Kupujący pisze przez formularz pod ogłoszeniem → sprzedający dostaje maila, w którym „Odpowiedz” trafia prosto do kupującego. E-mail sprzedającego nie jest nigdzie publikowany.
+- Ogłoszenie wisi 30 dni, 3 dni przed końcem sprzedający dostaje „Przedłuż / Sprzedane”. Niepotwierdzone znikają po 3 dniach, zakończone/odrzucone/wygasłe po 30 dniach razem ze zdjęciami.
+- Ochrona: pułapka na boty, minimalny czas wypełniania, blokada telefonów/e-maili/linków w treści i linków w wiadomościach, limity (20 nowych ogłoszeń i 40 wiadomości na godzinę, 5 aktywnych ogłoszeń na adres, 8 wiadomości na ogłoszenie na 6 h), rezerwa 25 maili dziennie dla alertów.
+- Usunięcie ogłoszenia ręcznie: zmień „Status” w arkuszu na `zakonczone` (zniknie ze strony od razu).
+- Limit Gmaila (ok. 100 maili/dzień na zwykłym koncie) wystarczy na start. Każde ogłoszenie to ok. 3 maile, każda wiadomość kupującego 1. Przy większym ruchu: Google Workspace (1500/dzień) albo zewnętrzna wysyłka.

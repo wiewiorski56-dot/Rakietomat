@@ -8,7 +8,8 @@
  *  - sprawdzCeny: raz dziennie czyta https://rakietomat.pl/ceny-alerty.json i wysyła maile, gdy cena spadła do progu,
  *  - usuwa niepotwierdzone zapisy po 7 dniach, wypisane adresy i wysłane alerty (bez newslettera) po 30 dniach (RODO),
  *  - opinie graczy: doPost z typ=opinia zapisuje opinię do arkusza „Opinie” (do moderacji, mail do Rakietomatu),
- *    doGet ?a=opinie zwraca opinie z „TAK” w kolumnie „Publikuj” (pobiera je strona przy publikacji).
+ *    doGet ?a=opinie zwraca opinie z „TAK” w kolumnie „Publikuj” (pobiera je strona przy publikacji),
+ *  - ogłoszenia używanych rakiet: osobny plik Ogloszenia.gs w tym samym projekcie.
  * Instrukcja wdrożenia: narzedzia/alert-cen/INSTRUKCJA.md
  */
 
@@ -39,6 +40,8 @@ function link_(akcja, token) { return ScriptApp.getService().getUrl() + '?a=' + 
 function doPost(e) {
   var p = (e && e.parameter) || {};
   if (p.typ === 'opinia') return zapiszOpinie_(p);
+  if (p.typ === 'ogl-nowe') return zapiszOgloszenie_(p); // Ogloszenia.gs
+  if (p.typ === 'ogl-wiadomosc') return wiadomoscOgl_(p);
   var email = String(p.email || '').trim().toLowerCase();
   var slug = String(p.slug || '');
   var prog = Number(p.prog);
@@ -88,6 +91,7 @@ function wyslijPotwierdzenie_(email, nazwa, token) {
 function doGet(e) {
   var a = e && e.parameter && e.parameter.a, t = e && e.parameter && e.parameter.t;
   if (a === 'opinie') return listaOpinii_();
+  if (a === 'ogloszenia' || /^ogl/.test(a || '')) return doGetOgl_(e); // Ogloszenia.gs
   if (!t || !/^[a-f0-9]{32}$/.test(t)) return strona_('Nieprawidłowy link.');
   var sh = arkusz_(), w = wiersze_(sh);
   var idx = -1;
@@ -159,6 +163,7 @@ function wyslijAlert_(r, cena, sklep, adres) {
 function instaluj() {
   arkusz_();
   arkuszOpinii_();
+  instalujOgloszenia_();
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'sprawdzCeny') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('sprawdzCeny').timeBased().everyDays(1).atHour(9).inTimezone('Europe/Warsaw').create();
 }

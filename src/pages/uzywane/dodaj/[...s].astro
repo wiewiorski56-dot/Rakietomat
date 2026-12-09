@@ -1,0 +1,188 @@
+---
+// Formularz „Dodaj ogłoszenie” (bez konta). Strona powstaje tylko, gdy OGLOSZENIA_WIDOCZNE.
+import Base from '../../../layouts/Base.astro';
+import Okruszki from '../../../components/Okruszki.astro';
+import { listaSportow } from '../../../data/sporty.js';
+import { OGLOSZENIA_URL, OGLOSZENIA_WIDOCZNE, STANY, DNI_WAZNOSCI } from '../../../data/ogloszenia.js';
+export function getStaticPaths() { return OGLOSZENIA_WIDOCZNE ? [{ params: { s: undefined } }] : []; }
+---
+<Base title="Dodaj ogłoszenie: sprzedaj używaną rakietę" description="Sprzedaj używaną rakietę do tenisa, padla lub squasha. Za darmo, bez zakładania konta. Kupujący piszą przez Rakietomat, Twój e-mail zostaje ukryty.">
+  <Okruszki sciezka={[{ nazwa: 'Używane rakiety', url: '/uzywane/' }, { nazwa: 'Dodaj ogłoszenie' }]} />
+  <h1>Sprzedaj rakietę</h1>
+  <ol class="d-kroki">
+    <li><b>Wypełnij formularz</b> i dodaj zdjęcia. Bez konta i bez hasła.</li>
+    <li><b>Kliknij link w mailu</b>, żeby potwierdzić, że to Ty.</li>
+    <li><b>Sprawdzamy ogłoszenie</b> (zwykle kilka godzin) i publikujemy na {DNI_WAZNOSCI} dni.</li>
+    <li><b>Kupujący piszą przez Rakietomat</b>, a wiadomości trafiają na Twój e-mail. Twój adres nie jest widoczny na stronie.</li>
+  </ol>
+
+  <form class="karta d-form" data-url={OGLOSZENIA_URL} novalidate>
+    <fieldset class="d-sport"><legend>Sport</legend>
+      {listaSportow.map((s, i) => <label style={`--k:${s.kolor}`}><input type="radio" name="sport" value={s.id} required checked={i === 0} /><span>{s.nazwa}</span></label>)}
+    </fieldset>
+
+    <label class="d-model">Model rakiety (zacznij pisać – podpowiemy z naszej bazy)
+      <input name="model" maxlength="120" autocomplete="off" placeholder="np. Babolat Pure Drive 2023" />
+      <div class="d-podpowiedzi" hidden></div>
+      <small class="d-wybrany" hidden></small>
+    </label>
+    <label>Tytuł ogłoszenia<input name="tytul" required minlength="5" maxlength="80" placeholder="np. Babolat Pure Drive 2023, G2, nowy naciąg" /></label>
+
+    <div class="d-wiersz">
+      <label>Cena (zł)<input name="cena" type="number" required min="10" max="5000" step="1" inputmode="numeric" /></label>
+      <label>Stan<select name="stan" required>{Object.entries(STANY).map(([k, v]) => <option value={k} selected={k === 'dobry'}>{v}</option>)}</select></label>
+      <label class="d-uchwyt">Rozmiar uchwytu (opcjonalnie)<input name="uchwyt" maxlength="6" placeholder="np. G2 lub L3" /></label>
+    </div>
+    <label class="d-check"><input type="checkbox" name="neg" value="tak" /> <span>Cena do negocjacji</span></label>
+
+    <label>Opis<textarea name="opis" required minlength="20" maxlength="1500" rows="6" placeholder="Jak długo grana? Pęknięcia, otarcia, naciąg, owijka, pokrowiec w zestawie? Dlaczego sprzedajesz?"></textarea>
+      <small>Nie wpisuj telefonu, e-maila ani linków – kupujący napiszą przez formularz pod ogłoszeniem.</small></label>
+
+    <div class="d-wiersz">
+      <label>Miasto<input name="miasto" required minlength="2" maxlength="40" autocomplete="address-level2" placeholder="np. Wrocław" /></label>
+      <fieldset class="d-odbior"><legend>Jak przekażesz rakietę?</legend>
+        <label class="d-check"><input type="checkbox" name="odbior" value="tak" checked /> <span>Odbiór osobisty</span></label>
+        <label class="d-check"><input type="checkbox" name="wysylka" value="tak" /> <span>Wysyłka</span></label>
+      </fieldset>
+    </div>
+
+    <fieldset class="d-zdjecia"><legend>Zdjęcia (1–5, pierwsze będzie główne)</legend>
+      <label class="przycisk jasny d-wybierz">📷 Dodaj zdjęcia<input type="file" accept="image/*" multiple hidden /></label>
+      <div class="d-miniatury"></div>
+      <small>Zrób własne zdjęcia sprzedawanej rakiety: całość, główka z bliska, rączka. Zmniejszamy je w Twojej przeglądarce i usuwamy z nich ukryte dane (np. lokalizację GPS).</small>
+    </fieldset>
+
+    <div class="d-wiersz">
+      <label>Podpis (imię lub pseudonim, widoczny)<input name="podpis" required minlength="2" maxlength="30" autocomplete="given-name" /></label>
+      <label>Twój e-mail (niewidoczny na stronie)<input name="email" type="email" required maxlength="120" autocomplete="email" /></label>
+    </div>
+
+    <input type="text" name="www" tabindex="-1" autocomplete="off" class="d-pulapka" aria-hidden="true" />
+    <label class="d-check d-zgoda"><input type="checkbox" name="prywatny" value="tak" required /> <span>Jestem osobą prywatną i sprzedaję własną rakietę (nie prowadzę sprzedaży w ramach firmy).</span></label>
+    <label class="d-check d-zgoda"><input type="checkbox" name="zasady" value="tak" required /> <span>Akceptuję <a href="/regulamin/#ogloszenia" target="_blank">zasady ogłoszeń</a> i wiem, że Rakietomat przekaże mi na e-mail wiadomości od kupujących (<a href="/prywatnosc/#ogloszenia" target="_blank">prywatność</a>).</span></label>
+    <button class="przycisk d-wyslij" type="submit">Dodaj ogłoszenie</button>
+    <p class="d-wynik" role="status" hidden></p>
+  </form>
+
+  <script>
+    const f = document.querySelector<HTMLFormElement>('.d-form')!;
+    const start = Date.now();
+    const wynik = f.querySelector<HTMLElement>('.d-wynik')!;
+    const pokaz = (t: string, ok = false) => { wynik.hidden = false; wynik.textContent = t; wynik.classList.toggle('ok', ok); wynik.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+
+    // Podpowiedzi modelu z bazy (ładowane przy pierwszym użyciu).
+    type R = { s: string; sp: string; n: string; u: string; c: number | null };
+    let baza: R[] | null = null, wybrany: R | null = null;
+    const pole = f.querySelector<HTMLInputElement>('[name=model]')!, podp = f.querySelector<HTMLElement>('.d-podpowiedzi')!, info = f.querySelector<HTMLElement>('.d-wybrany')!;
+    const tytul = f.querySelector<HTMLInputElement>('[name=tytul]')!;
+    const sport = () => (f.querySelector<HTMLInputElement>('[name=sport]:checked')?.value || 'tenis');
+    const norm = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l');
+    pole.addEventListener('focus', async () => { if (!baza) try { baza = await (await fetch('/uzywane/rakiety.json')).json(); } catch {} }, { once: true });
+    pole.addEventListener('input', () => {
+      wybrany = null; info.hidden = true;
+      const q = norm(pole.value.trim());
+      if (!baza || q.length < 2) { podp.hidden = true; return; }
+      const cz = q.split(/\s+/);
+      const t = baza.filter((r) => r.sp === sport() && cz.every((c) => norm(r.n).includes(c))).slice(0, 8);
+      podp.replaceChildren(...t.map((r) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = r.n; b.addEventListener('click', () => wybierz(r)); return b; }));
+      podp.hidden = !t.length;
+    });
+    function wybierz(r: R) {
+      wybrany = r; pole.value = r.n; podp.hidden = true;
+      info.hidden = false; info.textContent = r.c ? `✓ Z naszej bazy. Nowa kosztuje w polskich sklepach od ${r.c.toLocaleString('pl-PL')} zł – pokażemy to kupującym.` : '✓ Z naszej bazy – ogłoszenie pojawi się też przy tej rakiecie.';
+      if (!tytul.value) tytul.value = r.n;
+    }
+    document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.d-model')) podp.hidden = true; });
+    // Uchwyt ma sens w tenisie (G1–G5 / L1–L5); w padlu go nie pokazujemy.
+    const uchwyt = f.querySelector<HTMLElement>('.d-uchwyt')!;
+    const odswiezSport = () => { uchwyt.hidden = sport() === 'padel'; wybrany = null; info.hidden = true; };
+    f.querySelectorAll('[name=sport]').forEach((x) => x.addEventListener('change', odswiezSport)); odswiezSport();
+
+    // Zdjęcia: skalujemy do 1280 px i zapisujemy jako JPEG (canvas usuwa EXIF, w tym GPS).
+    const zdjecia: string[] = [];
+    const min = f.querySelector<HTMLElement>('.d-miniatury')!;
+    const skaluj = (plik: File) => new Promise<string>((ok, zle) => {
+      const img = new Image(); const url = URL.createObjectURL(plik);
+      img.onload = () => {
+        const k = Math.min(1, 1280 / Math.max(img.width, img.height));
+        const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        let q = 0.82, d = c.toDataURL('image/jpeg', q);
+        while (d.length > 1.8e6 && q > 0.4) { q -= 0.12; d = c.toDataURL('image/jpeg', q); }
+        ok(d);
+      };
+      img.onerror = () => zle(new Error('zdjęcie')); img.src = url;
+    });
+    function rysuj() {
+      min.replaceChildren(...zdjecia.map((d, i) => {
+        const w = document.createElement('div'); const im = document.createElement('img'); im.src = d; im.alt = `Zdjęcie ${i + 1}`;
+        const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', 'Usuń zdjęcie'); x.addEventListener('click', () => { zdjecia.splice(i, 1); rysuj(); });
+        w.append(im, x); return w;
+      }));
+    }
+    f.querySelector<HTMLInputElement>('input[type=file]')!.addEventListener('change', async (e) => {
+      const pliki = [...((e.target as HTMLInputElement).files || [])];
+      for (const p of pliki) { if (zdjecia.length >= 5) break; try { zdjecia.push(await skaluj(p)); } catch { pokaz('Nie udało się wczytać jednego ze zdjęć. Spróbuj innego pliku (JPG lub PNG).'); } }
+      (e.target as HTMLInputElement).value = ''; rysuj();
+    });
+
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!f.reportValidity()) return;
+      const d = new FormData(f);
+      if (d.get('odbior') !== 'tak' && d.get('wysylka') !== 'tak') { pokaz('Zaznacz odbiór osobisty albo wysyłkę.'); return; }
+      if (!zdjecia.length) { pokaz('Dodaj co najmniej jedno zdjęcie rakiety.'); return; }
+      const tekst = `${d.get('tytul')} ${d.get('opis')} ${d.get('podpis')}`;
+      if (/https?:|www\.|@|(\+?48[\s-]?)?\b\d{3}[\s-]?\d{3}[\s-]?\d{3}\b/i.test(tekst)) { pokaz('Usuń z tytułu i opisu telefon, e-mail i linki. Kupujący napiszą przez formularz pod ogłoszeniem.'); return; }
+      const body = new URLSearchParams({ typ: 'ogl-nowe', sport: sport(), slug: wybrany?.s || '', model: wybrany?.n || String(d.get('model') || '').trim(), czas: String(Math.round((Date.now() - start) / 1000)), strona: location.pathname });
+      ['tytul', 'cena', 'stan', 'uchwyt', 'neg', 'opis', 'miasto', 'odbior', 'wysylka', 'podpis', 'email', 'www', 'prywatny', 'zasady'].forEach((k) => body.set(k, String(d.get(k) || '').trim()));
+      zdjecia.forEach((z, i) => body.set('zdj' + i, z.replace(/^data:image\/jpeg;base64,/, '')));
+      const btn = f.querySelector<HTMLButtonElement>('.d-wyslij')!; btn.disabled = true; btn.textContent = 'Wysyłam…';
+      try {
+        if (f.dataset.url) await fetch(f.dataset.url, { method: 'POST', mode: 'no-cors', body });
+        f.classList.add('wyslany');
+        pokaz(`Prawie gotowe! Wysłaliśmy maila na ${d.get('email')}. Kliknij w nim „Potwierdzam ogłoszenie”. Nie widzisz maila? Sprawdź folder Spam i Oferty.`, true);
+        // @ts-ignore
+        if (window.gtag) gtag('event', 'ogloszenie_dodane', { sport: sport() });
+      } catch { pokaz('Nie udało się wysłać. Sprawdź internet i spróbuj ponownie.'); btn.disabled = false; btn.textContent = 'Dodaj ogłoszenie'; }
+    });
+  </script>
+  <style is:global>
+    .d-kroki { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; padding: 0; list-style: none; counter-reset: k; margin: 12px 0 18px; }
+    .d-kroki li { counter-increment: k; background: #fff; border: 1px solid var(--linia); border-radius: 12px; padding: 12px 12px 12px 44px; position: relative; font-size: .92rem; }
+    .d-kroki li::before { content: counter(k); position: absolute; left: 12px; top: 12px; width: 24px; height: 24px; border-radius: 50%; background: var(--akcent); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: .85rem; }
+    .d-form { display: grid; gap: 14px; max-width: 760px; position: relative; }
+    .d-form label { display: grid; gap: 4px; font-size: .92rem; font-weight: 600; }
+    .d-form small { font-weight: 400; color: var(--szary); font-size: .8rem; }
+    .d-form input:not([type=checkbox]):not([type=radio]):not([type=file]), .d-form select, .d-form textarea { padding: 10px 12px; border: 1px solid var(--linia); border-radius: 10px; font: inherit; font-weight: 400; background: #fff; }
+    .d-form fieldset { border: 0; padding: 0; margin: 0; }
+    .d-form legend { font-weight: 600; font-size: .92rem; margin-bottom: 6px; }
+    .d-sport { display: flex; gap: 8px; flex-wrap: wrap; }
+    .d-sport label { display: inline-block; cursor: pointer; }
+    .d-sport input { position: absolute; opacity: 0; }
+    .d-sport span { display: inline-block; padding: 8px 18px; border-radius: 999px; border: 1.5px solid var(--k); color: var(--k); font-weight: 700; }
+    .d-sport input:checked + span { background: var(--k); color: #fff; }
+    .d-sport input:focus-visible + span { outline: 2px solid var(--tekst); }
+    .d-model { position: relative; }
+    .d-podpowiedzi { position: absolute; top: 100%; left: 0; right: 0; z-index: 5; background: #fff; border: 1px solid var(--linia); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.12); max-height: 280px; overflow: auto; }
+    .d-podpowiedzi button { display: block; font-weight: 400 !important; width: 100%; text-align: left; padding: 9px 12px; border: 0; background: none; font: inherit; cursor: pointer; }
+    .d-podpowiedzi button:hover { background: #f3f5f8; }
+    .d-wybrany { color: #17803d !important; font-weight: 600 !important; }
+    .d-wiersz { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: start; }
+    .d-form .d-check { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; }
+    .d-check input { margin-top: 3px; }
+    .d-zgoda { font-size: .86rem !important; }
+    .d-wybierz { cursor: pointer; justify-self: start; display: inline-flex !important; }
+    .d-miniatury { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+    .d-miniatury div { position: relative; }
+    .d-miniatury img { width: 96px; height: 96px; object-fit: cover; border-radius: 10px; border: 1px solid var(--linia); }
+    .d-miniatury div:first-child img { border: 2px solid var(--akcent); }
+    .d-miniatury button { position: absolute; top: -6px; right: -6px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: #16121a; color: #fff; cursor: pointer; font-size: .7rem; }
+    .d-pulapka { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    .d-wyslij { justify-self: start; font-size: 1.05rem; padding: 12px 24px; }
+    .d-wynik { margin: 0; font-weight: 700; color: #b3261e; }
+    .d-wynik.ok { color: #17803d; font-size: 1.1rem; }
+    .d-form.wyslany > :not(.d-wynik) { display: none; }
+    .d-uchwyt[hidden] { display: none !important; }
+  </style>
+</Base>

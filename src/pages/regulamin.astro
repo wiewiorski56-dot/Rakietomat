@@ -3,11 +3,12 @@ import DokumentPrawny from '../components/DokumentPrawny.astro';
 import { administrator as A } from '../data/administrator.js';
 import { ALERT_WIDOCZNY as ALERT } from '../data/alerty.js';
 import { OPINIE_WIDOCZNE as OPINIE } from '../data/opinie.js';
+import { OGLOSZENIA_WIDOCZNE as OGL, DNI_WAZNOSCI } from '../data/ogloszenia.js';
 const spis = [
   ['postanowienia', 'Postanowienia ogólne'], ['definicje', 'Definicje'], ['uslugi', 'Rodzaj i zakres usług'],
   ['wymagania', 'Wymagania techniczne'], ['umowa', 'Zawarcie i rozwiązanie umowy'], ['ceny', 'Ceny i informacje o produktach'],
   ['sklepy', 'Sklepy, linki partnerskie i kody rabatowe'], ['kolejnosc', 'Kolejność ofert i rekomendacje'],
-  ['uzytkownik', 'Obowiązki Użytkownika'], ...(OPINIE ? [['opinie', 'Opinie graczy']] : []), ['odpowiedzialnosc', 'Odpowiedzialność'], ['prawa', 'Prawa autorskie i zdjęcia'],
+  ['uzytkownik', 'Obowiązki Użytkownika'], ...(OPINIE ? [['opinie', 'Opinie graczy']] : []), ...(OGL ? [['ogloszenia', 'Ogłoszenia używanych rakiet']] : []), ['odpowiedzialnosc', 'Odpowiedzialność'], ['prawa', 'Prawa autorskie i zdjęcia'],
   ['reklamacje', 'Reklamacje'], ['konsumenci', 'Konsumenci i spory'], ['zmiany', 'Zmiany regulaminu i postanowienia końcowe'],
 ];
 ---
@@ -25,6 +26,7 @@ const spis = [
     <li><strong>Użytkownik</strong> – każda osoba korzystająca z Serwisu.</li>
     <li><strong>Konsument</strong> – Użytkownik będący osobą fizyczną, który korzysta z Serwisu w celu niezwiązanym bezpośrednio z jego działalnością gospodarczą lub zawodową.</li>
     <li><strong>Sklep</strong> – niezależny od Usługodawcy sprzedawca (sklep internetowy lub stacjonarny), którego oferta, cena lub dane kontaktowe są pokazywane w Serwisie.</li>
+    {OGL && <li><strong>Ogłoszenie</strong> – oferta sprzedaży używanej (lub nieużywanej) rakiety albo sprzętu do tenisa, padla lub squasha, dodana przez Użytkownika w dziale „Używane”; <strong>Sprzedający</strong> – Użytkownik, który dodał Ogłoszenie; <strong>Kupujący</strong> – Użytkownik, który kontaktuje się ze Sprzedającym.</li>}
     <li><strong>Link partnerski</strong> – odnośnik do Sklepu zawierający identyfikator programu partnerskiego, dzięki któremu Usługodawca może otrzymać prowizję od zakupu.</li>
   </ul>
 
@@ -38,6 +40,7 @@ const spis = [
     <li>listy sklepów, dystrybutorów i klubów;</li>
     <li>prezentowanie kodów rabatowych Sklepów;</li>
     {ALERT && <li>alert ceny – jednorazowe powiadomienie e-mail, gdy najniższa znana Usługodawcy cena wybranej rakiety spadnie do progu wskazanego przez Użytkownika, oraz newsletter z okazjami (wyłącznie za odrębną zgodą). Zapis wymaga potwierdzenia linkiem w mailu, a z usługi można zrezygnować w każdej chwili linkiem „Wypisz się”. Usługodawca nie gwarantuje, że wykryje każdą obniżkę ani że cena z alertu będzie nadal dostępna w Sklepie;</li>}
+    {OGL && <li>dział „Używane” – publikowanie Ogłoszeń osób prywatnych i przekazywanie Sprzedającym wiadomości od Kupujących, na zasadach z <a href="#ogloszenia">§ 9b</a>;</li>}
     <li>kontakt z Usługodawcą przez e-mail.</li>
   </ol>
   <p>Serwis ma charakter wyłącznie informacyjny. <strong>Usługodawca nie jest sprzedawcą i nie jest stroną umów zawieranych między Użytkownikiem a Sklepem.</strong> Nie przyjmuje zamówień ani płatności i nie odpowiada za dostawę, zwroty, reklamacje towarów ani gwarancję.</p>
@@ -103,6 +106,25 @@ const spis = [
       <li>Średnia ocena przy rakiecie to średnia arytmetyczna wszystkich opublikowanych ocen tej rakiety. Opinie wyświetlamy od najnowszej.</li>
       <li>Autor udziela Usługodawcy nieodpłatnej, niewyłącznej licencji na publikację opinii w Serwisie i jego profilach społecznościowych (z podpisem autora), bez ograniczeń terytorialnych, na czas publikacji. Autor może w każdej chwili poprosić o usunięcie opinii, pisząc na <a href={`mailto:${A.email}`}>{A.email}</a> (z podaniem rakiety, podpisu i daty).</li>
       <li>Każdy może zgłosić opinię, którą uważa za bezprawną lub niezgodną z Regulaminem, pisząc na <a href={`mailto:${A.email}`}>{A.email}</a>. Zgłoszenie powinno wskazywać opinię i uzasadnienie. Rozpatrujemy je niezwłocznie, najpóźniej w ciągu 14 dni, i informujemy zgłaszającego o decyzji.</li>
+    </ol>
+  </>}
+
+  {OGL && <>
+    <h2 id="ogloszenia">§ 9b. Ogłoszenia używanych rakiet</h2>
+    <ol>
+      <li>W dziale „Używane” Użytkownik może bezpłatnie dodać Ogłoszenie bez zakładania konta. Podaje sport, tytuł, opis, cenę, stan, miasto, sposób przekazania, podpis (imię lub pseudonim), 1–5 zdjęć i adres e-mail. <strong>Adres e-mail Sprzedającego nie jest publikowany.</strong></li>
+      <li>Ogłoszenia mogą dodawać wyłącznie <strong>osoby prywatne</strong> sprzedające własny sprzęt, poza działalnością gospodarczą. Ogłoszenia sklepów i firm nie są na razie przyjmowane.</li>
+      <li>Ogłoszenie trafia do Serwisu po potwierdzeniu adresu e-mail (link w mailu) i sprawdzeniu przez Usługodawcę. Jest widoczne przez {DNI_WAZNOSCI} dni. Sprzedający może je przedłużyć, zakończyć lub trwale usunąć w każdej chwili linkami z maili, które od nas dostaje.</li>
+      <li>Sprzedający odpowiada za treść Ogłoszenia i zapewnia, że: (a) ma prawo sprzedać rzecz, a rzecz pochodzi z legalnego źródła i nie jest podróbką, (b) opis, stan i cena są zgodne z prawdą, a wady (np. pęknięcia ramy) są opisane, (c) zdjęcia przedstawiają sprzedawaną rzecz i ma do nich prawa, (d) Ogłoszenie nie zawiera danych kontaktowych, linków ani danych osobowych innych osób.</li>
+      <li>Zakazane są Ogłoszenia: rzeczy niezwiązanych z tenisem, padlem lub squashem, podróbek, rzeczy pochodzących z kradzieży, ofert zakupu i zamiany bez sprzedaży, ogłoszeń powielonych, a także treści bezprawnych, obraźliwych lub wprowadzających w błąd.</li>
+      <li>Kupujący kontaktuje się ze Sprzedającym przez formularz pod Ogłoszeniem. Usługodawca przesyła wiadomość na e-mail Sprzedającego z adresem Kupującego jako adresem do odpowiedzi. Sprzedający, odpowiadając, ujawnia Kupującemu swój adres e-mail. Usługodawca nie przekazuje wiadomości zawierających linki i może ograniczyć liczbę wiadomości (ochrona przed spamem i oszustwami). Usługodawca nie przechowuje treści przekazanych wiadomości.</li>
+      <li><strong>Usługodawca nie jest stroną umowy sprzedaży</strong> między Sprzedającym a Kupującym, nie pośredniczy w płatnościach ani wysyłce i nie odpowiada za stan rzeczy, jej zgodność z Ogłoszeniem ani wykonanie umowy. Umowa sprzedaży między osobami prywatnymi podlega przepisom Kodeksu cywilnego. Kupującemu nie przysługuje prawo odstąpienia od umowy zawartej na odległość, które przysługuje przy zakupie od przedsiębiorcy.</li>
+      <li>Usługodawca świadczy usługę hostingu w rozumieniu art. 14 ustawy o świadczeniu usług drogą elektroniczną i art. 6 rozporządzenia (UE) 2022/2065 (akt o usługach cyfrowych). Nie sprawdza z góry wszystkich Ogłoszeń pod kątem zgodności z prawem, ale ocenia je przed publikacją i usuwa Ogłoszenia niezgodne z Regulaminem.</li>
+      <li><strong>Zgłaszanie Ogłoszeń.</strong> Każdy może zgłosić Ogłoszenie, które uważa za bezprawne lub niezgodne z Regulaminem, przyciskiem „Zgłoś ogłoszenie” albo pisząc na <a href={`mailto:${A.email}`}>{A.email}</a>. Zgłoszenie powinno zawierać adres Ogłoszenia, wyjaśnienie, dlaczego treść jest bezprawna lub niezgodna z Regulaminem, oraz imię i e-mail zgłaszającego (z wyjątkiem zgłoszeń dotyczących przestępstw przeciwko dzieciom). Rozpatrujemy zgłoszenia niezwłocznie, zwykle w ciągu 24 godzin, i informujemy zgłaszającego o decyzji.</li>
+      <li>Jeżeli Usługodawca nie opublikuje albo usunie Ogłoszenie, informuje Sprzedającego e-mailem o decyzji i jej uzasadnieniu (wskazując postanowienie Regulaminu lub przepis), o tym, że decyzję podjął człowiek, oraz o możliwości odwołania. Sprzedający może odwołać się, odpowiadając na tego maila w terminie 6 miesięcy. Odwołanie rozpatrujemy w ciągu 14 dni. Sprzedający i zgłaszający mogą też skorzystać z pozasądowych sposobów rozstrzygania sporów i drogi sądowej.</li>
+      <li>Usługodawca może zablokować możliwość dodawania Ogłoszeń z adresu e-mail, z którego wielokrotnie dodawano Ogłoszenia oczywiście bezprawne lub wysyłano spam, po uprzednim ostrzeżeniu.</li>
+      <li>Sprzedający udziela Usługodawcy nieodpłatnej, niewyłącznej licencji na wyświetlanie treści i zdjęć Ogłoszenia w Serwisie (także w wynikach wyszukiwarek i przy kartach rakiet) na czas publikacji Ogłoszenia. Ogłoszeń nie publikujemy w mediach społecznościowych bez osobnej zgody Sprzedającego.</li>
+      <li>Punkt kontaktowy dla organów państw członkowskich, Komisji Europejskiej i Użytkowników (art. 11 i 12 aktu o usługach cyfrowych): <a href={`mailto:${A.email}`}>{A.email}</a>, w języku polskim lub angielskim.</li>
     </ol>
   </>}
 

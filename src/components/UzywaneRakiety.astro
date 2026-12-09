@@ -1,0 +1,22 @@
+---
+// Pod kartą rakiety: używane egzemplarze z działu „Używane” (stan z ostatniej publikacji strony) albo zachęta do sprzedaży.
+import { OGLOSZENIA_WIDOCZNE, ogloszeniaRakiety } from '../data/ogloszenia.js';
+const { r } = Astro.props;
+const lista = OGLOSZENIA_WIDOCZNE ? ogloszeniaRakiety(r) : [];
+const od = lista.length ? Math.min(...lista.map((o) => o.cena)) : null;
+---
+{OGLOSZENIA_WIDOCZNE && (
+  <div class="karta uz-rakieta">
+    {lista.length > 0 ? (
+      <p><strong>♻️ Używana {r.model}: {lista.length} {lista.length === 1 ? 'ogłoszenie' : lista.length < 5 ? 'ogłoszenia' : 'ogłoszeń'} od {od.toLocaleString('pl-PL')} zł</strong>
+        <br />{lista.slice(0, 3).map((o, i) => <>{i > 0 && ' · '}<a href={`/uzywane/#o-${o.id}`}>{o.cena.toLocaleString('pl-PL')} zł, {o.miasto}</a></>)}</p>
+    ) : (
+      <p><strong>♻️ Masz tę rakietę i już nią nie grasz?</strong> Sprzedaj ją za darmo w dziale Używane, bez zakładania konta.</p>
+    )}
+    <a class="przycisk jasny" href={lista.length ? `/uzywane/?sport=${r.sport}` : '/uzywane/dodaj/'}>{lista.length ? 'Wszystkie używane' : 'Dodaj ogłoszenie'}</a>
+  </div>
+)}
+<style>
+  .uz-rakieta { margin-top: 16px; display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .uz-rakieta p { margin: 0; }
+</style>

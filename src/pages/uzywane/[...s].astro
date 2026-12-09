@@ -1,0 +1,253 @@
+---
+// Katalog ogłoszeń używanych rakiet. Strona powstaje tylko, gdy OGLOSZENIA_WIDOCZNE (src/data/ogloszenia.js).
+import Base from '../../layouts/Base.astro';
+import Okruszki from '../../components/Okruszki.astro';
+import { listaSportow, sporty } from '../../data/sporty.js';
+import { ogloszenia, OGLOSZENIA_URL, OGLOSZENIA_WIDOCZNE, PODGLAD_OGLOSZEN, STANY, adresZdjecia, DNI_WAZNOSCI } from '../../data/ogloszenia.js';
+import { rakiety } from '../../data/rakiety.js';
+import { najnizszaCena } from '../../data/ceny.js';
+export function getStaticPaths() { return OGLOSZENIA_WIDOCZNE ? [{ params: { s: undefined } }] : []; }
+
+// „Nowa kosztuje od…” dla ogłoszeń przypiętych do rakiety z bazy.
+const nowe = Object.fromEntries(ogloszenia.filter((o) => o.slug).map((o) => {
+  const r = rakiety.find((x) => x.slug === o.slug && x.sport === o.sport);
+  return [o.slug, r ? { u: r.url, n: r.pelnaNazwa, c: najnizszaCena(r) ?? null } : null];
+}).filter(([, v]) => v));
+const kolory = Object.fromEntries(listaSportow.map((s) => [s.id, s.kolor]));
+const nazwy = Object.fromEntries(listaSportow.map((s) => [s.id, s.nazwa]));
+const zl = (n) => `${Number(n).toLocaleString('pl-PL')} zł`;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: 'Używane rakiety do tenisa, padla i squasha – ogłoszenia',
+  itemListElement: ogloszenia.map((o, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Product', name: o.tytul, image: o.zdjecia.map((z) => adresZdjecia(z)),
+    offers: { '@type': 'Offer', price: o.cena, priceCurrency: 'PLN', itemCondition: o.stan === 'nowa' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition', availability: 'https://schema.org/InStock' } } })),
+};
+---
+<Base title="Używane rakiety: tenis, padel, squash – ogłoszenia" description="Kup lub sprzedaj używaną rakietę do tenisa, padla albo squasha. Ogłoszenia od graczy z całej Polski, bez zakładania konta. Twój e-mail zostaje ukryty." jsonld={ogloszenia.length ? [ld] : []}>
+  <Okruszki sciezka={[{ nazwa: 'Używane rakiety' }]} />
+  <section class="u-start">
+    <div>
+      <span class="znaczek akcent">Nowość · Ogłoszenia graczy</span>
+      <h1>Używane rakiety</h1>
+      <p class="lead">Rakiety od graczy dla graczy. Dodajesz ogłoszenie <strong>bez zakładania konta</strong>, a kupujący piszą do Ciebie przez Rakietomat: Twój e-mail nie jest widoczny na stronie.</p>
+    </div>
+    <a class="przycisk u-dodaj" href="/uzywane/dodaj/">+ Dodaj ogłoszenie za darmo</a>
+  </section>
+  {PODGLAD_OGLOSZEN && <p class="u-podglad">PODGLĄD: poniższe ogłoszenia to przykłady, nie prawdziwe oferty.</p>}
+
+  <div class="u-filtry" role="group" aria-label="Filtry ogłoszeń">
+    <div class="chipy">
+      <button type="button" class="chip aktywny" data-sport="">Wszystkie</button>
+      {listaSportow.map((s) => <button type="button" class="chip" data-sport={s.id} style={`--k:${s.kolor}`}>{s.nazwa}</button>)}
+    </div>
+    <input type="search" class="u-szukaj" placeholder="Szukaj: marka, model, miasto" aria-label="Szukaj w ogłoszeniach" />
+    <select class="u-sort" aria-label="Sortowanie">
+      <option value="nowe">Najnowsze</option><option value="tanie">Najtańsze</option><option value="drogie">Najdroższe</option>
+    </select>
+    <label class="u-wysylka"><input type="checkbox" /> Tylko z wysyłką</label>
+  </div>
+
+  <ul class="u-siatka" data-url={OGLOSZENIA_URL}>
+    {ogloszenia.map((o) => (
+      <li class="u-karta" data-id={o.id} data-sport={o.sport} data-cena={o.cena} data-data={o.data} data-wysylka={o.wysylka ? '1' : ''} data-szukaj={`${o.tytul} ${o.model || ''} ${o.miasto}`.toLowerCase()}>
+        <a href={`#o-${o.id}`} class="u-link">
+          <span class="u-foto"><img src={adresZdjecia(o.zdjecia[0], 500)} alt={o.tytul} loading="lazy" referrerpolicy="no-referrer" /></span>
+          <span class="u-sport" style={`--k:${kolory[o.sport]}`}>{nazwy[o.sport]}</span>
+          <strong class="u-tytul">{o.tytul}</strong>
+          <span class="u-cena">{zl(o.cena)}{o.neg && <small> · do negocjacji</small>}</span>
+          <span class="u-meta">{STANY[o.stan]} · {o.miasto}{o.wysylka && ' · wysyłka'}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="u-pusto" hidden>Nie ma jeszcze ogłoszeń w tym dziale. <a href="/uzywane/dodaj/">Dodaj pierwsze!</a></p>
+
+  <dialog class="u-okno" aria-label="Ogłoszenie">
+    <button type="button" class="u-zamknij" aria-label="Zamknij">✕</button>
+    <div class="u-tresc"></div>
+    <form class="u-kontakt" data-url={OGLOSZENIA_URL}>
+      <h3>Napisz do sprzedającego</h3>
+      <div class="u-wiersz">
+        <label>Twoje imię<input name="imie" required minlength="2" maxlength="40" autocomplete="given-name" /></label>
+        <label>Twój e-mail (do odpowiedzi)<input name="email" type="email" required maxlength="120" autocomplete="email" /></label>
+      </div>
+      <label>Wiadomość<textarea name="tekst" required minlength="10" maxlength="1500" rows="4" placeholder="Dzień dobry, czy rakieta jest aktualna? Kiedy mogę ją odebrać?"></textarea></label>
+      <input type="text" name="www" tabindex="-1" autocomplete="off" class="u-pulapka" aria-hidden="true" />
+      <label class="u-zgoda"><input type="checkbox" name="zasady" value="tak" required /> Zgadzam się, żeby Rakietomat przekazał moje imię, e-mail i wiadomość sprzedającemu (<a href="/prywatnosc/#ogloszenia" target="_blank">prywatność</a>).</label>
+      <button class="przycisk" type="submit">Wyślij wiadomość</button>
+      <p class="u-wynik" role="status" hidden></p>
+      <p class="u-male">Sprzedający dostanie Twoją wiadomość mailem i odpowie bezpośrednio na Twój adres. Linków w wiadomościach nie przekazujemy (ochrona przed oszustwami).</p>
+    </form>
+  </dialog>
+
+  <section class="karta u-bezpiecznie" id="bezpiecznie">
+    <h2>Kupuj i sprzedawaj bezpiecznie</h2>
+    <ul>
+      <li><strong>Najlepiej odbiór osobisty</strong> – obejrzyj rakietę, sprawdź ramę (pęknięcia przy główce i rączce) i rozmiar uchwytu.</li>
+      <li><strong>Nie klikaj w linki</strong> do „odbioru płatności”, „kuriera” czy „weryfikacji konta”, nawet jeśli wyglądają jak InPost, OLX lub bank. Rakietomat <strong>nie pośredniczy w płatnościach ani wysyłce</strong> i nigdy nie wysyła takich linków.</li>
+      <li>Nie podawaj danych karty, kodów BLIK ani haseł. Nie płać zaliczek osobom, których nie znasz.</li>
+      <li>Kupujesz od osoby prywatnej: nie przysługuje Ci prawo zwrotu w 14 dni jak w sklepie. Ustal stan rakiety przed zapłatą.</li>
+      <li>Zastanawiasz się, czy cena jest dobra? Przy wielu ogłoszeniach pokazujemy, ile kosztuje nowa rakieta w polskich sklepach.</li>
+      <li>Coś jest nie tak z ogłoszeniem? Kliknij <em>Zgłoś</em> pod ogłoszeniem. Sprawdzimy je w ciągu 24 godzin.</li>
+    </ul>
+    <p class="u-male">Rakietomat publikuje ogłoszenia osób prywatnych i nie jest stroną transakcji. Ogłoszenia są widoczne {DNI_WAZNOSCI} dni. <a href="/regulamin/#ogloszenia">Zasady ogłoszeń</a></p>
+  </section>
+
+  <script is:inline type="application/json" id="u-dane" set:html={JSON.stringify({ ogloszenia, nowe, kolory, nazwy, stany: STANY }).replace(/</g, '\\u003c')}></script>
+  <script>
+    type O = { id: string; sport: string; slug?: string; model?: string; tytul: string; stan: string; cena: number; neg: boolean; miasto: string; wysylka: boolean; odbior: boolean; uchwyt?: string; opis: string; zdjecia: string[]; podpis: string; data: string };
+    const D = JSON.parse(document.getElementById('u-dane')!.textContent!);
+    let lista: O[] = D.ogloszenia;
+    let nowe: Record<string, { u: string; n: string; c: number | null }> = D.nowe;
+    const siatka = document.querySelector<HTMLUListElement>('.u-siatka')!;
+    const okno = document.querySelector<HTMLDialogElement>('.u-okno')!;
+    const tresc = okno.querySelector<HTMLElement>('.u-tresc')!;
+    const form = okno.querySelector<HTMLFormElement>('.u-kontakt')!;
+    const URL_SKRYPTU = siatka.dataset.url || '';
+    const zdj = (z: string, s = 800) => (/^https?:/.test(z) ? z : `https://drive.google.com/thumbnail?id=${encodeURIComponent(z)}&sz=w${s}`);
+    const zl = (n: number) => `${Number(n).toLocaleString('pl-PL')} zł`;
+    const el = (tag: string, cls?: string, txt?: string) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+    const data = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' });
+
+    // Karta ogłoszenia (wszystko przez textContent – treści pisane przez użytkowników nigdy nie trafiają do innerHTML).
+    function karta(o: O) {
+      const li = el('li', 'u-karta'); Object.assign(li.dataset, { id: o.id, sport: o.sport, cena: String(o.cena), data: o.data, wysylka: o.wysylka ? '1' : '', szukaj: `${o.tytul} ${o.model || ''} ${o.miasto}`.toLowerCase() });
+      const a = el('a', 'u-link') as HTMLAnchorElement; a.href = `#o-${o.id}`;
+      const f = el('span', 'u-foto'); const img = el('img') as HTMLImageElement; img.src = zdj(o.zdjecia[0], 500); img.alt = o.tytul; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer'; f.append(img);
+      const s = el('span', 'u-sport', D.nazwy[o.sport]); s.style.setProperty('--k', D.kolory[o.sport]);
+      const c = el('span', 'u-cena', zl(o.cena)); if (o.neg) c.append(el('small', '', ' · do negocjacji'));
+      a.append(f, s, el('strong', 'u-tytul', o.tytul), c, el('span', 'u-meta', `${D.stany[o.stan] || ''} · ${o.miasto}${o.wysylka ? ' · wysyłka' : ''}`));
+      li.append(a); return li;
+    }
+
+    // Filtry
+    let sport = '';
+    const szukaj = document.querySelector<HTMLInputElement>('.u-szukaj')!, sort = document.querySelector<HTMLSelectElement>('.u-sort')!, wys = document.querySelector<HTMLInputElement>('.u-wysylka input')!;
+    function filtruj() {
+      const q = szukaj.value.trim().toLowerCase();
+      const karty = [...siatka.children] as HTMLElement[];
+      karty.sort((a, b) => sort.value === 'tanie' ? +a.dataset.cena! - +b.dataset.cena! : sort.value === 'drogie' ? +b.dataset.cena! - +a.dataset.cena! : b.dataset.data!.localeCompare(a.dataset.data!)).forEach((k) => siatka.append(k));
+      let widac = 0;
+      karty.forEach((k) => { const ok = (!sport || k.dataset.sport === sport) && (!q || q.split(/\s+/).every((c) => k.dataset.szukaj!.includes(c))) && (!wys.checked || k.dataset.wysylka); k.hidden = !ok; if (ok) widac++; });
+      document.querySelector<HTMLElement>('.u-pusto')!.hidden = widac > 0;
+    }
+    document.querySelectorAll<HTMLButtonElement>('.u-filtry .chip').forEach((b) => b.addEventListener('click', () => {
+      sport = b.dataset.sport!; document.querySelectorAll('.u-filtry .chip').forEach((x) => x.classList.toggle('aktywny', x === b)); filtruj();
+    }));
+    [szukaj, sort, wys].forEach((x) => x.addEventListener('input', filtruj));
+
+    // Szczegóły ogłoszenia w oknie (adres #o-ID można udostępnić).
+    function otworz(id: string) {
+      const o = lista.find((x) => x.id === id);
+      if (!o) { if (lista.length) history.replaceState(null, '', location.pathname); return; }
+      tresc.replaceChildren();
+      const galeria = el('div', 'u-galeria');
+      o.zdjecia.forEach((z) => { const a = el('a') as HTMLAnchorElement; a.href = zdj(z, 1600); a.target = '_blank'; a.rel = 'noopener'; const i = el('img') as HTMLImageElement; i.src = zdj(z, 1000); i.alt = o.tytul; i.referrerPolicy = 'no-referrer'; a.append(i); galeria.append(a); });
+      const s = el('span', 'u-sport', D.nazwy[o.sport]); s.style.setProperty('--k', D.kolory[o.sport]);
+      const h = el('h2', '', o.tytul);
+      const cena = el('p', 'u-cena-duza', zl(o.cena)); if (o.neg) cena.append(el('small', '', ' · do negocjacji'));
+      const fakty = el('ul', 'u-fakty');
+      [['Stan', D.stany[o.stan]], ['Lokalizacja', o.miasto], ['Odbiór', [o.odbior && 'osobisty', o.wysylka && 'wysyłka'].filter(Boolean).join(' lub ')], ['Uchwyt', o.uchwyt], ['Sprzedaje', o.podpis], ['Dodane', data(o.data)]]
+        .filter(([, v]) => v).forEach(([k, v]) => { const li = el('li'); li.append(el('b', '', k + ': '), document.createTextNode(String(v))); fakty.append(li); });
+      const opis = el('p', 'u-opis', o.opis);
+      tresc.append(galeria, s, h, cena, fakty);
+      const n = o.slug && nowe[o.slug];
+      if (n) { const p = el('p', 'u-nowa'); const a = el('a', '', n.n) as HTMLAnchorElement; a.href = n.u; p.append('Model z naszej bazy: ', a, n.c ? ` · nowa w polskich sklepach od ${zl(n.c)}` : ''); tresc.append(p); }
+      else if (o.model) tresc.append(el('p', 'u-nowa', 'Model: ' + o.model));
+      const zglos = el('a', 'u-zglos', 'Zgłoś ogłoszenie') as HTMLAnchorElement;
+      zglos.href = `mailto:kontakt@rakietomat.pl?subject=${encodeURIComponent('Zgłoszenie ogłoszenia ' + o.id)}&body=${encodeURIComponent('Ogłoszenie: ' + location.origin + '/uzywane/#o-' + o.id + '\nDlaczego zgłaszasz (np. podróbka, oszustwo, cudze zdjęcia):\n')}`;
+      tresc.append(opis, zglos);
+      form.dataset.id = o.id; form.classList.remove('wyslany'); form.reset(); form.querySelector<HTMLElement>('.u-wynik')!.hidden = true; form.querySelector('button')!.disabled = false;
+      form.dataset.start = String(Date.now());
+      if (!okno.open) okno.showModal();
+      // @ts-ignore
+      if (window.gtag) gtag('event', 'ogloszenie_otwarte', { sport: o.sport });
+    }
+    const zHasha = () => { const m = location.hash.match(/^#o-([a-f0-9]{8})$/); if (m) otworz(m[1]); else if (okno.open) okno.close(); };
+    window.addEventListener('hashchange', zHasha);
+    okno.addEventListener('close', () => { if (location.hash.startsWith('#o-')) history.pushState(null, '', location.pathname + location.search); });
+    okno.querySelector('.u-zamknij')!.addEventListener('click', () => okno.close());
+    okno.addEventListener('click', (e) => { if (e.target === okno) okno.close(); });
+
+    // Wiadomość do sprzedającego
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const wynik = form.querySelector<HTMLElement>('.u-wynik')!, d = new FormData(form);
+      const pokaz = (t: string, ok = false) => { wynik.hidden = false; wynik.textContent = t; wynik.classList.toggle('ok', ok); };
+      const tekst = String(d.get('tekst') || '').trim();
+      if (/https?:|www\./i.test(tekst)) { pokaz('Usuń linki z wiadomości – nie przekazujemy ich (ochrona przed oszustwami).'); return; }
+      const btn = form.querySelector('button')!; btn.disabled = true;
+      const body = new URLSearchParams({ typ: 'ogl-wiadomosc', id: form.dataset.id!, imie: String(d.get('imie') || '').trim(), email: String(d.get('email') || '').trim(), tekst, zasady: d.get('zasady') ? 'tak' : '', www: String(d.get('www') || ''), czas: String(Math.round((Date.now() - +form.dataset.start!) / 1000)) });
+      try {
+        if (URL_SKRYPTU) await fetch(URL_SKRYPTU, { method: 'POST', mode: 'no-cors', body });
+        pokaz('Wysłane! Sprzedający odpowie na Twój e-mail. Sprawdź też folder Spam.', true); form.classList.add('wyslany');
+        // @ts-ignore
+        if (window.gtag) gtag('event', 'ogloszenie_wiadomosc');
+      } catch { pokaz('Nie udało się wysłać. Spróbuj za chwilę.'); btn.disabled = false; }
+    });
+
+    const zAdresu = new URLSearchParams(location.search).get('sport');
+    if (zAdresu) document.querySelector<HTMLButtonElement>(`.u-filtry .chip[data-sport="${zAdresu.replace(/[^a-z]/g, '')}"]`)?.click();
+    filtruj(); zHasha();
+    // Aktualna lista prosto ze skryptu: nowe ogłoszenia widać od razu, zakończone znikają.
+    if (URL_SKRYPTU) fetch(URL_SKRYPTU + '?a=ogloszenia').then((r) => r.json()).then(async (d) => {
+      if (!d || !Array.isArray(d.ogloszenia)) return;
+      lista = d.ogloszenia;
+      const brak = lista.filter((o) => o.slug && !(o.slug in nowe));
+      if (brak.length) { try { const rak: { s: string; sp: string; n: string; u: string; c: number | null }[] = await (await fetch('/uzywane/rakiety.json')).json(); brak.forEach((o) => { const r = rak.find((x) => x.s === o.slug && x.sp === o.sport); if (r) nowe[o.slug!] = { u: r.u, n: r.n, c: r.c }; }); } catch {} }
+      siatka.replaceChildren(...lista.map(karta)); filtruj(); zHasha();
+    }).catch(() => {});
+  </script>
+  <style is:global>
+    .u-start { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin: 10px 0 18px; }
+    .u-start h1 { margin: 6px 0; }
+    .u-start .lead { max-width: 62ch; margin: 0; }
+    .u-dodaj { font-size: 1.05rem; padding: 13px 22px; }
+    .u-podglad { background: #fff3c4; border: 1px dashed #d9a400; border-radius: 10px; padding: 8px 12px; font-weight: 700; }
+    .u-filtry { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0 16px; }
+    .u-filtry .chipy { margin: 0; }
+    .u-filtry .chip.aktywny { background: var(--k, var(--akcent)); border-color: var(--k, var(--akcent)); color: #fff; }
+    .u-szukaj, .u-sort { padding: 9px 12px; border: 1px solid var(--linia); border-radius: 999px; font: inherit; background: #fff; }
+    .u-szukaj { flex: 1 1 220px; }
+    .u-wysylka { display: flex; gap: 6px; align-items: center; font-size: .92rem; }
+    .u-siatka { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .u-karta[hidden] { display: none; }
+    .u-link { display: flex; flex-direction: column; gap: 4px; background: #fff; border: 1px solid var(--linia); border-radius: 14px; padding: 10px; color: var(--tekst); height: 100%; transition: box-shadow .15s, transform .15s; }
+    main li a.u-link, .u-link * { text-decoration: none; }
+    .u-link:hover { text-decoration: none; box-shadow: 0 8px 24px rgba(20,32,46,.1); transform: translateY(-2px); }
+    .u-foto { aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #f3f5f8; display: block; margin-bottom: 6px; }
+    .u-foto img { width: 100%; height: 100%; object-fit: contain; }
+    .u-sport { align-self: flex-start; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #fff; background: var(--k); border-radius: 999px; padding: 2px 9px; }
+    .u-tytul { line-height: 1.25; }
+    .u-cena { font-size: 1.2rem; font-weight: 800; color: var(--czerwony, #d0192f); }
+    .u-cena small, .u-cena-duza small { font-size: .78rem; font-weight: 500; color: var(--szary); }
+    .u-meta { font-size: .82rem; color: var(--szary); }
+    .u-pusto { margin: 20px 0; color: var(--szary); }
+    .u-okno { width: min(760px, 94vw); max-height: 92vh; border: 0; border-radius: 18px; padding: 22px; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+    .u-okno::backdrop { background: rgba(10,14,20,.55); }
+    .u-zamknij { position: sticky; top: 0; float: right; border: 0; background: #f1f3f6; border-radius: 999px; width: 36px; height: 36px; font-size: 1rem; cursor: pointer; }
+    .u-galeria { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin-bottom: 12px; }
+    .u-galeria a { flex: 0 0 auto; scroll-snap-align: start; }
+    .u-galeria img { height: 300px; max-width: 80vw; object-fit: contain; border-radius: 12px; background: #f3f5f8; }
+    .u-tresc h2 { margin: 8px 0 4px; }
+    .u-cena-duza { font-size: 1.6rem; font-weight: 800; color: var(--czerwony, #d0192f); margin: 0 0 8px; }
+    .u-fakty li { margin: 0; }
+    .u-fakty { list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .92rem; }
+    .u-opis { white-space: pre-line; }
+    .u-nowa { background: #f5f7fa; border-radius: 10px; padding: 8px 12px; font-size: .92rem; }
+    .u-zglos { font-size: .8rem; color: var(--szary); }
+    .u-kontakt { display: grid; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--linia); }
+    .u-kontakt h3 { margin: 0; }
+    .u-kontakt label { display: grid; gap: 4px; font-size: .9rem; font-weight: 600; }
+    .u-kontakt input:not([type=checkbox]), .u-kontakt textarea { padding: 9px 11px; border: 1px solid var(--linia); border-radius: 10px; font: inherit; font-weight: 400; }
+    .u-wiersz { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .u-kontakt .u-zgoda { display: block; font-weight: 400; font-size: .82rem; }
+    .u-pulapka { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    .u-wynik { margin: 0; font-weight: 700; color: #b3261e; }
+    .u-wynik.ok { color: #17803d; }
+    .u-kontakt.wyslany > :not(.u-wynik):not(h3) { display: none; }
+    .u-male { font-size: .78rem; color: var(--szary); margin: 0; }
+    .u-bezpiecznie { margin-top: 30px; max-width: 86ch; }
+    .u-bezpiecznie li { margin: 6px 0; }
+    @media (max-width: 640px) { .u-siatka { grid-template-columns: 1fr 1fr; gap: 10px; } .u-wiersz { grid-template-columns: 1fr; } .u-galeria img { height: 220px; } .u-okno { padding: 16px; } }
+  </style>
+</Base>
