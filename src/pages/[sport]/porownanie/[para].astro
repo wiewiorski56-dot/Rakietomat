@@ -8,6 +8,7 @@ import { pary, paryRakiety, analiza } from '../../../data/porownania.js';
 import { oferty, zl } from '../../../data/ceny.js';
 import { etykiety } from '../../../data/etykiety.js';
 import { zdjecie } from '../../../data/zdjecia.js';
+import { jakGra, tanszaAlternatywa } from '../../../data/opis-rakiety.js';
 export function getStaticPaths() { return pary.map((p) => ({ params: { sport: p.sport, para: p.slug }, props: { p } })); }
 const { p } = Astro.props;
 const { a, b } = p;
@@ -20,6 +21,15 @@ const klucze = Object.keys(a.parametry);
 const tansza = ca === cb ? null : ca < cb ? a : b;
 const roznica = Math.abs(ca - cb);
 const inne = [...new Set([...paryRakiety(a), ...paryRakiety(b)])].filter((x) => x !== p).slice(0, 6);
+const POZ = ['', 'początkujących', 'średnio zaawansowanych', 'zaawansowanych'];
+const trzecia = (() => { const t = tansza ? tanszaAlternatywa(tansza) : null; return t && t.r !== a && t.r !== b ? t : null; })();
+const latwiejsza = a.poziom[0] === b.poziom[0] ? null : a.poziom[0] < b.poziom[0] ? a : b;
+const pytania = [
+  { p: `Która jest lepsza: ${krotka(a)} czy ${krotka(b)}?`, o: `Nie ma jednej lepszej, bo pasują do innej gry. ${dlaA.length ? `${krotka(a)} wybierz, jeśli ${dlaA[0]}.` : ''} ${dlaB.length ? `${krotka(b)} wybierz, jeśli ${dlaB[0]}.` : ''}`.replace(/\s+/g, ' ').trim() },
+  { p: `Która jest tańsza?`, o: tansza ? `Obecnie tańsza jest ${krotka(tansza)}: od ${zl(Math.min(ca, cb))}, czyli o ${zl(roznica)} mniej niż ${krotka(tansza === a ? b : a)} (najniższe sprawdzone ceny w polskich sklepach).` : `Obie kosztują teraz tyle samo: od ${zl(ca)}.` },
+  { p: `Która jest lepsza dla mniej zaawansowanego gracza?`, o: latwiejsza ? `${krotka(latwiejsza)}: według naszych danych nadaje się już dla graczy ${POZ[latwiejsza.poziom[0]]}, a ${krotka(latwiejsza === a ? b : a)} dopiero dla ${POZ[(latwiejsza === a ? b : a).poziom[0]]}.` : `Obie są przeznaczone dla tego samego poziomu (od graczy ${POZ[a.poziom[0]]}), więc o wyborze zdecyduje styl gry i cena.` },
+];
+const ldFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: pytania.map((q) => ({ '@type': 'Question', name: q.p, acceptedAnswer: { '@type': 'Answer', text: q.o } })) };
 const tytul = `${krotka(a)} vs ${krotka(b)} – porównanie i ceny`;
 const opis = `${krotka(a)} czy ${krotka(b)}? Parametry obok siebie, dla kogo jest każda z rakiet i najniższe ceny w polskich sklepach: ${zl(ca)} vs ${zl(cb)}.`;
 const ld = {
@@ -27,7 +37,7 @@ const ld = {
   itemListElement: [a, b].map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(r.url, Astro.site).href, name: r.pelnaNazwa })),
 };
 ---
-<Base title={tytul} description={opis} sport={p.sport} aktywna="ranking" jsonld={[ld]} obraz={strony[0].foto?.url}>
+<Base title={tytul} description={opis} sport={p.sport} aktywna="ranking" jsonld={[ld, ldFaq]} obraz={strony[0].foto?.url}>
   <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${p.sport}/` }, { nazwa: 'Porównania', url: `/${p.sport}/porownania/` }, { nazwa: `${krotka(a)} vs ${krotka(b)}` }]} />
   <h1>{a.pelnaNazwa} <span class="vs-znak">vs</span> {b.pelnaNazwa}</h1>
   <p class="vs-lead">
@@ -67,6 +77,16 @@ const ld = {
   </section>
 
   <section class="sekcja vs-siatka">
+    {[a, b].map((r) => (
+      <div class="karta">
+        <h2>Jak gra {krotka(r)}?</h2>
+        {jakGra(r).slice(0, 3).map((t) => <p>{t}</p>)}
+        <p style="margin-bottom:0"><a href={r.url}>Pełny opis i FAQ →</a></p>
+      </div>
+    ))}
+  </section>
+
+  <section class="sekcja vs-siatka">
     {[[a, dlaA, a.plusy], [b, dlaB, b.plusy]].map(([r, rady, plusy]) => (
       <div class="karta">
         <h2>Wybierz {krotka(r)}, jeśli…</h2>
@@ -75,6 +95,14 @@ const ld = {
       </div>
     ))}
   </section>
+
+  {trzecia && (
+    <a class="karta tansza-vs" href={trzecia.r.url} data-miejsce="porownanie_trzecia">
+      <span class="znaczek zielony">Trzecia opcja: taniej</span>
+      <strong>{trzecia.r.pelnaNazwa}</strong>
+      <span>Parametry podobne do {krotka(tansza)}, od <b>{zl(trzecia.cena)}</b> (jeszcze {zl(trzecia.oszczednosc)} mniej) →</span>
+    </a>
+  )}
 
   <section class="sekcja vs-siatka">
     {strony.map(({ r, o }) => (
@@ -97,6 +125,11 @@ const ld = {
     ))}
   </section>
 
+  <section class="sekcja faq-vs">
+    <h2>{krotka(a)} czy {krotka(b)}? Najczęstsze pytania</h2>
+    <div class="karta">{pytania.map((q) => <div><h3>{q.p}</h3><p>{q.o}</p></div>)}</div>
+  </section>
+
   {inne.length > 0 && (
     <section class="sekcja">
       <div class="sekcja-tytul"><h2>Inne porównania</h2><a href={`/${p.sport}/porownania/`}>Wszystkie porównania →</a></div>
@@ -107,6 +140,13 @@ const ld = {
 
   <style is:global>
     .vs-znak { display: inline-block; font-size: .7em; padding: 2px 10px; border-radius: 999px; background: var(--akcent); color: #fff; vertical-align: middle; margin: 0 4px; }
+    .tansza-vs { display: flex; flex-direction: column; gap: 4px; margin-top: 20px; text-decoration: none; color: var(--tekst); border: 1.5px solid #b7e4c7; }
+    .tansza-vs .znaczek { align-self: flex-start; }
+    .tansza-vs span:last-child { color: var(--szary); }
+    .faq-vs .karta > div { border-bottom: 1px solid var(--linia); padding: 6px 0; }
+    .faq-vs .karta > div:last-child { border-bottom: 0; }
+    .faq-vs h3 { font-size: 1rem; margin: 4px 0; }
+    .faq-vs p { margin: 4px 0; }
     .vs-lead { font-size: 1.05rem; max-width: 70ch; }
     .vs-siatka { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .vs-kol { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
