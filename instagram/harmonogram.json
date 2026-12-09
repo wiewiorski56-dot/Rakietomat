@@ -355,7 +355,7 @@
     "data": "2026-12-09",
     "godzina": "18:30",
     "typ": "karuzela",
-    "status": "zaakceptowane",
+    "status": "opublikowane",
     "temat": "ALCARAZ vs SINNER",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-01-tenis/slajd-1.jpg",
@@ -364,17 +364,19 @@
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-01-tenis/slajd-4.jpg",
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-01-tenis/slajd-5.jpg"
     ],
-    "opis": "ALCARAZ vs SINNER 🎾 Czym grają dwaj najlepsi tenisiści świata?\n\n🅰️ Babolat Pure Aero 98 (gra nią Carlos Alcaraz, Arthur Fils)\nok. 1149 zł · zaawansowani → turniejowi\n\n🅱️ Head Speed Pro (gra nią Jannik Sinner, Novak Djokovic, Rafael Jódar)\nok. 1099 zł · zaawansowani → turniejowi\n\nPure Aero 98 to rakieta do agresywnego topspinu: naciąg 16x20 i sztywniejsza rama (67 RA) dają dużo rotacji i mocy. Speed Pro jest cięższy (310 g) i ma gęsty naciąg 18x20, więc daje kontrolę przy płaskich, szybkich uderzeniach i jest bardziej komfortowy (62 RA). Obie są dla zaawansowanych.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nTeam Carlos czy Team Jannik? Napisz w komentarzu 👇\n\n#rakietomat #tenis #tenisziemny #rakietatenisowa #tenispolska #tennis #tennisracket"
+    "opis": "ALCARAZ vs SINNER 🎾 Czym grają dwaj najlepsi tenisiści świata?\n\n🅰️ Babolat Pure Aero 98 (gra nią Carlos Alcaraz, Arthur Fils)\nok. 1149 zł · zaawansowani → turniejowi\n\n🅱️ Head Speed Pro (gra nią Jannik Sinner, Novak Djokovic, Rafael Jódar)\nok. 1099 zł · zaawansowani → turniejowi\n\nPure Aero 98 to rakieta do agresywnego topspinu: naciąg 16x20 i sztywniejsza rama (67 RA) dają dużo rotacji i mocy. Speed Pro jest cięższy (310 g) i ma gęsty naciąg 18x20, więc daje kontrolę przy płaskich, szybkich uderzeniach i jest bardziej komfortowy (62 RA). Obie są dla zaawansowanych.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nTeam Carlos czy Team Jannik? Napisz w komentarzu 👇\n\n#rakietomat #tenis #tenisziemny #rakietatenisowa #tenispolska #tennis #tennisracket",
+    "media_id": "18220542907316735"
   },
   {
     "data": "2026-12-09",
     "godzina": "18:30",
     "typ": "youtube",
-    "status": "zaakceptowane",
+    "status": "błąd",
     "temat": "YouTube: Rolka z głosem: padel top 4",
     "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-4-padel-top-4.mp4",
     "tytul": "Top 4 rakiety do padla #shorts",
-    "opis": "Top 4 rakiety do padla 🔥 Nox AT10, Bullpadel Vertex 05, Head Coello i Babolat Viper.\n\nTa sama rakieta potrafi mieć różną cenę w różnych sklepach. Na Rakietomacie widzisz wszystkie obok siebie.\n\nKtóra jest Twoja? 👇\n\n👉 https://rakietomat.pl \n\n#padel #padelpolska #nox #bullpadel #head #babolat #rakietomat #shorts"
+    "opis": "Top 4 rakiety do padla 🔥 Nox AT10, Bullpadel Vertex 05, Head Coello i Babolat Viper.\n\nTa sama rakieta potrafi mieć różną cenę w różnych sklepach. Na Rakietomacie widzisz wszystkie obok siebie.\n\nKtóra jest Twoja? 👇\n\n👉 https://rakietomat.pl \n\n#padel #padelpolska #nox #bullpadel #head #babolat #rakietomat #shorts",
+    "uwaga": "9.12 18:30: dzienny limit Windsor.ai (plan próbny) 1 upload YouTube na dobę już wykorzystany"
   },
   {
     "data": "2026-12-09",
