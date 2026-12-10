@@ -417,9 +417,10 @@
     "data": "2026-12-10",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "zaakceptowane",
+    "status": "opublikowane",
     "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
-    "rakieta": "Wilson Pro Staff 97 v14 2023"
+    "rakieta": "Wilson Pro Staff 97 v14 2023",
+    "media_id": "18133281763865818"
   },
   {
     "data": "2026-12-10",
