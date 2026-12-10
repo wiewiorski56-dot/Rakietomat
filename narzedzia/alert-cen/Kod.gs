@@ -8,7 +8,8 @@
  *  - sprawdzCeny: raz dziennie czyta https://rakietomat.pl/ceny-alerty.json i wysyła maile, gdy cena spadła do progu,
  *  - usuwa niepotwierdzone zapisy po 7 dniach, wypisane adresy i wysłane alerty (bez newslettera) po 30 dniach (RODO),
  *  - opinie graczy: doPost z typ=opinia zapisuje opinię do arkusza „Opinie” (do moderacji, mail do Rakietomatu),
- *    doGet ?a=opinie zwraca opinie z „TAK” w kolumnie „Publikuj” (pobiera je strona przy publikacji).
+ *    doGet ?a=opinie zwraca opinie z „TAK” w kolumnie „Publikuj” (pobiera je strona przy publikacji),
+ *  - ogłoszenia używanych rakiet: osobny plik Ogloszenia.gs w tym samym projekcie.
  * Instrukcja wdrożenia: narzedzia/alert-cen/INSTRUKCJA.md
  */
 
@@ -21,8 +22,19 @@ var MAX_ZAPISOW_NA_GODZINE = 60; // ochrona limitu maili (Gmail: 100 odbiorców 
 var NAGLOWKI = ['Data', 'Email', 'Sport', 'Rakieta (slug)', 'Nazwa', 'Cena przy zapisie', 'Próg', 'Newsletter', 'Token', 'Potwierdzony', 'Wysłano alert', 'Wypisany', 'Strona'];
 var K = { data: 0, email: 1, sport: 2, slug: 3, nazwa: 4, cena: 5, prog: 6, newsletter: 7, token: 8, potw: 9, wyslano: 10, wypisany: 11, strona: 12 };
 
+// Arkusz z danymi: ten, do którego przypięty jest skrypt, a w samodzielnym projekcie (script.google.com)
+// arkusz „Rakietomat – formularze” tworzony automatycznie przy pierwszym uruchomieniu (jego adres jest w Dzienniku po „instaluj”).
+function arkuszGlowny_() {
+  var a = SpreadsheetApp.getActiveSpreadsheet();
+  if (a) return a;
+  var p = PropertiesService.getScriptProperties(), id = p.getProperty('ARKUSZ_ID');
+  if (id) return SpreadsheetApp.openById(id);
+  var nowy = SpreadsheetApp.create('Rakietomat – formularze');
+  p.setProperty('ARKUSZ_ID', nowy.getId());
+  return nowy;
+}
 function arkusz_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = arkuszGlowny_();
   var sh = ss.getSheetByName('Alerty') || ss.insertSheet('Alerty');
   if (sh.getLastRow() === 0) { sh.appendRow(NAGLOWKI); sh.setFrozenRows(1); }
   return sh;
@@ -39,6 +51,7 @@ function link_(akcja, token) { return ScriptApp.getService().getUrl() + '?a=' + 
 function doPost(e) {
   var p = (e && e.parameter) || {};
   if (p.typ === 'opinia') return zapiszOpinie_(p);
+  if (p.typ === 'ogl-nowe') return zapiszOgloszenie_(p); // Ogloszenia.gs
   var email = String(p.email || '').trim().toLowerCase();
   var slug = String(p.slug || '');
   var prog = Number(p.prog);
@@ -88,6 +101,7 @@ function wyslijPotwierdzenie_(email, nazwa, token) {
 function doGet(e) {
   var a = e && e.parameter && e.parameter.a, t = e && e.parameter && e.parameter.t;
   if (a === 'opinie') return listaOpinii_();
+  if (a === 'ogloszenia' || /^ogl/.test(a || '')) return doGetOgl_(e); // Ogloszenia.gs
   if (!t || !/^[a-f0-9]{32}$/.test(t)) return strona_('Nieprawidłowy link.');
   var sh = arkusz_(), w = wiersze_(sh);
   var idx = -1;
@@ -159,8 +173,10 @@ function wyslijAlert_(r, cena, sklep, adres) {
 function instaluj() {
   arkusz_();
   arkuszOpinii_();
+  instalujOgloszenia_();
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'sprawdzCeny') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('sprawdzCeny').timeBased().everyDays(1).atHour(9).inTimezone('Europe/Warsaw').create();
+  console.log('Gotowe. Arkusz z danymi: ' + arkuszGlowny_().getUrl());
 }
 
 // ---------- opinie graczy ----------
@@ -173,7 +189,7 @@ var MAX_OPINII_NA_GODZINE = 30;
 var POWIADOM_O_OPINII = 'rakietomatpl@gmail.com';
 
 function arkuszOpinii_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = arkuszGlowny_();
   var sh = ss.getSheetByName('Opinie') || ss.insertSheet('Opinie');
   if (sh.getLastRow() === 0) { sh.appendRow(NAGLOWKI_OPINII); sh.setFrozenRows(1); }
   return sh;
@@ -208,7 +224,7 @@ function zapiszOpinie_(p) {
   if (MailApp.getRemainingDailyQuota() > 20) {
     MailApp.sendEmail({ to: POWIADOM_O_OPINII, subject: 'Nowa opinia do moderacji: ' + String(p.nazwa || slug).slice(0, 80), name: NADAWCA,
       htmlBody: '<p><b>' + esc_(podpis) + '</b> (' + ocena + '/5) o <b>' + esc_(p.nazwa || slug) + '</b>:</p><blockquote>' + esc_(tekst).replace(/\n/g, '<br>') + '</blockquote>'
-        + '<p>Żeby opublikować, wpisz <b>TAK</b> w kolumnie „Publikuj” w arkuszu „Opinie” (<a href="' + SpreadsheetApp.getActiveSpreadsheet().getUrl() + '">otwórz arkusz</a>).</p>' });
+        + '<p>Żeby opublikować, wpisz <b>TAK</b> w kolumnie „Publikuj” w arkuszu „Opinie” (<a href="' + arkuszGlowny_().getUrl() + '">otwórz arkusz</a>).</p>' });
   }
   return odp_('ok');
 }

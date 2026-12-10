@@ -3,11 +3,13 @@ import DokumentPrawny from '../components/DokumentPrawny.astro';
 import { administrator as A, dokumenty as D, sieciPartnerskie } from '../data/administrator.js';
 import { ALERT_WIDOCZNY as ALERT } from '../data/alerty.js';
 import { OPINIE_WIDOCZNE as OPINIE } from '../data/opinie.js';
+import { OGLOSZENIA_WIDOCZNE as OGL } from '../data/ogloszenia.js';
 const spis = [
   ['administrator', 'Administrator'], ['skrot', 'W skrócie'], ['cele', 'Cele, podstawy i okres przetwarzania'],
   ['analityka', 'Google Analytics 4'], ['hosting', 'Hosting, logi i zdjęcia z serwerów sklepów'], ['afiliacja', 'Linki partnerskie i kody rabatowe'],
   ...(ALERT ? [['alert', 'Alert ceny i newsletter']] : []),
   ...(OPINIE ? [['opinie', 'Opinie graczy']] : []),
+  ...(OGL ? [['ogloszenia', 'Ogłoszenia używanych rakiet']] : []),
   ['kontakt', 'Kontakt e-mail i współpraca'], ['social', 'Instagram i Facebook'], ['katalogi', 'Listy sklepów, klubów i trenerów'], ['odbiorcy', 'Odbiorcy danych'],
   ['transfer', 'Przekazywanie danych poza EOG'], ['prawa', 'Twoje prawa'], ['inne', 'Postanowienia końcowe'],
 ];
@@ -24,6 +26,7 @@ const spis = [
       ? <li>Nie prowadzimy kont użytkowników. Jedyny formularz to <a href="#alert">alert ceny</a>: jeśli się zapiszesz, używamy Twojego adresu e-mail tylko do wysłania alertu (i newslettera, jeśli go zaznaczysz).</li>
       : <li>Nie prowadzimy kont użytkowników, nie mamy newslettera ani formularzy, które wysyłałyby dane na nasz serwer.</li>}
     {OPINIE && <li>Jeśli dodasz <a href="#opinie">opinię o rakiecie</a>, publikujemy Twój podpis (imię lub pseudonim), ocenę i treść. Nie pytamy o e-mail.</li>}
+    {OGL && <li>Jeśli dodasz <a href="#ogloszenia">ogłoszenie</a>, Twój e-mail zostaje ukryty: używamy go tylko do potwierdzenia ogłoszenia i maili o jego statusie.</li>}
     <li>Odpowiedzi w Dobieraczu i wyszukiwarce działają tylko w Twojej przeglądarce i nie są nam przesyłane.</li>
     <li>Google Analytics uruchamia się <strong>wyłącznie po Twojej zgodzie</strong> w banerze cookies.</li>
     <li>Gdy klikasz link do sklepu, sklep i sieć partnerska mogą zapisać informację, że przyszedłeś od nas. To ich pliki cookies, na ich stronie.</li>
@@ -39,6 +42,7 @@ const spis = [
       <tr><td>Statystyki odwiedzin (Google Analytics 4)</td><td>Identyfikator cookie, przybliżona lokalizacja (miasto/kraj), urządzenie, przeglądarka, odwiedzone strony, kliknięcia „Do sklepu” i „Kopiuj kod”</td><td>Art. 6 ust. 1 lit. a RODO – Twoja zgoda</td><td>{D.gaRetencja} w Google Analytics, albo do wycofania zgody</td></tr>
       {ALERT && <tr><td>Alert ceny („Powiadom mnie, gdy rakieta stanieje”)</td><td>Adres e-mail, wybrana rakieta, próg ceny, data zapisu i potwierdzenia, adres strony, z której się zapisano</td><td>Art. 6 ust. 1 lit. a RODO – Twoja zgoda (potwierdzona kliknięciem w link w mailu)</td><td>Niepotwierdzony zapis: 7 dni. Potwierdzony: do wysłania alertu i 30 dni później albo do wypisania się</td></tr>}
       {OPINIE && <tr><td>Publikacja opinii o rakiecie</td><td>Podpis (imię lub pseudonim), ocena, poziom gry, czas gry rakietą, treść opinii, data, adres strony</td><td>Art. 6 ust. 1 lit. b RODO – świadczenie usługi publikacji opinii na Twoje żądanie (Regulamin § 9a); moderacja i obsługa zgłoszeń: art. 6 ust. 1 lit. f RODO</td><td>Opublikowana: do czasu usunięcia na Twoją prośbę lub przez nas. Odrzucona: do 30 dni</td></tr>}
+      {OGL && <tr><td>Publikacja ogłoszenia używanej rakiety</td><td>Adres e-mail (niepublikowany), podpis, miasto, treść i zdjęcia ogłoszenia, cena, link do oferty w serwisie sprzedażowym, daty, status</td><td>Art. 6 ust. 1 lit. b RODO – świadczenie usługi na Twoje żądanie (Regulamin § 9b); moderacja, zgłoszenia i bezpieczeństwo: art. 6 ust. 1 lit. f RODO</td><td>Do 60 dni od dodania (30 dni publikacji i 30 dni na obsługę zgłoszeń), potem automatycznie usuwane razem ze zdjęciami. Od razu po kliknięciu linku zakończenia z maila</td></tr>}
       {ALERT && <tr><td>Newsletter z okazjami (tylko jeśli zaznaczysz)</td><td>Adres e-mail, data zgody</td><td>Art. 6 ust. 1 lit. a RODO – Twoja zgoda</td><td>Do wypisania się (link w każdym mailu)</td></tr>}
       <tr><td>Odpowiedź na wiadomość e-mail, zgłoszenie błędu, reklamacja</td><td>Adres e-mail, imię i nazwisko (jeśli podasz), treść wiadomości</td><td>Art. 6 ust. 1 lit. f RODO – odpowiedź na Twoją wiadomość; przy reklamacji także lit. b</td><td>Do zakończenia sprawy, potem do 3 lat (okres przedawnienia roszczeń)</td></tr>
       <tr><td>Współpraca ze sklepami, dystrybutorami, klubami i twórcami</td><td>Dane kontaktowe osób reprezentujących firmy (imię, nazwisko, służbowy e-mail, telefon), treść korespondencji</td><td>Art. 6 ust. 1 lit. f RODO – nawiązanie i prowadzenie współpracy</td><td>Na czas współpracy i do 3 lat po jej zakończeniu lub do skutecznego sprzeciwu</td></tr>
@@ -97,6 +101,18 @@ const spis = [
     </ul>
   </>}
 
+  {OGL && <>
+    <h2 id="ogloszenia">6c. Ogłoszenia używanych rakiet</h2>
+    <p>Formularz „Dodaj ogłoszenie” przesyła dane ogłoszenia, link do Twojej oferty i Twój adres e-mail do arkusza Google prowadzonego przez administratora (skrypt Google Apps Script), a zdjęcia na Dysk Google Rakietomatu (Google Ireland Limited). Maile o ogłoszeniu wysyłamy z konta Gmail Rakietomatu. Ogłoszenie przed publikacją sprawdza człowiek.</p>
+    <ul>
+      <li>Publicznie widoczne są: tytuł, opis, cena, stan, miasto, sposób przekazania, rozmiar uchwytu, zdjęcia, podpis, data i link do oferty. <strong>Adresu e-mail nie publikujemy</strong> i nie przekazujemy nikomu poza Google jako dostawcą usług. Używamy go tylko do potwierdzenia przyjęcia ogłoszenia (z linkiem do jego zakończenia) i ewentualnej informacji o odrzuceniu.</li>
+      <li>Link prowadzi do Twojej oferty w Vinted, Allegro, Allegro Lokalnie lub OLX. Profil sprzedającego w tym serwisie (np. login) jest tam publiczny na zasadach tego serwisu. Gdy kupujący kliknie link, przechodzi do tamtego serwisu, który przetwarza dane jako odrębny administrator.</li>
+      <li>Zdjęcia zmniejszamy w Twojej przeglądarce przed wysłaniem, co usuwa z nich metadane (np. lokalizację GPS i model telefonu). Nie wrzucaj zdjęć, na których widać twarze lub dokumenty.</li>
+      <li>Ogłoszenie i zdjęcia usuniesz w każdej chwili linkiem z maila, który dostajesz po dodaniu ogłoszenia. Bez tego usuwamy je automatycznie 60 dni od dodania.</li>
+      <li>Ogłoszenia (bez e-maili) pobiera też strona rakietomat.pl przy publikacji, żeby pokazać je w wynikach wyszukiwania i przy kartach rakiet. Po zakończeniu ogłoszenia znika ze strony od razu w katalogu, a z pozostałych miejsc najpóźniej przy następnej publikacji (codziennie).</li>
+    </ul>
+  </>}
+
   <h2 id="kontakt">7. Kontakt e-mail i współpraca</h2>
   <p>Wiadomości wysłane na <a href={`mailto:${A.email}`}>{A.email}</a> są przekierowywane i przechowywane w usłudze Gmail (Google Ireland Limited). Korespondencję ze sklepami, dystrybutorami i klubami prowadzimy także z adresu w Gmailu. Dane kontaktowe firm i ich przedstawicieli pozyskujemy z ich stron internetowych i publicznych katalogów. Jeśli nie chcesz otrzymywać od nas wiadomości w sprawie współpracy, napisz – nie będziemy kontaktować się ponownie.</p>
 
@@ -107,7 +123,7 @@ const spis = [
   <p>Na stronach „Dystrybutorzy” i „Kluby” pokazujemy dane firm (nazwa, adres, strona internetowa) pochodzące z ich stron internetowych, map i publicznych katalogów. Jeśli firmę prowadzi osoba fizyczna, mogą to być jej dane osobowe. Kluby partnerskie i trenerzy pojawiają się za swoją zgodą. Możesz w każdej chwili poprosić o poprawienie lub usunięcie wpisu albo wnieść sprzeciw – napisz na <a href={`mailto:${A.email}`}>{A.email}</a>. Usuniemy wpis niezwłocznie, najpóźniej w ciągu 14 dni.</p>
 
   <h2 id="odbiorcy">9. Odbiorcy danych</h2>
-  <p>Dane mogą otrzymać wyłącznie podmioty, które pomagają nam prowadzić Serwis, na podstawie umów powierzenia lub jako odrębni administratorzy: Google (Analytics, Gmail, Search Console{ALERT || OPINIE ? `, Arkusze Google i Apps Script przy ${[ALERT && 'alertach ceny', OPINIE && 'opiniach'].filter(Boolean).join(' i ')}` : ''}), GitHub (hosting), OVH (domena), Meta (profile społecznościowe), a także – w opisanym wyżej zakresie – sieci partnerskie i sklepy po kliknięciu linku. Na żądanie dane mogą otrzymać uprawnione organy państwowe. Nie sprzedajemy danych osobowych.</p>
+  <p>Dane mogą otrzymać wyłącznie podmioty, które pomagają nam prowadzić Serwis, na podstawie umów powierzenia lub jako odrębni administratorzy: Google (Analytics, Gmail, Search Console{ALERT || OPINIE || OGL ? `, Arkusze Google, Dysk Google i Apps Script przy ${[ALERT && 'alertach ceny', OPINIE && 'opiniach', OGL && 'ogłoszeniach'].filter(Boolean).join(', ')}` : ''}), GitHub (hosting), OVH (domena), Meta (profile społecznościowe), a także – w opisanym wyżej zakresie – sieci partnerskie i sklepy po kliknięciu linku. Na żądanie dane mogą otrzymać uprawnione organy państwowe. Nie sprzedajemy danych osobowych.</p>
 
   <h2 id="transfer">10. Przekazywanie danych poza Europejski Obszar Gospodarczy</h2>
   <p>Google, GitHub i Meta mogą przetwarzać dane w USA. Przekazanie odbywa się na podstawie decyzji Komisji Europejskiej stwierdzającej odpowiedni stopień ochrony (EU-US Data Privacy Framework), w której uczestniczą te firmy, oraz standardowych klauzul umownych. Niektóre sieci partnerskie mają siedzibę poza UE (np. w Wielkiej Brytanii, wobec której obowiązuje decyzja o odpowiednim stopniu ochrony, lub w Singapurze, gdzie stosowane są standardowe klauzule umowne).</p>
