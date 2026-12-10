@@ -398,9 +398,10 @@
     "data": "2026-12-10",
     "godzina": "09:00",
     "typ": "rakieta_dnia",
-    "status": "zaakceptowane",
+    "status": "opublikowane",
     "sport": "padel",
-    "model": "Hack 04 Hybrid"
+    "model": "Hack 04 Hybrid",
+    "media_id": "18153417379591273"
   },
   {
     "data": "2026-12-10",
