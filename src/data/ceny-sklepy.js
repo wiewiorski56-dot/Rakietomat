@@ -1141,4 +1141,18 @@ export const wpisyCen = [
   [S, 'squash', 'head', 'Spark Elite Pack', 2024, 229.99],
   // Ceny z feedów sklepów (scripts/import-feed.mjs).
   ...feed.wpisy,
+  // ---------------- NOWE MODELE (Sportano, 10.12.2026) ----------------
+  [S, 'tenis', 'tecnifibre', 'T-Fight 300 Iga', 2025, 749.99],
+  [S, 'tenis', 'tecnifibre', 'T-Fight Team Jr 26', 2026, 309.99],
+  [S, 'tenis', 'tecnifibre', 'T-Fight Team Jr 24', 2026, 259.99],
+  [S, 'tenis', 'tecnifibre', 'TF-40 290 16M v3', 2024, 449.99],
+  [S, 'tenis', 'wilson', 'Ultra Power 105', 2025, 309.99],
+  [S, 'tenis', 'head', 'Gravity Jr', 2025, 369.99],
+  [S, 'tenis', 'head', 'Extreme Jr 25', 2026, 219.99],
+  [S, 'tenis', 'head', 'Extreme Jr 21', 2026, 169.99],
+  [S, 'tenis', 'head', 'Extreme Jr', 2024, 349.99],
+  [S, 'tenis', 'head', 'Boom Jr', 2024, 379.99],
+  [S, 'tenis', 'babolat', 'Pure Drive Jr 25 Gen11', 2025, 469.99],
+  [S, 'tenis', 'wilson', 'Shift 99 Pro v1', 2023, 529.99],
+  [S, 'padel', 'dunlop', 'Tristorm Pro', 2025, 499.99],
 ];

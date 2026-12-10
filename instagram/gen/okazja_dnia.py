@@ -39,7 +39,10 @@ def wybierz(kand, harmonogram, pomin):
                     if (dzis - datetime.date.fromisoformat(p['data'])).days <= 14: juz.add(p['rakieta'])
                 except ValueError: pass
     for k in kand:
-        if k['nazwa'] not in juz: return k
+        if k['nazwa'] in juz: continue
+        # Michał 10.12: nie zestawiamy cen z Forehandem (nasz partner) – pomijamy różnice, w których jest Forehand.
+        if k.get('rodzaj') == 'roznica' and any('forehand' in (k.get(x) or '').lower() for x in ('sklep', 'sklepDrogi')): continue
+        return k
     return None
 
 def slajd(k, data_pl):

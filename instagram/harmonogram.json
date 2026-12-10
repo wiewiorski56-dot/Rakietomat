@@ -314,32 +314,48 @@
   },
   {
     "data": "2026-12-09",
-    "godzina": "15:30",
-    "typ": "rolka",
-    "status": "zaakceptowane",
-    "temat": "Rolka z głosem: padel top 4",
-    "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-4-padel-top-4.mp4",
-    "opis": "Top 4 rakiety do padla 🔥 Nox AT10, Bullpadel Vertex 05, Head Coello i Babolat Viper.\n\nTa sama rakieta potrafi mieć różną cenę w różnych sklepach. Na Rakietomacie widzisz wszystkie obok siebie.\n\nKtóra jest Twoja? 👇\n\n👉 rakietomat.pl (link w bio)\n\n#padel #padelpolska #nox #bullpadel #head #babolat #rakietomat"
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "opublikowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
+    "rakieta": "Head Extreme MP 2024",
+    "media_id": "18013056165006349",
+    "uwaga": "opublikowane 17:10 (opóźnione); cena 643,90 zł sprawdzona w Tennis-Point"
   },
   {
     "data": "2026-12-09",
-    "godzina": "14:00",
-    "typ": "okazja_dnia",
-    "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+    "godzina": "15:30",
+    "typ": "rolka",
+    "status": "opublikowane",
+    "temat": "Rolka z głosem: padel top 4",
+    "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-4-padel-top-4.mp4",
+    "opis": "Top 4 rakiety do padla 🔥 Nox AT10, Bullpadel Vertex 05, Head Coello i Babolat Viper.\n\nTa sama rakieta potrafi mieć różną cenę w różnych sklepach. Na Rakietomacie widzisz wszystkie obok siebie.\n\nKtóra jest Twoja? 👇\n\n👉 rakietomat.pl (link w bio)\n\n#padel #padelpolska #nox #bullpadel #head #babolat #rakietomat",
+    "media_id": "18065408288798851",
+    "uwaga": "opublikowane 17:00 (opóźnione)"
   },
   {
     "data": "2026-12-09",
     "godzina": "17:00",
     "typ": "promocje_tygodnia",
-    "status": "zaakceptowane",
-    "temat": "Promocje tygodnia (karuzela, co środę) z rakietomat.pl/promocje-tygodnia.json, ceny sprawdzone przed publikacją"
+    "status": "opublikowane",
+    "temat": "Promocje tygodnia (karuzela, co środę) z rakietomat.pl/promocje-tygodnia.json, ceny sprawdzone przed publikacją",
+    "media_id": "17977902063190500",
+    "rakiety": [
+      "Head Extreme MP 2024",
+      "Wilson Pro Staff 97 v14 2023",
+      "Nox Ventus Attack 12K Xtrem 2027",
+      "Head Radical MP 2025",
+      "Siux Pegasus Pro 2026",
+      "Babolat Pure Aero Lite 2026",
+      "Bullpadel Vertex 05 W 2027"
+    ],
+    "uwaga": "opublikowane 17:30; JSON odczytany przez WebFetch (rakietomat.pl zablokowany w sieci środowiska); pominięte: Tempo 270 (cena wyższa), Nox AT10 Genius i Siux Fenix Pro (brak w magazynie), Neuron 02 (strona nieczytelna/bez rocznika), Pure Drive (sklep pokazuje inny rocznik)"
   },
   {
     "data": "2026-12-09",
     "godzina": "18:30",
     "typ": "karuzela",
-    "status": "zaakceptowane",
+    "status": "opublikowane",
     "temat": "ALCARAZ vs SINNER",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-01-tenis/slajd-1.jpg",
@@ -348,61 +364,69 @@
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-01-tenis/slajd-4.jpg",
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-01-tenis/slajd-5.jpg"
     ],
-    "opis": "ALCARAZ vs SINNER 🎾 Czym grają dwaj najlepsi tenisiści świata?\n\n🅰️ Babolat Pure Aero 98 (gra nią Carlos Alcaraz, Arthur Fils)\nok. 1149 zł · zaawansowani → turniejowi\n\n🅱️ Head Speed Pro (gra nią Jannik Sinner, Novak Djokovic, Rafael Jódar)\nok. 1099 zł · zaawansowani → turniejowi\n\nPure Aero 98 to rakieta do agresywnego topspinu: naciąg 16x20 i sztywniejsza rama (67 RA) dają dużo rotacji i mocy. Speed Pro jest cięższy (310 g) i ma gęsty naciąg 18x20, więc daje kontrolę przy płaskich, szybkich uderzeniach i jest bardziej komfortowy (62 RA). Obie są dla zaawansowanych.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nTeam Carlos czy Team Jannik? Napisz w komentarzu 👇\n\n#rakietomat #tenis #tenisziemny #rakietatenisowa #tenispolska #tennis #tennisracket"
+    "opis": "ALCARAZ vs SINNER 🎾 Czym grają dwaj najlepsi tenisiści świata?\n\n🅰️ Babolat Pure Aero 98 (gra nią Carlos Alcaraz, Arthur Fils)\nok. 1149 zł · zaawansowani → turniejowi\n\n🅱️ Head Speed Pro (gra nią Jannik Sinner, Novak Djokovic, Rafael Jódar)\nok. 1099 zł · zaawansowani → turniejowi\n\nPure Aero 98 to rakieta do agresywnego topspinu: naciąg 16x20 i sztywniejsza rama (67 RA) dają dużo rotacji i mocy. Speed Pro jest cięższy (310 g) i ma gęsty naciąg 18x20, więc daje kontrolę przy płaskich, szybkich uderzeniach i jest bardziej komfortowy (62 RA). Obie są dla zaawansowanych.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nTeam Carlos czy Team Jannik? Napisz w komentarzu 👇\n\n#rakietomat #tenis #tenisziemny #rakietatenisowa #tenispolska #tennis #tennisracket",
+    "media_id": "18220542907316735"
   },
   {
     "data": "2026-12-09",
     "godzina": "18:30",
     "typ": "youtube",
-    "status": "zaakceptowane",
+    "status": "błąd",
     "temat": "YouTube: Rolka z głosem: padel top 4",
     "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-4-padel-top-4.mp4",
     "tytul": "Top 4 rakiety do padla #shorts",
-    "opis": "Top 4 rakiety do padla 🔥 Nox AT10, Bullpadel Vertex 05, Head Coello i Babolat Viper.\n\nTa sama rakieta potrafi mieć różną cenę w różnych sklepach. Na Rakietomacie widzisz wszystkie obok siebie.\n\nKtóra jest Twoja? 👇\n\n👉 https://rakietomat.pl \n\n#padel #padelpolska #nox #bullpadel #head #babolat #rakietomat #shorts"
+    "opis": "Top 4 rakiety do padla 🔥 Nox AT10, Bullpadel Vertex 05, Head Coello i Babolat Viper.\n\nTa sama rakieta potrafi mieć różną cenę w różnych sklepach. Na Rakietomacie widzisz wszystkie obok siebie.\n\nKtóra jest Twoja? 👇\n\n👉 https://rakietomat.pl \n\n#padel #padelpolska #nox #bullpadel #head #babolat #rakietomat #shorts",
+    "uwaga": "9.12 18:30: dzienny limit Windsor.ai (plan próbny) 1 upload YouTube na dobę już wykorzystany"
   },
   {
     "data": "2026-12-09",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "zaakceptowane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-01-tenis/relacja-gwiazdy.jpg"
+    "status": "opublikowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-01-tenis/relacja-gwiazdy.jpg",
+    "media_id": "18456625960132219"
   },
   {
     "data": "2026-12-10",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "zaakceptowane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-02-padel/relacja-rano.jpg"
+    "status": "opublikowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-02-padel/relacja-rano.jpg",
+    "media_id": "17996740233083135"
   },
   {
     "data": "2026-12-10",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
-    "status": "zaakceptowane",
+    "status": "opublikowane",
     "sport": "padel",
-    "model": "Hack 04 Hybrid"
+    "model": "Hack 04 Hybrid",
+    "media_id": "18153417379591273"
   },
   {
     "data": "2026-12-10",
     "godzina": "12:30",
     "typ": "rolka",
-    "status": "zaakceptowane",
+    "status": "opublikowane",
     "temat": "Rolka z głosem: tenis top 4",
     "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-1-tenis-top-4.mp4",
-    "opis": "Cztery rakiety, którymi gra pół świata 🎾 Babolat Pure Aero, Wilson Blade, Head Speed i Yonex Ezone.\n\nPrzy każdej sprawdzisz parametry i ceny w polskich sklepach.\n\nKtórą wybierasz? 👇\n\n👉 rakietomat.pl (link w bio)\n\n#tenis #rakietatenisowa #babolat #wilson #head #yonex #rakietomat"
+    "opis": "Cztery rakiety, którymi gra pół świata 🎾 Babolat Pure Aero, Wilson Blade, Head Speed i Yonex Ezone.\n\nPrzy każdej sprawdzisz parametry i ceny w polskich sklepach.\n\nKtórą wybierasz? 👇\n\n👉 rakietomat.pl (link w bio)\n\n#tenis #rakietatenisowa #babolat #wilson #head #yonex #rakietomat",
+    "media_id": "17999004720115476"
   },
   {
     "data": "2026-12-10",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+    "status": "opublikowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
+    "rakieta": "Wilson Pro Staff 97 v14 2023",
+    "media_id": "18133281763865818"
   },
   {
     "data": "2026-12-10",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
-    "status": "zaakceptowane",
+    "status": "opublikowane",
     "temat": "TAPIA vs COELLO",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-02-padel/slajd-1.jpg",
@@ -411,24 +435,27 @@
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-02-padel/slajd-4.jpg",
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-02-padel/slajd-5.jpg"
     ],
-    "opis": "TAPIA vs COELLO 🟦 Rakiety dwóch najlepszych padlistów świata.\n\n🅰️ Nox AT10 Genius 12K Alum Xtrem (gra nią Agustín Tapia)\nok. 1149 zł · średnio zaawansowani → turniejowi\n\n🅱️ Head Coello Pro (gra nią Arturo Coello)\nok. 1199 zł · zaawansowani → turniejowi\n\nAT10 Tapii to łza ze średnim balansem i średnio twardą pianką: uniwersalna, z dużym czuciem piłki, da się nią grać już od średniego poziomu. Coello Pro to diament z wysokim balansem i twardą pianką: ogromna moc przy smeczu, ale wymaga techniki i mocniej męczy rękę.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nKontrola i czucie czy moc przy smeczu? Którą bierzesz? 👇\n\n#rakietomat #padel #padelpolska #rakietadopadla #padellife #padeltennis #premierpadel"
+    "opis": "TAPIA vs COELLO 🟦 Rakiety dwóch najlepszych padlistów świata.\n\n🅰️ Nox AT10 Genius 12K Alum Xtrem (gra nią Agustín Tapia)\nok. 1149 zł · średnio zaawansowani → turniejowi\n\n🅱️ Head Coello Pro (gra nią Arturo Coello)\nok. 1199 zł · zaawansowani → turniejowi\n\nAT10 Tapii to łza ze średnim balansem i średnio twardą pianką: uniwersalna, z dużym czuciem piłki, da się nią grać już od średniego poziomu. Coello Pro to diament z wysokim balansem i twardą pianką: ogromna moc przy smeczu, ale wymaga techniki i mocniej męczy rękę.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nKontrola i czucie czy moc przy smeczu? Którą bierzesz? 👇\n\n#rakietomat #padel #padelpolska #rakietadopadla #padellife #padeltennis #premierpadel",
+    "media_id": "18137357515664925"
   },
   {
     "data": "2026-12-10",
     "godzina": "18:30",
     "typ": "youtube",
-    "status": "zaakceptowane",
+    "status": "opublikowane",
     "temat": "YouTube: Rolka z głosem: tenis top 4",
     "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-1-tenis-top-4.mp4",
     "tytul": "Top 4 rakiety do tenisa #shorts",
-    "opis": "Cztery rakiety, którymi gra pół świata 🎾 Babolat Pure Aero, Wilson Blade, Head Speed i Yonex Ezone.\n\nPrzy każdej sprawdzisz parametry i ceny w polskich sklepach.\n\nKtórą wybierasz? 👇\n\n👉 https://rakietomat.pl \n\n#tenis #rakietatenisowa #babolat #wilson #head #yonex #rakietomat #shorts"
+    "opis": "Cztery rakiety, którymi gra pół świata 🎾 Babolat Pure Aero, Wilson Blade, Head Speed i Yonex Ezone.\n\nPrzy każdej sprawdzisz parametry i ceny w polskich sklepach.\n\nKtórą wybierasz? 👇\n\n👉 https://rakietomat.pl \n\n#tenis #rakietatenisowa #babolat #wilson #head #yonex #rakietomat #shorts",
+    "video_id": "IhbTVvy3lWU"
   },
   {
     "data": "2026-12-10",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "zaakceptowane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-02-padel/relacja-gwiazdy.jpg"
+    "status": "opublikowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-02-padel/relacja-gwiazdy.jpg",
+    "media_id": "18120438533621894"
   },
   {
     "data": "2026-12-11",
@@ -439,7 +466,7 @@
   },
   {
     "data": "2026-12-11",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "squash",
@@ -454,7 +481,7 @@
   },
   {
     "data": "2026-12-11",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "ASAL vs ELÍAS",
@@ -494,7 +521,7 @@
   },
   {
     "data": "2026-12-12",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "tenis",
@@ -518,7 +545,7 @@
   },
   {
     "data": "2026-12-12",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "IGA vs BLADE",
@@ -557,7 +584,7 @@
   },
   {
     "data": "2026-12-13",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "padel",
@@ -581,7 +608,7 @@
   },
   {
     "data": "2026-12-13",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "GALÁN vs LEBRÓN",
@@ -620,7 +647,7 @@
   },
   {
     "data": "2026-12-14",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "squash",
@@ -644,7 +671,7 @@
   },
   {
     "data": "2026-12-14",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "GOHAR vs EL HAMMAMY",
@@ -683,7 +710,7 @@
   },
   {
     "data": "2026-12-15",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "tenis",
@@ -707,7 +734,7 @@
   },
   {
     "data": "2026-12-15",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "FRITZ vs ZVEREV",
@@ -746,7 +773,7 @@
   },
   {
     "data": "2026-12-16",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "padel",
@@ -778,6 +805,16 @@
   {
     "data": "2026-12-16",
     "godzina": "18:30",
+    "typ": "youtube",
+    "status": "zaakceptowane",
+    "temat": "YouTube: Rolka z głosem: pierwsza rakieta tenisowa",
+    "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-3-tenis-pierwsza-rakieta.mp4",
+    "tytul": "Pierwsza rakieta do tenisa: jak wybrać? #shorts",
+    "opis": "Zaczynasz grać w tenisa? Nie przepłacaj 💸\n\nNa start wystarczy lekka rakieta z dużą główką. Mamy zestawienie rakiet do 500 zł i dobieracz: 5 pytań i masz rakiety dopasowane do siebie.\n\n👉 https://rakietomat.pl \n\n#tenis #rakietatenisowa #poczatkujacy #rakietomat #shorts"
+  },
+  {
+    "data": "2026-12-16",
+    "godzina": "20:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "CHINGOTTO vs TELLO",
@@ -789,16 +826,6 @@
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-08-padel/slajd-5.jpg"
     ],
     "opis": "CHINGOTTO vs TELLO 🟦 Bullpadel kontra Bullpadel.\n\n🅰️ Bullpadel Neuron 02 Edge (gra nią Federico Chingotto)\nok. 1149 zł · zaawansowani → turniejowi\n\n🅱️ Bullpadel Vertex 05 (gra nią Juan Tello, Pablo Cardona)\nok. 1149 zł · zaawansowani → turniejowi\n\nNeuron 02 Edge Chingotto to łza ze średnim balansem: zwrotna, do szybkich wymian przy siatce i gry na kontrolę. Vertex 05 Tello to diament z wysokim balansem i twardszą pianką: więcej mocy przy smeczu, mniejszy sweet spot.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nNeuron czy Vertex? Głosuj w komentarzu 👇\n\n#rakietomat #padel #padelpolska #rakietadopadla #padellife #padeltennis #premierpadel"
-  },
-  {
-    "data": "2026-12-16",
-    "godzina": "18:30",
-    "typ": "youtube",
-    "status": "zaakceptowane",
-    "temat": "YouTube: Rolka z głosem: pierwsza rakieta tenisowa",
-    "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-3-tenis-pierwsza-rakieta.mp4",
-    "tytul": "Pierwsza rakieta do tenisa: jak wybrać? #shorts",
-    "opis": "Zaczynasz grać w tenisa? Nie przepłacaj 💸\n\nNa start wystarczy lekka rakieta z dużą główką. Mamy zestawienie rakiet do 500 zł i dobieracz: 5 pytań i masz rakiety dopasowane do siebie.\n\n👉 https://rakietomat.pl \n\n#tenis #rakietatenisowa #poczatkujacy #rakietomat #shorts"
   },
   {
     "data": "2026-12-16",
@@ -816,7 +843,7 @@
   },
   {
     "data": "2026-12-17",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "squash",
@@ -840,7 +867,7 @@
   },
   {
     "data": "2026-12-17",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "COLL vs HARROW",
@@ -879,7 +906,7 @@
   },
   {
     "data": "2026-12-18",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "tenis",
@@ -903,7 +930,7 @@
   },
   {
     "data": "2026-12-18",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "MOC vs KOMFORT",
@@ -942,7 +969,7 @@
   },
   {
     "data": "2026-12-19",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "padel",
@@ -957,7 +984,7 @@
   },
   {
     "data": "2026-12-19",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "SÁNCHEZ vs JOSEMARÍA",
@@ -997,7 +1024,7 @@
   },
   {
     "data": "2026-12-20",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "squash",
@@ -1012,7 +1039,7 @@
   },
   {
     "data": "2026-12-20",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "NA START",
@@ -1052,7 +1079,7 @@
   },
   {
     "data": "2026-12-21",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "tenis",
@@ -1067,7 +1094,7 @@
   },
   {
     "data": "2026-12-21",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "NA START",
@@ -1107,7 +1134,7 @@
   },
   {
     "data": "2026-12-22",
-    "godzina": "11:00",
+    "godzina": "09:00",
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "padel",
@@ -1122,7 +1149,7 @@
   },
   {
     "data": "2026-12-22",
-    "godzina": "18:30",
+    "godzina": "17:00",
     "typ": "karuzela",
     "status": "zaakceptowane",
     "temat": "NA START",
