@@ -4,6 +4,8 @@
 
 Strefa czasowa: Europe/Warsaw. Repo: wiewiorski56-dot/rakietomat, gałąź strony `claude/project-thread-v80o1r` (push = publikacja strony na rakietomat.pl przez GitHub Pages, ok. 1–2 min).
 
+> Forehand (Michał 10.12): to nasz partner – NIE zestawiamy jego cen z innymi sklepami (okazja dnia, promocje tygodnia, rakieta dnia: nie wpisuj Forehandu na listę cen ani jako „droższy sklep”). Generatory pomijają takie pozycje same.
+
 > Pory (Michał 9.12): posty w feedzie o 9:00 (rakieta dnia) i 17:00 (karuzela; w środy 17:00 Promocje tygodnia, karuzela 20:00). Godziny bierz zawsze z harmonogram.json.
 
 1. `git fetch origin claude/project-thread-v80o1r && git checkout -B claude/project-thread-v80o1r origin/claude/project-thread-v80o1r`.

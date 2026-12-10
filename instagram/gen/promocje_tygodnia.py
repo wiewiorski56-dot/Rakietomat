@@ -82,6 +82,8 @@ if __name__ == '__main__':
     lista = []
     for k in dane.get('lista', []):
         if k['nazwa'] in x.pomin or not k.get('bezposredni', True): continue
+        # Michał 10.12: nie zestawiamy cen z Forehandem (nasz partner).
+        if k.get('rodzaj') == 'roznica' and any('forehand' in (k.get(f) or '').lower() for f in ('sklep', 'sklepDrogi')): continue
         if k['nazwa'] in ceny:
             c = ceny[k['nazwa']]
             if c > k['cena']: print(f"{k['nazwa']}: cena w sklepie wyższa – daj --pomin"); sys.exit(3)
