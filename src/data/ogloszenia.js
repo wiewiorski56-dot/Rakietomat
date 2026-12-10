@@ -20,6 +20,20 @@ export const DNI_WAZNOSCI = 30;
 export const SERWISY = { 'vinted.pl': 'Vinted', 'allegro.pl': 'Allegro', 'allegrolokalnie.pl': 'Allegro Lokalnie', 'olx.pl': 'OLX' };
 // Link „Kup na …”. Tu można później podpiąć program partnerski (np. Allegro), tak jak linkDoSklepu() w ceny.js.
 export const linkOgloszenia = (o) => o.link;
+// Wyszukiwania używanych rakiet w innych serwisach (blok „Więcej używanych rakiet” na /uzywane/).
+// Allegro: oficjalne API do wyszukiwania cudzych ofert jest zamknięte (tylko zweryfikowane aplikacje), więc linkujemy do wyszukiwania.
+// ALLEGRO_SHARE: gdy Michał dołączy do Allegro Share (share.allegro.pl), tu można dopisać parametr z jego linku polecającego.
+export const ALLEGRO_SHARE = '';
+const FRAZY = { tenis: 'rakieta tenisowa', padel: 'rakieta do padla', squash: 'rakieta do squasha' };
+export const wyszukiwaniaUzywanych = (sport) => {
+  const f = FRAZY[sport]; if (!f) return [];
+  const q = encodeURIComponent(f);
+  return [
+    { serwis: 'Allegro', url: `https://allegro.pl/listing?string=${q}&stan=${encodeURIComponent('używane')}${ALLEGRO_SHARE ? '&' + ALLEGRO_SHARE : ''}` },
+    { serwis: 'OLX', url: `https://www.olx.pl/sport-hobby/q-${f.replace(/ /g, '-')}/?search%5Bfilter_enum_state%5D%5B0%5D=used` },
+    { serwis: 'Vinted', url: `https://www.vinted.pl/catalog?search_text=${q}` },
+  ];
+};
 export const STANY = { nowa: 'Nowa, nieużywana', 'jak-nowa': 'Jak nowa', dobry: 'Dobry, ślady użytkowania', uzywana: 'Mocno używana' };
 
 // Zdjęcie: adres Dysku Google (id pliku) albo pełny adres (tylko przykłady w podglądzie).

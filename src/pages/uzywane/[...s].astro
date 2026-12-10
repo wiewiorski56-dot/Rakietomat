@@ -3,7 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import Okruszki from '../../components/Okruszki.astro';
 import { listaSportow, sporty } from '../../data/sporty.js';
-import { ogloszenia, OGLOSZENIA_URL, OGLOSZENIA_WIDOCZNE, PODGLAD_OGLOSZEN, STANY, adresZdjecia, DNI_WAZNOSCI } from '../../data/ogloszenia.js';
+import { ogloszenia, wyszukiwaniaUzywanych, OGLOSZENIA_URL, OGLOSZENIA_WIDOCZNE, PODGLAD_OGLOSZEN, STANY, adresZdjecia, DNI_WAZNOSCI } from '../../data/ogloszenia.js';
 import { rakiety } from '../../data/rakiety.js';
 import { najnizszaCena } from '../../data/ceny.js';
 export function getStaticPaths() { return OGLOSZENIA_WIDOCZNE ? [{ params: { s: undefined } }] : []; }
@@ -62,6 +62,19 @@ const ld = {
   </ul>
   <p class="u-pusto" hidden>Nie ma jeszcze ogłoszeń w tym dziale. <a href="/uzywane/dodaj/">Dodaj pierwsze!</a></p>
 
+  <section class="karta u-wiecej" aria-labelledby="u-wiecej-h">
+    <h2 id="u-wiecej-h">Więcej używanych rakiet w innych serwisach</h2>
+    <p class="u-male">Gotowe wyszukiwania używanych rakiet. Otwierają się w serwisie, tam też kupujesz.</p>
+    <ul>
+      {listaSportow.map((s) => (
+        <li data-sport={s.id}>
+          <span class="u-sport" style={`--k:${s.kolor}`}>{s.nazwa}</span>
+          {wyszukiwaniaUzywanych(s.id).map((w) => <a class="u-szukajw" href={w.url} target="_blank" rel="nofollow noopener" data-serwis={w.serwis}>{w.serwis}</a>)}
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <dialog class="u-okno" aria-label="Ogłoszenie">
     <button type="button" class="u-zamknij" aria-label="Zamknij">✕</button>
     <div class="u-tresc"></div>
@@ -117,7 +130,12 @@ const ld = {
       let widac = 0;
       karty.forEach((k) => { const ok = (!sport || k.dataset.sport === sport) && (!q || q.split(/\s+/).every((c) => k.dataset.szukaj!.includes(c))) && (!wys.checked || k.dataset.wysylka); k.hidden = !ok; if (ok) widac++; });
       document.querySelector<HTMLElement>('.u-pusto')!.hidden = widac > 0;
+      document.querySelectorAll<HTMLElement>('.u-wiecej li').forEach((li) => { li.hidden = !!sport && li.dataset.sport !== sport; });
     }
+    document.querySelectorAll<HTMLAnchorElement>('.u-szukajw').forEach((a) => a.addEventListener('click', () => {
+      // @ts-ignore
+      if (window.gtag) gtag('event', 'uzywane_wyszukiwanie', { sport: a.closest('li')?.dataset.sport, serwis: a.dataset.serwis });
+    }));
     document.querySelectorAll<HTMLButtonElement>('.u-filtry .chip').forEach((b) => b.addEventListener('click', () => {
       sport = b.dataset.sport!; document.querySelectorAll('.u-filtry .chip').forEach((x) => x.classList.toggle('aktywny', x === b)); filtruj();
     }));
@@ -216,6 +234,14 @@ const ld = {
     .u-kup { margin: 6px 0 4px; font-size: 1.05rem; }
     .u-zglos { display: inline-block; margin-top: 8px; }
     .u-male { font-size: .78rem; color: var(--szary); margin: 0; }
+    .u-wiecej { margin-top: 26px; }
+    .u-wiecej h2 { margin: 0 0 4px; font-size: 1.2rem; }
+    .u-wiecej ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; }
+    .u-wiecej li { display: grid; grid-template-columns: auto repeat(3, 1fr); align-items: center; gap: 6px; margin: 0; max-width: 480px; }
+    .u-wiecej li[hidden] { display: none; }
+    .u-wiecej .u-sport { min-width: 66px; text-align: center; }
+    main li a.u-szukajw { border: 1px solid var(--linia); border-radius: 999px; padding: 6px 8px; text-align: center; background: #fff; font-weight: 700; font-size: .85rem; color: var(--tekst); text-decoration: none; }
+    .u-szukajw:hover { border-color: var(--akcent); text-decoration: none; }
     .u-bezpiecznie { margin-top: 30px; max-width: 86ch; }
     .u-bezpiecznie li { margin: 6px 0; }
     @media (max-width: 640px) { .u-siatka { grid-template-columns: 1fr 1fr; gap: 10px; } .u-wiersz { grid-template-columns: 1fr; } .u-galeria img { height: 220px; } .u-okno { padding: 16px; } }
