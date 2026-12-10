@@ -464,4 +464,6 @@ export default [
   ['babolat', 'Lamborghini', 'Lamborghini BL003', 2026, 1999, [4, 5], p('355–370 g', L, 'Średni', 'EVA średnia', 'Karbon'), []],
   ['babolat', 'Air', 'Air Vertuo 2.6', 2026, 849, [3, 4], p('345–360 g', O, 'Niski', 'EVA miękka', 'Karbon'), []],
   ['babolat', 'Technical', 'Technical Veron 2.5', 2025, 999, [4, 5], p('360–375 g', L, 'Średni', 'EVA średnia', 'Karbon'), []],
+  // Nowe modele 10.12.2026 (Sportano; parametry szacunkowe)
+  ['dunlop', 'Tristorm', 'Tristorm Pro', 2025, 500, [1, 2], p('350–365 g', O, 'Niski', 'EVA miękka', 'Włókno szklane'), []],
 ];

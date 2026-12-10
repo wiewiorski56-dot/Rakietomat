@@ -560,4 +560,17 @@ export default [
   ['babolat', 'Pure Strike', 'Pure Strike 100 Gen4', 2022, 799, [3, 5], p(300, 100, 320, '16x19', 66), []],
   ['babolat', 'Pure Strike', 'Pure Strike 97 Gen4', 2022, 899, [5, 5], p(310, 97, 315, '16x20', 66), []],
   ['babolat', 'Pure Strike', 'Pure Strike Team Gen4', 2022, 749, [2, 3], p(285, 100, 330, '16x19', 66), []],
+  // Nowe modele 10.12.2026 (Sportano; parametry szacunkowe)
+  ['tecnifibre', 'T-Fight', 'T-Fight 300 Iga', 2025, 750, [3, 4], p(300, 98, 325, '16x19', 64), []],
+  ['tecnifibre', 'T-Fight', 'T-Fight Team Jr 26', 2026, 310, [1, 2], p(250, 100, 330, '16x19', 62), [], 'Rakieta juniorska, krótsza i lżejsza.'],
+  ['tecnifibre', 'T-Fight', 'T-Fight Team Jr 24', 2026, 260, [1, 1], p(220, 95, 320, '16x19', 60), [], 'Rakieta juniorska, krótsza i lżejsza.'],
+  ['tecnifibre', 'TF-40', 'TF-40 290 16M v3', 2024, 450, [3, 5], p(290, 98, 325, '16x19', 62), []],
+  ['wilson', 'Ultra', 'Ultra Power 105', 2025, 310, [1, 2], p(260, 105, 345, '16x19', 70), []],
+  ['head', 'Gravity', 'Gravity Jr', 2025, 370, [1, 2], p(250, 100, 330, '16x20', 62), [], 'Rakieta juniorska, krótsza i lżejsza.'],
+  ['head', 'Extreme', 'Extreme Jr 25', 2026, 220, [1, 1], p(230, 98, 320, '16x19', 60), [], 'Rakieta juniorska, krótsza i lżejsza.'],
+  ['head', 'Extreme', 'Extreme Jr 21', 2026, 170, [1, 1], p(200, 90, 310, '16x18', 58), [], 'Rakieta juniorska, krótsza i lżejsza.'],
+  ['head', 'Extreme', 'Extreme Jr', 2024, 350, [1, 2], p(250, 100, 330, '16x19', 62), [], 'Rakieta juniorska, krótsza i lżejsza.'],
+  ['head', 'Boom', 'Boom Jr', 2024, 380, [1, 2], p(250, 100, 330, '16x19', 62), [], 'Rakieta juniorska, krótsza i lżejsza.'],
+  ['babolat', 'Pure Drive', 'Pure Drive Jr 25 Gen11', 2025, 470, [1, 1], p(240, 100, 325, '16x19', 65), [], 'Rakieta juniorska, krótsza i lżejsza.'],
+  ['wilson', 'Shift', 'Shift 99 Pro v1', 2023, 530, [4, 5], p(315, 99, 315, '16x20', 61), []],
 ];
