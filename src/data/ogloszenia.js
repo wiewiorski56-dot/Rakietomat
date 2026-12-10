@@ -1,15 +1,16 @@
 // Ogłoszenia używanych rakiet („Używane”): /uzywane/ (katalog) i /uzywane/dodaj/ (formularz).
 // Ogłoszenie = zdjęcia, opis, cena i link do oferty sprzedającego na Vinted/Allegro/Allegro Lokalnie/OLX (tam płatność, wysyłka, kontakt).
-// Zapis, potwierdzenie mailem, moderacja i wygasanie: narzedzia/alert-cen/Ogloszenia.gs
-// (ten sam projekt Apps Script co alert ceny i opinie, czyli ten sam adres ALERT_URL).
+// Zapis, moderacja (TAK w kolumnie „publikuj” w arkuszu) i wygasanie: osobny, prosty skrypt Apps Script narzedzia/ogloszenia/Kod.gs
+// (jeden plik do wklejenia, także z telefonu). Pełniejsza wersja w narzedzia/alert-cen/Ogloszenia.gs na razie nieużywana.
 // Lista ogłoszeń: przy publikacji strony scripts/import-ogloszenia.mjs zapisuje src/data/ogloszenia.json (SEO),
 // a katalog w przeglądarce dociąga aktualną listę prosto ze skryptu (nowe ogłoszenia widać od razu, bez czekania na publikację).
-import { ALERT_URL } from './alerty.js';
 import zapisane from './ogloszenia.json' with { type: 'json' };
 
-// Włącznik całej funkcji (strony, link w menu i stopce, sekcje w regulaminie i polityce prywatności). Wymaga też ALERT_URL.
-export const OGLOSZENIA_WLACZONE = true; // Michał zatwierdził 9.12; strona pokaże dział, gdy ALERT_URL będzie ustawiony
-export const OGLOSZENIA_URL = OGLOSZENIA_WLACZONE ? ALERT_URL : '';
+// Adres wdrożonego skryptu narzedzia/ogloszenia/Kod.gs (https://script.google.com/macros/s/…/exec). Pusty = dział ukryty.
+export const SKRYPT_OGLOSZEN = '';
+// Włącznik całej funkcji (strony, link w menu i stopce, sekcje w regulaminie i polityce prywatności).
+export const OGLOSZENIA_WLACZONE = true; // Michał zatwierdził model z linkami 9.12
+export const OGLOSZENIA_URL = OGLOSZENIA_WLACZONE ? SKRYPT_OGLOSZEN : '';
 // Podgląd lokalny (z przykładowymi ogłoszeniami): PUBLIC_PODGLAD_ALERTU=1 npm run build
 export const PODGLAD_OGLOSZEN = !OGLOSZENIA_URL && import.meta.env?.PUBLIC_PODGLAD_ALERTU === '1';
 export const OGLOSZENIA_WIDOCZNE = !!OGLOSZENIA_URL || PODGLAD_OGLOSZEN;

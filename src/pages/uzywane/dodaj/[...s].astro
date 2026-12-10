@@ -12,8 +12,8 @@ export function getStaticPaths() { return OGLOSZENIA_WIDOCZNE ? [{ params: { s: 
   <p class="lead" style="max-width:70ch">Wystaw rakietę na Vinted, Allegro, Allegro Lokalnie albo OLX, a potem dodaj ją tutaj z linkiem do oferty. Pokażemy ją graczom, którzy szukają rakiety do {listaSportow.map((s) => s.dopelniacz).join(', ').replace(/, ([^,]*)$/, ' i $1')}, także przy karcie tego modelu.</p>
   <ol class="d-kroki">
     <li><b>Wypełnij formularz</b> i dodaj zdjęcia. Bez konta i bez hasła.</li>
-    <li><b>Kliknij link w mailu</b>, żeby potwierdzić, że to Ty.</li>
     <li><b>Sprawdzamy ogłoszenie</b> (zwykle kilka godzin) i publikujemy na {DNI_WAZNOSCI} dni.</li>
+    <li><b>Dostajesz maila</b> z linkiem, którym zakończysz ogłoszenie, gdy sprzedasz rakietę.</li>
     <li><b>Kupujący klikają „Kup na Vinted / Allegro / OLX”</b> i kupują u Ciebie w tym serwisie. Twój e-mail nie jest widoczny na stronie.</li>
   </ol>
 
@@ -63,7 +63,7 @@ export function getStaticPaths() { return OGLOSZENIA_WIDOCZNE ? [{ params: { s: 
 
     <input type="text" name="www" tabindex="-1" autocomplete="off" class="d-pulapka" aria-hidden="true" />
     <label class="d-check d-zgoda"><input type="checkbox" name="prywatny" value="tak" required /> <span>Jestem osobą prywatną i sprzedaję własną rakietę (nie prowadzę sprzedaży w ramach firmy).</span></label>
-    <label class="d-check d-zgoda"><input type="checkbox" name="zasady" value="tak" required /> <span>Akceptuję <a href="/regulamin/#ogloszenia" target="_blank">zasady ogłoszeń</a> i wiem, że e-mail służy tylko do potwierdzenia i zarządzania ogłoszeniem (<a href="/prywatnosc/#ogloszenia" target="_blank">prywatność</a>).</span></label>
+    <label class="d-check d-zgoda"><input type="checkbox" name="zasady" value="tak" required /> <span>Akceptuję <a href="/regulamin/#ogloszenia" target="_blank">zasady ogłoszeń</a> i wiem, że e-mail służy tylko do kontaktu w sprawie ogłoszenia (<a href="/prywatnosc/#ogloszenia" target="_blank">prywatność</a>).</span></label>
     <button class="przycisk d-wyslij" type="submit">Dodaj ogłoszenie</button>
     <p class="d-wynik" role="status" hidden></p>
   </form>
@@ -147,7 +147,7 @@ export function getStaticPaths() { return OGLOSZENIA_WIDOCZNE ? [{ params: { s: 
       try {
         if (f.dataset.url) await fetch(f.dataset.url, { method: 'POST', mode: 'no-cors', body });
         f.classList.add('wyslany');
-        pokaz(`Prawie gotowe! Wysłaliśmy maila na ${d.get('email')}. Kliknij w nim „Potwierdzam ogłoszenie”, a my sprawdzimy ogłoszenie i link. Nie widzisz maila? Sprawdź folder Spam i Oferty.`, true);
+        pokaz(`Dziękujemy! Sprawdzimy ogłoszenie i link, zwykle w kilka godzin. Na ${d.get('email')} wysłaliśmy maila z linkiem do zakończenia ogłoszenia (sprawdź też Spam i Oferty).`, true);
         // @ts-ignore
         if (window.gtag) gtag('event', 'ogloszenie_dodane', { sport: sport() });
       } catch { pokaz('Nie udało się wysłać. Sprawdź internet i spróbuj ponownie.'); btn.disabled = false; btn.textContent = 'Dodaj ogłoszenie'; }
