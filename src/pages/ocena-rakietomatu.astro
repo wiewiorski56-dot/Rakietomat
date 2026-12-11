@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Okruszki from '../components/Okruszki.astro';
+import { OSIE, RANKINGI_CECH } from '../data/ocena.js';
+import { listaSportow } from '../data/sporty.js';
+---
+<Base title="Ocena Rakietomatu: jak liczymy wynik 0–100 rakiety" description="Jak powstaje Ocena Rakietomatu: 5 cech (moc, kontrola, komfort, zwrotność, sweet spot) wyliczonych z parametrów rakiety. Metoda, ograniczenia i rankingi.">
+  <Okruszki sciezka={[{ nazwa: 'Ocena Rakietomatu' }]} />
+  <h1>Ocena Rakietomatu: jak liczymy</h1>
+  <div class="karta" style="max-width:78ch">
+    <p>Każda rakieta w naszej bazie ma <strong>Ocenę Rakietomatu</strong>: wynik ogólny od 0 do 100 i pięć cech, które mówią, jak rakieta gra. Dzięki temu w kilka sekund widzisz charakter rakiety i możesz porównać modele różnych marek.</p>
+    <h2>Pięć cech</h2>
+    <ul>{OSIE.map((o) => <li><strong>{o.nazwa}</strong>: {o.opis}.</li>)}</ul>
+    <h2>Skąd biorą się liczby</h2>
+    <p>Wynik liczymy <strong>wyłącznie z parametrów rakiety</strong> zapisanych w naszej bazie (według danych producentów i sklepów):</p>
+    <ul>
+      <li><strong>Tenis:</strong> waga, wielkość główki, balans, sztywność ramy (RA) i układ naciągu. Na przykład sztywna rama i duża główka podnoszą moc, a niska sztywność i większa waga podnoszą komfort.</li>
+      <li><strong>Padel:</strong> kształt (okrągła, łza, diament), balans, twardość rdzenia, materiał powierzchni (włókno szklane, karbon 3K–24K) i waga.</li>
+      <li><strong>Squash:</strong> waga, wielkość główki, balans i kształt główki (otwarty lub zamknięty).</li>
+    </ul>
+    <p>Każdą cechę przeliczamy na skalę <strong>40–95</strong> na tle innych rakiet tego samego sportu. Wynik ogólny to średnia pięciu cech, czyli miara wszechstronności. Wysoki wynik w jednej cesze nie znaczy, że rakieta jest „lepsza”, tylko że ma tej cechy więcej. Rakieta do kontroli z natury ma mniej mocy.</p>
+    <h2>Czego ocena NIE mówi</h2>
+    <ul>
+      <li>To <strong>nie jest test na korcie</strong>. Nie ważymy i nie testujemy każdej rakiety, a parametry części modeli są orientacyjne.</li>
+      <li>Ocena nie zależy od ceny, marki ani od tego, czy sklep jest naszym partnerem. Nikt nie może za nią zapłacić.</li>
+      <li>Ta sama rakieta gra inaczej z innym naciągiem, owijką czy dociążeniem. Przed zakupem warto zobaczyć test na YouTube (link jest przy każdej rakiecie) albo przetestować rakietę w klubie.</li>
+    </ul>
+    <p>Jeśli widzisz błąd w parametrach, napisz na <a href="mailto:kontakt@rakietomat.pl">kontakt@rakietomat.pl</a>. Poprawimy dane, a ocena przeliczy się sama.</p>
+    <h2>Rankingi według cech</h2>
+    <ul>{listaSportow.map((s) => <li><a href={`/${s.id}/najlepsze/`}>{s.nazwa}</a>: {RANKINGI_CECH.map((c, i) => <>{i > 0 && ', '}<a href={`/${s.id}/najlepsze/${c.slug}/`}>{c.h1.toLowerCase()}</a></>)}</li>)}</ul>
+    <h2>Odznaka dla sklepów i klubów</h2>
+    <p>Sklepy i kluby mogą bezpłatnie wstawić odznakę z Oceną Rakietomatu przy swojej rakiecie. Kod odznaki jest na dole sekcji „Ocena Rakietomatu” na karcie każdej rakiety.</p>
+  </div>
+</Base>

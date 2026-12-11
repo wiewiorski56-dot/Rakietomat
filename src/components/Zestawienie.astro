@@ -4,7 +4,7 @@ import Ikona from './Ikona.astro';
 import { oferty, zl } from '../data/ceny.js';
 import { zdjecie } from '../data/zdjecia.js';
 import { dlaczego, oznaczenia } from '../data/poradniki.js';
-const { lista, bezOznaczen = false } = Astro.props;
+const { lista, bezOznaczen = false, wynik } = Astro.props; // wynik(r) → krótki tekst (np. „Moc 92/100”)
 const ozn = bezOznaczen ? new Map() : oznaczenia(lista);
 ---
 <ol class="zestawienie">
@@ -18,7 +18,7 @@ const ozn = bezOznaczen ? new Map() : oznaczenia(lista);
           <span class="zapas"><Ikona sport={r.sport} /></span>
         </a>
         <div class="zest-tresc">
-          {ozn.get(r) && <span class="znaczek akcent">{ozn.get(r)}</span>}
+          {ozn.get(r) && <span class="znaczek akcent">{ozn.get(r)}</span>}{wynik && <span class="znaczek">{wynik(r)}</span>}
           <h3><a href={r.url}>{r.pelnaNazwa}</a></h3>
           <p>{dlaczego(r)}</p>
           {foto && <small class="zest-podpis">{foto.podpis}</small>}

@@ -5,7 +5,7 @@ on:
     branches: [claude/project-thread-v80o1r]
   workflow_dispatch:
   schedule:
-    - cron: '17 4 * * *'  # codziennie ok. 5:17 czasu polskiego: odświeżenie cen z feedów i historii cen
+    - cron: '17 4,8,12,16,20 * * *'  # 5×/dzień (ok. 5:17, 9:17, 13:17, 17:17, 21:17 czasu polskiego zimą): ceny z feedów, dostępność i historia cen (wzór RacketGuide: ceny kilka razy dziennie)
 
 permissions:
   contents: write   # zapis historii cen na gałąź dane-ceny

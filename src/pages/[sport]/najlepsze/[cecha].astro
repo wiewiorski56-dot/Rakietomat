@@ -1,0 +1,36 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Okruszki from '../../../components/Okruszki.astro';
+import Zestawienie from '../../../components/Zestawienie.astro';
+import { sporty, listaSportow } from '../../../data/sporty.js';
+import { RANKINGI_CECH, OSIE, rankingCechy, ocena } from '../../../data/ocena.js';
+import { oferty, zl } from '../../../data/ceny.js';
+export function getStaticPaths() {
+  return listaSportow.flatMap((s) => RANKINGI_CECH.map((c) => ({ params: { sport: s.id, cecha: c.slug }, props: { c } })));
+}
+const { sport } = Astro.params;
+const { c } = Astro.props;
+const s = sporty[sport];
+const os = OSIE.find((o) => o.id === c.os);
+const lista = rankingCechy(sport, c.os);
+const rok = new Date().getFullYear();
+const tytulCechy = sport === 'tenis' || c.slug !== 'komfort-lokiec' ? c.tytul : 'na ból łokcia (najbardziej komfortowe)';
+const cenaOd = lista.length ? Math.min(...lista.map((r) => oferty(r)[0].cena)) : null;
+const inne = RANKINGI_CECH.filter((x) => x !== c);
+const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: `${s.rakiety} ${tytulCechy}`, itemListElement: lista.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(r.url, Astro.site).href, name: r.pelnaNazwa })) };
+---
+<Base title={`Najlepsze ${s.rakiety} ${tytulCechy} ${rok} – ranking${cenaOd != null ? `, ceny od ${zl(cenaOd)}` : ''}`} description={`${c.h1} ${s.rakiety} ${rok}: top ${lista.length} według Oceny Rakietomatu (${os.nazwa.toLowerCase()}: ${os.opis}), z najniższymi cenami w polskich sklepach.`} sport={sport} aktywna="ranking">
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: 'Rankingi', url: `/${sport}/najlepsze/` }, { nazwa: os.nazwa }]} />
+  <h1>{c.h1} {s.rakiety} {rok}</h1>
+  <p style="max-width:72ch">Top {lista.length} rakiet do {s.dopelniacz} z najwyższym wynikiem w kategorii <strong>{os.nazwa.toLowerCase()}</strong> ({os.opis}). Ranking jest dla {c.dla}. Bierzemy pod uwagę tylko modele z ostatnich trzech lat, które da się teraz kupić w polskich sklepach. Ocena wynika z parametrów rakiet, nie z testów na korcie: <a href="/ocena-rakietomatu/">zobacz, jak liczymy</a>.</p>
+  {c.slug === 'komfort-lokiec' ? <p style="max-width:72ch;color:var(--szary);font-size:.9rem">Ból łokcia warto skonsultować z lekarzem lub fizjoterapeutą. Miękka rakieta może pomóc, ale nie zastąpi leczenia ani poprawy techniki.</p> : null}
+  <Zestawienie lista={lista} bezOznaczen wynik={(r) => `${os.nazwa} ${ocena(r).osie[c.os]}/100 · ocena ${ocena(r).ogolna}`} />
+  <section class="sekcja">
+    <div class="sekcja-tytul"><h2>Inne rankingi {s.dopelniacz}</h2></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      {inne.map((x) => <a class="przycisk" style="background:#fff;color:var(--akcent);border:1.5px solid var(--akcent)" href={`/${sport}/najlepsze/${x.slug}/`}>{x.h1}</a>)}
+      <a class="przycisk" style="background:#fff;color:var(--tekst);border:1.5px solid var(--linia)" href={`/${sport}/dobierz/`}>🎯 Dobierz rakietę do siebie</a>
+    </div>
+  </section>
+</Base>
