@@ -1,0 +1,74 @@
+---
+// Strona „Reklama na Rakietomacie” (wzór RacketGuide: płatna widoczność marek i sklepów).
+// Pakiety z dokumentu „oferty w zanadrzu” (7.12). Michał 11.12: publikujemy BEZ kwot, cennik na prośbę.
+import Base from '../layouts/Base.astro';
+import Okruszki from '../components/Okruszki.astro';
+import { rakiety } from '../data/rakiety.js';
+import { sklepy } from '../data/sklepy.js';
+import { oferty } from '../data/ceny.js';
+import { administrator as A } from '../data/administrator.js';
+const zCena = rakiety.filter((r) => oferty(r).length).length;
+const setki = (n) => Math.floor(n / 100) * 100;
+const pakietySklep = [
+  ['Wpis bezpłatny (0 zł)', 'Ceny w porównywarce, wpis w Dystrybutorach, link do sklepu'],
+  ['Partner', 'Logo w pasku partnerów jednego sportu + profil sklepu ze wszystkimi jego rakietami'],
+  ['Partner Plus', 'Logo we wszystkich sportach sklepu + profil + 1 relacja na Instagramie na kwartał'],
+  ['Premium', 'Partner Plus + pierwsze miejsce w Dystrybutorach w swoim mieście + artykuł o sklepie na blogu (raz) + 1 rolka na kwartał'],
+];
+const pakietyMarka = [
+  ['Test za rakietę (barter)', 'Uczciwa recenzja na blogu + rolka na Instagramie, oznaczone jako współpraca'],
+  ['Artykuł sponsorowany', 'Artykuł o modelu lub kolekcji (ok. 1000 słów, zdjęcia marki) z linkiem do strony modelu z cenami'],
+  ['Premiera', 'Artykuł + rolka + 3 relacje + przypięcie na górze bloga sportu przez 30 dni'],
+  ['Kampania sezonowa', '3 artykuły lub zestawienia + 3 rolki + baner marki w zakładce sportu przez 30 dni'],
+];
+const mail = `mailto:${A.email}?subject=${encodeURIComponent('Reklama na Rakietomacie')}`;
+---
+<Base title="Reklama na Rakietomacie: dla sklepów i marek rakietowych" description="Dotrzyj do graczy tenisa, padla i squasha w chwili, gdy wybierają rakietę. Pakiety dla sklepów i marek, zawsze oznaczone jako reklama.">
+  <Okruszki sciezka={[{ nazwa: 'Reklama' }]} />
+  <h1>Reklama na Rakietomacie</h1>
+  <p style="max-width:70ch;font-size:1.08rem">Rakietomat odwiedzają gracze, którzy <strong>właśnie wybierają rakietę</strong>: porównują ceny, parametry i opinie. Pokaż im swój sklep albo swoją markę w tym momencie.</p>
+
+  <div class="rek-liczby">
+    <div class="karta"><strong>{setki(rakiety.length)}+</strong><span>rakiet w bazie</span></div>
+    <div class="karta"><strong>{setki(zCena)}+</strong><span>rakiet z cenami z polskich sklepów</span></div>
+    <div class="karta"><strong>{sklepy.length}</strong><span>sklepów w porównywarce</span></div>
+    <div class="karta"><strong>3</strong><span>sporty: tenis, padel, squash</span></div>
+  </div>
+  <p style="color:var(--szary);font-size:.9rem">Aktualne statystyki ruchu i kliknięć do sklepów wysyłamy na prośbę. Partnerom co miesiąc raportujemy liczbę przejść do ich sklepu.</p>
+
+  <section class="sekcja">
+    <div class="sekcja-tytul"><h2>Dla sklepów</h2></div>
+    <div class="rek-pakiety">{pakietySklep.map(([n, o]) => <div class="karta"><strong>{n}</strong><p>{o}</p></div>)}</div>
+    <p style="font-size:.92rem">Podstawowy wpis sklepu jest bezpłatny. Cennik pakietów płatnych wysyłamy na prośbę, a pasek partnerów i profile sklepów uruchamiamy wkrótce. Zasady wyróżnień opiszemy w <a href="/dla-sklepow/">Zasadach dla sklepów</a> przed ich startem.</p>
+  </section>
+
+  <section class="sekcja">
+    <div class="sekcja-tytul"><h2>Dla marek i dystrybutorów</h2></div>
+    <div class="rek-pakiety">{pakietyMarka.map(([n, o]) => <div class="karta"><strong>{n}</strong><p>{o}</p></div>)}</div>
+    <p style="font-size:.92rem">W każdym artykule pokazujemy ceny ze wszystkich polskich sklepów, więc ruch trafia do Twoich sprzedawców. Fakty i parametry możesz sprawdzić przed publikacją, ocena pozostaje nasza.</p>
+  </section>
+
+  <section class="sekcja">
+    <div class="sekcja-tytul"><h2>Nasze zasady</h2></div>
+    <ul class="karta" style="padding-left:34px;margin:0">
+      <li>Każda płatna treść i każde wyróżnienie jest oznaczone słowem <strong>„Reklama”</strong> lub „Artykuł sponsorowany”.</li>
+      <li>Reklama <strong>nie zmienia kolejności cen</strong>: oferty zawsze sortujemy od najtańszej.</li>
+      <li>Za <a href="/ocena-rakietomatu/">Ocenę Rakietomatu</a> i rankingi nie można zapłacić. Liczymy je wyłącznie z parametrów rakiet.</li>
+      <li>Szczegóły prezentowania sklepów: <a href="/dla-sklepow/">Zasady dla sklepów</a>.</li>
+    </ul>
+  </section>
+
+  <div class="karta" style="margin-top:22px;text-align:center">
+    <h2 style="margin-top:0">Porozmawiajmy</h2>
+    <p>Napisz, jaki sklep lub markę reprezentujesz i który pakiet Cię interesuje. Odeślemy cennik. Odpowiadamy w ciągu 1–2 dni roboczych.</p>
+    <a class="przycisk promo" href={mail}>Napisz: {A.email}</a>
+  </div>
+  <style>
+    .rek-liczby { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 18px 0 8px; }
+    .rek-liczby .karta { text-align: center; }
+    .rek-liczby strong { display: block; font-size: 1.8rem; font-weight: 800; color: var(--akcent); }
+    .rek-liczby span { color: var(--szary); font-size: .9rem; }
+    .rek-pakiety { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .rek-pakiety p { margin: 6px 0 0; color: var(--szary); font-size: .92rem; }
+  </style>
+</Base>
