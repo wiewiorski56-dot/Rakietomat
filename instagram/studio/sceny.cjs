@@ -1,7 +1,7 @@
 // Wspólne sceny do rolek z głosem: start, karta rakiety, ceny, parametry, dobieracz.
 const C=require('./common.cjs');
 const X={
- async start(S,dir,words,emo,big,sub){await S.init(dir);await S.p.evaluate(()=>localStorage.setItem('zgodaCookies','nie'));
+ async start(S,dir,words,emo,big,sub){await S.init(dir);await S.p.evaluate(()=>{localStorage.setItem('zgodaCookies','nie');localStorage.setItem('zgodaCookiesData',String(Date.now()))});
    const V=require('./vo.cjs')(S,words,6,4);await V.L(1);await S.card(C.hook(emo,big,sub));await S.hold(20);return V;},
  async open(S,url,cap,sub,first=false){if(first){await S.cardOff();await S.go(url);S.flash=.9;S.ev.push([S.f,'whoosh']);}else await S.transition(async()=>{await S.go(url);});if(cap)S.caption(cap,sub||'');},
  async karta(S,url,cap,sub,hold=18,first=false){await X.open(S,url,cap,sub,first);await S.hold(4);

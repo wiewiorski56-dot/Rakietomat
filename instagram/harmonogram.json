@@ -1047,6 +1047,15 @@
   },
   {
     "data": "2026-12-20",
+    "godzina": "12:30",
+    "typ": "rolka",
+    "status": "do akceptacji",
+    "temat": "Rolka z głosem: Ta sama rakieta, inna cena",
+    "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-ta-sama-rakieta-inna-cena.mp4",
+    "opis": "Ta sama rakieta, ten sam model i rocznik, a różnica w cenie między sklepami potrafi przekroczyć 400 zł 😮\n\nNa Rakietomacie widzisz wszystkie ceny obok siebie, od najtańszej.\n\nIle przepłaciłeś za ostatnią rakietę? 👇\n\n👉 rakietomat.pl (link w bio)\n\n#padel #tenis #squash #rakietomat #porównywarka"
+  },
+  {
+    "data": "2026-12-20",
     "godzina": "14:00",
     "typ": "okazja_dnia",
     "status": "zaakceptowane",
@@ -1071,12 +1080,11 @@
     "data": "2026-12-20",
     "godzina": "18:30",
     "typ": "youtube",
-    "status": "wstrzymane",
-    "temat": "Shorts: NA START",
-    "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/yt/dzien-12-squash.mp4",
-    "tytul": "Pierwsza rakieta do squasha: co wybrać? #shorts",
-    "opis": "NA START 🟧 Pierwsza rakieta do squasha do 300 zł.\n\nA czy B? Napisz w komentarzu! Pełne porównanie i ceny w polskich sklepach: https://rakietomat.pl\n\n#rakietomat #squash #rakiety #shorts",
-    "uwaga": "Michał 8.12: na YouTube tylko rolki (brak rolki tego dnia)"
+    "status": "do akceptacji",
+    "temat": "YouTube: Ta sama rakieta, inna cena",
+    "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-ta-sama-rakieta-inna-cena.mp4",
+    "tytul": "Ta sama rakieta, inna cena #shorts",
+    "opis": "Ta sama rakieta, ten sam model i rocznik, a różnica w cenie między sklepami potrafi przekroczyć 400 zł 😮\n\nNa Rakietomacie widzisz wszystkie ceny obok siebie, od najtańszej.\n\nIle przepłaciłeś za ostatnią rakietę? 👇\n\n👉 https://rakietomat.pl \n\n#padel #tenis #squash #rakietomat #porównywarka #shorts"
   },
   {
     "data": "2026-12-20",
@@ -1099,6 +1107,15 @@
     "status": "zaakceptowane",
     "sport": "tenis",
     "model": "T-Fight 305 Isoflex"
+  },
+  {
+    "data": "2026-12-21",
+    "godzina": "12:30",
+    "typ": "rolka",
+    "status": "do akceptacji",
+    "temat": "Rolka z głosem: Porównaj 2–3 rakiety w jednej tabeli",
+    "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-porownaj-rakiety.mp4",
+    "opis": "Nie wiesz, którą rakietę wybrać? 🤔 Zaznacz 2 albo 3 w rankingu i kliknij „Porównaj”.\n\nWaga, balans, sztywność, poziom gry i ceny w sklepach w jednej tabeli.\n\n👉 rakietomat.pl (link w bio)\n\n#padel #tenis #squash #rakietomat #rakietadopadla"
   },
   {
     "data": "2026-12-21",
@@ -1126,12 +1143,11 @@
     "data": "2026-12-21",
     "godzina": "18:30",
     "typ": "youtube",
-    "status": "wstrzymane",
-    "temat": "Shorts: NA START",
-    "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/yt/dzien-13-tenis.mp4",
-    "tytul": "Pierwsza rakieta do tenisa: co wybrać? #shorts",
-    "opis": "NA START 🎾 Pierwsza rakieta tenisowa do 450 zł.\n\nA czy B? Napisz w komentarzu! Pełne porównanie i ceny w polskich sklepach: https://rakietomat.pl\n\n#rakietomat #tenis #rakiety #shorts",
-    "uwaga": "Michał 8.12: na YouTube tylko rolki (brak rolki tego dnia)"
+    "status": "do akceptacji",
+    "temat": "YouTube: Porównaj 2–3 rakiety w jednej tabeli",
+    "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-porownaj-rakiety.mp4",
+    "tytul": "Porównaj 2–3 rakiety w jednej tabeli #shorts",
+    "opis": "Nie wiesz, którą rakietę wybrać? 🤔 Zaznacz 2 albo 3 w rankingu i kliknij „Porównaj”.\n\nWaga, balans, sztywność, poziom gry i ceny w sklepach w jednej tabeli.\n\n👉 https://rakietomat.pl \n\n#padel #tenis #squash #rakietomat #rakietadopadla #shorts"
   },
   {
     "data": "2026-12-21",
@@ -1154,6 +1170,15 @@
     "status": "zaakceptowane",
     "sport": "padel",
     "model": "Speed Motion"
+  },
+  {
+    "data": "2026-12-22",
+    "godzina": "12:30",
+    "typ": "rolka",
+    "status": "do akceptacji",
+    "temat": "Rolka z głosem: Promocje tygodnia: co środę",
+    "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-promocje-tygodnia.mp4",
+    "opis": "Co środę zbieramy najlepsze promocje na rakiety do tenisa, padla i squasha 🔥\n\nTylko prawdziwe spadki cen i największe różnice między sklepami. Ceny sprawdzamy w dniu publikacji.\n\nZajrzyj jutro 👀\n\n👉 rakietomat.pl (link w bio)\n\n#promocje #padel #tenis #squash #rakietomat"
   },
   {
     "data": "2026-12-22",
@@ -1181,12 +1206,11 @@
     "data": "2026-12-22",
     "godzina": "18:30",
     "typ": "youtube",
-    "status": "wstrzymane",
-    "temat": "Shorts: NA START",
-    "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/yt/dzien-14-padel.mp4",
-    "tytul": "Pierwsza rakieta do padla: co wybrać? #shorts",
-    "opis": "NA START 🟦 Pierwsza rakieta do padla do 400 zł.\n\nA czy B? Napisz w komentarzu! Pełne porównanie i ceny w polskich sklepach: https://rakietomat.pl\n\n#rakietomat #padel #rakiety #shorts",
-    "uwaga": "Michał 8.12: na YouTube tylko rolki (brak rolki tego dnia)"
+    "status": "do akceptacji",
+    "temat": "YouTube: Promocje tygodnia: co środę",
+    "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-promocje-tygodnia.mp4",
+    "tytul": "Promocje tygodnia: co środę #shorts",
+    "opis": "Co środę zbieramy najlepsze promocje na rakiety do tenisa, padla i squasha 🔥\n\nTylko prawdziwe spadki cen i największe różnice między sklepami. Ceny sprawdzamy w dniu publikacji.\n\nZajrzyj jutro 👀\n\n👉 https://rakietomat.pl \n\n#promocje #padel #tenis #squash #rakietomat #shorts"
   },
   {
     "data": "2026-12-22",
@@ -1197,9 +1221,28 @@
   },
   {
     "data": "2026-12-23",
+    "godzina": "12:30",
+    "typ": "rolka",
+    "status": "do akceptacji",
+    "temat": "Rolka z głosem: „Promocja”? Sprawdź historię ceny",
+    "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-historia-ceny.mp4",
+    "opis": "Widzisz „promocja” i myślisz, że to okazja? 🏷️\n\nNa Rakietomacie przy każdej rakiecie jest historia ceny i najniższa cena z ostatnich 30 dni. Jeśli cena naprawdę spadła, od razu to widać.\n\n👉 rakietomat.pl (link w bio)\n\n#padel #tenis #squash #rakietomat #promocje"
+  },
+  {
+    "data": "2026-12-23",
     "godzina": "17:00",
     "typ": "promocje_tygodnia",
     "status": "zaakceptowane",
     "temat": "Promocje tygodnia (karuzela, co środę) z rakietomat.pl/promocje-tygodnia.json, ceny sprawdzone przed publikacją"
+  },
+  {
+    "data": "2026-12-23",
+    "godzina": "18:30",
+    "typ": "youtube",
+    "status": "do akceptacji",
+    "temat": "YouTube: „Promocja”? Sprawdź historię ceny",
+    "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-historia-ceny.mp4",
+    "tytul": "„Promocja”? Sprawdź historię ceny #shorts",
+    "opis": "Widzisz „promocja” i myślisz, że to okazja? 🏷️\n\nNa Rakietomacie przy każdej rakiecie jest historia ceny i najniższa cena z ostatnich 30 dni. Jeśli cena naprawdę spadła, od razu to widać.\n\n👉 https://rakietomat.pl \n\n#padel #tenis #squash #rakietomat #promocje #shorts"
   }
 ]
