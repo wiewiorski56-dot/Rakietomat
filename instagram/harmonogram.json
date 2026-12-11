@@ -469,9 +469,11 @@
     "data": "2026-12-11",
     "godzina": "09:00",
     "typ": "rakieta_dnia",
-    "status": "zaakceptowane",
+    "status": "opublikowane",
     "sport": "squash",
-    "model": "Carboflex 125 X-Top"
+    "model": "Carboflex 125 X-Top",
+    "media_id": "17963274165013561",
+    "ceny": "Squashtime 499 zł"
   },
   {
     "data": "2026-12-11",
