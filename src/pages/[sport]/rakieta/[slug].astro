@@ -6,6 +6,7 @@ import KartaRakiety from '../../../components/KartaRakiety.astro';
 import KodRabatowy from '../../../components/KodRabatowy.astro';
 import AlertCeny from '../../../components/AlertCeny.astro';
 import Opinie from '../../../components/Opinie.astro';
+import OcenaRakiety from '../../../components/OcenaRakiety.astro';
 import UzywaneRakiety from '../../../components/UzywaneRakiety.astro';
 import { opinieRakiety, sredniaOcena } from '../../../data/opinie.js';
 import HistoriaCeny from '../../../components/HistoriaCeny.astro';
@@ -142,6 +143,7 @@ const nazwaTytul = rakiety.filter((x) => x.pelnaNazwa === r.pelnaNazwa).length >
         )}
       </div>
 
+      <OcenaRakiety r={r} />
       {tansza && (
         <a class="karta tansza" href={tansza.r.url} data-miejsce="karta_tansza">
           <span class="znaczek zielony">Tańsza alternatywa</span>

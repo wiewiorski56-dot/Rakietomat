@@ -1,0 +1,45 @@
+---
+// Ocena Rakietomatu na karcie rakiety: wynik ogólny, 5 osi i kod odznaki dla sklepów/klubów.
+import { ocena, OSIE } from '../data/ocena.js';
+const { r } = Astro.props;
+const { osie, ogolna } = ocena(r);
+const strona = new URL(r.url, 'https://rakietomat.pl').href;
+const odznaka = `https://rakietomat.pl/odznaka/${r.sport}/${r.slug}.svg`;
+const kod = `<a href="${strona}?utm_source=odznaka" target="_blank" rel="noopener"><img src="${odznaka}" width="220" height="64" alt="Ocena Rakietomatu: ${r.pelnaNazwa} ${ogolna}/100"></a>`;
+---
+<div class="karta ocena-r" style="margin-top:16px">
+  <div class="ocena-gora">
+    <div class="ocena-kolo" aria-label={`Ocena Rakietomatu ${ogolna} na 100`}><strong>{ogolna}</strong><span>/100</span></div>
+    <div>
+      <h2 style="margin:0">Ocena Rakietomatu</h2>
+      <p style="margin:4px 0 0;color:var(--szary);font-size:.88rem">Profil gry wyliczony z parametrów rakiety, nie test na korcie. <a href="/ocena-rakietomatu/">Jak liczymy?</a> · <a href={`/${r.sport}/najlepsze/`}>Rankingi według cech</a></p>
+    </div>
+  </div>
+  <ul class="ocena-osie">
+    {OSIE.map((x) => (
+      <li title={x.opis}><span>{x.nazwa}</span><span class="pasek"><i style={`width:${osie[x.id]}%`}></i></span><b>{osie[x.id]}</b></li>
+    ))}
+  </ul>
+  <details class="ocena-odznaka">
+    <summary>Masz sklep lub klub? Wstaw odznakę tej rakiety na swoją stronę</summary>
+    <img src={`/odznaka/${r.sport}/${r.slug}.svg`} width="220" height="64" alt="" loading="lazy" />
+    <textarea readonly rows="4" onclick="this.select()">{kod}</textarea>
+    <small>Skopiuj kod i wklej go w opisie produktu. Odznaka aktualizuje się sama.</small>
+  </details>
+</div>
+<style>
+  .ocena-gora { display: flex; gap: 14px; align-items: center; }
+  .ocena-kolo { flex: none; width: 74px; height: 74px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--akcent); color: #fff; line-height: 1; }
+  .ocena-kolo strong { font-size: 1.7rem; font-weight: 800; }
+  .ocena-kolo span { font-size: .7rem; opacity: .85; }
+  .ocena-osie { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+  .ocena-osie li { display: grid; grid-template-columns: 92px 1fr 30px; gap: 10px; align-items: center; font-size: .92rem; }
+  .ocena-osie .pasek { height: 8px; background: var(--linia); border-radius: 4px; overflow: hidden; }
+  .ocena-osie .pasek i { display: block; height: 100%; background: var(--akcent); border-radius: 4px; }
+  .ocena-osie b { text-align: right; }
+  .ocena-odznaka { margin-top: 14px; font-size: .88rem; }
+  .ocena-odznaka summary { cursor: pointer; color: var(--szary); }
+  .ocena-odznaka img { display: block; margin: 10px 0; }
+  .ocena-odznaka textarea { width: 100%; font: .78rem/1.3 monospace; border: 1px solid var(--linia); border-radius: 8px; padding: 8px; }
+  .ocena-odznaka small { color: var(--szary); }
+</style>
