@@ -5,7 +5,7 @@
 // Do porównania trafiają tylko rakiety z prawdziwą ceną w polskim sklepie.
 
 import { rakiety } from './rakiety.js';
-import { oferty } from './ceny.js';
+import { oferty, MARKI_WYLACZNE } from './ceny.js';
 
 // Klasyczne pary: [sport, fraza A, fraza B]. Fraza = początek nazwy modelu (bez marki), wybieramy najnowszy rocznik z ceną.
 const KLASYKI = [
@@ -111,7 +111,7 @@ function zbudujPary() {
   for (const [sport, fa, fb] of KLASYKI) dodaj(znajdz(sport, fa), znajdz(sport, fb), true);
 
   for (const sport of ['tenis', 'padel', 'squash']) {
-    const zCena = rakiety.filter((r) => r.sport === sport && cenaMin(r) != null);
+    const zCena = rakiety.filter((r) => r.sport === sport && cenaMin(r) != null && !MARKI_WYLACZNE[r.marka]); // Oxdog: bez porównań (Michał 11.12)
     const ranking = [...zCena].sort((a, b) => popularnosc(b) - popularnosc(a));
     const licznik = new Map();
     const ile = (r) => licznik.get(r.slug) ?? 0;

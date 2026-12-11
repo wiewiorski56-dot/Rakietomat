@@ -14,7 +14,7 @@ import { poradnikiRakiety } from '../../../data/poradnik-wpis.js';
 import { filary } from '../../../data/poradniki-tresci.js';
 import { sporty, poziomy, naTrzy } from '../../../data/sporty.js';
 import { rakiety, rakietyDlaSportu } from '../../../data/rakiety.js';
-import { oferty, zl, sprawdzCene } from '../../../data/ceny.js';
+import { oferty, zl, sprawdzCene, MARKI_WYLACZNE } from '../../../data/ceny.js';
 import { odpowiednik, rodzaj } from '../../../data/odpowiedniki.js';
 import { etykiety } from '../../../data/etykiety.js';
 import { ekspert } from '../../../data/eksperci.js';
@@ -32,8 +32,10 @@ const odp = o.length ? null : odpowiednik(r);
 const foto = zdjecie(r);
 const porownania = paryRakiety(r);
 const inneRoczniki = rakietyDlaSportu(r.sport).filter((x) => x.marka === r.marka && x.seria === r.seria && x !== r);
-const podobne = podobneRakiety(r, 4);
-const tansza = tanszaAlternatywa(r);
+// Marka wyłączna partnera (Oxdog → Labandeja.pl): bez porównań z innymi markami na karcie (Michał 11.12.2026).
+const wylaczna = !!MARKI_WYLACZNE[r.marka];
+const podobne = wylaczna ? [] : podobneRakiety(r, 4);
+const tansza = wylaczna ? null : tanszaAlternatywa(r);
 const opisGry = jakGra(r);
 const pytania = faq(r);
 const rocznik = roznice(r, innyRocznik(r));
@@ -110,7 +112,7 @@ const nazwaTytul = rakiety.filter((x) => x.pelnaNazwa === r.pelnaNazwa).length >
       </div>
 
       <div class="karta" style="margin-top:16px">
-        <h2>{o.length > 0 ? `Porównanie cen (${o.length} ${o.length === 1 ? 'sklep' : 'sklepy'})` : 'Gdzie kupić'}</h2>
+        <h2>{wylaczna && o.length > 0 ? `Gdzie kupić: ${o[0].sklep.nazwa}` : o.length > 0 ? `Porównanie cen (${o.length} ${o.length === 1 ? 'sklep' : 'sklepy'})` : 'Gdzie kupić'}</h2>
         {o.length > 0 && <p style="color:var(--szary);font-size:.9rem">Ceny sprawdzamy ręcznie na stronach sklepów i są orientacyjne. Wiążąca jest cena w sklepie, zobaczysz ją po kliknięciu. Oferty sortujemy od najtańszej, część linków to linki partnerskie (<a href="/jak-dzialamy/">jak działamy</a>).{o.some((x) => x.kod) && ' Cena z kodem to cena po wpisaniu naszego kodu rabatowego w koszyku sklepu.'}</p>}
         {o.length > 0 && <div style="overflow-x:auto">
         <table class="oferty">
@@ -219,10 +221,10 @@ const nazwaTytul = rakiety.filter((x) => x.pelnaNazwa === r.pelnaNazwa).length >
       <div class="siatka">{inneRoczniki.map((x) => <KartaRakiety r={x} />)}</div>
     </section>
   )}
-  <section class="sekcja">
+  {podobne.length > 0 && <section class="sekcja">
     <div class="sekcja-tytul"><h2>Podobne rakiety innych marek</h2><a href={`/${r.sport}/ranking/`}>Porównaj w rankingu →</a></div>
     <div class="siatka">{podobne.map((x) => <KartaRakiety r={x} />)}</div>
-  </section>
+  </section>}
   {min != null && (
     <div class="pasek-kup" aria-label="Najniższa cena" data-rakieta={r.pelnaNazwa} data-miejsce="karta_pasek">
       <div><span>od</span> <strong>{zl(min)}</strong><small>{o[0].sklep.nazwa}</small></div>

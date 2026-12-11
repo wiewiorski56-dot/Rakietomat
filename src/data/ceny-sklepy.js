@@ -18,12 +18,35 @@ export const zrodlaCen = {
   skleptenisisty: { data: '7.12.2026' },
   tennispoint: { data: '7.12.2026' },
   forehand: { data: feed.data || '' },
+  labandeja: { data: '11.12.2026' },
 };
 
 const S = 'sportano', PPS = 'padelproshop', NET = 'netpadel', DP = 'dopadla', DT = 'dotenisa', ST = 'squashtime';
 const dp = (id) => `https://dopadla.pl/${id}.html`;
 
 export const wpisyCen = [
+
+  // Labandeja.pl – partner, JEDYNY sklep z Oxdogiem na stronie (Michał 11.12.2026). Ceny ze sklepu 11.12.2026.
+  ['labandeja', 'padel', 'oxdog', 'Ultimate Court', 2026, 569, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/ultimate-court'],
+  ['labandeja', 'padel', 'oxdog', 'Pure Court', 2026, 659, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/pure-court-2026'],
+  ['labandeja', 'padel', 'oxdog', 'Pure Woman Air', 2027, 1009, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/pure-woman-air'],
+  ['labandeja', 'padel', 'oxdog', 'Ultimate Pro Light', 2027, 1399, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/ultimate-pro-light-2027'],
+  ['labandeja', 'padel', 'oxdog', 'Hyper Tour X 2.0', 2027, 1009, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/hyper-tour-x-2-0-2027'],
+  ['labandeja', 'padel', 'oxdog', 'Hyper Pro 2.0', 2027, 1369, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/hyper-pro-2-0-2027'],
+  ['labandeja', 'padel', 'oxdog', 'Hyper Pro+ 2.0', 2027, 1399, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/hyper-pro-plus-2-0-2027'],
+  ['labandeja', 'padel', 'oxdog', 'Ultimate NXT-GEN', 2027, 789, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/ultimate-nxt-gen-2027'],
+  ['labandeja', 'padel', 'oxdog', 'Ultimate Tour X', 2027, 1149, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/ultimate-tour-x-2027'],
+  ['labandeja', 'padel', 'oxdog', 'Ultimate Pro Smash', 2027, 1409, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/ultimate-pro-smash-2027'],
+  ['labandeja', 'padel', 'oxdog', 'Ultimate Pro', 2027, 1449, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/ultimate-pro-2027'],
+  ['labandeja', 'padel', 'oxdog', 'Ultimate Pro+', 2027, 1499, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/ultimate-pro-plus-2027'],
+  ['labandeja', 'padel', 'oxdog', 'Pure Tour X', 2027, 1099, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/pure-tour-x-2027'],
+  ['labandeja', 'padel', 'oxdog', 'Pure Pro+', 2027, 1319, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/pure-pro-2027'],
+  ['labandeja', 'padel', 'oxdog', 'Ultimate Max Light', 2027, 1549, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/ultimate-max-light'],
+  ['labandeja', 'padel', 'oxdog', 'Ultimate Max', 2027, 1629, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/ultimate-max'],
+  ['labandeja', 'padel', 'oxdog', 'Hyper Woman Air 2.0', 2027, 1059, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/hyper-woman-air-2-0'],
+  ['labandeja', 'padel', 'oxdog', 'Ultimate Woman Air', 2027, 1099, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/ultimate-woman-air'],
+  ['labandeja', 'padel', 'oxdog', 'Pure Pro+', 2026, 1109, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/pure-pro-2026'],
+  ['labandeja', 'padel', 'oxdog', 'Hyper Pro+ 2.0', 2026, 1379, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/hyper-pro-2-0-2026'],
 
   // DoTenisa.pl i SquashTime.pl (listy marek, 7.12.2026). 7. pole = adres produktu.
   [DT, 'tenis', 'head', 'Radical Pro', 2025, 935, 'https://dotenisa.pl/rakiety-do-tenisa-head-head-radical-pro-2025-p-75937.html'],
@@ -878,24 +901,6 @@ export const wpisyCen = [
   [PPS, 'padel', 'lok', 'Maxx Hype Yanguas World', 2027, 1636],
   [PPS, 'padel', 'lok', 'Carb-on Hype FDB', 2025, 729],
   [PPS, 'padel', 'lok', 'Carb-on Hype', 2025, 514],
-  [PPS, 'padel', 'oxdog', 'Ultimate Pro Light', 2027, 1492],
-  [PPS, 'padel', 'oxdog', 'Ultimate Pro Light', 2026, 1492],
-  [PPS, 'padel', 'oxdog', 'Ultimate Pro+', 2026, 1267],
-  [PPS, 'padel', 'oxdog', 'Ultimate Pro', 2026, 1230],
-  [PPS, 'padel', 'oxdog', 'Ultimate Pro', 2025, 1024],
-  [PPS, 'padel', 'oxdog', 'Ultimate Pro Smash', 2026, 1230],
-  [PPS, 'padel', 'oxdog', 'Ultimate Pro Smash', 2025, 931],
-  [PPS, 'padel', 'oxdog', 'Ultimate NXT-GEN', 2026, 837],
-  [PPS, 'padel', 'oxdog', 'Ultimate Court', 2026, 608],
-  [PPS, 'padel', 'oxdog', 'Ultimate Woman Air', 2026, 1164],
-  [PPS, 'padel', 'oxdog', 'Hyper Woman Air 2.0', 2026, 1118],
-  [PPS, 'padel', 'oxdog', 'Hyper Pro+ 2.0', 2026, 1342],
-  [PPS, 'padel', 'oxdog', 'Hyper Pro 2.0', 2026, 1445],
-  [PPS, 'padel', 'oxdog', 'Hyper Tour X 2.0', 2026, 1164],
-  [PPS, 'padel', 'oxdog', 'Pure Pro+', 2026, 1118],
-  [PPS, 'padel', 'oxdog', 'Pure Tour X', 2026, 931],
-  [PPS, 'padel', 'oxdog', 'Pure Woman Air', 2026, 1071],
-  [PPS, 'padel', 'oxdog', 'Sense Pro Classic', 2025, 931],
 
   // ---------------- TENIS (Sportano) ----------------
   ...[
