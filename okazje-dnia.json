@@ -3,6 +3,27 @@
  "kandydaci": [
   {
    "rodzaj": "spadek",
+   "cena": 1399,
+   "sklep": "Labandeja.pl",
+   "sklepId": "labandeja",
+   "link": "https://www.labandeja.pl/collections/rakiety-do-padla/products/ultimate-pro-light-2027?utm_source=rakietomat.pl&utm_medium=porownywarka",
+   "odniesienie": 1492,
+   "okres": "od 7.12.2026",
+   "proc": 6,
+   "roznica": 93,
+   "sklepow": 1,
+   "partner": false,
+   "zdjecie": "https://cdn.shopify.com/s/files/1/1110/6267/9877/files/ultimate-pro-light-2027.jpg",
+   "sport": "padel",
+   "marka": "Oxdog",
+   "model": "Ultimate Pro Light",
+   "rok": 2027,
+   "nazwa": "Oxdog Ultimate Pro Light 2027",
+   "url": "https://rakietomat.pl/padel/rakieta/oxdog-ultimate-pro-light-2027/",
+   "gracze": []
+  },
+  {
+   "rodzaj": "spadek",
    "cena": 349.99,
    "sklep": "Forehand",
    "sklepId": "forehand",
