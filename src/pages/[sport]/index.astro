@@ -5,7 +5,8 @@ import Base from '../../layouts/Base.astro';
 import KartaRakiety from '../../components/KartaRakiety.astro';
 import { sporty, listaSportow, poziomy } from '../../data/sporty.js';
 import { markiZRakietami, rakietyDlaSportu, serieMarki, cenaOdListy, modeli } from '../../data/rakiety.js';
-import { oferty, zl } from '../../data/ceny.js';
+import { oferty, zl, MARKI_WYLACZNE } from '../../data/ceny.js';
+import { sklep as sklepPoId } from '../../data/sklepy.js';
 export function getStaticPaths() { return listaSportow.map((s) => ({ params: { sport: s.id } })); }
 const { sport } = Astro.params;
 const s = sporty[sport];
@@ -48,6 +49,7 @@ const nowosci = [...rakietyDlaSportu(sport)].sort((a, b) => b.rok - a.rok).slice
       {marki.map((m) => (
         <a class="karta kafel" href={`/${sport}/rakiety/${m.slug}/`}>
           <h3>{m.nazwa}</h3>
+          {MARKI_WYLACZNE[m.slug] && <p style="margin:0 0 4px"><span class="znaczek akcent">Partner: {sklepPoId(MARKI_WYLACZNE[m.slug])?.nazwa}</span></p>}
           <p>{serieMarki(sport, m.slug).map((x) => x.nazwa).join(' · ')}</p>
           <span class="liczba">{rakietyDlaSportu(sport).filter((r) => r.marka === m.slug).length} rakiet →</span>
         </a>

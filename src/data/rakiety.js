@@ -10,6 +10,8 @@ import { naTrzy } from './sporty.js';
 export const marki = {
   padel: [
     { slug: 'nox', nazwa: 'Nox', kraj: 'Hiszpania', opis: 'Marka Agustína Tapii (seria AT10). Bardzo szeroka gama od rakiet dla początkujących po topowe modele turniejowe.' },
+    // Oxdog zaraz pod Noxem: współpraca z Labandeja.pl (Michał 11.12.2026).
+    { slug: 'oxdog', nazwa: 'Oxdog', kraj: 'Szwecja', opis: 'Szwedzka marka premium z seriami Ultimate, Hyper i Pure. W Polsce kupisz ją w Labandeja.pl.' },
     { slug: 'head', nazwa: 'Head', kraj: 'Austria', opis: 'Rakieta numeru 1 na świecie, Arturo Coello, i linie Speed, Extreme, Gravity z technologią Auxetic.' },
     { slug: 'adidas', nazwa: 'Adidas', kraj: 'Niemcy', opis: 'Seria Metalbone Ale Galána, Cross It i Arrow Hit. Rakiety z regulacją wagi.' },
     { slug: 'bullpadel', nazwa: 'Bullpadel', kraj: 'Hiszpania', opis: 'Najczęściej wybierana marka w czołówce kobiet i mężczyzn: Vertex, Hack, Neuron, Pearl, Elite.' },
@@ -20,7 +22,6 @@ export const marki = {
     { slug: 'wilson', nazwa: 'Wilson', kraj: 'USA', opis: 'Bela, Defy i Endure. Tenisowy gigant coraz mocniej obecny w padlu.' },
     { slug: 'joma', nazwa: 'Joma', kraj: 'Hiszpania', opis: 'Hiszpańska marka sportowa z rakietami Blast i Hyper.' },
     { slug: 'starvie', nazwa: 'StarVie', kraj: 'Hiszpania', opis: 'Rakiety Triton, znane z mocy i wytrzymałości.' },
-    { slug: 'oxdog', nazwa: 'Oxdog', kraj: 'Szwecja', opis: 'Skandynawska marka z ofensywną serią Hyper.' },
     { slug: 'tactical', nazwa: 'Tactical Padel', kraj: 'Hiszpania', opis: 'Rakiety Lucasa Bergaminiego.' },
     { slug: 'kuikma', nazwa: 'Kuikma', kraj: 'Francja (Decathlon)', opis: 'Marka Decathlonu. Od tanich rakiet na start po model Coki Nieto z czołówki świata.' },
     { slug: 'dunlop', nazwa: 'Dunlop', kraj: 'Wielka Brytania', opis: 'Klasyczna marka rakietowa z serią Galactica i tanimi modelami FX na start.' },

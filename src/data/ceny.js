@@ -25,6 +25,7 @@ export const afiliacja = {
   padelowcy: null,
   tennispoint: null,
   forehand: null,
+  labandeja: null,
 };
 
 export function linkDoSklepu(sklepId, url) {
@@ -75,6 +76,7 @@ function adresWSklepie(sklepId, r) {
       return `https://padelproshop.com/pl/search?q=${fraza}`;
     }
     case 'netpadel': return 'https://netpadel.pl/collections/rakiety';
+    case 'labandeja': return 'https://www.labandeja.pl/collections/rakiety-do-padla';
     case 'decathlon': return `https://www.decathlon.pl/search?Ntt=${fraza}`;
     default: { const s = sklepPoId(sklepId); return s ? s.url : 'https://rakietomat.pl'; }
   }
@@ -98,8 +100,13 @@ for (const [sklepId, sport, marka, model, rok, cena, url] of wpisyCen) {
 }
 const klucz = (r) => `${r.sport}|${r.marka}|${r.model}|${r.rok}`;
 
+// Marki sprzedawane na stronie WYŁĄCZNIE przez jednego sklep-partnera, bez porównania cen z innymi sklepami.
+// Michał 11.12.2026: Oxdog tylko z Labandeja.pl.
+export const MARKI_WYLACZNE = { oxdog: 'labandeja' };
+
 export function oferty(r) {
-  const lista = (indeks.get(klucz(r)) || []).map(({ sklepId, cena, url }) => {
+  const tylko = MARKI_WYLACZNE[r.marka];
+  const lista = (indeks.get(klucz(r)) || []).filter((x) => !tylko || x.sklepId === tylko).map(({ sklepId, cena, url }) => {
     const s = sklepPoId(sklepId);
     const kod = kodSklepu(sklepId, r.sport, r.marka);
     return { sklep: s, cena: kod ? poRabacie(cena, kod.procent) : cena, cenaRegularna: cena, kod, data: zrodlaCen[sklepId]?.data, dostepnosc: 'sprawdź w sklepie', dostawa: null, link: linkDoSklepu(sklepId, url || adresWSklepie(sklepId, r)), bezposredni: url ? !linkOgolny(url) : !!adresProduktu(sklepId, r), prawdziwa: true };
@@ -119,7 +126,8 @@ export const cenaOrientacyjna = (r) => najnizszaCena(r) ?? r.cena;
 // Sklepy, w których warto sprawdzić cenę (bez tych, które już mają ofertę).
 export function sprawdzCene(r) {
   const maja = new Set(oferty(r).map((o) => o.sklep.id));
-  const ids = ['sportano', 'decathlon', ...(r.sport === 'padel' ? ['padelproshop'] : [])];
+  const tylko = MARKI_WYLACZNE[r.marka];
+  const ids = tylko ? [tylko] : ['sportano', 'decathlon', ...(r.sport === 'padel' ? ['padelproshop'] : [])];
   return ids.filter((id) => !maja.has(id)).map((id) => ({ sklep: sklepPoId(id), link: linkDoSklepu(id, adresWSklepie(id, r)) })).filter((x) => x.sklep);
 }
 
