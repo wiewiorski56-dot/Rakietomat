@@ -54,7 +54,7 @@ for (const { sklep, nazwa, url, format } of FEEDY) {
     const sport = (SPORT.find(([re]) => re.test(p.typ)) || [])[1];
     if (!sport || !(p.cena > 0) || !p.link) continue;
     rakiet++;
-    const r = dopasuj(rakiety, sport, p.tytul);
+    const r = dopasuj(rakiety, sport, p.tytul, p.cena);
     if (!r) { nie.push(p.tytul); continue; }
     ok++;
     const k = `${sklep}|${r.sport}|${r.marka}|${r.model}|${r.rok}`;

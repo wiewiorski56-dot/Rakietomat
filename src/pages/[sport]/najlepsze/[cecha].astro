@@ -19,7 +19,7 @@ const cenaOd = lista.length ? Math.min(...lista.map((r) => oferty(r)[0].cena)) :
 const inne = RANKINGI_CECH.filter((x) => x !== c);
 const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: `${s.rakiety} ${tytulCechy}`, itemListElement: lista.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(r.url, Astro.site).href, name: r.pelnaNazwa })) };
 ---
-<Base title={`Najlepsze ${s.rakiety} ${tytulCechy} ${rok} – ranking${cenaOd != null ? `, ceny od ${zl(cenaOd)}` : ''}`} description={`${c.h1} ${s.rakiety} ${rok}: top ${lista.length} według Oceny Rakietomatu (${os.nazwa.toLowerCase()}: ${os.opis}), z najniższymi cenami w polskich sklepach.`} sport={sport} aktywna="ranking">
+<Base title={`Najlepsze ${s.rakiety} ${tytulCechy.replace(/\s*\(.*?\)/, '')} ${rok} – ranking${cenaOd != null ? `, ceny od ${zl(cenaOd)}` : ''}`} description={`${c.h1} ${s.rakiety} ${rok}: top ${lista.length} według Oceny Rakietomatu (${os.nazwa.toLowerCase()}: ${os.opis}), z najniższymi cenami w polskich sklepach.`} sport={sport} aktywna="ranking">
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: 'Rankingi', url: `/${sport}/najlepsze/` }, { nazwa: os.nazwa }]} />
   <h1>{c.h1} {s.rakiety} {rok}</h1>
