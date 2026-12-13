@@ -483,4 +483,6 @@ export default [
   ['babolat', 'Technical', 'Technical Veron 2.5', 2025, 999, [4, 5], p('360–375 g', L, 'Średni', 'EVA średnia', 'Karbon'), []],
   // Nowe modele 10.12.2026 (Sportano; parametry szacunkowe)
   ['dunlop', 'Tristorm', 'Tristorm Pro', 2025, 500, [1, 2], p('350–365 g', O, 'Niski', 'EVA miękka', 'Włókno szklane'), []],
+  // Nowe modele 13.12.2026 (Sportano; parametry szacunkowe)
+  ['siux', 'Beat', 'Beat Play Hybrid 3', 2026, 390, [1, 2], p('350–365 g', L, 'Średni', 'EVA miękka', 'Włókno szklane'), []],
 ];

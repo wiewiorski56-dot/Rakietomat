@@ -40,6 +40,9 @@ export const marki = {
     { slug: 'dunlop', nazwa: 'Dunlop', kraj: 'Wielka Brytania', opis: 'Seria CX (kontrola), SX (rotacja) i FX (moc).' },
     { slug: 'diadem', nazwa: 'Diadem', kraj: 'USA', opis: 'Mała marka, którą gra Aleksander Bublik.' },
     { slug: 'artengo', nazwa: 'Artengo', kraj: 'Francja (Decathlon)', opis: 'Marka Decathlonu: tanie rakiety na start i modele, którymi grali Monfils i Kasatkina.' },
+    { slug: 'pacific', nazwa: 'Pacific', kraj: 'Niemcy', opis: 'Niemiecka marka z serią X Fast z włóknem bazaltowym (BasaltX).' },
+    { slug: 'gamma', nazwa: 'Gamma', kraj: 'USA', opis: 'Amerykańska marka znana z naciągów, robi też tanie rakiety dla dzieci.' },
+    { slug: 'msv', nazwa: 'MSV', kraj: 'Niemcy', opis: 'Budżetowe rakiety na start, dla dzieci i rekreacyjnych graczy.' },
   ],
   squash: [
     { slug: 'tecnifibre', nazwa: 'Tecnifibre', kraj: 'Francja', opis: 'Slash Mostafy Asala i Carboflex Nouran Gohar, czyli rakiety liderów obu rankingów.' },

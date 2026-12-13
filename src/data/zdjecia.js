@@ -866,6 +866,13 @@ export const zdjecia = {
   "tenis|yonex|VCORE 25 Jr|2025": { zrodlo: 'sportano', url: "https://sportano.pl/img/listing_product_thumbnail/4/5/4550675403997_20-jpg/rakieta-tenisowa-dziecieca-yonex-vcore-25-jr-ruby-red.jpg", link: "https://sportano.pl/p/856167/rakieta-tenisowa-dziecieca-yonex-vcore-25-jr-ruby-red" },
   "tenis|wilson|Clash Jr 26 v3|2025": { zrodlo: 'sportano', url: "https://sportano.pl/img/listing_product_thumbnail/0/9/097512893435_20-jpg/rakieta-tenisowa-dziecieca-wilson-clash-jr-26-v3.jpg", link: "https://sportano.pl/p/590238/rakieta-tenisowa-dziecieca-wilson-clash-jr-26-v3" },
   "tenis|wilson|Burn Spin Jr 25|2025": { zrodlo: 'sportano', url: "https://sportano.pl/img/listing_product_thumbnail/0/9/097512868082_20-jpg/rakieta-tenisowa-dziecieca-wilson-burn-spin-jr-25.jpg", link: "https://sportano.pl/p/621524/rakieta-tenisowa-dziecieca-wilson-burn-spin-jr-25" },
+  "padel|siux|Beat Play Hybrid 3|2026": { zrodlo: 'sportano', url: "https://sportano.pl/img/listing_product_thumbnail/8/4/8436625200563_40-jpg/rakieta-do-padla-siux-beat-play-hybrid-3-green.jpg", link: "https://sportano.pl/p/1004526/rakieta-do-padla-siux-beat-play-hybrid-3-green" },
+  "squash|oliver|No Design XI|2025": { zrodlo: 'sportano', url: "https://sportano.pl/img/listing_product_thumbnail/4/0/4028067014347_20-jpg/rakieta-do-squasha-oliver-no-design-xi-black.jpg", link: "https://sportano.pl/p/491254/rakieta-do-squasha-oliver-no-design-xi-black" },
+  "padel|head|Speed Pro|2027": { zrodlo: 'sportano', url: "https://sportano.pl/img/listing_product_thumbnail/1/9/198772294007_40-jpg/rakieta-do-padla-head-speed-pro-2027.jpg", link: "https://sportano.pl/p/1122812/rakieta-do-padla-head-speed-pro-2027" },
+  "padel|head|Speed Evo|2027": { zrodlo: 'sportano', url: "https://sportano.pl/img/listing_product_thumbnail/1/9/198772294076_40-jpg/rakieta-do-padla-head-speed-evo-2027.jpg", link: "https://sportano.pl/p/1122811/rakieta-do-padla-head-speed-evo-2027" },
+  "padel|head|Speed Motion|2027": { zrodlo: 'sportano', url: "https://sportano.pl/img/listing_product_thumbnail/1/9/198772294014_40-jpg/rakieta-do-padla-head-speed-motion-2027.jpg", link: "https://sportano.pl/p/1122810/rakieta-do-padla-head-speed-motion-2027" },
+  "padel|head|Gravity Pro|2027": { zrodlo: 'sportano', url: "https://sportano.pl/img/listing_product_thumbnail/1/9/198772294045_40-jpg/rakieta-do-padla-head-gravity-pro-2027.jpg", link: "https://sportano.pl/p/1122809/rakieta-do-padla-head-gravity-pro-2027" },
+  "tenis|head|iPrestige MP 2.0|2026": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=HIPMP2-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-HIPMP2.html" },
 };
 
 export function zdjecie(r) {

@@ -8,7 +8,7 @@ const WARIANTY = new Set(['l','ul','lite','light','team','jr','junior','s','ls',
 export const oczysc = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l')
   .replace(/\s*\+\s*(pilk|naciag|pokrowiec|torba)[\s\S]*$/, '').replace(/\b(light|dark) (?=(blue|pink|grey|gray|green)\b)/g, ' ');
 export const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l')
-  .replace(/(\d\d)\/(\d\d)/g, '$1x$2').replace(/\bv(\d+)\.0\b/g, 'v$1').replace(/\bjunior\b/g, 'jr').replace(/\bjr(\d\d)\b/g, 'jr $1').replace(/\bti\./g, 'ti ').replace(/\bdunlop (2\d) /g, 'dunlop 20$1 ').replace(/\broger federer\b/g, 'rf 01').replace(/\+/g, ' plus ').replace(/\b(\d{1,2})[- ]?gen\b\.?/g, ' gen$1 ').replace(/\bgen ?(\d{1,2})\b/g, ' gen$1 ').replace(/\b(\d{3})g\b/g, ' ').replace(/\b(sx|fx|cx)(\d{3})\b/g, '$1 $2')
+  .replace(/(\d\d)\/(\d\d)/g, '$1x$2').replace(/\bv(\d+)\.0\b/g, 'v$1').replace(/\btfight\b/g, 't fight').replace(/\bjunior\b/g, 'jr').replace(/\bjr(\d\d)\b/g, 'jr $1').replace(/\bti\./g, 'ti ').replace(/\bdunlop (2\d) /g, 'dunlop 20$1 ').replace(/\broger federer\b/g, 'rf 01').replace(/\+/g, ' plus ').replace(/\b(\d{1,2})[- ]?gen\b\.?/g, ' gen$1 ').replace(/\bgen ?(\d{1,2})\b/g, ' gen$1 ').replace(/\b(\d{3})g\b/g, ' ').replace(/\b(sx|fx|cx)(\d{3})\b/g, '$1 $2')
   .replace(/[’`]/g, "'").replace(/'(\d\d)\b/g, ' 20$1 ').replace(/[()\/,+]/g, ' ')
   .replace(/\bxtreme\b/g, 'xtrem').replace(/\bctrl\b/g, 'control').replace(/\bcmf\b/g, 'comfort').replace(/\bedition\b/g, 'edt')
   .replace(/\bvenus\b/g, 'ventus').replace(/\bmpl\b/g, 'mp l').replace(/\bhyb\b/g, 'hybrid').replace(/\bctr\b/g, 'control')

@@ -1160,4 +1160,7 @@ export const wpisyCen = [
   [S, 'tenis', 'babolat', 'Pure Drive Jr 25 Gen11', 2025, 469.99],
   [S, 'tenis', 'wilson', 'Shift 99 Pro v1', 2023, 529.99],
   [S, 'padel', 'dunlop', 'Tristorm Pro', 2025, 499.99],
+  // ---------------- NOWE MODELE (Sportano, 13.12.2026) ----------------
+  [S, 'padel', 'siux', 'Beat Play Hybrid 3', 2026, 389.99],
+  [S, 'squash', 'oliver', 'No Design XI', 2025, 629.99],
 ];

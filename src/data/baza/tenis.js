@@ -573,4 +573,11 @@ export default [
   ['head', 'Boom', 'Boom Jr', 2024, 380, [1, 2], p(250, 100, 330, '16x19', 62), [], 'Rakieta juniorska, krótsza i lżejsza.'],
   ['babolat', 'Pure Drive', 'Pure Drive Jr 25 Gen11', 2025, 470, [1, 1], p(240, 100, 325, '16x19', 65), [], 'Rakieta juniorska, krótsza i lżejsza.'],
   ['wilson', 'Shift', 'Shift 99 Pro v1', 2023, 530, [4, 5], p(315, 99, 315, '16x20', 61), []],
+  // Nowe modele 13.12.2026 (feed Forehand; parametry szacunkowe poza iPrestige)
+  ['head', 'Prestige', 'iPrestige MP 2.0', 2026, 1199, [4, 5], p(320, 95, 310, '18x20', 62), [], 'Powrót klasycznej ramy iPrestige: mała główka 95, gęsty naciąg 18x20, dla graczy szukających precyzji.'],
+  ['pacific', 'X Fast', 'BXT X Fast Pro', 2023, 899, [4, 5], p(305, 98, 315, '16x19', 64), []],
+  ['pacific', 'X Fast', 'BXT X Fast Team', 2023, 699, [2, 3], p(285, 100, 325, '16x19', 64), []],
+  ['gamma', 'Quick Kids', 'Quick Kids 19', 2025, 99, [1, 1], p(185, 85, 305, '16x17', 58), [], 'Rakieta juniorska, krótsza i lżejsza.'],
+  ['msv', 'Pointer', 'Pointer Pro', 2025, 199, [1, 2], p(270, 105, 345, '16x19', 66), []],
+  ['msv', 'Pointer', 'Pointer Junior', 2025, 99, [1, 1], p(215, 95, 315, '16x18', 58), [], 'Rakieta juniorska, krótsza i lżejsza.'],
 ];
