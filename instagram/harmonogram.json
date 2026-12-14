@@ -671,17 +671,19 @@
     "data": "2026-12-14",
     "godzina": "12:30",
     "typ": "rolka",
-    "status": "zaakceptowane",
+    "status": "opublikowane",
     "temat": "Rolka z głosem: czym grają zawodowcy",
     "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-2-tenis-czym-graja-zawodowcy.mp4",
-    "opis": "Chcesz grać jak Alcaraz? 🏆\n\nNa Rakietomacie sprawdzisz, czym grają Alcaraz, Sinner, Świątek i inni: parametry, dla kogo jest rakieta i ceny w polskich sklepach.\n\n👉 rakietomat.pl (link w bio)\n\n#tenis #alcaraz #sinner #swiatek #rakietatenisowa #rakietomat"
+    "opis": "Chcesz grać jak Alcaraz? 🏆\n\nNa Rakietomacie sprawdzisz, czym grają Alcaraz, Sinner, Świątek i inni: parametry, dla kogo jest rakieta i ceny w polskich sklepach.\n\n👉 rakietomat.pl (link w bio)\n\n#tenis #alcaraz #sinner #swiatek #rakietatenisowa #rakietomat",
+    "uwaga": "opublikowana 14.12 ok. 13:59 (Windsor: create_video_post succeeded; media_id nie zwrócone – timeout odpowiedzi)"
   },
   {
     "data": "2026-12-14",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+    "status": "pominięte",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
+    "powod": "14.12: nie da się sprawdzić ceny w sklepie przed publikacją – sieć zadania blokuje strony sklepów (padlowo.pl, tennis-point.pl); kandydaci: Nox AT10 Genius 18K Alum 2027, Bullpadel Neuron 02 2026"
   },
   {
     "data": "2026-12-14",
