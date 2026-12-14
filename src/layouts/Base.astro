@@ -15,7 +15,7 @@ interface Props {
   title: string;
   description?: string;
   sport?: 'tenis' | 'padel' | 'squash';
-  aktywna?: 'rakiety' | 'dobierz' | 'promocje' | 'ranking' | 'zawodowcy' | 'blog' | 'poradnik' | 'dystrybutorzy';
+  aktywna?: 'rakiety' | 'dobierz' | 'promocje' | 'ranking' | 'pilki' | 'zawodowcy' | 'blog' | 'poradnik' | 'dystrybutorzy';
   pelna?: boolean;
   jsonld?: object[];
   obraz?: string; // og:image (np. zdjęcie rakiety)
@@ -36,6 +36,7 @@ const podmenu = s ? [
   { id: 'rakiety', nazwa: 'Rakiety', url: `/${s.id}/` },
   { id: 'dobierz', nazwa: '★ Dobierz rakietę', url: `/${s.id}/dobierz/` },
   { id: 'ranking', nazwa: 'Ranking i porównanie', url: `/${s.id}/ranking/` },
+  { id: 'pilki', nazwa: 'Piłki', url: `/${s.id}/pilki/` },
   { id: 'zawodowcy', nazwa: 'Czym grają zawodowcy', url: `/${s.id}/zawodowcy/` },
   { id: 'blog', nazwa: 'Blog', url: `/${s.id}/blog/` },
   { id: 'poradnik', nazwa: 'Wszystko o rakietach', url: `/${s.id}/poradnik/` },
@@ -149,6 +150,7 @@ import { OGLOSZENIA_WIDOCZNE } from '../data/ogloszenia.js';
             <li>Blog: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/blog/`}>{x.nazwa}</a></>)}</li>
             <li><a href="/promocje/">Promocje i okazje</a> · <a href="/promocje-tygodnia/">Promocje tygodnia</a></li>
             <li>Dobierz rakietę: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/dobierz/`}>{x.nazwa}</a></>)}</li>
+            <li>Piłki – porównanie cen: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/pilki/`}>{x.nazwa}</a></>)}</li>
             <li>Dystrybutorzy: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/dystrybutorzy/`}>{x.nazwa}</a></>)}</li>
             <li><a href="/kluby/">Kluby partnerskie: gdzie grać</a></li>
             {OGLOSZENIA_WIDOCZNE && <li><a href="/uzywane/">Używane rakiety: ogłoszenia</a> · <a href="/uzywane/dodaj/">Sprzedaj rakietę</a></li>}

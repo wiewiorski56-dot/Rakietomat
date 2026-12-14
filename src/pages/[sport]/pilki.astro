@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import Okruszki from '../../components/Okruszki.astro';
+import { sporty, listaSportow } from '../../data/sporty.js';
+import { zl } from '../../data/ceny.js';
+import { pilkiDlaSportu, rodzajePilek, DATA_CEN_PILEK } from '../../data/pilki.js';
+import { dataPL } from '../../data/historia.js';
+export function getStaticPaths() { return listaSportow.map((s) => ({ params: { sport: s.id } })); }
+const { sport } = Astro.params;
+const s = sporty[sport];
+const pilki = pilkiDlaSportu(sport);
+const rodzaje = rodzajePilek[sport].filter((r) => pilki.some((p) => p.typ === r.id));
+const nazwaD = { tenis: 'piłek tenisowych', padel: 'piłek do padla', squash: 'piłek do squasha' }[sport];
+const nazwaM = { tenis: 'Piłki tenisowe', padel: 'Piłki do padla', squash: 'Piłki do squasha' }[sport];
+const sklepyN = new Set(pilki.flatMap((p) => p.oferty.map((o) => o.sklepId))).size;
+const naj = pilki.filter((p) => p.typ !== 'karton' && p.szt > 1)[0] ?? pilki[0];
+const zaSzt = (n) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
+const opis = `${nazwaM}: porównanie cen ${pilki.length} modeli w ${sklepyN} sklepach (Sportano, Decathlon, Tennis-Point). Najtaniej za piłkę: ${naj.model} – ${zaSzt(naj.zaSztuke)}/szt.`;
+const poradnik = {
+  tenis: [
+    ['Meczowe czy treningowe?', 'Do meczów i normalnej gry bierz piłki ciśnieniowe w puszce (np. HEAD Tour, Wilson US Open, Dunlop ATP). Do kosza i ścianki wystarczą tańsze piłki treningowe, a do nauki dzieci piłki stage: czerwone, pomarańczowe i zielone.'],
+    ['Mączka czy kort twardy?', 'Piłki „Clay” mają filc, który mniej zbiera mączkę. Piłki „XD / Extra Duty” mają grubszy filc, który wolniej się ściera na korcie twardym. „All Court” to wybór uniwersalny.'],
+    ['Ile wytrzymuje puszka?', 'Ciśnieniowe piłki po otwarciu tracą sprężystość: przy częstej grze po 2–4 meczach są wyraźnie wolniejsze. Dlatego opłaca się kupować kartony, jeśli gracie kilka razy w tygodniu.'],
+  ],
+  padel: [
+    ['Czym różni się piłka do padla od tenisowej?', 'Piłka do padla ma mniejsze ciśnienie niż tenisowa, więc odbija się wolniej i niżej. Do padla nie używaj piłek tenisowych: gra robi się za szybka.'],
+    ['Standardowe czy szybkie (speed)?', 'Piłki „Speed” i „S+” mają większe ciśnienie: szybsza gra, lepsze na zimne i wolne korty. Na początek i do rekreacji wystarczą standardowe (np. Wilson Padel, Bullpadel Next Pro, HEAD Padel Pro+).'],
+    ['Kiedy opłaca się karton?', 'Karton to 24 puszki po 3 piłki. Przy regularnej grze w stałej czwórce cena za piłkę spada zwykle o kilkanaście procent.'],
+  ],
+  squash: [
+    ['Jaką kropkę wybrać?', 'Im mniej odbicia, tym trudniej: dwie żółte kropki to piłka turniejowa dla zaawansowanych. Na początek niebieska albo czerwona kropka: piłka dłużej „żyje” i łatwiej utrzymać wymianę.'],
+    ['Dlaczego piłkę trzeba rozgrzać?', 'Piłka do squasha nabiera odbicia dopiero po kilku minutach gry. Zimna, zwłaszcza z dwiema żółtymi kropkami, prawie się nie odbija.'],
+    ['Ile wytrzymuje piłka?', 'Dobra piłka wytrzymuje zwykle kilkadziesiąt meczów, ale z czasem pęka szew. Pojedyncze sztuki kupuje się najdrożej, opakowania 2–12 szt. wychodzą taniej za piłkę.'],
+  ],
+}[sport];
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'ItemList', name: `${nazwaM} – porównanie cen`, itemListElement: pilki.slice(0, 30).map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Product', name: p.nazwa, brand: { '@type': 'Brand', name: p.marka }, offers: { '@type': 'AggregateOffer', priceCurrency: 'PLN', lowPrice: p.naj.cena, highPrice: p.oferty[p.oferty.length - 1].cena, offerCount: p.oferty.length } } })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: poradnik.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Base title={`${nazwaM}: porównanie cen w sklepach (${new Date().getFullYear()})`} description={opis} sport={sport} aktywna="pilki" jsonld={ld}>
+  <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: 'Piłki' }]} />
+  <h1>{nazwaM}: gdzie najtaniej?</h1>
+  <p style="max-width:72ch">Porównujemy ceny {nazwaD} w polskich sklepach. Sortujemy według <strong>ceny za jedną piłkę</strong>, bo opakowania mają różną liczbę sztuk. {pilki.length} modeli, {sklepyN} sklepy, ceny z {dataPL(DATA_CEN_PILEK)}.</p>
+
+  <div class="karta" style="margin-top:14px">
+    <div class="pilki-filtry" role="group" aria-label="Rodzaj piłek">
+      <button type="button" class="chip aktywny" data-typ="">Wszystkie ({pilki.length})</button>
+      {rodzaje.map((r) => <button type="button" class="chip" data-typ={r.id} title={r.opis}>{r.nazwa} ({pilki.filter((p) => p.typ === r.id).length})</button>)}
+      <label class="pilki-sort">Sortuj <select id="p-sort"><option value="szt">Cena za piłkę</option><option value="cena">Cena opakowania</option><option value="sklepy">Najwięcej sklepów</option></select></label>
+    </div>
+    <ul class="pilki-lista" id="pilki">
+      {pilki.map((p) => (
+        <li class="pilka" data-typ={p.typ} data-szt={p.zaSztuke} data-cena={p.naj.cena} data-sklepy={p.oferty.length}>
+          <div class="pilka-foto">{p.zdj ? <img src={p.zdj.url} alt={p.nazwa} loading="lazy" referrerpolicy="no-referrer" width="96" height="96" /> : <span aria-hidden="true">{sport === 'squash' ? '⚫' : '🎾'}</span>}</div>
+          <div class="pilka-opis">
+            <strong>{p.model}</strong>
+            <span class="pilka-meta">{p.szt} {p.szt === 1 ? 'piłka' : p.szt < 5 ? 'piłki' : 'piłek'} · {rodzajePilek[sport].find((r) => r.id === p.typ)?.nazwa}{p.zdj && <> · <a href={p.zdj.link} rel="nofollow noopener" target="_blank" class="pilka-fot">Fot. {p.zdj.zrodlo}</a></>}</span>
+            {p.oferty.length > 1 && (
+              <details class="pilka-oferty"><summary>{p.oferty.length} sklepy{p.oszczednosc > 0 && <>: oszczędzasz do {zl(p.oszczednosc)}</>}</summary>
+                <ul>{p.oferty.map((o, i) => <li><a href={o.url} rel="sponsored nofollow noopener" target="_blank" data-sklep={o.sklepId}>{o.sklep}</a> <span class={i === 0 ? 'naj' : ''}>{zl(o.cena)}</span></li>)}</ul>
+              </details>
+            )}
+          </div>
+          <div class="pilka-cena">
+            <span class="cena">{zl(p.naj.cena)}</span>
+            <span class="pilka-szt">{zaSzt(p.zaSztuke)} / szt.</span>
+            <a class="przycisk" href={p.naj.url} rel="sponsored nofollow noopener" target="_blank" data-sklep={p.naj.sklepId}>{p.naj.sklep} →</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p style="color:var(--szary);font-size:.85rem;margin-top:10px">Ceny sprawdzone {dataPL(DATA_CEN_PILEK)}. Wiążąca jest cena w sklepie (do ceny może dojść dostawa). Część linków to linki partnerskie, cena dla Ciebie się nie zmienia (<a href="/jak-dzialamy/#partnerskie">jak zarabiamy</a>).</p>
+  </div>
+
+  <div class="karta" style="margin-top:24px;max-width:80ch">
+    <h2>Jak wybrać {nazwaD.replace('piłek', 'piłki')}?</h2>
+    {poradnik.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+  </div>
+  <p style="margin-top:16px">{listaSportow.filter((x) => x.id !== sport).map((x) => <a style="margin-right:16px" href={`/${x.id}/pilki/`}>{{ tenis: 'Piłki tenisowe', padel: 'Piłki do padla', squash: 'Piłki do squasha' }[x.id]} →</a>)}</p>
+
+  <style>
+    .pilki-filtry { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .chip { border: 1px solid var(--linia); background: #fff; border-radius: 999px; padding: 6px 14px; font: inherit; font-size: .9rem; cursor: pointer; }
+    .chip.aktywny { background: var(--akcent); color: #fff; border-color: var(--akcent); }
+    .pilki-sort { margin-left: auto; font-size: .9rem; }
+    .pilki-lista { list-style: none; padding: 0; margin: 14px 0 0; }
+    .pilka { display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--linia); }
+    .pilka[hidden] { display: none; }
+    .pilka-foto { width: 72px; height: 72px; display: grid; place-items: center; background: #f6f6f8; border-radius: 12px; overflow: hidden; font-size: 2rem; }
+    .pilka-foto img { width: 100%; height: 100%; object-fit: contain; }
+    .pilka-opis { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .pilka-meta { font-size: .85rem; color: var(--szary); }
+    .pilka-fot { color: var(--szary); }
+    .pilka-oferty summary { cursor: pointer; font-size: .85rem; color: var(--akcent); }
+    .pilka-oferty ul { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; }
+    .pilka-oferty .naj { font-weight: 700; }
+    .pilka-cena { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; }
+    .pilka-cena .cena { font-size: 1.2rem; font-weight: 800; white-space: nowrap; }
+    .pilka-szt { font-size: .85rem; color: var(--szary); white-space: nowrap; }
+    @media (max-width: 640px) {
+      .pilka { grid-template-columns: 56px 1fr; }
+      .pilka-foto { width: 56px; height: 56px; }
+      .pilka-cena { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
+      .pilki-sort { margin-left: 0; }
+    }
+  </style>
+  <script>
+    const lista = document.getElementById('pilki');
+    const sortSel = document.getElementById('p-sort') as HTMLSelectElement;
+    document.querySelectorAll('.pilki-filtry .chip').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.pilki-filtry .chip').forEach((x) => x.classList.toggle('aktywny', x === b));
+      const t = (b as HTMLElement).dataset.typ;
+      lista.querySelectorAll('.pilka').forEach((li) => { (li as HTMLElement).hidden = !!t && (li as HTMLElement).dataset.typ !== t; });
+    }));
+    sortSel.addEventListener('change', () => {
+      const k = sortSel.value;
+      const el = [...lista.children] as HTMLElement[];
+      el.sort((a, b) => k === 'sklepy' ? +b.dataset.sklepy - +a.dataset.sklepy || +a.dataset.szt - +b.dataset.szt : +a.dataset[k] - +b.dataset[k]);
+      el.forEach((x) => lista.appendChild(x));
+    });
+  </script>
+</Base>
