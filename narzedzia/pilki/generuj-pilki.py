@@ -81,12 +81,68 @@ dop=[ # (sport, id_istniejacego lub None, marka, nazwa, szt, sklep, cena, url)
 ('padel',None,'HEAD','HEAD Padel Team 3 szt.',3,'tennispoint',20.90,TP+'head-padel-team-puszka-3-szt-00626201543000'),
 ('padel',None,'HEAD','HEAD Padel One 3 szt.',3,'tennispoint',21.90,TP+'head-padel-one-puszka-3-szt-00626901565000'),
 ]
+
+DOP2_DOP=[
+  ('tenis','wilson-us-open-4-szt',None,None,None,'decathlon',29.99,'https://www.decathlon.pl/p/'+'pilki-tenisowe-wilson-us-open-4-sztuki-speed/X8013805/c22m8013805'),
+  ('tenis','wilson-roland-garros-all-court-4b-4-szt',None,None,None,'decathlon',39.99,'https://www.decathlon.pl/p/'+'pilki-tenisowe-wilson-roland-garros-all-court-4-sztuki-speed/X8585817/m8585817'),
+  ('tenis','wilson-roland-garros-clay-court-4b-4-szt',None,None,None,'decathlon',34.99,'https://www.decathlon.pl/p/'+'pilka-tenisowa-wilson-roland-garros-clay-4-sztuki-control/X8585816/m8585816'),
+  ('tenis','head-pro-4b-4-szt',None,None,None,'decathlon',34.99,'https://www.decathlon.pl/p/'+'pilki-tenisowe-head-pro-4-sztuki-uniwersalne/X8210747/c22m8210747'),
+  ('tenis','head-tour-4b-4-szt',None,None,None,'decathlon',39.99,'https://www.decathlon.pl/p/'+'pilki-tenisowe-head-tour-4-sztuki-uniwersalne/X8567864/m8567864'),
+  ('tenis','dunlop-australian-open-4b-4-szt',None,None,None,'decathlon',34.99,'https://www.decathlon.pl/p/'+'pilka-tenisowa-australian-open-4-uniwersalna/X8825970/m8825970'),
+  ('tenis','tecnifibre-court-4-szt',None,None,None,'decathlon',34.99,'https://www.decathlon.pl/p/'+'pilki-tenisowe-tecnifibre-court-4szt/X8925150/m8925150'),
+  ('tenis','babolat-team-all-court-4-szt',None,None,None,'decathlon',34.99,'https://www.decathlon.pl/p/'+'pilki-tenisowe-babolat-team-all-court-4-sztuki-speed/X8585815/m8585815'),
+  ('tenis','babolat-team-4-szt',None,None,None,'decathlon',34.99,'https://www.decathlon.pl/p/'+'pilki-do-tenisa-babolat-team-4-sztuki-uniwersalne/X6054107/c142m6054107'),
+  ('tenis','dunlop-fort-all-court-ts-4b-2025',None,None,None,'decathlon',39.99,'https://www.decathlon.pl/p/'+'pilki-tenisowe-dunlop-fort-all-court-4-sztuki-control/X8571238/c142m8571238'),
+  ('tenis','wilson-triniti-4b-4-szt',None,None,None,'decathlon',39.0,'https://www.decathlon.pl/p/'+'mp/pilki-tenisowe-triniti-zestaw-4-sztuk-jeden-rozmiar/26fd919b-7da7-4209-bb50-1ae94454610e/c22'),
+  ('tenis','head-team-4b-4-szt',None,None,None,'decathlon',23.79,'https://www.decathlon.pl/p/'+'mp/pilki-tenisowe-head-team-x-4-szt/aba84bca-d9bb-4b2c-9221-3c552ede51cf/c22'),
+  ('tenis','head-stage-2-3-szt',None,None,None,'decathlon',24.0,'https://www.decathlon.pl/p/'+'mp/pilki-tenisowe-dla-dzieci-metodyczne-head-stage-2-orange-3-szt/f0a3af2d-d214-447d-82d9-d4a3a009582d/c20'),
+  ('tenis','head-stage-1-3-szt',None,None,None,'decathlon',24.0,'https://www.decathlon.pl/p/'+'mp/pilki-tenisowe-dla-dzieci-metodyczne-head-stage-1-green-3-szt/a590cd2d-e20d-4d58-8f28-5c3f2eb25ef3/c9'),
+  ('tenis','tecnifibre-x-one-4-szt',None,None,None,'decathlon',39.99,'https://www.decathlon.pl/p/'+'pilki-tenisowe-tecnifibre-x-one-4-sztuki-uniwersalne/X8210748/c142m8210748'),
+  ('tenis','tecnifibre-my-new-ball-3-szt',None,None,None,'decathlon',34.99,'https://www.decathlon.pl/p/'+'mp/pilki-juniorskie-tecnifibre-my-new-ball/872c988d-52c4-4ed6-8788-ab60007f169b/c9c14'),
+  ('tenis','head-championship-4b-4-szt',None,None,None,'decathlon',28.55,'https://www.decathlon.pl/p/'+'mp/pilki-tenisowe-head-championship-4-szt/f48ce8b1-f4ef-4d7e-8fd2-cd323cc5a0b8/c22'),
+  ('tenis','wilson-roland-garros-all-court-3b-3-szt',None,None,None,'decathlon',29.99,'https://www.decathlon.pl/p/'+'mp/pilki-tenisowe-wilson-roland-garros-all-court-3-szt/6362b16e-ca47-4113-9a8e-ea7d6c4e852e/c22'),
+  ('tenis','slazenger-wimbledon-4-szt',None,None,None,'decathlon',44.99,'https://www.decathlon.pl/p/'+'pilka-tenisowa-dunlop-slazenger-wimbledon-all-court-x4/364814/c22m8940188'),
+  ('tenis','tecnifibre-club-pet-4-szt',None,None,None,'decathlon',37.99,'https://www.decathlon.pl/p/'+'mp/4-ball-can-tecnifibre-tecnifibre-club-pet/1cedb390-df39-4945-be7e-360179be32c4/c22c14'),
+  ('tenis','wilson-starter-orange-3b-3-szt',None,None,None,'decathlon',27.0,'https://www.decathlon.pl/p/'+'mp/pilki-tenisowe-dla-dzieci-wilson-starter-orange-3-szt/798250b7-6535-4c07-8127-9f0845efaaf8/c22'),
+  ('tenis','wilson-team-practice-4b-4-szt',None,None,None,'decathlon',35.0,'https://www.decathlon.pl/p/'+'mp/pilki-tenisowe-wilson-team-practice-4b/67ae5490-38d9-4442-bc08-4461c954db7c/c9'),
+  ('tenis','babolat-team-72-szt',None,None,None,'decathlon',929.99,'https://www.decathlon.pl/p/'+'mp/pilki-tenisowe-babolat-team-72-szt-yellow/a2cbeeb2-abaf-46a0-957d-a904fa6618e3/c22'),
+  ('tenis','babolat-gold-all-court-4-szt',None,None,None,'decathlon',37.0,'https://www.decathlon.pl/p/'+'mp/pilki-tenisowe-babolat-gold-all-court-puszka-4-szt/a5cb94e0-6d96-4174-a1bf-89e967ecc106/c22'),
+  ('tenis','dunlop-fort-clay-court-4b-2025',None,None,None,'decathlon',41.99,'https://www.decathlon.pl/p/'+'mp/pilki-do-tenisa-dunlop-fort-clay-4-szt/741503b7-10cd-46bf-8895-7678d7c9688c/c22'),
+]
+DOP2_NOWE=[
+  ('tenis','Artengo','Artengo TB160 3 szt. (żółte)',3,'decathlon',19.99,'https://www.decathlon.pl/p/'+'pilka-tenisowa-artengo-tb160-3-sztuki/327414/m8600512','trening'),
+  ('tenis','Artengo','Artengo TB160 karton 60 szt.',60,'decathlon',269.99,'https://www.decathlon.pl/p/'+'pilka-tenisowa-artengo-tb160-x60/343573/m8771793','karton'),
+  ('tenis','Artengo','Artengo Training Club karton 60 szt. (bezciśnieniowe)',60,'decathlon',339.99,'https://www.decathlon.pl/p/'+'pilka-to-tenisa-bezcisnieniowa-na-treningi-artengo-training-club-karton-60-sztuk/344548/m8785491','karton'),
+  ('tenis','Artengo','Artengo TB120 3 szt. (zielona kropka)',3,'decathlon',19.99,'https://www.decathlon.pl/p/'+'pilka-tenisowa-artengo-tb120-x3-sztuki/325846/m8590424','dzieci'),
+  ('tenis','Artengo','Artengo TB120 60 szt. (zielona kropka)',60,'decathlon',299.99,'https://www.decathlon.pl/p/'+'pilka-do-tenisa-artengo-tb120-60-zielona-kropka/343528/m8771792','dzieci'),
+  ('tenis','Artengo','Artengo TB110 3 szt. (pomarańczowe)',3,'decathlon',19.99,'https://www.decathlon.pl/p/'+'pilka-tenisowa-artengo-tb110-3-sztuki/325854/m8588569','dzieci'),
+  ('tenis','Artengo','Artengo TB110 60 szt. (pomarańczowe)',60,'decathlon',299.99,'https://www.decathlon.pl/p/'+'pilka-tenisowa-artengo-tb110-x60/343563/m8771787','dzieci'),
+  ('tenis','Artengo','Artengo TB100 3 szt. (czerwone)',3,'decathlon',19.99,'https://www.decathlon.pl/p/'+'pilka-tenisowa-artengo-tb100-3-sztuki/325864/m8588568','dzieci'),
+  ('tenis','Artengo','Artengo TB100 36 szt. (czerwone)',36,'decathlon',199.99,'https://www.decathlon.pl/p/'+'pilka-tenisowa-artengo-tb100-36/343581/m8771786','dzieci'),
+  ('tenis','Kuikma','Kuikma All Court 4 szt.',4,'decathlon',29.99,'https://www.decathlon.pl/p/'+'pilka-tenisowa-uniwersalna-kuikma-all-court-1-puszka-x-4-pilki/341516/c263m8751046','mecz'),
+  ('tenis','Kuikma','Kuikma All Court Pro 3 szt.',3,'decathlon',24.99,'https://www.decathlon.pl/p/'+'pilka-tenisowa-uniwersalna-kuikma-all-court-pro-1-puszka-x-3-pilki/346335/m8800131','mecz'),
+  ('tenis','Kuikma','Kuikma All Court Pro 4 szt.',4,'decathlon',34.99,'https://www.decathlon.pl/p/'+'pilka-tenisowa-uniwersalna-kuikma-all-court-pro-1-puszka-x4-pilki/333423/m8646329','mecz'),
+  ('tenis','Kuikma','Kuikma All Court Pro 2 × 4 szt.',8,'decathlon',59.99,'https://www.decathlon.pl/p/'+'pilka-tenisowa-uniwersalna-kuikma-all-court-pro-2-puszki-po-4-pilki/346228/m8800130','mecz'),
+  ('tenis','Kuikma','Kuikma Control Pro 4 szt.',4,'decathlon',34.99,'https://www.decathlon.pl/p/'+'pilka-tenisowa-kuikma-control-pro-4-sztuki/341501/c22m8750882','mecz'),
+  ('tenis','Kuikma','Kuikma Speed Pro karton 18 × 4 szt.',72,'decathlon',499.99,'https://www.decathlon.pl/p/'+'pilka-tenisowa-dynamiczna-kuikma-speed-pro-18-puszek-po-4-pilki/304980/c22m8525460','karton'),
+  ('tenis','Kuikma','Kuikma TB Training 1 szt. (dla początkujących)',1,'decathlon',6.49,'https://www.decathlon.pl/p/'+'pilka-tenisowa-kuikma-tb-training-poczatkujacy/386778/c22m9031017','trening'),
+  ('tenis','Dunlop','Dunlop ATP Tour karton 18 × 4 szt.',72,'decathlon',569.99,'https://www.decathlon.pl/p/'+'pilka-tenisowa-dunlop-atp-tour-karton-z-18-puszkami-po-4-pilki/394840/c22m9078228','karton'),
+  ('tenis','HEAD','HEAD Tour XT 2 × 4 szt.',8,'decathlon',59.99,'https://www.decathlon.pl/p/'+'pilka-tenisowa-head-tour-xt-dwupak-kontrola-2-puszki-po-4-pilki/385731/m9028017','mecz'),
+  ('tenis','HEAD','HEAD Tour 2 × 4 szt.',8,'decathlon',54.99,'https://www.decathlon.pl/p/'+'pilka-tenisowa-head-tour-2-puszki-po-4-sztuki-uniwersalne/X8330348/c142m8330348','mecz'),
+  ('tenis','Tecnifibre','Tecnifibre X-One 2 × 4 szt.',8,'decathlon',69.99,'https://www.decathlon.pl/p/'+'pilka-tenisowa-tecnifibre-x-one-2-puszki-po-4-pilki/X8762204/c22m8762204','mecz'),
+  ('tenis','Dunlop','Dunlop Fort All Court 2 × 4 szt.',8,'decathlon',69.99,'https://www.decathlon.pl/p/'+'pilki-tenisowe-dunlop-fort-all-court-control-2-puszki-po-4-pilki/X8628561/m8628561','mecz'),
+  ('padel','HEAD','HEAD Padel Pro S+ 3 szt.',3,'decathlon',29.99,'https://www.decathlon.pl/p/'+'pilka-do-padla-cisnieniowa-head-pro-s-puszka-z-3-szt/352468/c9m8942802','szybkie'),
+  ('padel','Bullpadel','Bullpadel Premium Pro karton 24 × 3 szt.',72,'decathlon',529.99,'https://www.decathlon.pl/p/'+'pilki-do-padla-cisnieniowe-bullpadel-premium-pro-karton-z-24-puszkami-po-3-pilki/X8849916/m8849916','karton'),
+]
+dop+= DOP2_DOP
 for sport,mid,marka,nazwa,s,sk,c,u in dop:
   if mid:
     k=(sport,mid); assert k in modele,k
     modele[k]['oferty'].append([sk,c,u])
   else:
     i=slug(nazwa); modele[(sport,i)]=dict(sport=sport,id=i,marka=marka,nazwa=nazwa,szt=s,typ=typ(sport,nazwa,s),zdjecie=None,oferty=[[sk,c,u]])
+for sport,marka,nazwa,s_,sk,c,u,t in DOP2_NOWE:
+  i=slug(nazwa); modele[(sport,i)]=dict(sport=sport,id=i,marka=marka,nazwa=nazwa,szt=s_,typ=t,zdjecie=None,oferty=[[sk,c,u]])
 def model(n):
   n=re.sub(r'\b\d+\s*x\s*\d+\s*szt\.?','',n); n=re.sub(r'\bkarton 24 × 3 szt\.?','karton',n)
   n=re.sub(r'\b\d+B\b|\b\d+\s*(szt\.?|pack|pcs)|\b\d+-Ball Tube\b|\b2 Ball\b|\bSingle\b|\bBalls\b','',n)

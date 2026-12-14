@@ -10,11 +10,16 @@ export const CENY_DEMO = false;
 
 // Parametry afiliacyjne per sklep. null = brak programu (na razie tylko UTM, żeby sklep widział ruch od nas).
 // Przykład po podpisaniu umowy: sportano: (url) => `https://track.example/?aff=123&url=${encodeURIComponent(url)}`
+// DECATHLON przez Convertiser: wklej tu link/deeplink z panelu Convertiser (kampania Decathlon).
+// W miejscu adresu produktu wpisz {url}, np. 'https://…convertiser…/?url={url}'. Pusty = zwykły link z UTM.
+// Działa od razu dla wszystkich ofert Decathlonu: rakiety, piłki, „Sprawdź cenę”.
+export const DECATHLON_CONVERTISER = '';
+
 export const afiliacja = {
   sportano: null,
   padelproshop: null,
   netpadel: null,
-  decathlon: null,
+  decathlon: DECATHLON_CONVERTISER ? (url) => DECATHLON_CONVERTISER.replace('{url}', encodeURIComponent(url)) : null,
   dopadla: null,
   dotenisa: null,
   squashtime: null,
