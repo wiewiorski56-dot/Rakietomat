@@ -14,8 +14,9 @@ const nazwaD = { tenis: 'piłek tenisowych', padel: 'piłek do padla', squash: '
 const nazwaM = { tenis: 'Piłki tenisowe', padel: 'Piłki do padla', squash: 'Piłki do squasha' }[sport];
 const sklepyN = new Set(pilki.flatMap((p) => p.oferty.map((o) => o.sklepId))).size;
 const naj = pilki.filter((p) => p.typ !== 'karton' && p.szt > 1)[0] ?? pilki[0];
+const sklepyTxt = (n) => `${n} ${n === 1 ? 'sklep' : n < 5 ? 'sklepy' : 'sklepów'}`;
 const zaSzt = (n) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
-const opis = `${nazwaM}: porównanie cen ${pilki.length} modeli w ${sklepyN} sklepach (Sportano, Decathlon, Tennis-Point). Najtaniej za piłkę: ${naj.model} – ${zaSzt(naj.zaSztuke)}/szt.`;
+const opis = `${nazwaM}: porównanie cen ${pilki.length} modeli w polskich sklepach. Najtaniej za piłkę: ${naj.model} – ${zaSzt(naj.zaSztuke)}/szt.`;
 const poradnik = {
   tenis: [
     ['Meczowe czy treningowe?', 'Do meczów i normalnej gry bierz piłki ciśnieniowe w puszce (np. HEAD Tour, Wilson US Open, Dunlop ATP). Do kosza i ścianki wystarczą tańsze piłki treningowe, a do nauki dzieci piłki stage: czerwone, pomarańczowe i zielone.'],
@@ -41,7 +42,7 @@ const ld = [
 <Base title={`${nazwaM}: porównanie cen w sklepach (${new Date().getFullYear()})`} description={opis} sport={sport} aktywna="pilki" jsonld={ld}>
   <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: 'Piłki' }]} />
   <h1>{nazwaM}: gdzie najtaniej?</h1>
-  <p style="max-width:72ch">Porównujemy ceny {nazwaD} w polskich sklepach. Sortujemy według <strong>ceny za jedną piłkę</strong>, bo opakowania mają różną liczbę sztuk. {pilki.length} modeli, {sklepyN} sklepy, ceny z {dataPL(DATA_CEN_PILEK)}.</p>
+  <p style="max-width:72ch">Porównujemy ceny {nazwaD} w polskich sklepach. Sortujemy według <strong>ceny za jedną piłkę</strong>, bo opakowania mają różną liczbę sztuk. {pilki.length} modeli, {sklepyTxt(sklepyN)}, ceny z {dataPL(DATA_CEN_PILEK)}.</p>
 
   <div class="karta" style="margin-top:14px">
     <div class="pilki-filtry" role="group" aria-label="Rodzaj piłek">
