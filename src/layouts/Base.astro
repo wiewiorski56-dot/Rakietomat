@@ -57,6 +57,7 @@ const opis = skrocOpis(description.replace(/\s+/g, ' ').trim());
 const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
 import { SWIATECZNY_WYGLAD } from '../data/sezon.js';
 import { OGLOSZENIA_WIDOCZNE } from '../data/ogloszenia.js';
+import { partnerzy } from '../data/partnerzy.js';
 ---
 <!doctype html>
 <html lang="pl">
@@ -143,6 +144,10 @@ import { OGLOSZENIA_WIDOCZNE } from '../data/ogloszenia.js';
         <div>
           <h2 class="stopka-tytul">Sporty</h2>
           <ul>{listaSportow.map((x) => <li><a href={`/${x.id}/`}>{x.nazwa}</a></li>)}</ul>
+        </div>
+        <div>
+          <h2 class="stopka-tytul">Partnerzy</h2>
+          <ul class="stopka-partnerzy">{partnerzy.map((p) => <li><a href={p.url} target="_blank" rel="noopener" title={p.opis}><img src={p.logoBiale} alt={p.nazwa} width="160" height="40" loading="lazy" /></a></li>)}<li><a href="/partnerzy/">Wszyscy partnerzy →</a></li></ul>
         </div>
         <div>
           <h2 class="stopka-tytul">Na skróty</h2>

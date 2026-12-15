@@ -111,7 +111,7 @@ main { flex: 1; padding: 24px 0 64px; }
 /* stopka */
 .stopka { background: #16121a; color: #c8d2de; padding: 40px 0 28px; margin-top: auto; }
 .stopka a { color: #fff; }
-.stopka .kolumny { display: grid; gap: 28px; grid-template-columns: 2fr 1fr 1fr 1fr; }
+.stopka .kolumny { display: grid; gap: 28px; grid-template-columns: 1.6fr .7fr 1fr 2fr 1fr; }
 .stopka h4, .stopka .stopka-tytul { color: #fff; margin: 0 0 10px; font-size: 1rem; }
 /* Linki w tekście muszą się odróżniać nie tylko kolorem (WCAG 1.4.1). */
 main p a:not(.przycisk), main li a:not(.przycisk), main td a:not(.przycisk), .baner-cookies p a, main aside a { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
@@ -345,3 +345,6 @@ main p a:not(.przycisk):not(.odpowiednik) { text-decoration: underline; text-und
   .tabela-serii td, .tabela-serii th { padding: 10px 8px; font-size: .85rem; white-space: nowrap; }
   .tabela-serii td:first-child, .tabela-serii th:first-child { position: sticky; left: 0; background: #fff; white-space: normal; min-width: 120px; box-shadow: 1px 0 0 var(--linia); }
 }
+
+.stopka-partnerzy img { width: 160px; height: auto; display: block; opacity: .9; }
+.stopka-partnerzy li { margin-bottom: 10px; }
