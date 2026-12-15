@@ -1,6 +1,6 @@
 // Porównywarka piłek (tenis, padel, squash).
 // Dane: pilki-dane.js (ceny odczytane ze sklepów; brak ceny = brak oferty, niczego nie zgadujemy).
-// Linki do sklepów idą przez linkDoSklepu() z ceny.js, więc afiliacja (np. Decathlon przez Convertiser) działa tu automatycznie.
+// Linki do sklepów idą przez linkDoSklepu() z ceny.js, więc afiliacja działa tu automatycznie.
 
 import { pilkiDane, DATA_CEN_PILEK } from './pilki-dane.js';
 import { sklep } from './sklepy.js';
