@@ -3,6 +3,7 @@ import { filary } from '../data/poradniki-tresci.js';
 import PasekSwieta from '../components/PasekSwieta.astro';
 import Base from '../layouts/Base.astro';
 import KartaRakiety from '../components/KartaRakiety.astro';
+import SklepyPartnerskie from '../components/SklepyPartnerskie.astro';
 import { listaSportow } from '../data/sporty.js';
 import { rakiety, rakietyDlaSportu, markiZRakietami, zawodowcy } from '../data/rakiety.js';
 import { oferty } from '../data/ceny.js';
@@ -65,6 +66,8 @@ const ld = [
       </div>
     ))}
   </section>
+
+  <div class="kontener"><SklepyPartnerskie /></div>
 
   <section class="kontener sekcja">
     <div class="dobierz-baner" id="dobierz" style="scroll-margin-top:90px">
