@@ -18,7 +18,7 @@ const krotka = (r) => `${r.markaNazwa} ${r.model}`;
     {lista.map((p) => (
       <a class="karta kafel" href={p.url}>
         <strong>{krotka(p.a)}</strong> <span style="display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:999px;background:var(--akcent);color:#fff">vs</span> <strong>{krotka(p.b)}</strong>
-        <div style="color:var(--szary);font-size:.85rem;margin-top:6px">{zl(oferty(p.a)[0].cena)} vs {zl(oferty(p.b)[0].cena)}</div>
+        {oferty(p.a)[0] && oferty(p.b)[0] && <div style="color:var(--szary);font-size:.85rem;margin-top:6px">{zl(oferty(p.a)[0].cena)} vs {zl(oferty(p.b)[0].cena)}</div>}
       </a>
     ))}
   </div>

@@ -116,7 +116,7 @@ function zbudujPary() {
     const [sport, para] = z.split('/');
     const [sa, sb] = para.split('-vs-');
     const a = poSlugu.get(`${sport}/${sa}`), b = poSlugu.get(`${sport}/${sb}`);
-    if (a && b && slugPary(a, b) === para) dodaj(a, b);
+    if (a && b && cenaMin(a) != null && cenaMin(b) != null && slugPary(a, b) === para) dodaj(a, b);
   }
 
   for (const sport of ['tenis', 'padel', 'squash']) {
