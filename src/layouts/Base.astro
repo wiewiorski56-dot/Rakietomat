@@ -15,7 +15,7 @@ interface Props {
   title: string;
   description?: string;
   sport?: 'tenis' | 'padel' | 'squash';
-  aktywna?: 'rakiety' | 'dobierz' | 'promocje' | 'ranking' | 'zawodowcy' | 'blog' | 'poradnik' | 'dystrybutorzy';
+  aktywna?: 'rakiety' | 'dobierz' | 'promocje' | 'ranking' | 'pilki' | 'zawodowcy' | 'blog' | 'poradnik' | 'dystrybutorzy';
   pelna?: boolean;
   jsonld?: object[];
   obraz?: string; // og:image (np. zdjęcie rakiety)
@@ -36,6 +36,7 @@ const podmenu = s ? [
   { id: 'rakiety', nazwa: 'Rakiety', url: `/${s.id}/` },
   { id: 'dobierz', nazwa: '★ Dobierz rakietę', url: `/${s.id}/dobierz/` },
   { id: 'ranking', nazwa: 'Ranking i porównanie', url: `/${s.id}/ranking/` },
+  { id: 'pilki', nazwa: 'Piłki', url: `/${s.id}/pilki/` },
   { id: 'zawodowcy', nazwa: 'Czym grają zawodowcy', url: `/${s.id}/zawodowcy/` },
   { id: 'blog', nazwa: 'Blog', url: `/${s.id}/blog/` },
   { id: 'poradnik', nazwa: 'Wszystko o rakietach', url: `/${s.id}/poradnik/` },
@@ -56,6 +57,7 @@ const opis = skrocOpis(description.replace(/\s+/g, ' ').trim());
 const kanoniczny = new URL(canonical ?? Astro.url.pathname, Astro.site).href;
 import { SWIATECZNY_WYGLAD } from '../data/sezon.js';
 import { OGLOSZENIA_WIDOCZNE } from '../data/ogloszenia.js';
+import { partnerzy } from '../data/partnerzy.js';
 ---
 <!doctype html>
 <html lang="pl">
@@ -67,8 +69,6 @@ import { OGLOSZENIA_WIDOCZNE } from '../data/ogloszenia.js';
   {s && <link rel="preload" href={s.tlo} as="image" type="image/webp" />}
   <meta name="description" content={opis} />
   {GSC && <meta name="google-site-verification" content={GSC} />}
-  <meta name="convertiser-verification" content="7181450a55fc6a638fac2685ad1f4a7016589182" />
-  <Fragment set:html="<!-- convertiser-verification: 7181450a55fc6a638fac2685ad1f4a7016589182 -->" />
   {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={kanoniczny} />}
   <meta property="og:url" content={kanoniczny} />
   <meta property="og:type" content={typ} />
@@ -144,11 +144,16 @@ import { OGLOSZENIA_WIDOCZNE } from '../data/ogloszenia.js';
           <ul>{listaSportow.map((x) => <li><a href={`/${x.id}/`}>{x.nazwa}</a></li>)}</ul>
         </div>
         <div>
+          <h2 class="stopka-tytul">Partnerzy</h2>
+          <ul class="stopka-partnerzy">{partnerzy.map((p) => <li><a href={p.url} target="_blank" rel="noopener" title={p.opis}><img src={p.logoBiale} alt={p.nazwa} width="160" height="40" loading="lazy" /></a></li>)}<li><a href="/partnerzy/">Wszyscy partnerzy →</a></li></ul>
+        </div>
+        <div>
           <h2 class="stopka-tytul">Na skróty</h2>
           <ul>
             <li>Blog: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/blog/`}>{x.nazwa}</a></>)}</li>
             <li><a href="/promocje/">Promocje i okazje</a> · <a href="/promocje-tygodnia/">Promocje tygodnia</a></li>
             <li>Dobierz rakietę: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/dobierz/`}>{x.nazwa}</a></>)}</li>
+            <li>Piłki – porównanie cen: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/pilki/`}>{x.nazwa}</a></>)}</li>
             <li>Dystrybutorzy: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/dystrybutorzy/`}>{x.nazwa}</a></>)}</li>
             <li><a href="/kluby/">Kluby partnerskie: gdzie grać</a></li>
             {OGLOSZENIA_WIDOCZNE && <li><a href="/uzywane/">Używane rakiety: ogłoszenia</a> · <a href="/uzywane/dodaj/">Sprzedaj rakietę</a></li>}

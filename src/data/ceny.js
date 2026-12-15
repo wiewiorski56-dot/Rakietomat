@@ -14,7 +14,6 @@ export const afiliacja = {
   sportano: null,
   padelproshop: null,
   netpadel: null,
-  decathlon: null,
   dopadla: null,
   dotenisa: null,
   squashtime: null,
@@ -77,7 +76,6 @@ function adresWSklepie(sklepId, r) {
     }
     case 'netpadel': return 'https://netpadel.pl/collections/rakiety';
     case 'labandeja': return 'https://www.labandeja.pl/collections/rakiety-do-padla';
-    case 'decathlon': return `https://www.decathlon.pl/search?Ntt=${fraza}`;
     default: { const s = sklepPoId(sklepId); return s ? s.url : 'https://rakietomat.pl'; }
   }
 }
@@ -127,7 +125,7 @@ export const cenaOrientacyjna = (r) => najnizszaCena(r) ?? r.cena;
 export function sprawdzCene(r) {
   const maja = new Set(oferty(r).map((o) => o.sklep.id));
   const tylko = MARKI_WYLACZNE[r.marka];
-  const ids = tylko ? [tylko] : ['sportano', 'decathlon', ...(r.sport === 'padel' ? ['padelproshop'] : [])];
+  const ids = tylko ? [tylko] : ['sportano', ...(r.sport === 'padel' ? ['padelproshop'] : [])];
   return ids.filter((id) => !maja.has(id)).map((id) => ({ sklep: sklepPoId(id), link: linkDoSklepu(id, adresWSklepie(id, r)) })).filter((x) => x.sklep);
 }
 

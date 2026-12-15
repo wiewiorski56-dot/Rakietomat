@@ -86,10 +86,6 @@ export default [
   ['oxdog', 'Hyper', 'Hyper Pro 2.0', 2026, 999, [4, 5], p('360–375 g', D, 'Wysoki', 'EVA twarda', 'Karbon'), ['Álex Ruiz']],
   ['tactical', 'El Jefe', 'El Jefe Master Edition', 2026, 1099, [4, 5], p('360–375 g', L, 'Średni/wysoki', 'EVA średnia', 'Karbon'), ['Lucas Bergamini']],
 
-  // KUIKMA (Decathlon)
-  ['kuikma', 'Hybrid', 'Hybrid Pro Coki Nieto', 2026, 799, [4, 5], p('360–375 g', L, 'Średni', 'EVA średnia', 'Karbon'), ['Coki Nieto'], 'Rakieta Coki Nieto z Decathlonu. Topowy poziom za wyraźnie niższą cenę niż u konkurencji.'],
-  ['kuikma', 'PR', 'PR 990 Power', 2025, 599, [3, 4], p('360–375 g', D, 'Wysoki', 'EVA twarda', 'Karbon'), [], 'Ofensywna rakieta Decathlonu z karbonem w cenie średniej półki.'],
-  ['kuikma', 'PR', 'PR 190', 2025, 199, [1, 1], p('340–360 g', O, 'Niski', 'EVA miękka', 'Włókno szklane'), [], 'Najtańszy sensowny sposób, żeby spróbować padla.'],
   // ---- dodane 5.12.2026 wg katalogu Sportano i sklepu NET Padel ----
   ['nox', 'AT10', 'AT10 Genius Attack 18K Alum', 2026, 1349, [4, 5], p('360–375 g', D, 'Wysoki', 'EVA twarda', 'Karbon 18K + aluminium'), [], 'Ofensywna wersja AT10: kształt diamentu i wyższy balans dla graczy, którzy kończą punkty smeczem.'],
   ['nox', 'AT10', 'AT10 Genius Attack 12K Alum Xtrem', 2026, 1299, [4, 5], p('360–375 g', D, 'Wysoki', 'EVA średnia', 'Karbon 12K + aluminium'), []],

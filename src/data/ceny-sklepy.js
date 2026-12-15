@@ -26,6 +26,7 @@ const dp = (id) => `https://dopadla.pl/${id}.html`;
 
 export const wpisyCen = [
 
+
   // Labandeja.pl – partner, JEDYNY sklep z Oxdogiem na stronie (Michał 11.12.2026). Ceny ze sklepu 11.12.2026.
   ['labandeja', 'padel', 'oxdog', 'Ultimate Court', 2026, 569, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/ultimate-court'],
   ['labandeja', 'padel', 'oxdog', 'Pure Court', 2026, 659, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/pure-court-2026'],
