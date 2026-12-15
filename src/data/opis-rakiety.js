@@ -67,6 +67,21 @@ export function tanszaAlternatywa(r) {
   return lista[0] ? { r: lista[0].x, cena: lista[0].c, oszczednosc: Math.round(c - lista[0].c) } : null;
 }
 
+// Tańsza alternatywa od marki partnerskiej (Michał 15.12.2026: rakiety Geo Shot jako tańsze zamienniki droższych rakiet).
+// Łagodniejszy próg podobieństwa niż w tanszaAlternatywa, ale ta sama zasada ceny (min. 15% i 60 zł taniej).
+export const MARKI_ALTERNATYWY = ['geoshot'];
+export function alternatywaPartnera(r) {
+  if (MARKI_ALTERNATYWY.includes(r.marka)) return null;
+  const c = cenaMin(r);
+  if (c == null) return null;
+  const lista = kandydaci(r)
+    .filter((x) => MARKI_ALTERNATYWY.includes(x.marka))
+    .map((x) => ({ x, c: cenaMin(x), s: odleglosc(r, x) }))
+    .filter((k) => k.c != null && k.c <= c * 0.85 && c - k.c >= 60 && k.s <= 2.5)
+    .sort((a, b) => a.s - b.s || a.c - b.c);
+  return lista[0] ? { r: lista[0].x, cena: lista[0].c, oszczednosc: Math.round(c - lista[0].c) } : null;
+}
+
 // Ten sam model z innego rocznika (najbliższy rok), do sekcji „czym się różni”.
 export function innyRocznik(r) {
   const lista = rakietyDlaSportu(r.sport).filter((x) => x !== r && x.marka === r.marka && x.model === r.model);
