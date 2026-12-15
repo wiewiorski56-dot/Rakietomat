@@ -10,16 +10,10 @@ export const CENY_DEMO = false;
 
 // Parametry afiliacyjne per sklep. null = brak programu (na razie tylko UTM, żeby sklep widział ruch od nas).
 // Przykład po podpisaniu umowy: sportano: (url) => `https://track.example/?aff=123&url=${encodeURIComponent(url)}`
-// DECATHLON przez Convertiser: wklej tu link/deeplink z panelu Convertiser (kampania Decathlon).
-// W miejscu adresu produktu wpisz {url}, np. 'https://…convertiser…/?url={url}'. Pusty = zwykły link z UTM.
-// Działa od razu dla wszystkich ofert Decathlonu: rakiety, piłki, „Sprawdź cenę”.
-export const DECATHLON_CONVERTISER = '';
-
 export const afiliacja = {
   sportano: null,
   padelproshop: null,
   netpadel: null,
-  decathlon: DECATHLON_CONVERTISER ? (url) => DECATHLON_CONVERTISER.replace('{url}', encodeURIComponent(url)) : null,
   dopadla: null,
   dotenisa: null,
   squashtime: null,
@@ -82,7 +76,6 @@ function adresWSklepie(sklepId, r) {
     }
     case 'netpadel': return 'https://netpadel.pl/collections/rakiety';
     case 'labandeja': return 'https://www.labandeja.pl/collections/rakiety-do-padla';
-    case 'decathlon': return `https://www.decathlon.pl/search?Ntt=${fraza}`;
     default: { const s = sklepPoId(sklepId); return s ? s.url : 'https://rakietomat.pl'; }
   }
 }
@@ -132,7 +125,7 @@ export const cenaOrientacyjna = (r) => najnizszaCena(r) ?? r.cena;
 export function sprawdzCene(r) {
   const maja = new Set(oferty(r).map((o) => o.sklep.id));
   const tylko = MARKI_WYLACZNE[r.marka];
-  const ids = tylko ? [tylko] : ['sportano', 'decathlon', ...(r.sport === 'padel' ? ['padelproshop'] : [])];
+  const ids = tylko ? [tylko] : ['sportano', ...(r.sport === 'padel' ? ['padelproshop'] : [])];
   return ids.filter((id) => !maja.has(id)).map((id) => ({ sklep: sklepPoId(id), link: linkDoSklepu(id, adresWSklepie(id, r)) })).filter((x) => x.sklep);
 }
 

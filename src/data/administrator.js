@@ -22,7 +22,6 @@ export const czyProjekt = [...Object.values(administrator), ...Object.values(dok
 // Programy partnerskie (sieci afiliacyjne), z których linki mogą pojawiać się na stronie.
 export const sieciPartnerskie = [
   { nazwa: 'Awin', firma: 'AWIN AG (Niemcy)', prywatnosc: 'https://www.awin.com/pl/polityka-prywatnosci' },
-  { nazwa: 'Convertiser', firma: 'Convertiser sp. z o.o. (Polska)', prywatnosc: 'https://convertiser.com/pl/privacy-policy/' },
   { nazwa: 'Circlewise', firma: 'Circlewise (program partnerski Sportano)', prywatnosc: 'https://circlewise.com/privacy-policy' },
   { nazwa: 'Indoleads (AliExpress)', firma: 'Indoleads Pte. Ltd. (Singapur)', prywatnosc: 'https://indoleads.com/privacy-policy' },
   { nazwa: 'Webgains', firma: 'Webgains Ltd. (Wielka Brytania)', prywatnosc: 'https://www.webgains.com/public/en/privacy-policy/' },

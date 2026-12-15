@@ -75,16 +75,6 @@ export default [
   // DIADEM
   ['diadem', 'Elevate', 'Elevate 98', 2024, 1049, [4, 5], p(305, 98, 315, '16x19', 63), ['Alexander Bublik']],
 
-  // ARTENGO (Decathlon)
-  ['artengo', 'TR', 'TR500 Graphite', 2025, 299, [1, 2], p(275, 105, 330, '16x19', 68), [], 'Tania rakieta grafitowa na pierwsze sezony.'],
-  ['artengo', 'TR', 'TR960 Control Tour', 2025, 699, [3, 5], p(305, 98, 315, '18x20', 63), ['Gaël Monfils'], 'Kontrolna rakieta Decathlonu, którą grał Gaël Monfils.'],
-  ['artengo', 'TR', 'TR990 Power Pro', 2025, 749, [3, 5], p(300, 100, 320, '16x19', 66), ['Daria Kasatkina']],
-  // dodane 14.12.2026 wg decathlon.pl (parametry ze stron produktów)
-  ['artengo', 'TR', 'TR930 Spin Pro', 2025, 499, [3, 4], p(300, 100, 315, '16x19', 72), [], 'Rakieta Decathlonu pod topspin: 300 g, główka 100 cali.'],
-  ['artengo', 'TR', 'TR990 Power', 2025, 349, [3, 4], p(285, 100, 325, '16x19', 69), [], 'Lżejsza (285 g) wersja rakiety mocy TR990.'],
-  ['artengo', 'TR', 'TR190 Lite V2', 2025, 249, [1, 1], p(260, 102, 340, '16x19', 66), [], 'Lekka rakieta na start, z balansem na główkę: łatwo nią „dostać” moc.'],
-  ['artengo', 'TR', 'TR Easy Graph', 2025, 179, [1, 1], p(275, 105, 330, '16x19', 64), [], 'Najtańsza grafitowa rakieta Decathlonu dla dorosłych początkujących.'],
-  ['artengo', 'Softfeel', 'Softfeel First Edition', 2025, 379, [2, 3], p(280, 102, 320, '16x19', 67), [], 'Miękka, komfortowa rakieta Decathlonu dla średnio zaawansowanych.'],
   // ---- dodane 5.12.2026 wg katalogu i bloga Sportano ----
   ['head', 'Extreme', 'Extreme MP', 2026, 1049, [3, 5], p(300, 100, 320, '16x19', 66), []],
   ['head', 'Extreme', 'Extreme Team', 2026, 889, [2, 3], p(275, 102, 335, '16x19', 65), []],

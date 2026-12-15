@@ -19,7 +19,6 @@ export const zrodlaCen = {
   tennispoint: { data: '7.12.2026' },
   forehand: { data: feed.data || '' },
   labandeja: { data: '11.12.2026' },
-  decathlon: { data: '14.12.2026' },
 };
 
 const S = 'sportano', PPS = 'padelproshop', NET = 'netpadel', DP = 'dopadla', DT = 'dotenisa', ST = 'squashtime';
@@ -27,23 +26,6 @@ const dp = (id) => `https://dopadla.pl/${id}.html`;
 
 export const wpisyCen = [
 
-  // Decathlon (decathlon.pl), ceny 14.12.2026. Link partnerski Convertiser dokleja linkDoSklepu() (afiliacja.decathlon w ceny.js).
-  ['decathlon', 'tenis', 'artengo', 'TR930 Spin Pro', 2025, 279.99, 'https://www.decathlon.pl/p/rakieta-tenisowa-artengo-tr930-spin-pro-300-g/312708/c1c81m8595970'],
-  ['decathlon', 'tenis', 'artengo', 'TR990 Power', 2025, 299.99, 'https://www.decathlon.pl/p/rakieta-tenisowa-artengo-tr990-power-285-g/330198/c1c221m8617221'],
-  ['decathlon', 'tenis', 'artengo', 'TR990 Power Pro', 2025, 169.99, 'https://www.decathlon.pl/p/rakieta-do-tenisa-artengo-tr990-power-pro-300-g/333219/c1c221m8646121'],
-  ['decathlon', 'tenis', 'artengo', 'TR190 Lite V2', 2025, 249.99, 'https://www.decathlon.pl/p/rakieta-tenisowa-artengo-tr190-lite-v2/327358/m8600492'],
-  ['decathlon', 'tenis', 'artengo', 'TR Easy Graph', 2025, 179.99, 'https://www.decathlon.pl/p/rakieta-tenisowa-artengo-tr-easy-graph/347661/c1c6m8807654'],
-  ['decathlon', 'tenis', 'artengo', 'Softfeel First Edition', 2025, 219.99, 'https://www.decathlon.pl/p/rakieta-tenisowa-kuikma-softfeel-first-edition/300399/c251m9001542'],
-  ['decathlon', 'tenis', 'artengo', 'TR500 Graphite', 2025, 299.99, 'https://www.decathlon.pl/p/rakieta-tenisowa-tr500-niebieska/300399/c344m8487742'],
-  ['decathlon', 'padel', 'kuikma', 'PR Open', 2025, 99.99, 'https://www.decathlon.pl/p/rakieta-do-padla-kuikma-pr-open/327586/c5m8881921'],
-  ['decathlon', 'padel', 'kuikma', 'PR Comfort', 2025, 199.99, 'https://www.decathlon.pl/p/rakieta-do-padla-kuikma-pr-comfort/352005/c1c14m8960888'],
-  ['decathlon', 'padel', 'kuikma', 'PR Comfort Soft', 2025, 199.99, 'https://www.decathlon.pl/p/rakieta-do-padla-kuikma-pr-comfort-soft/348617/c1c4m8928695'],
-  ['decathlon', 'padel', 'kuikma', 'PR 900 Power Light', 2025, 239.99, 'https://www.decathlon.pl/p/rakieta-do-padla-kuikma-pr-900-power-light/334586/c1c2m8826143'],
-  ['decathlon', 'padel', 'kuikma', 'PR Hybrid Carbon Dynamic', 2026, 429.99, 'https://www.decathlon.pl/p/rakieta-do-padla-pr-hybrid-carbon-dynamic/376537/c81m8979591'],
-  ['decathlon', 'padel', 'kuikma', 'PR Hybrid Carbon Coki Nieto', 2025, 429.99, 'https://www.decathlon.pl/p/rakieta-do-padla-kuikma-pr-hybrid-carbon-coki-nieto/341828/m8979558'],
-  ['decathlon', 'padel', 'kuikma', 'Hybrid Pro Coki Nieto', 2026, 499.99, 'https://www.decathlon.pl/p/rakieta-do-padla-kuikma-hybrid-pro/338036/c59m8872364'],
-  ['decathlon', 'padel', 'adidas', 'Cross It Carbon 3.5', 2026, 549.99, 'https://www.decathlon.pl/p/rakieta-do-padla-adidas-cross-it-carbon-2026/381435/m9001830'],
-  ['decathlon', 'padel', 'bullpadel', 'Ionic Power', 2026, 799.99, 'https://www.decathlon.pl/p/rakieta-do-padla-bullpadel-ionic-power-26/381841/m9003138'],
 
   // Labandeja.pl – partner, JEDYNY sklep z Oxdogiem na stronie (Michał 11.12.2026). Ceny ze sklepu 11.12.2026.
   ['labandeja', 'padel', 'oxdog', 'Ultimate Court', 2026, 569, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/ultimate-court'],
