@@ -134,29 +134,6 @@
   },
   {
    "rodzaj": "roznica",
-   "cena": 549.99,
-   "sklep": "Decathlon",
-   "sklepId": "decathlon",
-   "link": "https://www.decathlon.pl/p/rakieta-do-padla-adidas-cross-it-carbon-2026/381435/m9001830?utm_source=rakietomat.pl&utm_medium=porownywarka",
-   "odniesienie": 999,
-   "sklepDrogi": "DoPadla.pl",
-   "proc": 45,
-   "roznica": 449,
-   "sklepow": 3,
-   "partner": false,
-   "zdjecie": "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/crb5.webp",
-   "sport": "padel",
-   "marka": "Adidas",
-   "model": "Cross It Carbon 3.5",
-   "rok": 2026,
-   "nazwa": "Adidas Cross It Carbon 3.5 2026",
-   "url": "https://rakietomat.pl/padel/rakieta/adidas-cross-it-carbon-3-5-2026/",
-   "gracze": [
-    "Maxi Arce"
-   ]
-  },
-  {
-   "rodzaj": "roznica",
    "cena": 759.99,
    "sklep": "Forehand",
    "sklepId": "forehand",
@@ -608,6 +585,29 @@
    "nazwa": "Bullpadel Neuron 02 Edge 2027",
    "url": "https://rakietomat.pl/padel/rakieta/bullpadel-neuron-02-edge-2027/",
    "gracze": []
+  },
+  {
+   "rodzaj": "roznica",
+   "cena": 562.49,
+   "sklep": "Sportano",
+   "sklepId": "sportano",
+   "link": "https://sportano.pl/p/351473/rakieta-do-squasha-harrow-vibe-115-karim-abdel-gawad-signature-black-silver?utm_source=rakietomat.pl&utm_medium=porownywarka",
+   "odniesienie": 890,
+   "sklepDrogi": "SquashTime.pl",
+   "proc": 37,
+   "roznica": 328,
+   "sklepow": 2,
+   "partner": false,
+   "zdjecie": "https://sportano.pl/img/listing_product_thumbnail/8/4/849776049598_20-jpg/rakieta-do-squasha-harrow-vibe-115-karim-abdel-gawad-signature-black-silver.jpg",
+   "sport": "squash",
+   "marka": "Harrow",
+   "model": "Vibe 115 Karim Abdel Gawad",
+   "rok": 2026,
+   "nazwa": "Harrow Vibe 115 Karim Abdel Gawad 2026",
+   "url": "https://rakietomat.pl/squash/rakieta/harrow-vibe-115-karim-abdel-gawad-2026/",
+   "gracze": [
+    "Karim Abdel Gawad"
+   ]
   }
  ]
 }
