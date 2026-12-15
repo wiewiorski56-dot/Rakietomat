@@ -1,0 +1,131 @@
+---
+// Strona promocyjna Decathlonu (Convertiser, Michał 15.12.2026).
+// Zasada: pokazujemy prawdziwe ceny i uczciwie mówimy, gdzie Decathlon jest tańszy, a gdzie nie.
+import Base from '../layouts/Base.astro';
+import Okruszki from '../components/Okruszki.astro';
+import { listaSportow } from '../data/sporty.js';
+import { rakiety } from '../data/rakiety.js';
+import { oferty, zl, DECATHLON_PARTNER } from '../data/ceny.js';
+import { zrodlaCen } from '../data/ceny-sklepy.js';
+import { pilkiDlaSportu, DATA_CEN_PILEK } from '../data/pilki.js';
+
+const DEC = 'decathlon';
+
+// Rakiety z ofertą Decathlonu, z informacją, czy Decathlon jest najtańszy wśród sklepów, które znamy.
+const rakietyDec = (sport) => rakiety
+  .filter((r) => r.sport === sport)
+  .map((r) => {
+    const o = oferty(r);
+    const d = o.find((x) => x.sklep.id === DEC);
+    if (!d) return null;
+    const inne = o.filter((x) => x.sklep.id !== DEC);
+    const najInne = inne.length ? inne[0] : null;
+    return { r, d, najInne, najtaniej: !najInne || d.cena <= najInne.cena };
+  })
+  .filter(Boolean)
+  .sort((a, b) => a.d.cena - b.d.cena);
+
+// Piłki z ofertą Decathlonu.
+const pilkiDec = (sport) => pilkiDlaSportu(sport)
+  .map((p) => {
+    const d = p.oferty.find((o) => o.sklepId === DEC);
+    if (!d) return null;
+    const inne = p.oferty.filter((o) => o.sklepId !== DEC);
+    return { p, d, najInne: inne[0] ?? null, najtaniej: !inne.length || d.cena <= inne[0].cena };
+  })
+  .filter(Boolean);
+
+const sekcje = listaSportow.map((s) => {
+  const rk = rakietyDec(s.id);
+  const pl = pilkiDec(s.id);
+  const plPorownane = pl.filter((x) => x.najInne);
+  return {
+    s, rk, pl,
+    pilkiNaj: plPorownane.filter((x) => x.najtaniej).sort((a, b) => (b.najInne.cena - b.d.cena) - (a.najInne.cena - a.d.cena)),
+    pilkiPorownane: plPorownane.length,
+    pilkiTansze: plPorownane.filter((x) => x.najtaniej).length,
+    pilkiTylko: pl.filter((x) => !x.najInne).sort((a, b) => a.d.cena - b.d.cena),
+  };
+});
+const sumaPor = sekcje.reduce((a, x) => a + x.pilkiPorownane, 0);
+const sumaTan = sekcje.reduce((a, x) => a + x.pilkiTansze, 0);
+const dataRakiet = zrodlaCen[DEC]?.data;
+---
+<Base title="Decathlon: tanie rakiety i piłki na start – porównanie cen" description="Rakiety Artengo i Kuikma, piłki do tenisa i padla w Decathlonie: ceny porównane z innymi polskimi sklepami. Sprawdź, kiedy Decathlon jest naprawdę najtańszy.">
+  <Okruszki sciezka={[{ nazwa: 'Promocje', url: '/promocje/' }, { nazwa: 'Decathlon' }]} />
+  <div style="max-width:1000px">
+    <h1>Tanio na start: Decathlon</h1>
+    <p style="font-size:1.1rem;max-width:72ch">Decathlon ma własne marki <strong>Artengo</strong> (tenis) i <strong>Kuikma</strong> (padel), czyli jedne z najtańszych sensownych rakiet na początek, a do tego sklepy w całej Polsce z odbiorem osobistym. Porównaliśmy ich ceny z innymi sklepami, żebyś wiedział, kiedy warto.</p>
+
+    <div class="karta dec-fakty">
+      <div><strong>{sumaTan} z {sumaPor}</strong><span>piłek, które porównujemy z innymi sklepami, jest najtańszych właśnie w Decathlonie</span></div>
+      <div><strong>Artengo i Kuikma</strong><span>rakiety marek Decathlonu kupisz tylko tam, od {zl(Math.min(...sekcje.flatMap((x) => x.rk.map((y) => y.d.cena))))}</span></div>
+      <div><strong>Odbiór w sklepie</strong><span>sieć sklepów w całej Polsce</span></div>
+    </div>
+    <p class="dec-uczciwie">Nie zawsze jest taniej. Markowe rakiety (np. Bullpadel) bywają w innych sklepach tańsze, dlatego przy każdej pozycji pokazujemy najlepszą cenę z innych sklepów.</p>
+    <p><a class="przycisk dec-cta" href={DECATHLON_PARTNER} target="_blank" rel="sponsored noopener nofollow">Przejdź do Decathlon.pl →</a></p>
+
+    {sekcje.map(({ s, rk, pilkiNaj, pilkiTylko, pilkiPorownane, pilkiTansze }) => (rk.length > 0 || pilkiNaj.length > 0 || pilkiTylko.length > 0) && (
+      <section class="sekcja" style={`--akcent:${s.kolor}`} id={s.id}>
+        <h2>{s.nazwa}</h2>
+        {rk.length > 0 && <>
+          <h3>Rakiety w Decathlonie</h3>
+          <div class="dec-lista">
+            {rk.map(({ r, d, najInne, najtaniej }) => (
+              <div class="karta dec-poz">
+                <a class="dec-nazwa" href={r.url}>{r.pelnaNazwa}</a>
+                <span class="dec-cena">{zl(d.cena)}</span>
+                <span class="dec-por">{najInne ? (najtaniej ? <span class="znaczek zielony">Najtaniej · {zl(najInne.cena - d.cena)} mniej niż {najInne.sklep.nazwa}</span> : <span class="znaczek">Taniej w {najInne.sklep.nazwa}: {zl(najInne.cena)}</span>) : <span class="znaczek">Tylko w Decathlonie</span>}</span>
+                <a class="przycisk maly" href={najtaniej ? d.link : r.url} target={najtaniej ? '_blank' : undefined} rel={najtaniej ? 'sponsored noopener nofollow' : undefined}>{najtaniej ? 'Do Decathlonu →' : 'Porównaj ceny →'}</a>
+              </div>
+            ))}
+          </div>
+        </>}
+        {pilkiNaj.length > 0 && <>
+          <h3>Piłki, które w Decathlonie są najtańsze ({pilkiTansze} z {pilkiPorownane} porównanych)</h3>
+          <div class="dec-lista">
+            {pilkiNaj.map(({ p, d, najInne }) => (
+              <div class="karta dec-poz">
+                <span class="dec-nazwa">{p.nazwa}</span>
+                <span class="dec-cena">{zl(d.cena)}</span>
+                <span class="dec-por">{d.cena < najInne.cena ? <span class="znaczek zielony">{zl(najInne.cena - d.cena)} mniej niż {najInne.sklep}</span> : <span class="znaczek">Tyle samo co {najInne.sklep}</span>}</span>
+                <a class="przycisk maly" href={d.url} target="_blank" rel="sponsored noopener nofollow">Do Decathlonu →</a>
+              </div>
+            ))}
+          </div>
+        </>}
+        {pilkiTylko.length > 0 && <>
+          <h3>Piłki dostępne u nas tylko w Decathlonie</h3>
+          <div class="dec-lista">
+            {pilkiTylko.slice(0, 8).map(({ p, d }) => (
+              <div class="karta dec-poz">
+                <span class="dec-nazwa">{p.nazwa}</span>
+                <span class="dec-cena">{zl(d.cena)}</span>
+                <span class="dec-por"></span>
+                <a class="przycisk maly" href={d.url} target="_blank" rel="sponsored noopener nofollow">Do Decathlonu →</a>
+              </div>
+            ))}
+          </div>
+        </>}
+        <p style="margin-top:10px"><a href={`/${s.id}/pilki/`}>Wszystkie piłki: porównanie cen →</a></p>
+      </section>
+    ))}
+
+    <p style="color:var(--szary);font-size:.85rem;margin-top:24px">Ceny rakiet z {dataRakiet}, piłek z {DATA_CEN_PILEK}. Wiążąca jest cena w sklepie. Linki do Decathlonu to linki partnerskie (Convertiser): jeśli coś kupisz, możemy dostać prowizję, a cena dla Ciebie się nie zmienia (<a href="/jak-dzialamy/">jak działamy</a>).</p>
+  </div>
+  <style>
+    .dec-fakty { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 16px 0 8px; border-top: 5px solid #0082c3; }
+    .dec-fakty div { display: flex; flex-direction: column; gap: 2px; }
+    .dec-fakty strong { font-size: 1.25rem; color: #0082c3; }
+    .dec-fakty span { color: var(--szary); font-size: .9rem; }
+    .dec-uczciwie { color: var(--szary); font-size: .95rem; max-width: 72ch; }
+    .dec-cta { background: #0082c3; border-color: #0082c3; }
+    .dec-lista { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 14px; }
+    .dec-poz { display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'n c' 'p b'; gap: 6px 12px; align-items: center; padding: 10px 14px; }
+    .dec-nazwa { grid-area: n; font-weight: 700; color: var(--tekst); }
+    .dec-cena { grid-area: c; font-weight: 800; font-size: 1.1rem; }
+    .dec-por { grid-area: p; font-size: .85rem; }
+    .dec-poz .przycisk { grid-area: b; }
+    .dec-poz .przycisk { padding: 6px 12px; font-size: .9rem; }
+  </style>
+</Base>

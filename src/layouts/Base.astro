@@ -153,7 +153,7 @@ import { partnerzy } from '../data/partnerzy.js';
           <h2 class="stopka-tytul">Na skróty</h2>
           <ul>
             <li>Blog: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/blog/`}>{x.nazwa}</a></>)}</li>
-            <li><a href="/promocje/">Promocje i okazje</a> · <a href="/promocje-tygodnia/">Promocje tygodnia</a></li>
+            <li><a href="/promocje/">Promocje i okazje</a> · <a href="/promocje-tygodnia/">Promocje tygodnia</a> · <a href="/decathlon/">Tanio na start: Decathlon</a></li>
             <li>Dobierz rakietę: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/dobierz/`}>{x.nazwa}</a></>)}</li>
             <li>Piłki – porównanie cen: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/pilki/`}>{x.nazwa}</a></>)}</li>
             <li>Dystrybutorzy: {listaSportow.map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.id}/dystrybutorzy/`}>{x.nazwa}</a></>)}</li>

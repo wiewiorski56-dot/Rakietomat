@@ -10,9 +10,13 @@ export const CENY_DEMO = false;
 
 // Parametry afiliacyjne per sklep. null = brak programu (na razie tylko UTM, żeby sklep widział ruch od nas).
 // Przykład po podpisaniu umowy: sportano: (url) => `https://track.example/?aff=123&url=${encodeURIComponent(url)}`
-// DECATHLON przez Convertiser: wklej tu link/deeplink z panelu Convertiser (kampania Decathlon).
-// W miejscu adresu produktu wpisz {url}, np. 'https://…convertiser…/?url={url}'. Pusty = zwykły link z UTM.
+// DECATHLON przez Convertiser (kampania Decathlon.pl, 4,5% CPS, cookie 30 dni; Michał 15.12.2026).
+// DECATHLON_PARTNER: link partnerski z panelu (prowadzi na stronę główną decathlon.pl, z naliczaniem prowizji).
+// DECATHLON_CONVERTISER: wzór deeplinku do konkretnego produktu; w miejscu adresu produktu wpisz {url}.
+//   Sprawdzone 15.12: converti.se/click/…/?url= (oraz u=, dl=, deeplink=, redirect=) NIE działa, zawsze ląduje na stronie głównej.
+//   Dokładny format bierzemy z generatora deeplinków w panelu Convertiser. Pusty = link do produktu z UTM (bez prowizji).
 // Działa od razu dla wszystkich ofert Decathlonu: rakiety, piłki, „Sprawdź cenę”.
+export const DECATHLON_PARTNER = 'https://converti.se/click/ecc5f7b9-e282f7b18e-c12212ae/';
 export const DECATHLON_CONVERTISER = '';
 
 export const afiliacja = {
