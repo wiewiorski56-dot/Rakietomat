@@ -741,8 +741,9 @@
     "data": "2026-12-15",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+    "status": "pominięte",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
+    "powod": "Nie dało się sprawdzić ceny na stronie sklepu (Padlowo, Tennis-Point niedostępne z sesji: blokada sieci; pobieranie stron zablokowane) – bez weryfikacji nie publikujemy"
   },
   {
     "data": "2026-12-15",
