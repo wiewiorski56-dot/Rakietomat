@@ -3,6 +3,7 @@ import { filary } from '../../data/poradniki-tresci.js';
 import PasekSwieta from '../../components/PasekSwieta.astro';
 import Base from '../../layouts/Base.astro';
 import KartaRakiety from '../../components/KartaRakiety.astro';
+import SklepyPartnerskie from '../../components/SklepyPartnerskie.astro';
 import { sporty, listaSportow, poziomy } from '../../data/sporty.js';
 import { markiZRakietami, rakietyDlaSportu, serieMarki, cenaOdListy, modeli } from '../../data/rakiety.js';
 import { oferty, zl, MARKI_WYLACZNE } from '../../data/ceny.js';
@@ -42,6 +43,8 @@ const nowosci = [...rakietyDlaSportu(sport)].sort((a, b) => b.rok - a.rok).slice
       <span class="liczba">Porównaj →</span>
     </a>
   </section>
+
+  <SklepyPartnerskie sport={sport} />
 
   <section class="sekcja">
     <div class="sekcja-tytul"><h2>Marki</h2><a href={`/${sport}/ranking/`}>Zobacz wszystkie rakiety w rankingu →</a></div>

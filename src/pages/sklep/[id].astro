@@ -1,0 +1,40 @@
+---
+// Profil sklepu partnerskiego: wszystkie rakiety z jego ofertą, kod rabatowy, adres sklepu stacjonarnego.
+import Base from '../../layouts/Base.astro';
+import Okruszki from '../../components/Okruszki.astro';
+import KartaRakiety from '../../components/KartaRakiety.astro';
+import KodRabatowy from '../../components/KodRabatowy.astro';
+import { listaSportow } from '../../data/sporty.js';
+import { SKLEPY_PARTNERSKIE, rakietyWSklepie } from '../../data/partnerzy-sklepy.js';
+import { sklep as sklepPoId } from '../../data/sklepy.js';
+import { kodSklepu, linkDoSklepu, oferty } from '../../data/ceny.js';
+export function getStaticPaths() {
+  return SKLEPY_PARTNERSKIE.map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const s = sklepPoId(p.id);
+const nazwa = /\.pl$/.test(s.nazwa) ? s.nazwa : `${s.nazwa}.pl`;
+const kod = kodSklepu(p.id);
+const link = linkDoSklepu(p.id, s.url);
+// Najpierw rakiety, w których partner ma dziś najniższą cenę, potem nowsze roczniki.
+const grupy = listaSportow
+  .map((sp) => ({ sp, lista: rakietyWSklepie(p.id, sp.id).sort((a, b) => (oferty(b)[0].sklep.id === p.id) - (oferty(a)[0].sklep.id === p.id) || b.rok - a.rok || b.gracze.length - a.gracze.length) }))
+  .filter((g) => g.lista.length);
+const razem = grupy.reduce((n, g) => n + g.lista.length, 0);
+---
+<Base title={`${nazwa}${kod ? ` – kod rabatowy ${kod.kod} (−${kod.procent}%)` : ''} i rakiety w sklepie`} description={`${razem} rakiet w sklepie ${nazwa} z cenami${kod ? ` i ${kod.procent}% zniżki z kodem ${kod.kod}` : ''}. ${p.opis}`}>
+  <Okruszki sciezka={[{ nazwa: `Sklep partnerski ${nazwa}` }]} />
+  <p style="margin:0"><span class="znaczek akcent">Partner Rakietomatu · reklama</span></p>
+  <h1>{nazwa}</h1>
+  <p class="lead" style="max-width:760px">{p.opis}</p>
+  {kod && <KodRabatowy k={kod} sklep={nazwa} />}
+  {s.miasta?.length > 0 && <p>Sklep stacjonarny: {s.miasta.map((m) => `${m.miasto}${m.adres ? ', ' + m.adres : ''}`).join(' · ')}</p>}
+  <p><a class="przycisk" href={link} target="_blank" rel="sponsored noopener">Przejdź do {nazwa} →</a></p>
+  <p style="color:var(--szary);font-size:.9rem;max-width:760px">Rakietomat dostaje prowizję od zakupów z naszych linków{kod ? ' i z kodem' : ''}. Ty nie płacisz więcej. Na kartach rakiet nadal porównujemy ceny we wszystkich sklepach, a partner nie dostaje lepszej pozycji na liście ofert.</p>
+  {grupy.map((g) => (
+    <section class="sekcja" data-miejsce={`sklep-${p.id}`}>
+      <div class="sekcja-tytul"><h2>{g.sp.nazwa}: {g.lista.length} rakiet</h2></div>
+      <div class="siatka">{g.lista.map((r) => <KartaRakiety r={r} />)}</div>
+    </section>
+  ))}
+</Base>

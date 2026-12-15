@@ -1,0 +1,50 @@
+---
+// Sekcja „Sklepy partnerskie” (oznaczona jako reklama). Nie zmienia kolejności ofert w porównaniu cen.
+import KartaRakiety from './KartaRakiety.astro';
+import KodRabatowy from './KodRabatowy.astro';
+import { sklepyPartnerskieDlaSportu, polecaneZeSklepu } from '../data/partnerzy-sklepy.js';
+import { rakiety } from '../data/rakiety.js';
+import { oferty } from '../data/ceny.js';
+const { sport } = Astro.props;
+const lista = sklepyPartnerskieDlaSportu(sport);
+// Rakiety pod kartami: Oxdog (padel / strona główna) i rakiety z Forehand (tenis, squash, strona główna).
+const oxdog = !sport || sport === 'padel'
+  ? rakiety.filter((r) => r.marka === 'oxdog' && oferty(r).length).sort((a, b) => b.rok - a.rok || b.gracze.length - a.gracze.length).slice(0, 4)
+  : [];
+const forehand = sport === 'padel' ? [] : sport ? polecaneZeSklepu('forehand', sport, 4) : [...polecaneZeSklepu('forehand', 'tenis', 3), ...polecaneZeSklepu('forehand', 'squash', 1)];
+---
+{lista.length > 0 && (
+  <section class="sekcja partnerzy-sklepy" data-miejsce="sklepy-partnerskie">
+    <div class="sekcja-tytul"><h2>Sklepy partnerskie</h2><a href="/jak-dzialamy/" class="ps-reklama">Reklama · jak działamy</a></div>
+    <div class="ps-karty">
+      {lista.map((p) => (
+        <article class:list={['karta', 'ps-karta', `ps-${p.id}`]}>
+          <span class="znaczek akcent">Partner Rakietomatu</span>
+          <h3>{p.tytul}</h3>
+          <p>{p.opis}</p>
+          {p.kod && <KodRabatowy k={p.kod} sklep={p.sklep.nazwa} />}
+          <div class="ps-przyciski">
+            <a class="przycisk" href={p.przycisk.url}>{p.przycisk.tekst} →</a>
+            <a class="ps-link" href={p.link} target="_blank" rel="sponsored noopener" data-sklep={p.id}>{p.sklep.nazwa.replace(/\.pl$/, '')}.pl ↗</a>
+          </div>
+        </article>
+      ))}
+    </div>
+    {oxdog.length > 0 && <><h3 class="ps-rzad">Oxdog w Labandeja.pl <a href="/padel/rakiety/oxdog/">wszystkie →</a></h3><div class="siatka">{oxdog.map((r) => <KartaRakiety r={r} />)}</div></>}
+    {forehand.length > 0 && <><h3 class="ps-rzad">Taniej z kodem RAKIETOMAT w Forehand.pl <a href="/sklep/forehand/">wszystkie →</a></h3><div class="siatka">{forehand.map((r) => <KartaRakiety r={r} />)}</div></>}
+  </section>
+)}
+<style>
+  .partnerzy-sklepy .ps-reklama { font-size: .8rem; color: var(--szary); }
+  .ps-karty { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .ps-karta { display: flex; flex-direction: column; gap: 8px; padding: 22px; }
+  .ps-karta .znaczek { align-self: flex-start; }
+  .ps-rzad { margin: 22px 0 10px; font-size: 1.05rem; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .ps-rzad a { font-size: .9rem; }
+  .ps-karta h3 { margin: 4px 0 0; font-size: 1.2rem; }
+  .ps-karta p { margin: 0; color: var(--szary); }
+  .ps-labandeja { border-top: 4px solid #0a5bd6; }
+  .ps-forehand { border-top: 4px solid #17803d; }
+  .ps-przyciski { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: auto; padding-top: 8px; }
+  .ps-link { font-weight: 700; font-size: .9rem; }
+</style>
