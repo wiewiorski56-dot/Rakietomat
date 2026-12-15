@@ -765,8 +765,9 @@
     "data": "2026-12-15",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "zaakceptowane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-07-tenis/relacja-gwiazdy.jpg"
+    "status": "opublikowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-07-tenis/relacja-gwiazdy.jpg",
+    "media_id": "18028260470719908"
   },
   {
     "data": "2026-12-16",
