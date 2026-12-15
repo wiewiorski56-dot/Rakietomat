@@ -6,15 +6,16 @@ import { partnerzy } from '../data/partnerzy.js';
 <Base title="Partnerzy Rakietomatu" description="Serwisy i organizacje, z którymi współpracuje Rakietomat – porównywarka rakiet do tenisa, padla i squasha.">
   <Okruszki sciezka={[{ nazwa: 'Partnerzy' }]} />
   <h1>Partnerzy Rakietomatu</h1>
-  <p style="max-width:720px">Współpracujemy z serwisami, które pomagają grać więcej i lepiej. Wymieniamy się linkami i polecamy nawzajem, bez opłat.</p>
+  <p style="max-width:720px">Współpracujemy z serwisami i markami, które pomagają grać więcej i lepiej. Z większością wymieniamy się linkami bez opłat. Partnerzy oznaczeni „Partner z prowizją” płacą nam prowizję od zakupów z naszym kodem – Ty nie płacisz więcej, a z kodem kupujesz taniej. <a href="/jak-dzialamy/#partnerskie">Jak zarabiamy</a></p>
   <div class="partnerzy-lista">
     {partnerzy.map((p) => (
       <article class="karta partner-karta">
-        <a href={p.url} target="_blank" rel="noopener" class="partner-kafelek"><img src={p.kafelekMaly} srcset={`${p.kafelekMaly} 767w, ${p.kafelek} 1534w`} sizes="(max-width: 800px) 100vw, 760px" alt={p.nazwa} width="767" height="231" loading="lazy" /></a>
-        <h2>{p.nazwa}</h2>
+        <a href={p.url} target="_blank" rel={p.prowizja ? 'sponsored noopener' : 'noopener'} class="partner-kafelek"><img src={p.kafelekMaly} srcset={`${p.kafelekMaly} 767w, ${p.kafelek} 1534w`} sizes="(max-width: 800px) 100vw, 760px" alt={p.nazwa} width="767" height="231" loading="lazy" /></a>
+        <h2>{p.nazwa}{p.prowizja && <span class="partner-prowizja">Partner z prowizją</span>}</h2>
         <p>{p.opis}</p>
         <p>{p.dodatek}</p>
-        <a class="przycisk" href={p.url} target="_blank" rel="noopener">Odwiedź {p.nazwa} →</a>
+        <a class="przycisk" href={p.url} target="_blank" rel={p.prowizja ? 'sponsored noopener' : 'noopener'}>Odwiedź {p.nazwa} →</a>
+        {p.link2 && <a class="partner-link2" href={p.link2.url}>{p.link2.tekst} →</a>}
       </article>
     ))}
   </div>
@@ -23,5 +24,7 @@ import { partnerzy } from '../data/partnerzy.js';
 <style>
   .partnerzy-lista { display: grid; gap: 20px; max-width: 800px; }
   .partner-karta h2 { margin: 14px 0 6px; }
+  .partner-prowizja { margin-left: 10px; font-size: .75rem; font-weight: 500; color: var(--szary); border: 1px solid currentColor; border-radius: 999px; padding: 2px 8px; vertical-align: middle; }
+  .partner-link2 { display: inline-block; margin-left: 14px; }
   .partner-kafelek img { width: 100%; height: auto; border-radius: 12px; display: block; }
 </style>

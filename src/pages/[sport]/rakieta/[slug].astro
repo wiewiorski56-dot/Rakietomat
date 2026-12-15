@@ -20,7 +20,7 @@ import { odpowiednik, rodzaj } from '../../../data/odpowiedniki.js';
 import { etykiety } from '../../../data/etykiety.js';
 import { ekspert } from '../../../data/eksperci.js';
 import { zdjecie } from '../../../data/zdjecia.js';
-import { podobneRakiety, tanszaAlternatywa, jakGra, faq, innyRocznik, roznice } from '../../../data/opis-rakiety.js';
+import { podobneRakiety, tanszaAlternatywa, alternatywaPartnera, jakGra, faq, innyRocznik, roznice } from '../../../data/opis-rakiety.js';
 export function getStaticPaths() { return rakiety.map((r) => ({ params: { sport: r.sport, slug: r.slug }, props: { r } })); }
 const { r } = Astro.props;
 const s = sporty[r.sport];
@@ -37,6 +37,8 @@ const inneRoczniki = rakietyDlaSportu(r.sport).filter((x) => x.marka === r.marka
 const wylaczna = !!MARKI_WYLACZNE[r.marka];
 const podobne = wylaczna ? [] : podobneRakiety(r, 4);
 const tansza = wylaczna ? null : tanszaAlternatywa(r);
+const altP = wylaczna ? null : alternatywaPartnera(r);
+const tanszaPartnera = altP && altP.r !== tansza?.r ? altP : null;
 const opisGry = jakGra(r);
 const pytania = faq(r);
 const rocznik = roznice(r, innyRocznik(r));
@@ -151,6 +153,14 @@ const nazwaTytul = rakiety.filter((x) => x.pelnaNazwa === r.pelnaNazwa).length >
           <span>Podobne parametry, od <b>{zl(tansza.cena)}</b> (taniej o {zl(tansza.oszczednosc)}) →</span>
         </a>
       )}
+      {tanszaPartnera && (
+        <a class="karta tansza" href={tanszaPartnera.r.url} data-miejsce="karta_tansza_partner">
+          <span class="znaczek zielony">Tańsza alternatywa · {tanszaPartnera.r.markaNazwa}</span>
+          <strong>{tanszaPartnera.r.pelnaNazwa}</strong>
+          <span>Podobny profil gry, od <b>{zl(tanszaPartnera.cena)}</b> z kodem (taniej o {zl(tanszaPartnera.oszczednosc)}) →</span>
+          <small class="tansza-partner">Partner Rakietomatu – przy zakupie z kodem dostajemy prowizję.</small>
+        </a>
+      )}
       <AlertCeny r={r} />
       <div class="karta" style="margin-top:16px">
         <h2 style="margin-top:0">Jak gra {r.markaNazwa} {r.model}? Dla kogo?</h2>
@@ -250,8 +260,9 @@ const nazwaTytul = rakiety.filter((x) => x.pelnaNazwa === r.pelnaNazwa).length >
     .kol-param { align-self: start; }
     .tansza { display: flex; flex-direction: column; gap: 4px; margin-top: 16px; text-decoration: none; color: var(--tekst); border: 1.5px solid #b7e4c7; }
     .tansza strong { font-size: 1.05rem; }
-    .tansza span:last-child { color: var(--szary); }
+    .tansza span:last-of-type { color: var(--szary); }
     .tansza:hover { border-color: var(--zielony); }
+    .tansza .tansza-partner { color: var(--szary); font-size: .78rem; }
     .faq-rakiety details { border-bottom: 1px solid var(--linia); padding: 6px 0; }
     .faq-rakiety details:last-child { border-bottom: 0; }
     .faq-rakiety summary { cursor: pointer; list-style: none; }

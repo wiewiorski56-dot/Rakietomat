@@ -21,6 +21,15 @@ export const SKLEPY_PARTNERSKIE = [
     opis: 'Rakiety Babolat, Head, Wilson, Yonex, Tecnifibre i Dunlop. Sklep w Częstochowie i sklep internetowy. Kod działa na cały sklep i łączy się z promocjami.',
     przycisk: { tekst: 'Rakiety w Forehand.pl', url: '/sklep/forehand/' },
   },
+  {
+    // Geo Shot: kod RAKIETOMAT −10%, prowizja 10% (Michał 15.12.2026: „promujmy te rakiety”).
+    id: 'geoshot',
+    sporty: ['padel'],
+    tytul: 'Geo Shot – 10% taniej z kodem RAKIETOMAT',
+    opis: 'Polska marka rakiet do padla: Aurora, Puera, Nyctanthus i Aestus. Od miękkich rakiet na start po diamenty z karbonem 18K, w cenach niższych niż topowe modele dużych marek.',
+    przycisk: { tekst: 'Zobacz rakiety Geo Shot', url: '/padel/rakiety/geoshot/' },
+    marka: 'geoshot',
+  },
 ];
 
 const zOferta = (r, id) => oferty(r).find((o) => o.sklep.id === id);

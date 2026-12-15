@@ -25,7 +25,7 @@ const forehand = sport === 'padel' ? [] : sport ? polecaneZeSklepu('forehand', s
           {p.kod && <KodRabatowy k={p.kod} sklep={p.sklep.nazwa} />}
           <div class="ps-przyciski">
             <a class="przycisk" href={p.przycisk.url}>{p.przycisk.tekst} →</a>
-            <a class="ps-link" href={p.link} target="_blank" rel="sponsored noopener" data-sklep={p.id}>{p.sklep.nazwa.replace(/\.pl$/, '')}.pl ↗</a>
+            <a class="ps-link" href={p.link} target="_blank" rel="sponsored noopener" data-sklep={p.id}>{p.sklep.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '')} ↗</a>
           </div>
         </article>
       ))}

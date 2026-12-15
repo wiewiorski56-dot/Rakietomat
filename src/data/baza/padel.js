@@ -481,4 +481,9 @@ export default [
   ['dunlop', 'Tristorm', 'Tristorm Pro', 2025, 500, [1, 2], p('350–365 g', O, 'Niski', 'EVA miękka', 'Włókno szklane'), []],
   // Nowe modele 13.12.2026 (Sportano; parametry szacunkowe)
   ['siux', 'Beat', 'Beat Play Hybrid 3', 2026, 390, [1, 2], p('350–365 g', L, 'Średni', 'EVA miękka', 'Włókno szklane'), []],
+  // Geo Shot – polska marka, partner z kodem RAKIETOMAT (15.12.2026). Parametry i ceny ze sklepu geoshotpadel.com (15.12.2026).
+  ['geoshot', 'Geo', 'Aurora', 2026, 1099, [3, 4], p('365 g', D, 'Wysoki', 'EVA Soft (podwyższona gęstość)', 'Karbon 18K, wykończenie piaskowe'), [], 'Diament z karbonem 18K dla średnio zaawansowanych: dużo mocy przy wysokim balansie, piaskowa powierzchnia pomaga w rotacji.'],
+  ['geoshot', 'Geo', 'Puera', 2026, 989, [3, 3], p('355 g', D, 'Wysoki', 'EVA Soft (podwyższona gęstość)', 'Karbon 12K, wykończenie piaskowe'), [], 'Lżejszy diament (355 g) z karbonem 12K. Moc przy smeczu, a mniejsza waga ułatwia prowadzenie rakiety.'],
+  ['geoshot', 'Gotation', 'Nyctanthus', 2026, 749, [2, 3], p('350 g', L, 'Średni', 'EVA Super Soft', 'Karbon 3K, wykończenie piaskowe'), [], 'Lekka, miękka łza z karbonem 3K. Wybacza błędy, daje dobre czucie piłki i kontrolę. Dla początkujących i średnio zaawansowanych.'],
+  ['geoshot', 'Gotation', 'Aestus', 2026, 849, [1, 2], p('360 g', O, 'Niski', 'EVA Soft (podwyższona gęstość)', 'Karbon 12K, struktura 3D'), [], 'Okrągła rakieta kontrolna z szerokim sweet spotem. Stabilna w obronie, struktura 3D ułatwia slice. Dla początkujących.'],
 ];
