@@ -145,6 +145,16 @@ function zbudujPary() {
 }
 
 export const pary = zbudujPary();
+// Zachowane pary, których dziś nie da się zbudować (np. rakieta bez ceny albo usunięta): przekierowanie zamiast 404 (GSC 15.12).
+export const paryPrzekierowane = (() => {
+  const sa = new Set(pary.map((p) => `${p.sport}/${p.slug}`));
+  const slugi = new Set(rakiety.map((r) => `${r.sport}/${r.slug}`));
+  return ZACHOWANE.filter((z) => !sa.has(z)).map((z) => {
+    const [sport, para] = z.split('/');
+    const istniejaca = para.split('-vs-').find((x) => slugi.has(`${sport}/${x}`));
+    return { sport, slug: para, cel: istniejaca ? `/${sport}/rakieta/${istniejaca}/` : `/${sport}/porownania/` };
+  });
+})();
 export const paryDlaSportu = (sport) => pary.filter((p) => p.sport === sport);
 export const paryRakiety = (r) => pary.filter((p) => p.a === r || p.b === r);
 

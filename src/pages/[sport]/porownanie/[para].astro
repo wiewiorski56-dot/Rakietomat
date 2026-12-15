@@ -4,12 +4,18 @@ import Okruszki from '../../../components/Okruszki.astro';
 import Ikona from '../../../components/Ikona.astro';
 import AlertCeny from '../../../components/AlertCeny.astro';
 import { sporty, poziomy } from '../../../data/sporty.js';
-import { pary, paryRakiety, analiza } from '../../../data/porownania.js';
+import { pary, paryRakiety, analiza, paryPrzekierowane } from '../../../data/porownania.js';
 import { oferty, zl } from '../../../data/ceny.js';
 import { etykiety } from '../../../data/etykiety.js';
 import { zdjecie } from '../../../data/zdjecia.js';
 import { jakGra, tanszaAlternatywa } from '../../../data/opis-rakiety.js';
-export function getStaticPaths() { return pary.map((p) => ({ params: { sport: p.sport, para: p.slug }, props: { p } })); }
+export function getStaticPaths() {
+  return [
+    ...pary.map((p) => ({ params: { sport: p.sport, para: p.slug }, props: { p } })),
+    ...paryPrzekierowane.map((x) => ({ params: { sport: x.sport, para: x.slug }, props: { cel: x.cel } })),
+  ];
+}
+if (Astro.props.cel) return Astro.redirect(Astro.props.cel, 301);
 const { p } = Astro.props;
 const { a, b } = p;
 const s = sporty[p.sport];
