@@ -145,7 +145,7 @@ import { partnerzy } from '../data/partnerzy.js';
         </div>
         <div>
           <h2 class="stopka-tytul">Partnerzy</h2>
-          <ul class="stopka-partnerzy">{partnerzy.map((p) => <li><a href={p.url} target="_blank" rel="noopener" title={p.opis}><img src={p.logoBiale} alt={p.nazwa} width="160" height="40" loading="lazy" /></a></li>)}<li><a href="/partnerzy/">Wszyscy partnerzy →</a></li></ul>
+          <ul class="stopka-partnerzy">{partnerzy.map((p) => <li><a href={p.url} target="_blank" rel={p.prowizja ? 'sponsored noopener' : 'noopener'} title={p.opis}>{p.logoBiale ? <img src={p.logoBiale} alt={p.nazwa} width="160" height="40" loading="lazy" /> : p.nazwa}</a></li>)}<li><a href="/partnerzy/">Wszyscy partnerzy →</a></li></ul>
         </div>
         <div>
           <h2 class="stopka-tytul">Na skróty</h2>

@@ -43,6 +43,8 @@ export function linkDoSklepu(sklepId, url) {
 export const kodyRabatowe = {
   // Forehand.pl: kod aktywny od 8.12.2026 (potwierdzenie mailem M. Wieczorek), wszystkie kategorie.
   forehand: { kod: 'RAKIETOMAT', procent: 5, uwagi: 'na cały sklep, łączy się z promocjami' },
+  // Geo Shot (geoshotpadel.com): kod zaproponowany przez markę 15.12.2026 (−10% dla graczy).
+  geoshot: { kod: 'RAKIETOMAT', procent: 10 },
 };
 
 // Marki pilnujące cen (MAP): na ich rakietach nigdy nie pokazujemy ceny z kodem.
@@ -76,6 +78,7 @@ function adresWSklepie(sklepId, r) {
     }
     case 'netpadel': return 'https://netpadel.pl/collections/rakiety';
     case 'labandeja': return 'https://www.labandeja.pl/collections/rakiety-do-padla';
+    case 'geoshot': return 'https://geoshotpadel.com/pl';
     default: { const s = sklepPoId(sklepId); return s ? s.url : 'https://rakietomat.pl'; }
   }
 }
@@ -100,7 +103,8 @@ const klucz = (r) => `${r.sport}|${r.marka}|${r.model}|${r.rok}`;
 
 // Marki sprzedawane na stronie WYŁĄCZNIE przez jednego sklep-partnera, bez porównania cen z innymi sklepami.
 // Michał 11.12.2026: Oxdog tylko z Labandeja.pl.
-export const MARKI_WYLACZNE = { oxdog: 'labandeja' };
+// Geo Shot (15.12.2026): rakiety sprzedawane tylko w sklepie marki.
+export const MARKI_WYLACZNE = { oxdog: 'labandeja', geoshot: 'geoshot' };
 
 export function oferty(r) {
   const tylko = MARKI_WYLACZNE[r.marka];

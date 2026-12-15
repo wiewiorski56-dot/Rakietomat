@@ -19,12 +19,18 @@ export const zrodlaCen = {
   tennispoint: { data: '7.12.2026' },
   forehand: { data: feed.data || '' },
   labandeja: { data: '11.12.2026' },
+  geoshot: { data: '15.12.2026' },
 };
 
 const S = 'sportano', PPS = 'padelproshop', NET = 'netpadel', DP = 'dopadla', DT = 'dotenisa', ST = 'squashtime';
 const dp = (id) => `https://dopadla.pl/${id}.html`;
 
 export const wpisyCen = [
+  // Geo Shot – sklep marki, partner z kodem RAKIETOMAT. Ceny ze sklepu 15.12.2026.
+  ['geoshot', 'padel', 'geoshot', 'Aurora', 2026, 1099, 'https://geoshotpadel.com/pl/products/aurora'],
+  ['geoshot', 'padel', 'geoshot', 'Puera', 2026, 989, 'https://geoshotpadel.com/pl/products/puera'],
+  ['geoshot', 'padel', 'geoshot', 'Nyctanthus', 2026, 749, 'https://geoshotpadel.com/pl/products/nyctanthus'],
+  ['geoshot', 'padel', 'geoshot', 'Aestus', 2026, 849, 'https://geoshotpadel.com/pl/products/aestus'],
 
 
   // Labandeja.pl – partner, JEDYNY sklep z Oxdogiem na stronie (Michał 11.12.2026). Ceny ze sklepu 11.12.2026.

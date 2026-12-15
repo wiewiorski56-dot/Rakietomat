@@ -29,6 +29,8 @@ export const marki = {
     { slug: 'endless', nazwa: 'Endless', kraj: 'Hiszpania', opis: 'Hiszpańska marka padlowa z seriami Magnet i Razor, dostępna m.in. w sklepie NET Padel.' },
     { slug: 'blackcrown', nazwa: 'Black Crown', kraj: 'Hiszpania', opis: 'Hiszpańska marka z seriami Piton i Hurricane, znana z twardych, ofensywnych rakiet.' },
     { slug: 'vibora', nazwa: 'Vibora', kraj: 'Hiszpania', opis: 'Hiszpańska marka z wężowymi seriami Black Mamba i Yarara.' },
+    // Geo Shot: marka partnerska z kodem RAKIETOMAT, sprzedaż tylko w sklepie marki (15.12.2026).
+    { slug: 'geoshot', nazwa: 'Geo Shot', kraj: 'Polska', opis: 'Polska marka rakiet do padla z kosmicznym designem: seria Geo (Aurora, Puera) i Gotation (Nyctanthus, Aestus). Kupisz je w sklepie marki geoshotpadel.com, z kodem RAKIETOMAT taniej o 10%.' },
   ],
   tenis: [
     { slug: 'babolat', nazwa: 'Babolat', kraj: 'Francja', opis: 'Pure Aero Carlosa Alcaraza, Pure Drive i Pure Strike. Moc i rotacja.' },

@@ -12,9 +12,14 @@ export const zgody = {
   padelmarket: { nazwa: 'PadelMarket', data: '6.12.2026', aktywna: true },
   sportano: { nazwa: 'Sportano', data: '6.12.2026', aktywna: true },
   labandeja: { nazwa: 'Labandeja.pl', data: '11.12.2026', aktywna: true }, // partner (Michał 11.12.2026)
+  geoshot: { nazwa: 'Geo Shot', data: '15.12.2026', aktywna: true }, // marka-partner, sama przysłała linki do produktów (15.12.2026)
 };
 
 export const zdjecia = {
+  "padel|geoshot|Aurora|2026": { zrodlo: 'geoshot', url: "https://cdn.shopify.com/s/files/1/1027/2240/4690/files/Spin-Technology_popr_tlo_raczka.png?v=1795451740", link: "https://geoshotpadel.com/pl/products/aurora" },
+  "padel|geoshot|Puera|2026": { zrodlo: 'geoshot', url: "https://cdn.shopify.com/s/files/1/1027/2240/4690/files/S-na-A_popr_zraczka.png?v=1795451746", link: "https://geoshotpadel.com/pl/products/puera" },
+  "padel|geoshot|Nyctanthus|2026": { zrodlo: 'geoshot', url: "https://cdn.shopify.com/s/files/1/1027/2240/4690/files/Korekta_zdjec.png?v=1795379033", link: "https://geoshotpadel.com/pl/products/nyctanthus" },
+  "padel|geoshot|Aestus|2026": { zrodlo: 'geoshot', url: "https://cdn.shopify.com/s/files/1/1027/2240/4690/files/93ec0e4c6eea3a044b5f2c96c58ab9d8.png?v=1794946616", link: "https://geoshotpadel.com/pl/products/aestus" },
   "padel|oxdog|Ultimate Court|2026": { zrodlo: 'labandeja', url: "https://cdn.shopify.com/s/files/1/1110/6267/9877/files/Ultimate_Court_1.png", link: "https://www.labandeja.pl/collections/rakiety-do-padla/products/ultimate-court" },
   "padel|oxdog|Pure Court|2026": { zrodlo: 'labandeja', url: "https://cdn.shopify.com/s/files/1/1110/6267/9877/files/pure-court-2026_0a8c962b-a42e-4cc9-bae1-963994b1516a.jpg", link: "https://www.labandeja.pl/collections/rakiety-do-padla/products/pure-court-2026" },
   "padel|oxdog|Pure Woman Air|2027": { zrodlo: 'labandeja', url: "https://cdn.shopify.com/s/files/1/1110/6267/9877/files/pure-woman-air-2027-1.webp", link: "https://www.labandeja.pl/collections/rakiety-do-padla/products/pure-woman-air" },
