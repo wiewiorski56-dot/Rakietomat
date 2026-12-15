@@ -6,6 +6,8 @@
 
 import { rakiety } from './rakiety.js';
 import { oferty, MARKI_WYLACZNE } from './ceny.js';
+// Pary już opublikowane (i często zaindeksowane przez Google) – zawsze generujemy ich strony, żeby adresy nie znikały (404 w GSC 14.12).
+import ZACHOWANE from './porownania-zachowane.json' with { type: 'json' };
 
 // Klasyczne pary: [sport, fraza A, fraza B]. Fraza = początek nazwy modelu (bez marki), wybieramy najnowszy rocznik z ceną.
 const KLASYKI = [
@@ -109,6 +111,13 @@ function zbudujPary() {
     return true;
   };
   for (const [sport, fa, fb] of KLASYKI) dodaj(znajdz(sport, fa), znajdz(sport, fb), true);
+  const poSlugu = new Map(rakiety.map((r) => [`${r.sport}/${r.slug}`, r]));
+  for (const z of ZACHOWANE) {
+    const [sport, para] = z.split('/');
+    const [sa, sb] = para.split('-vs-');
+    const a = poSlugu.get(`${sport}/${sa}`), b = poSlugu.get(`${sport}/${sb}`);
+    if (a && b && cenaMin(a) != null && cenaMin(b) != null && slugPary(a, b) === para) dodaj(a, b);
+  }
 
   for (const sport of ['tenis', 'padel', 'squash']) {
     const zCena = rakiety.filter((r) => r.sport === sport && cenaMin(r) != null && !MARKI_WYLACZNE[r.marka]); // Oxdog: bez porównań (Michał 11.12)
@@ -136,6 +145,16 @@ function zbudujPary() {
 }
 
 export const pary = zbudujPary();
+// Zachowane pary, których dziś nie da się zbudować (np. rakieta bez ceny albo usunięta): przekierowanie zamiast 404 (GSC 15.12).
+export const paryPrzekierowane = (() => {
+  const sa = new Set(pary.map((p) => `${p.sport}/${p.slug}`));
+  const slugi = new Set(rakiety.map((r) => `${r.sport}/${r.slug}`));
+  return ZACHOWANE.filter((z) => !sa.has(z)).map((z) => {
+    const [sport, para] = z.split('/');
+    const istniejaca = para.split('-vs-').find((x) => slugi.has(`${sport}/${x}`));
+    return { sport, slug: para, cel: istniejaca ? `/${sport}/rakieta/${istniejaca}/` : `/${sport}/porownania/` };
+  });
+})();
 export const paryDlaSportu = (sport) => pary.filter((p) => p.sport === sport);
 export const paryRakiety = (r) => pary.filter((p) => p.a === r || p.b === r);
 

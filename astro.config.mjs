@@ -1,6 +1,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
+// Pary X vs Y, które są tylko przekierowaniem (patrz paryPrzekierowane w src/data/porownania.js) – poza sitemapą.
+const PRZEKIEROWANE_PARY = new Set((await import('./src/data/porownania.js')).paryPrzekierowane.map((x) => `/${x.sport}/porownanie/${x.slug}/`));
+
 export default defineConfig({
   site: 'https://rakietomat.pl',
   trailingSlash: 'ignore',
@@ -18,6 +21,8 @@ export default defineConfig({
     '/squash/blog/poziom-gram-2-miesiace': '/squash/blog/poziom-poczatkujacy/',
     '/squash/blog/poziom-gram-pol-roku': '/squash/blog/poziom-sredniozaawansowany/',
     '/squash/blog/poziom-gram-rok': '/squash/blog/poziom-zaawansowany/',
+    // Model przemianowany (GSC 404, 15.12).
+    '/tenis/rakieta/wilson-clash-25-junior-2022': '/tenis/rakieta/wilson-clash-jr-25-v2-2022/',
     // Usunięte 15.12.2026 (Michał: bez Decathlonu, Kuikmy i Artengo).
     '/padel/blog/recenzja-kuikma-hybrid-pro-coki-nieto-2026': '/padel/blog/',
     '/padel/blog/recenzja-kuikma-pr-190-2025': '/padel/blog/',
@@ -63,5 +68,5 @@ export default defineConfig({
     '/tenis/rakiety/artengo/tr': '/tenis/',
   },
   // Artykuły-kopie kart rakiet (blog/recenzja-*) mają canonical na kartę, więc nie trafiają do sitemapy.
-  integrations: [sitemap({ filter: (u) => !u.includes('/blog/recenzja-') })],
+  integrations: [sitemap({ filter: (u) => !u.includes('/blog/recenzja-') && !PRZEKIEROWANE_PARY.has(new URL(u).pathname) })],
 });
