@@ -782,7 +782,15 @@
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "padel",
-    "model": "ML10 Pro Cup Luxury"
+    "model": "Hyper Pro 2.0",
+    "rok": 2027,
+    "partner": {
+      "sklep": "Labandeja.pl",
+      "strona": "https://www.labandeja.pl/collections/rakiety-do-padla/products.json"
+    },
+    "foto": "https://cdn.shopify.com/s/files/1/1110/6267/9877/files/hyper-pro-2-0-2027-1.webp",
+    "facebook": true,
+    "temat": "Rakieta dnia – PARTNER Labandeja.pl (Michał 15.12: więcej Oxdoga i Forehandu). Cena tylko z tego sklepu, bez innych sklepów."
   },
   {
     "data": "2026-12-16",
@@ -842,7 +850,18 @@
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "squash",
-    "model": "Speed 120"
+    "model": "Slash 120",
+    "rok": 2025,
+    "partner": {
+      "sklep": "Forehand.pl",
+      "ig": "@forehand_pl",
+      "kod": "RAKIETOMAT",
+      "procent": 5,
+      "strona": "https://forehand.pl/index.php?d=szukaj&szukaj="
+    },
+    "foto": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/12SLA12023_01syngutnatural.png",
+    "facebook": true,
+    "temat": "Rakieta dnia – PARTNER Forehand.pl (Michał 15.12: więcej Oxdoga i Forehandu). Cena tylko z tego sklepu, bez innych sklepów."
   },
   {
     "data": "2026-12-17",
@@ -895,7 +914,18 @@
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "tenis",
-    "model": "Boom MP"
+    "model": "VCORE 100",
+    "rok": 2025,
+    "partner": {
+      "sklep": "Forehand.pl",
+      "ig": "@forehand_pl",
+      "kod": "RAKIETOMAT",
+      "procent": 5,
+      "strona": "https://forehand.pl/index.php?d=szukaj&szukaj="
+    },
+    "foto": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/ALL_08VC100_338-2.jpg",
+    "facebook": true,
+    "temat": "Rakieta dnia – PARTNER Forehand.pl (Michał 15.12: więcej Oxdoga i Forehandu). Cena tylko z tego sklepu, bez innych sklepów."
   },
   {
     "data": "2026-12-18",
@@ -948,7 +978,15 @@
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "padel",
-    "model": "Air Viper"
+    "model": "Ultimate Pro",
+    "rok": 2027,
+    "partner": {
+      "sklep": "Labandeja.pl",
+      "strona": "https://www.labandeja.pl/collections/rakiety-do-padla/products.json"
+    },
+    "foto": "https://cdn.shopify.com/s/files/1/1110/6267/9877/files/ultimate-pro-2027-1.webp",
+    "facebook": true,
+    "temat": "Rakieta dnia – PARTNER Labandeja.pl (Michał 15.12: więcej Oxdoga i Forehandu). Cena tylko z tego sklepu, bez innych sklepów."
   },
   {
     "data": "2026-12-19",
@@ -1001,7 +1039,18 @@
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "squash",
-    "model": "Suprem 125"
+    "model": "Pro Staff L",
+    "rok": 2025,
+    "partner": {
+      "sklep": "Forehand.pl",
+      "ig": "@forehand_pl",
+      "kod": "RAKIETOMAT",
+      "procent": 5,
+      "strona": "https://forehand.pl/index.php?d=szukaj&szukaj="
+    },
+    "foto": "https://sportano.pl/img/listing_product_thumbnail/0/9/097512619622_20-jpg/rakieta-do-squasha-wilson-pro-staff-l.jpg",
+    "facebook": true,
+    "temat": "Rakieta dnia – PARTNER Forehand.pl (Michał 15.12: więcej Oxdoga i Forehandu). Cena tylko z tego sklepu, bez innych sklepów."
   },
   {
     "data": "2026-12-20",
@@ -1054,7 +1103,18 @@
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "tenis",
-    "model": "T-Fight 305 Isoflex"
+    "model": "T-Fight 305 Isoflex",
+    "rok": 2025,
+    "partner": {
+      "sklep": "Forehand.pl",
+      "ig": "@forehand_pl",
+      "kod": "RAKIETOMAT",
+      "procent": 5,
+      "strona": "https://forehand.pl/index.php?d=szukaj&szukaj="
+    },
+    "foto": "https://img.tennis-warehouse.com/watermark/rs.php?path=ISO305-1.jpg&nw=455",
+    "facebook": true,
+    "temat": "Rakieta dnia – PARTNER Forehand.pl (Michał 15.12: więcej Oxdoga i Forehandu). Cena tylko z tego sklepu, bez innych sklepów."
   },
   {
     "data": "2026-12-21",
@@ -1107,7 +1167,15 @@
     "typ": "rakieta_dnia",
     "status": "zaakceptowane",
     "sport": "padel",
-    "model": "Speed Motion"
+    "model": "Ultimate Tour X",
+    "rok": 2027,
+    "partner": {
+      "sklep": "Labandeja.pl",
+      "strona": "https://www.labandeja.pl/collections/rakiety-do-padla/products.json"
+    },
+    "foto": "https://cdn.shopify.com/s/files/1/1110/6267/9877/files/ultimate-tour-x-2027-1.webp",
+    "facebook": true,
+    "temat": "Rakieta dnia – PARTNER Labandeja.pl (Michał 15.12: więcej Oxdoga i Forehandu). Cena tylko z tego sklepu, bez innych sklepów."
   },
   {
     "data": "2026-12-22",

@@ -3,6 +3,7 @@ import { filary } from '../data/poradniki-tresci.js';
 import PasekSwieta from '../components/PasekSwieta.astro';
 import Base from '../layouts/Base.astro';
 import KartaRakiety from '../components/KartaRakiety.astro';
+import SklepyPartnerskie from '../components/SklepyPartnerskie.astro';
 import { listaSportow } from '../data/sporty.js';
 import { rakiety, rakietyDlaSportu, markiZRakietami, zawodowcy } from '../data/rakiety.js';
 import { oferty } from '../data/ceny.js';
@@ -18,7 +19,22 @@ const pasek = gwiazdy.map((g) => {
   const r = rakiety.filter((x) => x.gracze.includes(g)).sort((a, b) => (oferty(b).length > 0) - (oferty(a).length > 0) || b.rok - a.rok)[0];
   return r && { gracz: g, r };
 }).filter(Boolean);
-const polecane = ['tenis', 'padel', 'squash'].flatMap((s) => rakietyDlaSportu(s).filter((r) => r.gracze.length && oferty(r).length > 0).slice(0, 4));
+// Rakiety z touru (Michał 15.12): w padlu 2 Oxdogi (Labandeja.pl) + 1 Nox, w tenisie i squashu głównie rakiety z kodem RAKIETOMAT (Forehand).
+const zTouru = (s) => rakietyDlaSportu(s).filter((r) => r.gracze.length && oferty(r).length > 0);
+const zKodem = (r) => oferty(r).some((o) => o.kod);
+const najtaniejZKodem = (r) => !!oferty(r)[0]?.kod;
+const wybierz = (s, grupy) => {
+  const wynik = [];
+  for (const [lista, ile] of grupy) for (const r of lista) { if (wynik.length >= 4 || lista.filter((x) => wynik.includes(x)).length >= ile) break; if (!wynik.includes(r)) wynik.push(r); }
+  for (const r of zTouru(s)) { if (wynik.length >= 4) break; if (!wynik.includes(r)) wynik.push(r); }
+  return wynik;
+};
+const oxdogi = rakietyDlaSportu('padel').filter((r) => r.marka === 'oxdog' && oferty(r).length > 0).sort((a, b) => b.gracze.length - a.gracze.length || b.rok - a.rok);
+const polecane = [
+  ...wybierz('tenis', [[zTouru('tenis').filter(najtaniejZKodem), 4], [zTouru('tenis').filter(zKodem), 4]]),
+  ...wybierz('padel', [[oxdogi, 2], [zTouru('padel').filter((r) => r.marka === 'nox'), 1], [zTouru('padel').filter((r) => !['nox', 'oxdog'].includes(r.marka)), 1]]),
+  ...wybierz('squash', [[zTouru('squash').filter(najtaniejZKodem), 4], [zTouru('squash').filter(zKodem), 4]]),
+];
 const ld = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rakietomat', alternateName: 'Rakietomat – porównywarka rakiet', url: 'https://rakietomat.pl/', inLanguage: 'pl-PL' },
   { '@context': 'https://schema.org', '@type': 'Organization', name: 'Rakietomat', url: 'https://rakietomat.pl/', logo: 'https://rakietomat.pl/logo.png', email: 'kontakt@rakietomat.pl', sameAs: ['https://www.instagram.com/rakietomat/'] },
@@ -65,6 +81,8 @@ const ld = [
       </div>
     ))}
   </section>
+
+  <div class="kontener"><SklepyPartnerskie /></div>
 
   <section class="kontener sekcja">
     <div class="dobierz-baner" id="dobierz" style="scroll-margin-top:90px">
