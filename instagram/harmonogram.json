@@ -721,9 +721,11 @@
     "data": "2026-12-15",
     "godzina": "09:00",
     "typ": "rakieta_dnia",
-    "status": "zaakceptowane",
+    "status": "opublikowane",
     "sport": "tenis",
-    "model": "VCORE 98"
+    "model": "VCORE 98",
+    "media_id": "18085122593773126",
+    "ceny": "Sportano 1082,05 zł"
   },
   {
     "data": "2026-12-15",
