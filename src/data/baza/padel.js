@@ -86,6 +86,17 @@ export default [
   ['oxdog', 'Hyper', 'Hyper Pro 2.0', 2026, 999, [4, 5], p('360–375 g', D, 'Wysoki', 'EVA twarda', 'Karbon'), ['Álex Ruiz']],
   ['tactical', 'El Jefe', 'El Jefe Master Edition', 2026, 1099, [4, 5], p('360–375 g', L, 'Średni/wysoki', 'EVA średnia', 'Karbon'), ['Lucas Bergamini']],
 
+  // KUIKMA (Decathlon)
+  ['kuikma', 'Hybrid', 'Hybrid Pro Coki Nieto', 2026, 799, [4, 5], p('360–375 g', L, 'Średni', 'EVA średnia', 'Karbon'), ['Coki Nieto'], 'Rakieta Coki Nieto z Decathlonu. Topowy poziom za wyraźnie niższą cenę niż u konkurencji.'],
+  ['kuikma', 'PR', 'PR 990 Power', 2025, 599, [3, 4], p('360–375 g', D, 'Wysoki', 'EVA twarda', 'Karbon'), [], 'Ofensywna rakieta Decathlonu z karbonem w cenie średniej półki.'],
+  ['kuikma', 'PR', 'PR 190', 2025, 199, [1, 1], p('340–360 g', O, 'Niski', 'EVA miękka', 'Włókno szklane'), [], 'Najtańszy sensowny sposób, żeby spróbować padla.'],
+  // dodane 14.12.2026 wg decathlon.pl (parametry ze stron produktów, część szacunkowa)
+  ['kuikma', 'PR', 'PR Open', 2025, 149, [1, 1], p('340–360 g', O, 'Niski', 'EVA miękka', 'Włókno szklane'), [], 'Najtańsza rakieta do padla w Decathlonie. Na pierwsze gry i dla okazjonalnych graczy.'],
+  ['kuikma', 'PR', 'PR Comfort', 2025, 269, [1, 2], p('343–357 g', O, 'Niski (260 mm)', 'EVA (czarna)', 'Włókno szklane'), [], 'Okrągła, lekka w prowadzeniu rakieta kontrolna Decathlonu dla początkujących i średnio zaawansowanych.'],
+  ['kuikma', 'PR', 'PR Comfort Soft', 2025, 199, [1, 2], p('340–360 g', O, 'Niski', 'EVA miękka', 'Włókno szklane'), [], 'Miękka wersja PR Comfort: łagodniejsza dla łokcia, dużo wybacza.'],
+  ['kuikma', 'PR', 'PR 900 Power Light', 2025, 239, [3, 4], p('341–360 g', D, 'Niski', 'EVA miękka', 'Włókno szklane + aluminium'), [], 'Lżejsza rakieta mocy (diament) z szorstką powierzchnią pod rotację.'],
+  ['kuikma', 'Hybrid', 'PR Hybrid Carbon Dynamic', 2026, 429, [3, 4], p('350–360 g', L, 'Średni', 'EVA', 'Karbon 3K'), [], 'Uniwersalna łza z karbonem 3K i szorstką powierzchnią, w cenie średniej półki.'],
+  ['kuikma', 'Hybrid', 'PR Hybrid Carbon Coki Nieto', 2025, 549, [3, 4], p('355–370 g', L, 'Średni', 'EVA średnia', 'Karbon + włókno szklane'), [], 'Tańsza wersja rakiety Coki Nieto z Decathlonu.'],
   // ---- dodane 5.12.2026 wg katalogu Sportano i sklepu NET Padel ----
   ['nox', 'AT10', 'AT10 Genius Attack 18K Alum', 2026, 1349, [4, 5], p('360–375 g', D, 'Wysoki', 'EVA twarda', 'Karbon 18K + aluminium'), [], 'Ofensywna wersja AT10: kształt diamentu i wyższy balans dla graczy, którzy kończą punkty smeczem.'],
   ['nox', 'AT10', 'AT10 Genius Attack 12K Alum Xtrem', 2026, 1299, [4, 5], p('360–375 g', D, 'Wysoki', 'EVA średnia', 'Karbon 12K + aluminium'), []],
