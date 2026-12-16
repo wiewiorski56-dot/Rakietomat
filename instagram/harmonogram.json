@@ -818,8 +818,18 @@
     "data": "2026-12-16",
     "godzina": "17:00",
     "typ": "promocje_tygodnia",
-    "status": "zaakceptowane",
-    "temat": "Promocje tygodnia (karuzela, co środę) z rakietomat.pl/promocje-tygodnia.json, ceny sprawdzone przed publikacją"
+    "status": "opublikowane",
+    "temat": "Promocje tygodnia (karuzela, co środę) z rakietomat.pl/promocje-tygodnia.json, ceny sprawdzone przed publikacją",
+    "media_id": "18320496061304245",
+    "rakiety": [
+      "Nox AT10 Genius 18K Alum 2027",
+      "Babolat Pure Drive 2025",
+      "Nox Ventus Attack 12K Xtrem 2027",
+      "Siux Pegasus Pro 2026",
+      "Bullpadel Vertex 05 W 2027",
+      "Head Speed Team 2026"
+    ],
+    "uwaga": "opublikowane ok. 17:15; JSON policzony lokalnie z kodu strony + historii cen z gałęzi dane-ceny (rakietomat.pl zablokowany w sieci środowiska); pominięte: Neuron 02 (brak rocznika na stronie), Pure Aero Lite (brak w magazynie), Fenix Pro (brak w magazynie), Harrow Vibe 115 i Response 115 oraz Extreme MP UL (cena wyższa); Pegasus Pro z ceną 863,99 (niższa)"
   },
   {
     "data": "2026-12-16",
