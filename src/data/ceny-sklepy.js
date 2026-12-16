@@ -1170,4 +1170,6 @@ export const wpisyCen = [
   // ---------------- NOWE MODELE (Sportano, 13.12.2026) ----------------
   [S, 'padel', 'siux', 'Beat Play Hybrid 3', 2026, 389.99],
   [S, 'squash', 'oliver', 'No Design XI', 2025, 629.99],
+  // ---------------- NOWE MODELE (Sportano, 16.12.2026) ----------------
+  [S, 'padel', 'bullpadel', 'Indiga Boy', 2027, 299.99],
 ];

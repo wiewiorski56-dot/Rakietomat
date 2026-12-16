@@ -486,4 +486,6 @@ export default [
   ['geoshot', 'Geo', 'Puera', 2026, 989, [3, 3], p('355 g', D, 'Wysoki', 'EVA Soft (podwyższona gęstość)', 'Karbon 12K, wykończenie piaskowe'), [], 'Lżejszy diament (355 g) z karbonem 12K. Moc przy smeczu, a mniejsza waga ułatwia prowadzenie rakiety.'],
   ['geoshot', 'Gotation', 'Nyctanthus', 2026, 749, [2, 3], p('350 g', L, 'Średni', 'EVA Super Soft', 'Karbon 3K, wykończenie piaskowe'), [], 'Lekka, miękka łza z karbonem 3K. Wybacza błędy, daje dobre czucie piłki i kontrolę. Dla początkujących i średnio zaawansowanych.'],
   ['geoshot', 'Gotation', 'Aestus', 2026, 849, [1, 2], p('360 g', O, 'Niski', 'EVA Soft (podwyższona gęstość)', 'Karbon 12K, struktura 3D'), [], 'Okrągła rakieta kontrolna z szerokim sweet spotem. Stabilna w obronie, struktura 3D ułatwia slice. Dla początkujących.'],
+  // Nowe modele 16.12.2026 (Sportano; parametry szacunkowe)
+  ['bullpadel', 'Indiga', 'Indiga Boy', 2027, 300, [1, 1], p('300–320 g', O, 'Niski', 'EVA miękka', 'Włókno szklane'), [], 'Rakieta juniorska, lżejsza i mniejsza.'],
 ];
