@@ -809,8 +809,10 @@
     "data": "2026-12-16",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+    "status": "opublikowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
+    "media_id": "18037484306886593",
+    "rakieta": "Nox AT10 Genius 18K Alum 2027"
   },
   {
     "data": "2026-12-16",
