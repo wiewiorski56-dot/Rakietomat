@@ -970,8 +970,10 @@
     "data": "2026-12-18",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+    "status": "opublikowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
+    "media_id": "18112197230342834",
+    "rakieta": "Siux Pegasus Pro 2026"
   },
   {
     "data": "2026-12-18",
