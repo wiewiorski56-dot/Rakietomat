@@ -7,7 +7,8 @@
 import zapisane from './ogloszenia.json' with { type: 'json' };
 
 // Adres wdrożonego skryptu narzedzia/ogloszenia/Kod.gs (https://script.google.com/macros/s/…/exec). Pusty = dział ukryty.
-export const SKRYPT_OGLOSZEN = 'https://script.google.com/macros/s/AKfycbx1n5xEuDRKNIqqYP64SIWfKPHeincPxmaOIxSGEAS3CFf3AMUiDE7rUsqmz0oX2eym/exec';
+// 11.12: nowe wdrożenie (ogłoszenia + opinie). Stare wdrożenie AKfycbx1n5x… zostaje aktywne dla starych linków usuwania.
+export const SKRYPT_OGLOSZEN = 'https://script.google.com/macros/s/AKfycbyPBdPJDfoUVcjNH5F5XEoz3cG82_3eLDZSQwpXCdhpTXF67oZvEwKpNr52FoaPzSWq/exec';
 // Włącznik całej funkcji (strony, link w menu i stopce, sekcje w regulaminie i polityce prywatności).
 export const OGLOSZENIA_WLACZONE = true; // Michał zatwierdził model z linkami 9.12
 export const OGLOSZENIA_URL = OGLOSZENIA_WLACZONE ? SKRYPT_OGLOSZEN : '';
