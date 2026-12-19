@@ -895,6 +895,8 @@ export const zdjecia = {
   "padel|bullpadel|Ionic Control|2026": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/con7.webp?v=1761898699", link: "https://padelproshop.com/pl/products/pala-bullpadel-ionic-control-26" },
   "padel|bullpadel|Icon|2026": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/PalaBullpadelIcon2026_1.webp?v=1761050304", link: "https://padelproshop.com/pl/products/pala-bullpadel-icon-226" },
   "padel|bullpadel|Vertex 05 Hybrid|2026": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/PalaBullpadelVertex05Hybrid2026_1.webp?v=1761050185", link: "https://padelproshop.com/pl/products/pala-bullpadel-vertex-5-hybrid" },
+  "padel|nox|Equation Soft Advanced|2027": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/PalaNOXEquationSoftAdvanced2027_1.webp?v=1790340145", link: "https://padelproshop.com/pl/products/pala-nox-equation-soft-advanced-2027" },
+  "padel|nox|Equation Lady Advanced|2025": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/PalaNoxEquationLadyAdvancedSeries_ExlusivaPadelProShop__1_9d63afb6-355d-4e2c-b08b-e59d5c294eb3.webp?v=1784896505", link: "https://padelproshop.com/pl/products/pala-nox-equation-advanced-series-exlusiva-padelproshop" },
 };
 
 export function zdjecie(r) {
