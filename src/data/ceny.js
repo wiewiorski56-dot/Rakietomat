@@ -10,10 +10,20 @@ export const CENY_DEMO = false;
 
 // Parametry afiliacyjne per sklep. null = brak programu (na razie tylko UTM, żeby sklep widział ruch od nas).
 // Przykład po podpisaniu umowy: sportano: (url) => `https://track.example/?aff=123&url=${encodeURIComponent(url)}`
+// DECATHLON przez Convertiser (kampania Decathlon.pl, 4,5% CPS, cookie 30 dni; Michał 15.12.2026).
+// DECATHLON_PARTNER: link partnerski z panelu (prowadzi na stronę główną decathlon.pl, z naliczaniem prowizji).
+// DECATHLON_CONVERTISER: wzór deeplinku do konkretnego produktu; w miejscu adresu produktu wpisz {url}.
+//   Sprawdzone 15.12: converti.se/click/…/?url= (oraz u=, dl=, deeplink=, redirect=) NIE działa, zawsze ląduje na stronie głównej.
+//   Dokładny format bierzemy z generatora deeplinków w panelu Convertiser. Pusty = link do produktu z UTM (bez prowizji).
+// Działa od razu dla wszystkich ofert Decathlonu: rakiety, piłki, „Sprawdź cenę”.
+export const DECATHLON_PARTNER = 'https://converti.se/click/ecc5f7b9-e282f7b18e-c12212ae/';
+export const DECATHLON_CONVERTISER = '';
+
 export const afiliacja = {
   sportano: null,
   padelproshop: null,
   netpadel: null,
+  decathlon: DECATHLON_CONVERTISER ? (url) => DECATHLON_CONVERTISER.replace('{url}', encodeURIComponent(url)) : null,
   dopadla: null,
   dotenisa: null,
   squashtime: null,
@@ -79,6 +89,7 @@ function adresWSklepie(sklepId, r) {
     case 'netpadel': return 'https://netpadel.pl/collections/rakiety';
     case 'labandeja': return 'https://www.labandeja.pl/collections/rakiety-do-padla';
     case 'geoshot': return 'https://geoshotpadel.com/pl';
+    case 'decathlon': return `https://www.decathlon.pl/search?Ntt=${fraza}`;
     default: { const s = sklepPoId(sklepId); return s ? s.url : 'https://rakietomat.pl'; }
   }
 }
@@ -129,7 +140,7 @@ export const cenaOrientacyjna = (r) => najnizszaCena(r) ?? r.cena;
 export function sprawdzCene(r) {
   const maja = new Set(oferty(r).map((o) => o.sklep.id));
   const tylko = MARKI_WYLACZNE[r.marka];
-  const ids = tylko ? [tylko] : ['sportano', ...(r.sport === 'padel' ? ['padelproshop'] : [])];
+  const ids = tylko ? [tylko] : ['sportano', 'decathlon', ...(r.sport === 'padel' ? ['padelproshop'] : [])];
   return ids.filter((id) => !maja.has(id)).map((id) => ({ sklep: sklepPoId(id), link: linkDoSklepu(id, adresWSklepie(id, r)) })).filter((x) => x.sklep);
 }
 
