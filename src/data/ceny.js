@@ -25,6 +25,7 @@ export const afiliacja = {
   tennispoint: null,
   forehand: null,
   labandeja: null,
+  sklepdopadla: null,
 };
 
 export function linkDoSklepu(sklepId, url) {
@@ -79,6 +80,7 @@ function adresWSklepie(sklepId, r) {
     case 'netpadel': return 'https://netpadel.pl/collections/rakiety';
     case 'labandeja': return 'https://www.labandeja.pl/collections/rakiety-do-padla';
     case 'geoshot': return 'https://geoshotpadel.com/pl';
+    case 'sklepdopadla': return 'https://sklepdopadla.com/collections/rakiety';
     default: { const s = sklepPoId(sklepId); return s ? s.url : 'https://rakietomat.pl'; }
   }
 }
