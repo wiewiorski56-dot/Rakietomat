@@ -25,6 +25,8 @@ export const afiliacja = {
   tennispoint: null,
   forehand: null,
   labandeja: null,
+  // Sportrabat.pl: program Awin (reklamodawca 21083, nasz publisher ID 3179205), zatwierdzony 8.12.2026, 8% prowizji, cookie 30 dni.
+  sportrabat: (url) => `https://www.awin1.com/cread.php?awinmid=21083&awinaffid=3179205&clickref=rakietomat&ued=${encodeURIComponent(url)}`,
 };
 
 export function linkDoSklepu(sklepId, url) {
