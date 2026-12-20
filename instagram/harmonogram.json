@@ -1267,6 +1267,31 @@
   },
   {
     "data": "2026-12-23",
+    "godzina": "09:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-15-squash/relacja-rano.jpg"
+  },
+  {
+    "data": "2026-12-23",
+    "godzina": "09:00",
+    "typ": "rakieta_dnia",
+    "status": "czeka na akceptację",
+    "sport": "squash",
+    "model": "Speed 135",
+    "rok": 2025,
+    "partner": {
+      "sklep": "Forehand.pl",
+      "ig": "@forehand_pl",
+      "kod": "RAKIETOMAT",
+      "procent": 5,
+      "strona": "https://forehand.pl/index.php?d=szukaj&szukaj="
+    },
+    "facebook": true,
+    "temat": "Rakieta dnia – PARTNER Forehand.pl (Michał 15.12: więcej Oxdoga i Forehandu). Cena tylko z tego sklepu, bez innych sklepów."
+  },
+  {
+    "data": "2026-12-23",
     "godzina": "12:30",
     "typ": "rolka",
     "status": "zaakceptowane",
@@ -1276,10 +1301,162 @@
   },
   {
     "data": "2026-12-23",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "czeka na akceptację",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+  },
+  {
+    "data": "2026-12-23",
     "godzina": "17:00",
     "typ": "promocje_tygodnia",
     "status": "zaakceptowane",
     "temat": "Promocje tygodnia (karuzela, co środę) z rakietomat.pl/promocje-tygodnia.json, ceny sprawdzone przed publikacją"
+  },
+  {
+    "data": "2026-12-23",
+    "godzina": "20:00",
+    "typ": "karuzela",
+    "status": "czeka na akceptację",
+    "temat": "ZAMKNIĘTA vs OTWARTA",
+    "obrazy": [
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-15-squash/slajd-1.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-15-squash/slajd-2.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-15-squash/slajd-3.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-15-squash/slajd-4.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-15-squash/slajd-5.jpg"
+    ],
+    "opis": "ZAMKNIĘTA vs OTWARTA 🟧 Ta sama waga (130 g), inny kształt główki. Co to zmienia?\n\n🅰️ Tecnifibre Slash 130\nok. 729 zł · średnio zaawansowani → turniejowi\n\n🅱️ Tecnifibre Carboflex 130 X-Top\nok. 679 zł · średnio zaawansowani → zaawansowani\n\nSlash 130 ma zamkniętą, mniejszą główkę (460 cm²): precyzja i kontrola przy niskich, szybkich zagraniach. Carboflex 130 X-Top ma otwartą główkę 500 cm²: większy sweet spot, więcej mocy i łatwiejsze uderzenia z niewygodnych pozycji. Obie mają średni balans.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nZamknięta czy otwarta główka? Którą wolisz? 👇\n\n#rakietomat #squash #squashpolska #rakietadosquasha #squashlife #psasquash"
+  },
+  {
+    "data": "2026-12-23",
+    "godzina": "21:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-15-squash/relacja-post.jpg"
+  },
+  {
+    "data": "2026-12-24",
+    "godzina": "09:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-16-tenis/relacja-rano.jpg"
+  },
+  {
+    "data": "2026-12-24",
+    "godzina": "09:00",
+    "typ": "rakieta_dnia",
+    "status": "czeka na akceptację",
+    "sport": "tenis",
+    "model": "Blade 100 v9",
+    "rok": 2024,
+    "temat": "Rakieta dnia – ceny z polskich sklepów sprawdzone rano"
+  },
+  {
+    "data": "2026-12-24",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "czeka na akceptację",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+  },
+  {
+    "data": "2026-12-24",
+    "godzina": "17:00",
+    "typ": "karuzela",
+    "status": "czeka na akceptację",
+    "temat": "PREZENT POD CHOINKĘ",
+    "obrazy": [
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-16-tenis/slajd-1.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-16-tenis/slajd-2.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-16-tenis/slajd-3.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-16-tenis/slajd-4.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-16-tenis/slajd-5.jpg"
+    ],
+    "opis": "PREZENT POD CHOINKĘ 🎾 Dwie lekkie „setki” na prezent dla kogoś, kto gra rekreacyjnie.\n\n🅰️ Wilson Clash 100L v3\nok. 949 zł · kilka miesięcy gry → średnio zaawansowani\n\n🅱️ Babolat Pure Aero Lite\nok. 899 zł · kilka miesięcy gry → średnio zaawansowani\n\nObie mają główkę 100 in² i ważą poniżej 300 g, więc łatwo się nimi gra. Clash 100L (280 g) to bardzo elastyczna rama (55 RA): dużo komfortu i czucia, dobra dla łokcia. Pure Aero Lite (270 g) jest sztywniejsza (66 RA) i lżejsza: łatwiej o moc i rotację przy krótszym zamachu.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nKomu kupujesz rakietę pod choinkę? 🎁 Oznacz tę osobę 👇\n\n#rakietomat #tenis #tenisziemny #rakietatenisowa #tenispolska #tennis #tennisracket"
+  },
+  {
+    "data": "2026-12-24",
+    "godzina": "21:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-16-tenis/relacja-post.jpg"
+  },
+  {
+    "data": "2026-12-25",
+    "godzina": "09:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-17-padel/relacja-rano.jpg"
+  },
+  {
+    "data": "2026-12-25",
+    "godzina": "09:00",
+    "typ": "rakieta_dnia",
+    "status": "czeka na akceptację",
+    "sport": "padel",
+    "model": "Hyper Pro 2.0",
+    "rok": 2026,
+    "partner": {
+      "sklep": "Labandeja.pl",
+      "strona": "https://www.labandeja.pl/collections/rakiety-do-padla/products.json"
+    },
+    "facebook": true,
+    "temat": "Rakieta dnia – PARTNER Labandeja.pl (Michał 15.12: więcej Oxdoga i Forehandu). Cena tylko z tego sklepu, bez innych sklepów.",
+    "foto": "https://cdn.shopify.com/s/files/1/1110/6267/9877/files/hyper-pro-2-0-2027-1.webp"
+  },
+  {
+    "data": "2026-12-25",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "czeka na akceptację",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+  },
+  {
+    "data": "2026-12-25",
+    "godzina": "17:00",
+    "typ": "karuzela",
+    "status": "czeka na akceptację",
+    "temat": "LEKKA ŁZA DO 900 ZŁ",
+    "obrazy": [
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-17-padel/slajd-1.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-17-padel/slajd-2.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-17-padel/slajd-3.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-17-padel/slajd-4.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-17-padel/slajd-5.jpg"
+    ],
+    "opis": "LEKKA ŁZA DO 900 ZŁ 🟦 Dwie lżejsze rakiety (345–360 g) dla graczy od średniego poziomu.\n\n🅰️ Nox Ventus Hybrid Lite 12K (gra nią Marina Guinart, Victoria Iglesias)\nok. 899 zł · średnio zaawansowani → turniejowi\n\n🅱️ Adidas Cross It Light 3.5 (gra nią Marta Ortega)\nok. 899 zł · średnio zaawansowani → turniejowi\n\nObie to łzy ze średnim balansem i miękką pianką, czyli uniwersalne i przyjazne dla ręki. Ventus Hybrid Lite Noxa ma karbon 12K, a Cross It Light Adidasa karbon 3K. Grają nimi zawodniczki Premier Padel. Dobry wybór, gdy pełnowagowa rakieta męczy rękę.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nGrasz lżejszą czy cięższą rakietą? 👇\n\n#rakietomat #padel #padelpolska #rakietadopadla #padellife #padeltennis #premierpadel"
+  },
+  {
+    "data": "2026-12-25",
+    "godzina": "21:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-17-padel/relacja-post.jpg"
+  },
+  {
+    "data": "2026-12-26",
+    "godzina": "09:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-18-squash/relacja-rano.jpg"
+  },
+  {
+    "data": "2026-12-26",
+    "godzina": "09:00",
+    "typ": "rakieta_dnia",
+    "status": "czeka na akceptację",
+    "sport": "squash",
+    "model": "Slash 130",
+    "rok": 2025,
+    "partner": {
+      "sklep": "Forehand.pl",
+      "ig": "@forehand_pl",
+      "kod": "RAKIETOMAT",
+      "procent": 5,
+      "strona": "https://forehand.pl/index.php?d=szukaj&szukaj="
+    },
+    "facebook": true,
+    "temat": "Rakieta dnia – PARTNER Forehand.pl (Michał 15.12: więcej Oxdoga i Forehandu). Cena tylko z tego sklepu, bez innych sklepów."
   },
   {
     "data": "2026-12-26",
@@ -1289,5 +1466,541 @@
     "temat": "Rolka z głosem: Używane rakiety",
     "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-uzywane.mp4",
     "opis": "Pod choinką nowa rakieta, a stara leży w szafie? 🎾\n\nDodaj ją w dziale Używane na Rakietomacie. Bez zakładania konta, z linkiem do Twojej oferty na Vinted, OLX albo Allegro.\n\nA jeśli szukasz rakiety taniej, zajrzyj tam 👀\n\n👉 rakietomat.pl/uzywane (link w bio)\n\n#używane #padel #tenis #squash #rakietomat"
+  },
+  {
+    "data": "2026-12-26",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "czeka na akceptację",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+  },
+  {
+    "data": "2026-12-26",
+    "godzina": "17:00",
+    "typ": "karuzela",
+    "status": "czeka na akceptację",
+    "temat": "120 GRAMÓW",
+    "obrazy": [
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-18-squash/slajd-1.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-18-squash/slajd-2.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-18-squash/slajd-3.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-18-squash/slajd-4.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-18-squash/slajd-5.jpg"
+    ],
+    "opis": "120 GRAMÓW 🟧 Dwie bardzo lekkie rakiety dla graczy, którzy grają szybko.\n\n🅰️ Head Speed 120\nok. 599 zł · zaawansowani → turniejowi\n\n🅱️ Dunlop CX 120 (gra nią Amina Orfi)\nok. 699 zł · zaawansowani → turniejowi\n\nObie ważą 120 g i mają balans w rączce, więc są bardzo zwrotne. Head Speed 120 ma zamkniętą główkę: precyzja i kontrola. Dunlop CX 120 (gra nią Amina Orfi) ma otwartą główkę 490 cm²: trochę więcej mocy i większy sweet spot. Obie wymagają już dobrej techniki.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nSpeed czy CX? Napisz w komentarzu 👇\n\n#rakietomat #squash #squashpolska #rakietadosquasha #squashlife #psasquash"
+  },
+  {
+    "data": "2026-12-26",
+    "godzina": "21:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-18-squash/relacja-post.jpg"
+  },
+  {
+    "data": "2026-12-27",
+    "godzina": "09:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-19-tenis/relacja-rano.jpg"
+  },
+  {
+    "data": "2026-12-27",
+    "godzina": "09:00",
+    "typ": "rakieta_dnia",
+    "status": "czeka na akceptację",
+    "sport": "tenis",
+    "model": "Gravity MP",
+    "rok": 2025,
+    "partner": {
+      "sklep": "Forehand.pl",
+      "ig": "@forehand_pl",
+      "kod": "RAKIETOMAT",
+      "procent": 5,
+      "strona": "https://forehand.pl/index.php?d=szukaj&szukaj="
+    },
+    "facebook": true,
+    "temat": "Rakieta dnia – PARTNER Forehand.pl (Michał 15.12: więcej Oxdoga i Forehandu). Cena tylko z tego sklepu, bez innych sklepów."
+  },
+  {
+    "data": "2026-12-27",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "czeka na akceptację",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+  },
+  {
+    "data": "2026-12-27",
+    "godzina": "17:00",
+    "typ": "karuzela",
+    "status": "czeka na akceptację",
+    "temat": "KLASYKA vs KLASYKA",
+    "obrazy": [
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-19-tenis/slajd-1.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-19-tenis/slajd-2.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-19-tenis/slajd-3.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-19-tenis/slajd-4.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-19-tenis/slajd-5.jpg"
+    ],
+    "opis": "KLASYKA vs KLASYKA 🎾 Dwie ciężkie rakiety dla graczy z pełnym zamachem.\n\n🅰️ Head Prestige Pro (gra nią Francisco Cerúndolo, Marin Čilić, Yannick Hanfmann)\nok. 1099 zł · turniejowi\n\n🅱️ Wilson Pro Staff 97 v14 (gra nią Zheng Qinwen, Jiří Lehečka, Grigor Dimitrov)\nok. 1099 zł · zaawansowani → turniejowi\n\nPrestige Pro waży 320 g i jest elastyczna (62 RA): maksimum kontroli i czucia, ale wymaga techniki i siły. Pro Staff 97 waży 315 g, ma ciut mniejszą główkę (97 in²) i jest sztywniejszy (66 RA), więc daje trochę więcej mocy. Obie są dla graczy zaawansowanych.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nPrestige czy Pro Staff? Która klasyka jest Twoja? 👇\n\n#rakietomat #tenis #tenisziemny #rakietatenisowa #tenispolska #tennis #tennisracket"
+  },
+  {
+    "data": "2026-12-27",
+    "godzina": "21:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-19-tenis/relacja-post.jpg"
+  },
+  {
+    "data": "2026-12-28",
+    "godzina": "09:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-20-padel/relacja-rano.jpg"
+  },
+  {
+    "data": "2026-12-28",
+    "godzina": "09:00",
+    "typ": "rakieta_dnia",
+    "status": "czeka na akceptację",
+    "sport": "padel",
+    "model": "AT10 Genius 12K Alum Xtrem",
+    "rok": 2026,
+    "temat": "Rakieta dnia – ceny z polskich sklepów sprawdzone rano"
+  },
+  {
+    "data": "2026-12-28",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "czeka na akceptację",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+  },
+  {
+    "data": "2026-12-28",
+    "godzina": "17:00",
+    "typ": "karuzela",
+    "status": "czeka na akceptację",
+    "temat": "GOÑI vs AUGSBURGER",
+    "obrazy": [
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-20-padel/slajd-1.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-20-padel/slajd-2.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-20-padel/slajd-3.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-20-padel/slajd-4.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-20-padel/slajd-5.jpg"
+    ],
+    "opis": "GOÑI vs AUGSBURGER 🟦 Dwa diamenty do ataku z Premier Padel.\n\n🅰️ Nox Ventus Attack 12K Xtrem (gra nią Aimar Goñi)\nok. 1099 zł · zaawansowani → turniejowi\n\n🅱️ Siux Fenix Pro (gra nią Leandro Augsburger)\nok. 1099 zł · zaawansowani → turniejowi\n\nObie to diamenty z wysokim balansem i twardą pianką: rakiety do ataku dla zaawansowanych. Ventus Attack Noxa ma karbon 12K, Fenix Pro Siux karbon 24K, który daje twardsze, bardziej „suche” uderzenie. Przy obu potrzebna jest dobra technika, bo sweet spot jest mniejszy niż w łzie.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nSmecz po x3 czy po x4? 😅 Napisz w komentarzu 👇\n\n#rakietomat #padel #padelpolska #rakietadopadla #padellife #padeltennis #premierpadel"
+  },
+  {
+    "data": "2026-12-28",
+    "godzina": "21:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-20-padel/relacja-post.jpg"
+  },
+  {
+    "data": "2026-12-29",
+    "godzina": "09:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-21-squash/relacja-rano.jpg"
+  },
+  {
+    "data": "2026-12-29",
+    "godzina": "09:00",
+    "typ": "rakieta_dnia",
+    "status": "czeka na akceptację",
+    "sport": "squash",
+    "model": "CX 120",
+    "rok": 2025,
+    "temat": "Rakieta dnia – ceny z polskich sklepów sprawdzone rano"
+  },
+  {
+    "data": "2026-12-29",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "czeka na akceptację",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+  },
+  {
+    "data": "2026-12-29",
+    "godzina": "17:00",
+    "typ": "karuzela",
+    "status": "czeka na akceptację",
+    "temat": "TA SAMA CENA",
+    "obrazy": [
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-21-squash/slajd-1.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-21-squash/slajd-2.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-21-squash/slajd-3.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-21-squash/slajd-4.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-21-squash/slajd-5.jpg"
+    ],
+    "opis": "TA SAMA CENA 🟧 Dwie rakiety z otwartą główką i balansem w głowie.\n\n🅰️ Head Extreme 135\nok. 549 zł · średnio zaawansowani → turniejowi\n\n🅱️ Salming Fusione\nok. 549 zł · średnio zaawansowani → zaawansowani\n\nObie mają otwartą główkę 500 cm² i wysoki balans, więc dają dużo mocy z głębi kortu. Head Extreme 135 jest cięższy (135 g) i stabilniejszy przy mocnych piłkach. Salming Fusione waży 122 g, więc jest szybszy przy volleyach. Dobre dla graczy od średniego poziomu.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nCiężej i stabilniej czy lżej i szybciej? 👇\n\n#rakietomat #squash #squashpolska #rakietadosquasha #squashlife #psasquash"
+  },
+  {
+    "data": "2026-12-29",
+    "godzina": "21:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-21-squash/relacja-post.jpg"
+  },
+  {
+    "data": "2026-12-30",
+    "godzina": "09:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-22-tenis/relacja-rano.jpg"
+  },
+  {
+    "data": "2026-12-30",
+    "godzina": "09:00",
+    "typ": "rakieta_dnia",
+    "status": "czeka na akceptację",
+    "sport": "tenis",
+    "model": "Pure Strike 98 16x19",
+    "rok": 2024,
+    "partner": {
+      "sklep": "Forehand.pl",
+      "ig": "@forehand_pl",
+      "kod": "RAKIETOMAT",
+      "procent": 5,
+      "strona": "https://forehand.pl/index.php?d=szukaj&szukaj="
+    },
+    "facebook": true,
+    "temat": "Rakieta dnia – PARTNER Forehand.pl (Michał 15.12: więcej Oxdoga i Forehandu). Cena tylko z tego sklepu, bez innych sklepów."
+  },
+  {
+    "data": "2026-12-30",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "czeka na akceptację",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+  },
+  {
+    "data": "2026-12-30",
+    "godzina": "17:00",
+    "typ": "promocje_tygodnia",
+    "status": "czeka na akceptację",
+    "temat": "Promocje tygodnia (karuzela, co środę) z rakietomat.pl/promocje-tygodnia.json, ceny sprawdzone przed publikacją"
+  },
+  {
+    "data": "2026-12-30",
+    "godzina": "20:00",
+    "typ": "karuzela",
+    "status": "czeka na akceptację",
+    "temat": "RUNE vs MUSETTI",
+    "obrazy": [
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-22-tenis/slajd-1.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-22-tenis/slajd-2.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-22-tenis/slajd-3.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-22-tenis/slajd-4.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-22-tenis/slajd-5.jpg"
+    ],
+    "opis": "RUNE vs MUSETTI 🎾 Dwie „98-ki” po 305 g dla zaawansowanych.\n\n🅰️ Wilson Defyer 98 Pro (gra nią Karen Khachanov, Holger Rune, Sebastian Korda)\nok. 1149 zł · zaawansowani → turniejowi\n\n🅱️ Head Extreme Tour (gra nią Alejandro Davidovich Fokina, Matteo Berrettini, Lorenzo Musetti)\nok. 1049 zł · zaawansowani → turniejowi\n\nObie ważą 305 g, mają główkę 98 in² i sztywność 64 RA. Defyer 98 Pro ma naciąg 16x20 i trochę cięższą głowę (324 mm): stabilność i kontrola przy mocnych uderzeniach. Extreme Tour ma otwarty naciąg 16x19, który ułatwia mocną rotację.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nDefyer czy Extreme? Głosuj w komentarzu 👇\n\n#rakietomat #tenis #tenisziemny #rakietatenisowa #tenispolska #tennis #tennisracket"
+  },
+  {
+    "data": "2026-12-30",
+    "godzina": "21:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-22-tenis/relacja-post.jpg"
+  },
+  {
+    "data": "2026-12-31",
+    "godzina": "09:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-23-padel/relacja-rano.jpg"
+  },
+  {
+    "data": "2026-12-31",
+    "godzina": "09:00",
+    "typ": "rakieta_dnia",
+    "status": "czeka na akceptację",
+    "sport": "padel",
+    "model": "Vertex 05",
+    "rok": 2026,
+    "temat": "Rakieta dnia – ceny z polskich sklepów sprawdzone rano"
+  },
+  {
+    "data": "2026-12-31",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "czeka na akceptację",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+  },
+  {
+    "data": "2026-12-31",
+    "godzina": "17:00",
+    "typ": "karuzela",
+    "status": "czeka na akceptację",
+    "temat": "NOWY ROK, NOWA RAKIETA",
+    "obrazy": [
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-23-padel/slajd-1.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-23-padel/slajd-2.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-23-padel/slajd-3.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-23-padel/slajd-4.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-23-padel/slajd-5.jpg"
+    ],
+    "opis": "NOWY ROK, NOWA RAKIETA 🟦 Następna rakieta po pierwszej, do 750 zł.\n\n🅰️ Head Speed Motion (gra nią Carmen Goenaga)\nok. 749 zł · kilka miesięcy gry → zaawansowani\n\n🅱️ Siux Fenix 4\nok. 649 zł · kilka miesięcy gry → zaawansowani\n\nObie to łzy ze średnim balansem, dobre dla graczy, którzy grają od kilku miesięcy i chcą więcej niż okrągła rakieta na start. Head Speed Motion ma miękką piankę i włókno szklane z karbonem: komfort i kontrola. Siux Fenix 4 ma średnią piankę i karbon 3K: trochę więcej mocy, a jest tańsza.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nJakie masz sportowe postanowienie na nowy rok? 🥂 👇\n\n#rakietomat #padel #padelpolska #rakietadopadla #padellife #padeltennis #premierpadel"
+  },
+  {
+    "data": "2026-12-31",
+    "godzina": "21:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-23-padel/relacja-post.jpg"
+  },
+  {
+    "data": "2027-01-01",
+    "godzina": "09:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-24-squash/relacja-rano.jpg"
+  },
+  {
+    "data": "2027-01-01",
+    "godzina": "09:00",
+    "typ": "rakieta_dnia",
+    "status": "czeka na akceptację",
+    "sport": "squash",
+    "model": "Radical 135 X",
+    "rok": 2025,
+    "partner": {
+      "sklep": "Forehand.pl",
+      "ig": "@forehand_pl",
+      "kod": "RAKIETOMAT",
+      "procent": 5,
+      "strona": "https://forehand.pl/index.php?d=szukaj&szukaj="
+    },
+    "facebook": true,
+    "temat": "Rakieta dnia – PARTNER Forehand.pl (Michał 15.12: więcej Oxdoga i Forehandu). Cena tylko z tego sklepu, bez innych sklepów."
+  },
+  {
+    "data": "2027-01-01",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "czeka na akceptację",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+  },
+  {
+    "data": "2027-01-01",
+    "godzina": "17:00",
+    "typ": "karuzela",
+    "status": "czeka na akceptację",
+    "temat": "POSTANOWIENIE: SQUASH",
+    "obrazy": [
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-24-squash/slajd-1.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-24-squash/slajd-2.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-24-squash/slajd-3.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-24-squash/slajd-4.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-24-squash/slajd-5.jpg"
+    ],
+    "opis": "POSTANOWIENIE: SQUASH 🟧 Zaczynasz grać w nowym roku? Dwie rakiety na start.\n\n🅰️ Tecnifibre Suprem 130 SB\nok. 629 zł · kilka miesięcy gry → zaawansowani\n\n🅱️ Wilson Pro Staff L\nok. 479 zł · początkujący → kilka miesięcy gry\n\nWilson Pro Staff L jest tańszy i cięższy (135 g), z otwartą główką: stabilny i wybaczający błędy, idealny na pierwsze miesiące. Tecnifibre Suprem 130 SB jest lżejszy, ma zamkniętą główkę i lepiej pasuje, gdy grasz już regularnie i chcesz więcej precyzji.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nKto zaczyna squasha w nowym roku? 🙋 👇\n\n#rakietomat #squash #squashpolska #rakietadosquasha #squashlife #psasquash"
+  },
+  {
+    "data": "2027-01-01",
+    "godzina": "21:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-24-squash/relacja-post.jpg"
+  },
+  {
+    "data": "2027-01-02",
+    "godzina": "09:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-25-tenis/relacja-rano.jpg"
+  },
+  {
+    "data": "2027-01-02",
+    "godzina": "09:00",
+    "typ": "rakieta_dnia",
+    "status": "czeka na akceptację",
+    "sport": "tenis",
+    "model": "PERCEPT 97",
+    "rok": 2023,
+    "temat": "Rakieta dnia – ceny z polskich sklepów sprawdzone rano"
+  },
+  {
+    "data": "2027-01-02",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "czeka na akceptację",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+  },
+  {
+    "data": "2027-01-02",
+    "godzina": "17:00",
+    "typ": "karuzela",
+    "status": "czeka na akceptację",
+    "temat": "RYBAKINA vs AUGER-ALIASSIME",
+    "obrazy": [
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-25-tenis/slajd-1.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-25-tenis/slajd-2.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-25-tenis/slajd-3.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-25-tenis/slajd-4.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-25-tenis/slajd-5.jpg"
+    ],
+    "opis": "RYBAKINA vs AUGER-ALIASSIME 🎾 Dwie „setki” do rotacji dla graczy od średniego poziomu.\n\n🅰️ Yonex VCORE 100 (gra nią Elena Rybakina, Jasmine Paolini)\nok. 999 zł · średnio zaawansowani → turniejowi\n\n🅱️ Babolat Pure Aero (gra nią Félix Auger-Aliassime, Alex Michelsen, Adrian Mannarino)\nok. 1099 zł · średnio zaawansowani → turniejowi\n\nObie ważą 300 g, mają główkę 100 in² i naciąg 16x19, więc łatwo nimi o topspin. Pure Aero jest sztywniejsza (67 RA) i daje więcej darmowej mocy. VCORE 100 jest odrobinę bardziej elastyczna (65 RA), co daje lepsze czucie piłki.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nYonex czy Babolat? Napisz w komentarzu 👇\n\n#rakietomat #tenis #tenisziemny #rakietatenisowa #tenispolska #tennis #tennisracket"
+  },
+  {
+    "data": "2027-01-02",
+    "godzina": "21:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-25-tenis/relacja-post.jpg"
+  },
+  {
+    "data": "2027-01-03",
+    "godzina": "09:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-26-padel/relacja-rano.jpg"
+  },
+  {
+    "data": "2027-01-03",
+    "godzina": "09:00",
+    "typ": "rakieta_dnia",
+    "status": "czeka na akceptację",
+    "sport": "padel",
+    "model": "Air Viper",
+    "rok": 2025,
+    "temat": "Rakieta dnia – ceny z polskich sklepów sprawdzone rano"
+  },
+  {
+    "data": "2027-01-03",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "czeka na akceptację",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+  },
+  {
+    "data": "2027-01-03",
+    "godzina": "17:00",
+    "typ": "karuzela",
+    "status": "czeka na akceptację",
+    "temat": "GONZÁLEZ vs ARAÚJO",
+    "obrazy": [
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-26-padel/slajd-1.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-26-padel/slajd-2.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-26-padel/slajd-3.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-26-padel/slajd-4.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-26-padel/slajd-5.jpg"
+    ],
+    "opis": "GONZÁLEZ vs ARAÚJO 🟦 Rakiety dwóch zawodniczek z czołówki Premier Padel.\n\n🅰️ Bullpadel Pearl (gra nią Bea González)\nok. 1049 zł · zaawansowani → turniejowi\n\n🅱️ Siux Valkiria Pro (gra nią Sofía Araújo)\nok. 999 zł · zaawansowani → turniejowi\n\nObie to lżejsze diamenty (345–360 g) z wysokim balansem i średnią pianką: dużo mocy przy smeczu przy niższej wadze. Bullpadel Pearl i Siux Valkiria Pro mają bardzo podobne parametry, więc o wyborze najczęściej decyduje czucie piłki i cena w sklepie.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nKto lepiej smeczuje: Bea czy Sofía? 👇\n\n#rakietomat #padel #padelpolska #rakietadopadla #padellife #padeltennis #premierpadel"
+  },
+  {
+    "data": "2027-01-03",
+    "godzina": "21:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-26-padel/relacja-post.jpg"
+  },
+  {
+    "data": "2027-01-04",
+    "godzina": "09:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-27-squash/relacja-rano.jpg"
+  },
+  {
+    "data": "2027-01-04",
+    "godzina": "09:00",
+    "typ": "rakieta_dnia",
+    "status": "czeka na akceptację",
+    "sport": "squash",
+    "model": "Carboflex 130 X-Top",
+    "rok": 2024,
+    "partner": {
+      "sklep": "Forehand.pl",
+      "ig": "@forehand_pl",
+      "kod": "RAKIETOMAT",
+      "procent": 5,
+      "strona": "https://forehand.pl/index.php?d=szukaj&szukaj="
+    },
+    "facebook": true,
+    "temat": "Rakieta dnia – PARTNER Forehand.pl (Michał 15.12: więcej Oxdoga i Forehandu). Cena tylko z tego sklepu, bez innych sklepów."
+  },
+  {
+    "data": "2027-01-04",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "czeka na akceptację",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+  },
+  {
+    "data": "2027-01-04",
+    "godzina": "17:00",
+    "typ": "karuzela",
+    "status": "czeka na akceptację",
+    "temat": "STABILNOŚĆ vs SZYBKOŚĆ",
+    "obrazy": [
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-27-squash/slajd-1.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-27-squash/slajd-2.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-27-squash/slajd-3.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-27-squash/slajd-4.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-27-squash/slajd-5.jpg"
+    ],
+    "opis": "STABILNOŚĆ vs SZYBKOŚĆ 🟧 Dwie rakiety o zupełnie innym charakterze.\n\n🅰️ Head Radical 135 X\nok. 599 zł · średnio zaawansowani → turniejowi\n\n🅱️ Eye Rackets X.Lite 120 Control\nok. 699 zł · zaawansowani → turniejowi\n\nHead Radical 135 X waży 135 g, ma zamkniętą główkę i balans w rączce: stabilny, precyzyjny i łatwy w prowadzeniu. Eye X.Lite 120 Control jest dużo lżejszy (120 g), ma otwartą główkę i balans w głowie: szybki, z dużą mocą, ale wymaga techniki.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nStabilność czy szybkość? 👇\n\n#rakietomat #squash #squashpolska #rakietadosquasha #squashlife #psasquash"
+  },
+  {
+    "data": "2027-01-04",
+    "godzina": "21:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-27-squash/relacja-post.jpg"
+  },
+  {
+    "data": "2027-01-05",
+    "godzina": "09:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-28-tenis/relacja-rano.jpg"
+  },
+  {
+    "data": "2027-01-05",
+    "godzina": "09:00",
+    "typ": "rakieta_dnia",
+    "status": "czeka na akceptację",
+    "sport": "tenis",
+    "model": "Speed MP",
+    "rok": 2024,
+    "partner": {
+      "sklep": "Forehand.pl",
+      "ig": "@forehand_pl",
+      "kod": "RAKIETOMAT",
+      "procent": 5,
+      "strona": "https://forehand.pl/index.php?d=szukaj&szukaj="
+    },
+    "facebook": true,
+    "temat": "Rakieta dnia – PARTNER Forehand.pl (Michał 15.12: więcej Oxdoga i Forehandu). Cena tylko z tego sklepu, bez innych sklepów."
+  },
+  {
+    "data": "2027-01-05",
+    "godzina": "14:00",
+    "typ": "okazja_dnia",
+    "status": "czeka na akceptację",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+  },
+  {
+    "data": "2027-01-05",
+    "godzina": "17:00",
+    "typ": "karuzela",
+    "status": "czeka na akceptację",
+    "temat": "SPEED vs BOOM",
+    "obrazy": [
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-28-tenis/slajd-1.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-28-tenis/slajd-2.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-28-tenis/slajd-3.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-28-tenis/slajd-4.jpg",
+      "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-28-tenis/slajd-5.jpg"
+    ],
+    "opis": "SPEED vs BOOM 🎾 Dwie „setki” Heada dla graczy klubowych.\n\n🅰️ Head Speed MP\nok. 1049 zł · średnio zaawansowani → turniejowi\n\n🅱️ Head Boom MP (gra nią Coco Gauff, Mariano Navone)\nok. 999 zł · średnio zaawansowani → turniejowi\n\nObie mają główkę 100 in² i naciąg 16x19. Speed MP (300 g, 62 RA) jest elastyczny i daje kontrolę przy płaskich uderzeniach. Boom MP (295 g, 64 RA) ma ciut więcej wagi w głowie (325 mm), więc łatwiej nim o moc. Boom MP gra Coco Gauff.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nSpeed czy Boom? Którą bierzesz? 👇\n\n#rakietomat #tenis #tenisziemny #rakietatenisowa #tenispolska #tennis #tennisracket"
+  },
+  {
+    "data": "2027-01-05",
+    "godzina": "21:00",
+    "typ": "relacja",
+    "status": "czeka na akceptację",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-28-tenis/relacja-post.jpg"
   }
 ]
