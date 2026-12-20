@@ -1136,8 +1136,9 @@
     "data": "2026-12-20",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "zaakceptowane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-12-squash/relacja-post.jpg"
+    "status": "opublikowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-12-squash/relacja-post.jpg",
+    "media_id": "18010152533794084"
   },
   {
     "data": "2026-12-21",
