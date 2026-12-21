@@ -1174,17 +1174,19 @@
     "data": "2026-12-21",
     "godzina": "12:30",
     "typ": "rolka",
-    "status": "zaakceptowane",
+    "status": "opublikowane",
     "temat": "Rolka z głosem: Porównaj 2–3 rakiety w jednej tabeli",
     "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-porownaj-rakiety.mp4",
-    "opis": "Nie wiesz, którą rakietę wybrać? 🤔 Zaznacz 2 albo 3 w rankingu i kliknij „Porównaj”.\n\nWaga, balans, sztywność, poziom gry i ceny w sklepach w jednej tabeli.\n\n👉 rakietomat.pl (link w bio)\n\n#padel #tenis #squash #rakietomat #rakietadopadla"
+    "opis": "Nie wiesz, którą rakietę wybrać? 🤔 Zaznacz 2 albo 3 w rankingu i kliknij „Porównaj”.\n\nWaga, balans, sztywność, poziom gry i ceny w sklepach w jednej tabeli.\n\n👉 rakietomat.pl (link w bio)\n\n#padel #tenis #squash #rakietomat #rakietadopadla",
+    "media_id": "18107802482387099"
   },
   {
     "data": "2026-12-21",
     "godzina": "14:00",
     "typ": "okazja_dnia",
     "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
+    "rakieta": "Bullpadel Elite 02 2027"
   },
   {
     "data": "2026-12-21",
