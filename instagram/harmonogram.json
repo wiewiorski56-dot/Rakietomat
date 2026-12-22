@@ -1218,13 +1218,13 @@
     "godzina": "09:00",
     "typ": "relacja",
     "status": "zaakceptowane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-14-padel/relacja-rano.jpg"
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-14-padel/relacja-rano-1700.jpg"
   },
   {
     "data": "2026-12-22",
     "godzina": "09:00",
     "typ": "rakieta_dnia",
-    "status": "zaakceptowane",
+    "status": "pominięte",
     "sport": "padel",
     "model": "Ultimate Tour X",
     "rok": 2027,
@@ -1234,7 +1234,8 @@
     },
     "foto": "https://cdn.shopify.com/s/files/1/1110/6267/9877/files/ultimate-tour-x-2027-1.webp",
     "facebook": true,
-    "temat": "Rakieta dnia – PARTNER Labandeja.pl (Michał 15.12: więcej Oxdoga i Forehandu). Cena tylko z tego sklepu, bez innych sklepów."
+    "temat": "Rakieta dnia – PARTNER Labandeja.pl (Michał 15.12: więcej Oxdoga i Forehandu). Cena tylko z tego sklepu, bez innych sklepów.",
+    "powod": "22.12 8:58: Oxdog Ultimate Tour X 2027 wyprzedany w Labandeja.pl (products.json: available=false, strona produktu „Wyprzedane”, cena 1149 zł). Zgodnie z ZADANIE.md bez zamiany na inną rakietę."
   },
   {
     "data": "2026-12-22",
