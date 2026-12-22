@@ -203,4 +203,6 @@ export default [
   ['wilson', 'Ultra', 'Ultra Countervail', 2023, 449, [2, 3], p(145, 500, 'Wysoki', '14x18', 'Otwarty'), []],
   // Nowe modele 13.12.2026 (Sportano; parametry szacunkowe)
   ['oliver', 'No Design', 'No Design XI', 2025, 630, [3, 4], p(125, 500, 'Średni', '14x18', 'Otwarty'), []],
+  // Nowe modele 22.12.2026 (Sportano; parametry szacunkowe)
+  ['tecnifibre', 'Carboflex', 'Carboflex Team V2', 2025, 390, [1, 2], p(140, 500, 'Wysoki', '14x18', 'Otwarty'), []],
 ];

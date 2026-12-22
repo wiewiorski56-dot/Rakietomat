@@ -897,6 +897,8 @@ export const zdjecia = {
   "padel|bullpadel|Vertex 05 Hybrid|2026": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/PalaBullpadelVertex05Hybrid2026_1.webp?v=1761050185", link: "https://padelproshop.com/pl/products/pala-bullpadel-vertex-5-hybrid" },
   "padel|nox|Equation Soft Advanced|2027": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/PalaNOXEquationSoftAdvanced2027_1.webp?v=1790340145", link: "https://padelproshop.com/pl/products/pala-nox-equation-soft-advanced-2027" },
   "padel|nox|Equation Lady Advanced|2025": { zrodlo: 'padelproshop', url: "https://cdn.shopify.com/s/files/1/0763/9577/4257/files/PalaNoxEquationLadyAdvancedSeries_ExlusivaPadelProShop__1_9d63afb6-355d-4e2c-b08b-e59d5c294eb3.webp?v=1784896505", link: "https://padelproshop.com/pl/products/pala-nox-equation-advanced-series-exlusiva-padelproshop" },
+  "tenis|wilson|Intrigue Jr 23|2025": { zrodlo: 'sportano', url: "https://sportano.pl/img/listing_product_thumbnail/0/9/097512859431_20-jpg/rakieta-tenisowa-dziecieca-wilson-intrigue-23-girls.jpg", link: "https://sportano.pl/p/608128/rakieta-tenisowa-dziecieca-wilson-intrigue-23-girls" },
+  "squash|tecnifibre|Carboflex Team V2|2025": { zrodlo: 'sportano', url: "https://sportano.pl/img/listing_product_thumbnail/3/4/3490150248532_40-jpg/rakieta-do-squasha-tecnifibre-carboflex-team-v2-white.jpg", link: "https://sportano.pl/p/1078408/rakieta-do-squasha-tecnifibre-carboflex-team-v2-white" },
 };
 
 export function zdjecie(r) {

@@ -1172,4 +1172,7 @@ export const wpisyCen = [
   [S, 'squash', 'oliver', 'No Design XI', 2025, 629.99],
   // ---------------- NOWE MODELE (Sportano, 16.12.2026) ----------------
   [S, 'padel', 'bullpadel', 'Indiga Boy', 2027, 299.99],
+  // ---------------- NOWE MODELE (Sportano, 22.12.2026) ----------------
+  [S, 'tenis', 'wilson', 'Intrigue Jr 23', 2025, 119.99],
+  [S, 'squash', 'tecnifibre', 'Carboflex Team V2', 2025, 389.99],
 ];

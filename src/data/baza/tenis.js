@@ -576,4 +576,6 @@ export default [
   ['gamma', 'Quick Kids', 'Quick Kids 19', 2025, 99, [1, 1], p(185, 85, 305, '16x17', 58), [], 'Rakieta juniorska, krótsza i lżejsza.'],
   ['msv', 'Pointer', 'Pointer Pro', 2025, 199, [1, 2], p(270, 105, 345, '16x19', 66), []],
   ['msv', 'Pointer', 'Pointer Junior', 2025, 99, [1, 1], p(215, 95, 315, '16x18', 58), [], 'Rakieta juniorska, krótsza i lżejsza.'],
+  // Nowe modele 22.12.2026 (Sportano; parametry szacunkowe)
+  ['wilson', 'Intrigue', 'Intrigue Jr 23', 2025, 120, [1, 1], p(210, 95, 315, '16x18', 58), [], 'Rakieta juniorska, krótsza i lżejsza.'],
 ];
