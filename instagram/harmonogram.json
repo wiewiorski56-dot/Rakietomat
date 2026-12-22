@@ -1242,17 +1242,19 @@
     "data": "2026-12-22",
     "godzina": "12:30",
     "typ": "rolka",
-    "status": "zaakceptowane",
+    "status": "opublikowane",
     "temat": "Rolka z głosem: Promocje tygodnia: co środę",
     "wideo": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/promo/glos/rolka-promocje-tygodnia.mp4",
-    "opis": "Co środę zbieramy najlepsze promocje na rakiety do tenisa, padla i squasha 🔥\n\nTylko prawdziwe spadki cen i największe różnice między sklepami. Ceny sprawdzamy w dniu publikacji.\n\nZajrzyj jutro 👀\n\n👉 rakietomat.pl (link w bio)\n\n#promocje #padel #tenis #squash #rakietomat"
+    "opis": "Co środę zbieramy najlepsze promocje na rakiety do tenisa, padla i squasha 🔥\n\nTylko prawdziwe spadki cen i największe różnice między sklepami. Ceny sprawdzamy w dniu publikacji.\n\nZajrzyj jutro 👀\n\n👉 rakietomat.pl (link w bio)\n\n#promocje #padel #tenis #squash #rakietomat",
+    "media_id": "17970882111236960"
   },
   {
     "data": "2026-12-22",
     "godzina": "14:00",
     "typ": "okazja_dnia",
     "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
+    "rakieta": "Bullpadel Pearl 2027"
   },
   {
     "data": "2026-12-22",
