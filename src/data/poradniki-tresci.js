@@ -248,7 +248,7 @@ export const tresciBudzet = {
 // Wspólne FAQ budżetowe (z podstawieniem kwoty).
 export const faqBudzet = (s, b) => [
   { q: `Jaka ${s.rakieta} do ${b} zł jest najlepsza?`, a: `Nie ma jednej najlepszej: zależy od poziomu i stylu gry. Na górze zestawienia jest model, który najlepiej łączy cenę, popularność i dostępność w polskich sklepach. Pod listą znajdziesz też propozycje „najtaniej”, „dla kontroli” i inne.` },
-  { q: `Gdzie najtaniej kupić ${s.rakieta.replace('rakieta', 'rakietę')} do ${b} zł?`, a: 'Przy każdej rakiecie podajemy najniższą cenę, którą sprawdziliśmy w polskich sklepach, z datą sprawdzenia. Na karcie rakiety jest pełna lista sklepów od najtańszego.' },
+  { q: `Gdzie najtaniej kupić ${s.rakietaB} do ${b} zł?`, a: 'Przy każdej rakiecie podajemy najniższą cenę, którą sprawdziliśmy w polskich sklepach, z datą sprawdzenia. Na karcie rakiety jest pełna lista sklepów od najtańszego.' },
   { q: 'Skąd bierzecie ceny?', a: 'Z publicznych cenników i feedów produktowych polskich sklepów. Ceny odświeżamy regularnie, ale przed zakupem zawsze sprawdź cenę w sklepie.' },
 ];
 

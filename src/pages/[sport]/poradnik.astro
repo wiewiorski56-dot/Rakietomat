@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Okruszki from '../../components/Okruszki.astro';
 import { sporty, listaSportow } from '../../data/sporty.js';
 import { poradnik } from '../../data/poradnik.js';
+import { filary } from '../../data/poradniki-tresci.js';
 export function getStaticPaths() { return listaSportow.map((s) => ({ params: { sport: s.id } })); }
 const { sport } = Astro.params;
 const s = sporty[sport];
@@ -24,6 +25,13 @@ const rozdzialy = poradnik[sport];
           {r.tekst.map((t) => <p>{t}</p>)}
         </section>
       ))}
+      <h2>Jaką {s.rakietaB} wybrać?</h2>
+      <ul>
+        <li><a href={`/${sport}/blog/poziom-poczatkujacy/`}>{s.rakieta.charAt(0).toUpperCase() + s.rakieta.slice(1)} dla początkujących</a></li>
+        <li><a href={`/${sport}/blog/poziom-sredniozaawansowany/`}>{s.rakieta.charAt(0).toUpperCase() + s.rakieta.slice(1)} dla średnio zaawansowanych</a></li>
+        <li><a href={`/${sport}/blog/poziom-zaawansowany/`}>{s.rakieta.charAt(0).toUpperCase() + s.rakieta.slice(1)} dla zaawansowanych</a></li>
+        <li><a href={filary[sport]}>Jak wybrać {s.rakietaB}: przewodnik krok po kroku</a></li>
+      </ul>
       <p><a class="przycisk" href={`/${sport}/ranking/`}>Przejdź do porównywarki →</a></p>
     </article>
   </div>

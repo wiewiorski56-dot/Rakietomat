@@ -10,8 +10,12 @@ const sklepy = sklepyDlaSportu(sport);
 // jeden wpis = sklep w danym mieście (sklepy online bez punktu trafiają do „Online”)
 const wpisy = sklepy.flatMap((x) => x.miasta.length ? x.miasta.map((m) => ({ ...x, miasto: m.miasto, adres: m.adres })) : [{ ...x, miasto: 'Online', adres: 'sklep internetowy' }]);
 const miasta = [...new Set(wpisy.map((w) => w.miasto))].sort((a, b) => (a === 'Online') - (b === 'Online') || (a === 'Cała Polska') - (b === 'Cała Polska') || a.localeCompare(b, 'pl'));
+// Miasta z największą liczbą sklepów stacjonarnych (do tytułu i opisu: ludzie szukają np. „sklep squash Poznań”).
+const liczba = (m) => wpisy.filter((w) => w.miasto === m).length;
+const stacjonarne = miasta.filter((m) => m !== 'Online' && m !== 'Cała Polska');
+const topMiasta = [...stacjonarne].sort((a, b) => liczba(b) - liczba(a) || a.localeCompare(b, 'pl')).slice(0, 4);
 ---
-<Base title={`Sklepy i dystrybutorzy: ${s.rakiety} w Twoim mieście`} description={`Lista sklepów z rakietami do ${s.dopelniacz} w Polsce: sklepy stacjonarne w miastach i sklepy internetowe.`} sport={sport} aktywna="dystrybutorzy">
+<Base title={`Sklepy z rakietami do ${s.dopelniacz}: ${topMiasta.slice(0, 3).join(', ')} i inne miasta`} description={`Gdzie kupić ${s.rakiety}: ${sklepy.length} sklepów, w tym stacjonarne w ${stacjonarne.length} miastach (${topMiasta.join(', ')}…) i sklepy internetowe. Adresy, odbiór osobisty i linki.`} sport={sport} aktywna="dystrybutorzy">
   <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: 'Dystrybutorzy' }]} />
   <h1>Gdzie kupić {s.rakiety}?</h1>
   <p>{sklepy.length} sklepów w {miasta.length - (miasta.includes('Online') ? 1 : 0)} lokalizacjach. Wybierz miasto i przewiń listę.</p>
@@ -39,6 +43,13 @@ const miasta = [...new Set(wpisy.map((w) => w.miasto))].sort((a, b) => (a === 'O
     </div>
     <button class="strzalka prawo" aria-label="Przewiń w prawo">›</button>
   </div>
+
+  <section class="sekcja">
+    <h2>Sklepy z rakietami do {s.dopelniacz} według miast</h2>
+    <ul style="padding-left:18px;columns:2 280px;font-size:.95rem">
+      {stacjonarne.map((m) => <li><strong>{s.rakiety.charAt(0).toUpperCase() + s.rakiety.slice(1)} {m}:</strong> {[...new Set(wpisy.filter((w) => w.miasto === m).map((w) => w.nazwa))].join(', ')}</li>)}
+    </ul>
+  </section>
 
   <section class="sekcja karta" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
     <div><h2 style="margin:0">Masz sklep z rakietami?</h2><p style="margin:4px 0 0">Dodaj swój sklep do Rakietomatu lub wyróżnij go na liście.</p></div>

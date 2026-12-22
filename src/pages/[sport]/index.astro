@@ -21,7 +21,7 @@ const nowosci = [...rakietyDlaSportu(sport)].sort((a, b) => b.rok - a.rok).slice
   <section class="hero">
     <h1>{s.rakiety.charAt(0).toUpperCase() + s.rakiety.slice(1)}</h1>
     <p class="lead">{s.haslo}. Wybierz markę, potem serię i rocznik.</p>
-    <p>Nie wiesz, co wybrać? <a href={filary[sport]}><strong>Jak wybrać {s.rakieta.replace('rakieta', 'rakietę')}: przewodnik krok po kroku →</strong></a></p>
+    <p>Nie wiesz, co wybrać? <a href={filary[sport]}><strong>Jak wybrać {s.rakietaB}: przewodnik krok po kroku →</strong></a></p>
   </section>
 
   <PasekSwieta sport={sport} />

@@ -49,7 +49,7 @@ export function wpisy(sport) {
     lista.push({
       sport, kategoria: 'poziom', przypiety: true, poziom: p,
       slug: `poziom-${p.slug}`,
-      tytul: `${p.tytul}: jaką ${s.rakieta.replace('rakieta', 'rakietę')} wybrać?`,
+      tytul: `${p.tytul}: jaką ${s.rakietaB} wybrać?`,
       seo: frazaPoziom[p.id](duza(s.rakieta)),
       opis: `${p.opis} Podpowiadamy, jakie ${s.rakiety} sprawdzą się na tym etapie.`,
     });
