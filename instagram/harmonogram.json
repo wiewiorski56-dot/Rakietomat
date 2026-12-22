@@ -1280,14 +1280,14 @@
     "data": "2026-12-23",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-15-squash/relacja-rano.jpg"
   },
   {
     "data": "2026-12-23",
     "godzina": "09:00",
     "typ": "rakieta_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "sport": "squash",
     "model": "Speed 135",
     "rok": 2025,
@@ -1314,7 +1314,7 @@
     "data": "2026-12-23",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
@@ -1328,7 +1328,7 @@
     "data": "2026-12-23",
     "godzina": "20:00",
     "typ": "karuzela",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "ZAMKNIĘTA vs OTWARTA",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-15-squash/slajd-1.jpg",
@@ -1343,21 +1343,21 @@
     "data": "2026-12-23",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-15-squash/relacja-post.jpg"
   },
   {
     "data": "2026-12-24",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-16-tenis/relacja-rano.jpg"
   },
   {
     "data": "2026-12-24",
     "godzina": "09:00",
     "typ": "rakieta_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "sport": "tenis",
     "model": "Blade 100 v9",
     "rok": 2024,
@@ -1367,14 +1367,14 @@
     "data": "2026-12-24",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-24",
     "godzina": "17:00",
     "typ": "karuzela",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "PREZENT POD CHOINKĘ",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-16-tenis/slajd-1.jpg",
@@ -1389,21 +1389,21 @@
     "data": "2026-12-24",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-16-tenis/relacja-post.jpg"
   },
   {
     "data": "2026-12-25",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-17-padel/relacja-rano.jpg"
   },
   {
     "data": "2026-12-25",
     "godzina": "09:00",
     "typ": "rakieta_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "sport": "padel",
     "model": "Hyper Pro 2.0",
     "rok": 2026,
@@ -1419,14 +1419,14 @@
     "data": "2026-12-25",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-25",
     "godzina": "17:00",
     "typ": "karuzela",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "LEKKA ŁZA DO 900 ZŁ",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-17-padel/slajd-1.jpg",
@@ -1441,21 +1441,21 @@
     "data": "2026-12-25",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-17-padel/relacja-post.jpg"
   },
   {
     "data": "2026-12-26",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-18-squash/relacja-rano.jpg"
   },
   {
     "data": "2026-12-26",
     "godzina": "09:00",
     "typ": "rakieta_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "sport": "squash",
     "model": "Slash 130",
     "rok": 2025,
@@ -1482,14 +1482,14 @@
     "data": "2026-12-26",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-26",
     "godzina": "17:00",
     "typ": "karuzela",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "120 GRAMÓW",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-18-squash/slajd-1.jpg",
@@ -1504,21 +1504,21 @@
     "data": "2026-12-26",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-18-squash/relacja-post.jpg"
   },
   {
     "data": "2026-12-27",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-19-tenis/relacja-rano.jpg"
   },
   {
     "data": "2026-12-27",
     "godzina": "09:00",
     "typ": "rakieta_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "sport": "tenis",
     "model": "Gravity MP",
     "rok": 2025,
@@ -1536,14 +1536,14 @@
     "data": "2026-12-27",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-27",
     "godzina": "17:00",
     "typ": "karuzela",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "KLASYKA vs KLASYKA",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-19-tenis/slajd-1.jpg",
@@ -1558,21 +1558,21 @@
     "data": "2026-12-27",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-19-tenis/relacja-post.jpg"
   },
   {
     "data": "2026-12-28",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-20-padel/relacja-rano.jpg"
   },
   {
     "data": "2026-12-28",
     "godzina": "09:00",
     "typ": "rakieta_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "sport": "padel",
     "model": "AT10 Genius 12K Alum Xtrem",
     "rok": 2026,
@@ -1582,14 +1582,14 @@
     "data": "2026-12-28",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-28",
     "godzina": "17:00",
     "typ": "karuzela",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "GOÑI vs AUGSBURGER",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-20-padel/slajd-1.jpg",
@@ -1604,21 +1604,21 @@
     "data": "2026-12-28",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-20-padel/relacja-post.jpg"
   },
   {
     "data": "2026-12-29",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-21-squash/relacja-rano.jpg"
   },
   {
     "data": "2026-12-29",
     "godzina": "09:00",
     "typ": "rakieta_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "sport": "squash",
     "model": "CX 120",
     "rok": 2025,
@@ -1628,14 +1628,14 @@
     "data": "2026-12-29",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-29",
     "godzina": "17:00",
     "typ": "karuzela",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "TA SAMA CENA",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-21-squash/slajd-1.jpg",
@@ -1650,21 +1650,21 @@
     "data": "2026-12-29",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-21-squash/relacja-post.jpg"
   },
   {
     "data": "2026-12-30",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-22-tenis/relacja-rano.jpg"
   },
   {
     "data": "2026-12-30",
     "godzina": "09:00",
     "typ": "rakieta_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "sport": "tenis",
     "model": "Pure Strike 98 16x19",
     "rok": 2024,
@@ -1682,21 +1682,21 @@
     "data": "2026-12-30",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-30",
     "godzina": "17:00",
     "typ": "promocje_tygodnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "Promocje tygodnia (karuzela, co środę) z rakietomat.pl/promocje-tygodnia.json, ceny sprawdzone przed publikacją"
   },
   {
     "data": "2026-12-30",
     "godzina": "20:00",
     "typ": "karuzela",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "RUNE vs MUSETTI",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-22-tenis/slajd-1.jpg",
@@ -1711,21 +1711,21 @@
     "data": "2026-12-30",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-22-tenis/relacja-post.jpg"
   },
   {
     "data": "2026-12-31",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-23-padel/relacja-rano.jpg"
   },
   {
     "data": "2026-12-31",
     "godzina": "09:00",
     "typ": "rakieta_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "sport": "padel",
     "model": "Vertex 05",
     "rok": 2026,
@@ -1735,14 +1735,14 @@
     "data": "2026-12-31",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2026-12-31",
     "godzina": "17:00",
     "typ": "karuzela",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "NOWY ROK, NOWA RAKIETA",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-23-padel/slajd-1.jpg",
@@ -1757,21 +1757,21 @@
     "data": "2026-12-31",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-23-padel/relacja-post.jpg"
   },
   {
     "data": "2027-01-01",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-24-squash/relacja-rano.jpg"
   },
   {
     "data": "2027-01-01",
     "godzina": "09:00",
     "typ": "rakieta_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "sport": "squash",
     "model": "Radical 135 X",
     "rok": 2025,
@@ -1789,14 +1789,14 @@
     "data": "2027-01-01",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2027-01-01",
     "godzina": "17:00",
     "typ": "karuzela",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "POSTANOWIENIE: SQUASH",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-24-squash/slajd-1.jpg",
@@ -1811,21 +1811,21 @@
     "data": "2027-01-01",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-24-squash/relacja-post.jpg"
   },
   {
     "data": "2027-01-02",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-25-tenis/relacja-rano.jpg"
   },
   {
     "data": "2027-01-02",
     "godzina": "09:00",
     "typ": "rakieta_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "sport": "tenis",
     "model": "PERCEPT 97",
     "rok": 2023,
@@ -1835,14 +1835,14 @@
     "data": "2027-01-02",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2027-01-02",
     "godzina": "17:00",
     "typ": "karuzela",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "RYBAKINA vs AUGER-ALIASSIME",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-25-tenis/slajd-1.jpg",
@@ -1857,21 +1857,21 @@
     "data": "2027-01-02",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-25-tenis/relacja-post.jpg"
   },
   {
     "data": "2027-01-03",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-26-padel/relacja-rano.jpg"
   },
   {
     "data": "2027-01-03",
     "godzina": "09:00",
     "typ": "rakieta_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "sport": "padel",
     "model": "Air Viper",
     "rok": 2025,
@@ -1881,14 +1881,14 @@
     "data": "2027-01-03",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2027-01-03",
     "godzina": "17:00",
     "typ": "karuzela",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "GONZÁLEZ vs ARAÚJO",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-26-padel/slajd-1.jpg",
@@ -1903,21 +1903,21 @@
     "data": "2027-01-03",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-26-padel/relacja-post.jpg"
   },
   {
     "data": "2027-01-04",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-27-squash/relacja-rano.jpg"
   },
   {
     "data": "2027-01-04",
     "godzina": "09:00",
     "typ": "rakieta_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "sport": "squash",
     "model": "Carboflex 130 X-Top",
     "rok": 2024,
@@ -1935,14 +1935,14 @@
     "data": "2027-01-04",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2027-01-04",
     "godzina": "17:00",
     "typ": "karuzela",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "STABILNOŚĆ vs SZYBKOŚĆ",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-27-squash/slajd-1.jpg",
@@ -1957,21 +1957,21 @@
     "data": "2027-01-04",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-27-squash/relacja-post.jpg"
   },
   {
     "data": "2027-01-05",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-28-tenis/relacja-rano.jpg"
   },
   {
     "data": "2027-01-05",
     "godzina": "09:00",
     "typ": "rakieta_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "sport": "tenis",
     "model": "Speed MP",
     "rok": 2024,
@@ -1989,14 +1989,14 @@
     "data": "2027-01-05",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
   },
   {
     "data": "2027-01-05",
     "godzina": "17:00",
     "typ": "karuzela",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "temat": "SPEED vs BOOM",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-28-tenis/slajd-1.jpg",
@@ -2011,7 +2011,7 @@
     "data": "2027-01-05",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "czeka na akceptację",
+    "status": "zaakceptowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-28-tenis/relacja-post.jpg"
   }
 ]

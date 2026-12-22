@@ -44,7 +44,7 @@ def harmonogram():
     nowe = []
     def add(d, godz, typ, **kw):
         if (d.isoformat(), godz, typ) not in istn:
-            nowe.append(dict(data=d.isoformat(), godzina=godz, typ=typ, status='czeka na akceptację', **kw))
+            nowe.append(dict(data=d.isoformat(), godzina=godz, typ=typ, status='zaakceptowane', **kw))
     for k, i in enumerate(range(14, 28)):
         d = D0 + datetime.timedelta(days=k); slug = f'dzien-{i+1:02d}-{POSTY[i][0]}'
         add(d, '09:00', 'relacja', obraz=f'{RAW}/{slug}/relacja-rano.jpg')
