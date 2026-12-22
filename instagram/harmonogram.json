@@ -1277,8 +1277,9 @@
     "data": "2026-12-22",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "zaakceptowane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-14-padel/relacja-post.jpg"
+    "status": "opublikowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-14-padel/relacja-post.jpg",
+    "media_id": "18129951004698406"
   },
   {
     "data": "2026-12-23",
