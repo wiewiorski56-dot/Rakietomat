@@ -1252,9 +1252,10 @@
     "data": "2026-12-22",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "zaakceptowane",
+    "status": "opublikowane",
     "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
-    "rakieta": "Bullpadel Pearl 2027"
+    "rakieta": "Bullpadel Pearl 2027",
+    "media_id": "18135682505478268"
   },
   {
     "data": "2026-12-22",
