@@ -8,7 +8,7 @@ const { sport } = Astro.params;
 const s = sporty[sport];
 const w = wpisy(sport);
 ---
-<Base title={`Blog: jaką ${s.rakieta.replace('rakieta', 'rakietę')} wybrać?`} description={`Poradniki doboru: ${s.rakiety} według stażu gry i budżetu oraz opisy wszystkich rakiet.`} sport={sport} aktywna="blog">
+<Base title={`Blog: jaką ${s.rakietaB} wybrać?`} description={`Poradniki doboru: ${s.rakiety} według stażu gry i budżetu oraz opisy wszystkich rakiet.`} sport={sport} aktywna="blog">
   <Okruszki sciezka={[{ nazwa: s.nazwa, url: `/${sport}/` }, { nazwa: 'Blog' }]} />
   <h1>Blog: {s.nazwa}</h1>
   {kategorie.map((k) => (

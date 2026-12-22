@@ -4,6 +4,7 @@ export const sporty = {
     nazwa: 'Tenis',
     dopelniacz: 'tenisa',
     rakieta: 'rakieta tenisowa',
+    rakietaB: 'rakietę tenisową', // biernik: „jak wybrać rakietę tenisową”
     rakiety: 'rakiety tenisowe',
     tlo: '/img/tenis/tlo-tenis.webp',
     panel: '/img/tenis/panel-tenis.webp',
@@ -19,6 +20,7 @@ export const sporty = {
     nazwa: 'Padel',
     dopelniacz: 'padla',
     rakieta: 'rakieta do padla',
+    rakietaB: 'rakietę do padla',
     rakiety: 'rakiety do padla',
     tlo: '/img/padel/tlo-padel.webp',
     panel: '/img/padel/panel-padel.webp',
@@ -35,6 +37,7 @@ export const sporty = {
     nazwa: 'Squash',
     dopelniacz: 'squasha',
     rakieta: 'rakieta do squasha',
+    rakietaB: 'rakietę do squasha',
     rakiety: 'rakiety do squasha',
     tlo: '/img/squash/tlo-squash.webp',
     panel: '/img/squash/panel-squash.webp',
