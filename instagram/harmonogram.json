@@ -1333,8 +1333,9 @@
     "data": "2026-12-23",
     "godzina": "17:00",
     "typ": "promocje_tygodnia",
-    "status": "zaakceptowane",
-    "temat": "Promocje tygodnia (karuzela, co środę) z rakietomat.pl/promocje-tygodnia.json, ceny sprawdzone przed publikacją"
+    "status": "pominięte",
+    "temat": "Promocje tygodnia (karuzela, co środę) z rakietomat.pl/promocje-tygodnia.json, ceny sprawdzone przed publikacją",
+    "powod": "23.12: tylko 2 rakiety w pełni zgodne z plikiem (min. 3): Nox Ventus Attack 12K Xtrem 2027 (Padlowo 1152, DoPadla 1575) i Adidas Cross It Carbon 3.5 2026 (Decathlon 499,99, DoPadla 999). Brak w magazynie: Nox AT10 Genius 18K, Pure Aero Lite. Cena wyższa: Pure Drive (819), Pegasus Pro (911,99), Harrow Vibe 115 (637,49), Harrow Response 115 (526,99), Extreme MP UL (716,90). Neuron 02: sklep nie podaje rocznika. Nieaktualna cena w droższym sklepie: Vertex 05 W (Sportano 1249, nie 1349), Speed Team (Tennis-Point 1017,90, nie 974,90), Fenix Pro (Padelowcy 1190, nie 1569)."
   },
   {
     "data": "2026-12-23",
