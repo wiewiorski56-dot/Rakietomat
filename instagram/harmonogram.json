@@ -1324,8 +1324,9 @@
     "data": "2026-12-23",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+    "status": "pominięte",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
+    "powod": "23.12: 3 próby. Babolat Dyna Energy 2026 podrożała w Sportano (738,69 → 788,49 zł lub więcej); Siux Electra Pro 2027 i Siux Valkiria Pro 2027: strony Padlowo.pl nie dało się otworzyć, ceny niesprawdzone"
   },
   {
     "data": "2026-12-23",
