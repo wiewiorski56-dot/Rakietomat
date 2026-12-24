@@ -1365,8 +1365,9 @@
     "data": "2026-12-24",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "zaakceptowane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-16-tenis/relacja-rano.jpg"
+    "status": "opublikowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-16-tenis/relacja-rano.jpg",
+    "media_id": "18124092938069682"
   },
   {
     "data": "2026-12-24",
