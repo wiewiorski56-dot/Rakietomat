@@ -1373,11 +1373,14 @@
     "data": "2026-12-24",
     "godzina": "09:00",
     "typ": "rakieta_dnia",
-    "status": "zaakceptowane",
+    "status": "opublikowane",
     "sport": "tenis",
     "model": "Blade 100 v9",
     "rok": 2024,
-    "temat": "Rakieta dnia – ceny z polskich sklepów sprawdzone rano"
+    "temat": "Rakieta dnia – ceny z polskich sklepów sprawdzone rano",
+    "media_id": "17896767306452953",
+    "ceny": "Tennis-Point 729,90 zł",
+    "uwaga": "Sportano 849,99 zł – brak w magazynie; eRakiety 864 zł – niedostępna"
   },
   {
     "data": "2026-12-24",
