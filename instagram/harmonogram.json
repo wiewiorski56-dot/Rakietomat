@@ -1414,20 +1414,21 @@
     "typ": "relacja",
     "status": "opublikowane",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-16-tenis/relacja-post.jpg",
-  "media_id": "18444807895150386"
+    "media_id": "18444807895150386"
   },
   {
     "data": "2026-12-25",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "zaakceptowane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-17-padel/relacja-rano.jpg"
+    "status": "opublikowane",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-17-padel/relacja-rano.jpg",
+    "media_id": "17984375754136856"
   },
   {
     "data": "2026-12-25",
     "godzina": "09:00",
     "typ": "rakieta_dnia",
-    "status": "zaakceptowane",
+    "status": "pominięte",
     "sport": "padel",
     "model": "Hyper Pro 2.0",
     "rok": 2026,
@@ -1437,7 +1438,8 @@
     },
     "facebook": true,
     "temat": "Rakieta dnia – PARTNER Labandeja.pl (Michał 15.12: więcej Oxdoga i Forehandu). Cena tylko z tego sklepu, bez innych sklepów.",
-    "foto": "https://cdn.shopify.com/s/files/1/1110/6267/9877/files/hyper-pro-2-0-2027-1.webp"
+    "foto": "https://cdn.shopify.com/s/files/1/1110/6267/9877/files/hyper-pro-2-0-2027-1.webp",
+    "powod": "25.12 9:00: Labandeja.pl nie ma w ofercie Oxdog Hyper Pro 2.0 2026 (w products.json jest tylko rocznik 2027 za 1369 zł, pokazany już 16.12, oraz inny model Hyper Pro+ 2.0 2026). Zgodnie z ZADANIE.md bez zamiany na inną rakietę."
   },
   {
     "data": "2026-12-25",
