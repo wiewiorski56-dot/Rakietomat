@@ -205,4 +205,13 @@ export default [
   ['oliver', 'No Design', 'No Design XI', 2025, 630, [3, 4], p(125, 500, 'Średni', '14x18', 'Otwarty'), []],
   // Nowe modele 22.12.2026 (Sportano; parametry szacunkowe)
   ['tecnifibre', 'Carboflex', 'Carboflex Team V2', 2025, 390, [1, 2], p(140, 500, 'Wysoki', '14x18', 'Otwarty'), []],
+  // Nowe modele 25.12.2026 (Sportano; parametry szacunkowe)
+  ['dunlop', 'Apex', 'Apex Infinity 115', 2024, 440, [2, 3], p(115, 500, 'Średni', '14x18', 'Otwarty'), []],
+  ['karakal', 'Air', 'Air Touch 2.1', 2025, 490, [3, 4], p(120, 500, 'Średni', '14x18', 'Otwarty'), []],
+  ['karakal', 'S-100', 'S-100 FF 2.0', 2025, 440, [3, 4], p(110, 500, 'Średni', '14x18', 'Otwarty'), []],
+  ['oliver', 'CC', 'CC Top 5 CL', 2025, 350, [2, 3], p(135, 500, 'Wysoki', '14x18', 'Otwarty'), []],
+  ['oliver', 'Instinct', 'Instinct 6 CL', 2025, 440, [3, 4], p(125, 500, 'Średni', '14x18', 'Otwarty'), []],
+  ['victor', 'Magan', 'Magan Core Tech TI', 2025, 120, [1, 1], p(170, 500, 'Wysoki', '14x18', 'Otwarty'), []],
+  ['tecnifibre', 'Carboflex', 'Carboflex 130 X-Speed', 2025, 430, [3, 5], p(130, 500, 'Średni', '14x18', 'Otwarty'), []],
+  ['tecnifibre', 'Carboflex', 'Carboflex Junior V2', 2025, 270, [1, 1], p(150, 450, 'Wysoki', '14x18', 'Otwarty'), [], 'Rakieta juniorska, krótsza i lżejsza.'],
 ];

@@ -488,4 +488,11 @@ export default [
   ['geoshot', 'Gotation', 'Aestus', 2026, 849, [1, 2], p('360 g', O, 'Niski', 'EVA Soft (podwyższona gęstość)', 'Karbon 12K, struktura 3D'), [], 'Okrągła rakieta kontrolna z szerokim sweet spotem. Stabilna w obronie, struktura 3D ułatwia slice. Dla początkujących.'],
   // Nowe modele 16.12.2026 (Sportano; parametry szacunkowe)
   ['bullpadel', 'Indiga', 'Indiga Boy', 2027, 300, [1, 1], p('300–320 g', O, 'Niski', 'EVA miękka', 'Włókno szklane'), [], 'Rakieta juniorska, lżejsza i mniejsza.'],
+  // Nowe modele 25.12.2026 (Sportano; parametry szacunkowe)
+  ['head', 'Gravity', 'Gravity Evo', 2027, 450, [1, 2], p('355–370 g', L, 'Średni', 'EVA miękka', 'Włókno szklane'), []],
+  ['joma', 'Tournament', 'Tournament Pro Iconic', 2026, 590, [2, 3], p('355–370 g', L, 'Średni', 'EVA średnia', 'Karbon'), []],
+  ['joma', 'Master', 'Master', 2026, 400, [1, 2], p('350–365 g', O, 'Niski', 'EVA miękka', 'Włókno szklane'), []],
+  ['head', 'Radical', 'Radical Elite', 2024, 600, [2, 3], p('355–370 g', L, 'Średni', 'EVA miękka', 'Włókno szklane'), []],
+  ['head', 'Flash', 'Flash', 2024, 240, [1, 1], p('340–355 g', O, 'Niski', 'EVA miękka', 'Włókno szklane'), []],
+  ['wilson', 'Accent', 'Accent', 2025, 620, [2, 3], p('355–370 g', L, 'Średni', 'EVA średnia', 'Karbon'), []],
 ];

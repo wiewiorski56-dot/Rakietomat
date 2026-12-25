@@ -578,4 +578,20 @@ export default [
   ['msv', 'Pointer', 'Pointer Junior', 2025, 99, [1, 1], p(215, 95, 315, '16x18', 58), [], 'Rakieta juniorska, krótsza i lżejsza.'],
   // Nowe modele 22.12.2026 (Sportano; parametry szacunkowe)
   ['wilson', 'Intrigue', 'Intrigue Jr 23', 2025, 120, [1, 1], p(210, 95, 315, '16x18', 58), [], 'Rakieta juniorska, krótsza i lżejsza.'],
+  // Nowe modele 25.12.2026 (Sportano; parametry szacunkowe)
+  ['head', 'Novak', 'Novak Jr 25', 2025, 140, [1, 1], p(225, 95, 320, '16x19', 58), [], 'Rakieta juniorska, krótsza i lżejsza.'],
+  ['wilson', 'Slam', 'Slam Jr 23', 2025, 110, [1, 1], p(210, 95, 315, '16x18', 58), [], 'Rakieta juniorska, krótsza i lżejsza.'],
+  ['wilson', 'Slam', 'Slam Jr 25', 2025, 130, [1, 1], p(225, 98, 320, '16x18', 58), [], 'Rakieta juniorska, krótsza i lżejsza.'],
+  ['wilson', 'Burn', 'Burn 100ULS v6', 2025, 580, [2, 3], p(260, 100, 335, '16x19', 66), []],
+  ['wilson', 'Pro Staff', 'Pro Staff Precision Jr 26', 2025, 200, [1, 2], p(245, 100, 330, '16x19', 60), [], 'Rakieta juniorska, krótsza i lżejsza.'],
+  ['wilson', 'Ultra', 'Ultra Jr 26 v5', 2025, 400, [1, 2], p(250, 100, 330, '16x19', 62), [], 'Rakieta juniorska, krótsza i lżejsza.'],
+  ['babolat', 'Evoke', 'Evoke Tour', 2025, 220, [1, 2], p(275, 102, 335, '16x19', 68), []],
+  ['dunlop', 'FX', 'FX Jr 26', 2025, 130, [1, 2], p(245, 100, 330, '16x19', 62), [], 'Rakieta juniorska, krótsza i lżejsza.'],
+  ['head', 'MX', 'MX Cyber Elite', 2025, 180, [1, 1], p(265, 105, 345, '16x19', 70), []],
+  ['head', 'Instinct', 'Graphene 360+ Instinct S', 2019, 370, [2, 3], p(280, 100, 330, '16x19', 67), []],
+  ['babolat', 'Drive', 'Drive Jr 25 Girl', 2025, 230, [1, 1], p(240, 100, 325, '16x19', 65), [], 'Rakieta juniorska, krótsza i lżejsza.'],
+  ['tecnifibre', 'Tempo', 'Tempo 270', 2025, 350, [2, 3], p(270, 100, 330, '16x19', 64), []],
+  ['wilson', 'Minions', 'Minions 2.0 Jr 25', 2025, 130, [1, 1], p(225, 98, 320, '16x18', 58), [], 'Rakieta juniorska, krótsza i lżejsza.'],
+  ['wilson', 'Roland Garros', 'Roland Garros Elite', 2025, 160, [1, 1], p(275, 105, 345, '16x19', 70), []],
+  ['wilson', 'US Open', 'US Open Jr 23', 2025, 86, [1, 1], p(210, 95, 315, '16x18', 58), [], 'Rakieta juniorska, krótsza i lżejsza.'],
 ];
