@@ -1445,8 +1445,11 @@
     "data": "2026-12-25",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+    "status": "opublikowane",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
+    "media_id": "18131441173926184",
+    "rakieta": "Siux Valkiria Pro 2027",
+    "uwaga": "Babolat Dyna Energy 2026 pominięta: w Sportano drożej (788,49 zł) niż w pliku (738,69 zł)"
   },
   {
     "data": "2026-12-25",
