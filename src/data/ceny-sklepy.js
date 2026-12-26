@@ -20,6 +20,7 @@ export const zrodlaCen = {
   forehand: { data: feed.data || '' },
   labandeja: { data: '11.12.2026' },
   geoshot: { data: '15.12.2026' },
+  sportrabat: { data: feed.daty?.sportrabat || '' },
 };
 
 const S = 'sportano', PPS = 'padelproshop', NET = 'netpadel', DP = 'dopadla', DT = 'dotenisa', ST = 'squashtime';
