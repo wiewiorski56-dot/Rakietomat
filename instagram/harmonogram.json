@@ -1516,8 +1516,9 @@
     "data": "2026-12-26",
     "godzina": "14:00",
     "typ": "okazja_dnia",
-    "status": "zaakceptowane",
-    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją"
+    "status": "pominięte",
+    "temat": "Okazja dnia (relacja): prawdziwy spadek ceny albo największa różnica cen między sklepami, cena sprawdzona przed publikacją",
+    "powod": "26.12: Windsor.ai bez dostępu do konta IG 17841452869390751 (sprawdzone o 14:00 i 17:00); okno publikacji minęło."
   },
   {
     "data": "2026-12-26",
