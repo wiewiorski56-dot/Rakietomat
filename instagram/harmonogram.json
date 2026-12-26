@@ -1540,8 +1540,9 @@
     "data": "2026-12-26",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "zaakceptowane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-18-squash/relacja-post.jpg"
+    "status": "błąd",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-18-squash/relacja-post.jpg",
+    "powod": "26.12 ok. 21:00: Windsor.ai nadal bez dostępu do konta IG 17841452869390751. Relacja nieopublikowana."
   },
   {
     "data": "2026-12-27",
