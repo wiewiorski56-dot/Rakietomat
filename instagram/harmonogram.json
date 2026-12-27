@@ -1583,7 +1583,7 @@
     "data": "2026-12-27",
     "godzina": "17:00",
     "typ": "karuzela",
-    "status": "zaakceptowane",
+    "status": "błąd",
     "temat": "KLASYKA vs KLASYKA",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-19-tenis/slajd-1.jpg",
@@ -1592,7 +1592,8 @@
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-19-tenis/slajd-4.jpg",
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-19-tenis/slajd-5.jpg"
     ],
-    "opis": "KLASYKA vs KLASYKA 🎾 Dwie ciężkie rakiety dla graczy z pełnym zamachem.\n\n🅰️ Head Prestige Pro (gra nią Francisco Cerúndolo, Marin Čilić, Yannick Hanfmann)\nok. 1099 zł · turniejowi\n\n🅱️ Wilson Pro Staff 97 v14 (gra nią Zheng Qinwen, Jiří Lehečka, Grigor Dimitrov)\nok. 1099 zł · zaawansowani → turniejowi\n\nPrestige Pro waży 320 g i jest elastyczna (62 RA): maksimum kontroli i czucia, ale wymaga techniki i siły. Pro Staff 97 waży 315 g, ma ciut mniejszą główkę (97 in²) i jest sztywniejszy (66 RA), więc daje trochę więcej mocy. Obie są dla graczy zaawansowanych.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nPrestige czy Pro Staff? Która klasyka jest Twoja? 👇\n\n#rakietomat #tenis #tenisziemny #rakietatenisowa #tenispolska #tennis #tennisracket"
+    "opis": "KLASYKA vs KLASYKA 🎾 Dwie ciężkie rakiety dla graczy z pełnym zamachem.\n\n🅰️ Head Prestige Pro (gra nią Francisco Cerúndolo, Marin Čilić, Yannick Hanfmann)\nok. 1099 zł · turniejowi\n\n🅱️ Wilson Pro Staff 97 v14 (gra nią Zheng Qinwen, Jiří Lehečka, Grigor Dimitrov)\nok. 1099 zł · zaawansowani → turniejowi\n\nPrestige Pro waży 320 g i jest elastyczna (62 RA): maksimum kontroli i czucia, ale wymaga techniki i siły. Pro Staff 97 waży 315 g, ma ciut mniejszą główkę (97 in²) i jest sztywniejszy (66 RA), więc daje trochę więcej mocy. Obie są dla graczy zaawansowanych.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nPrestige czy Pro Staff? Która klasyka jest Twoja? 👇\n\n#rakietomat #tenis #tenisziemny #rakietatenisowa #tenispolska #tennis #tennisracket",
+    "powod": "27.12: Windsor.ai bez dostępu do konta IG 17841452869390751 (sprawdzone o 17:00, 18:30 i 20:00). Karuzela nieopublikowana; po ponownym podłączeniu konta można ją opublikować."
   },
   {
     "data": "2026-12-27",
