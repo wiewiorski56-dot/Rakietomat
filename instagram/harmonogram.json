@@ -1650,7 +1650,8 @@
     "data": "2026-12-28",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "zaakceptowane",
+    "status": "błąd",
+    "powod": "28.12 21:00: Windsor.ai bez dostępu do konta IG 17841452869390751. Relacja nieopublikowana.",
     "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-20-padel/relacja-post.jpg"
   },
   {
