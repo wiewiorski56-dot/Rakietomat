@@ -1634,7 +1634,8 @@
     "data": "2026-12-28",
     "godzina": "17:00",
     "typ": "karuzela",
-    "status": "zaakceptowane",
+    "status": "błąd",
+    "powod": "28.12: Windsor.ai bez dostępu do konta IG 17841452869390751 (sprawdzone o 17:00, 18:30 i 20:00). Karuzela nieopublikowana; po ponownym podłączeniu konta można ją opublikować.",
     "temat": "GOÑI vs AUGSBURGER",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-20-padel/slajd-1.jpg",
