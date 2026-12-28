@@ -1205,4 +1205,13 @@ export const wpisyCen = [
   [S, 'squash', 'victor', 'Magan Core Tech TI', 2025, 119.99],
   [S, 'squash', 'tecnifibre', 'Carboflex 130 X-Speed', 2025, 429.99],
   [S, 'squash', 'tecnifibre', 'Carboflex Junior V2', 2025, 269.99],
+  // ---------------- NOWE MODELE (Sportano, 28.12.2026) ----------------
+  [S, 'padel', 'joma', 'Slam Pro Iconic', 2026, 589.99],
+  [S, 'padel', 'joma', 'Hyper Pro Soft', 2026, 879.99],
+  [S, 'padel', 'joma', 'Valkiria Pro Hard', 2026, 739.99],
+  [S, 'padel', 'joma', 'Valkiria Flex', 2026, 439.99],
+  [S, 'padel', 'siux', 'Beat Kid Girl', 2027, 339.99],
+  [S, 'padel', 'siux', 'Beat Kid Boy', 2027, 339.99],
+  [S, 'padel', 'siux', 'Beat Play Hybrid', 2027, 429.99],
+  [S, 'padel', 'nox', 'AT10 Genius Jr', 2026, 399.99],
 ];

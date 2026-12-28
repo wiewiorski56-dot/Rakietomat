@@ -495,4 +495,13 @@ export default [
   ['head', 'Radical', 'Radical Elite', 2024, 600, [2, 3], p('355–370 g', L, 'Średni', 'EVA miękka', 'Włókno szklane'), []],
   ['head', 'Flash', 'Flash', 2024, 240, [1, 1], p('340–355 g', O, 'Niski', 'EVA miękka', 'Włókno szklane'), []],
   ['wilson', 'Accent', 'Accent', 2025, 620, [2, 3], p('355–370 g', L, 'Średni', 'EVA średnia', 'Karbon'), []],
+  // Nowe modele 28.12.2026 (Sportano; parametry szacunkowe)
+  ['joma', 'Slam', 'Slam Pro Iconic', 2026, 590, [2, 3], p('355–370 g', L, 'Średni', 'EVA średnia', 'Karbon'), []],
+  ['joma', 'Hyper', 'Hyper Pro Soft', 2026, 880, [3, 4], p('355–370 g', L, 'Średni', 'EVA miękka', 'Karbon'), []],
+  ['joma', 'Valkiria', 'Valkiria Pro Hard', 2026, 740, [4, 5], p('360–375 g', D, 'Wysoki', 'EVA twarda', 'Karbon'), []],
+  ['joma', 'Valkiria', 'Valkiria Flex', 2026, 440, [1, 2], p('345–360 g', O, 'Niski', 'EVA miękka', 'Włókno szklane'), []],
+  ['siux', 'Beat', 'Beat Kid Girl', 2027, 340, [1, 1], p('300–320 g', O, 'Niski', 'EVA miękka', 'Włókno szklane'), [], 'Rakieta dla dzieci, lżejsza i mniejsza.'],
+  ['siux', 'Beat', 'Beat Kid Boy', 2027, 340, [1, 1], p('300–320 g', O, 'Niski', 'EVA miękka', 'Włókno szklane'), [], 'Rakieta dla dzieci, lżejsza i mniejsza.'],
+  ['siux', 'Beat', 'Beat Play Hybrid', 2027, 430, [1, 2], p('350–365 g', L, 'Średni', 'EVA miękka', 'Włókno szklane'), []],
+  ['nox', 'AT10', 'AT10 Genius Jr', 2026, 400, [1, 1], p('300–320 g', L, 'Niski', 'EVA miękka', 'Włókno szklane'), [], 'Rakieta dla dzieci, lżejsza i mniejsza.'],
 ];
