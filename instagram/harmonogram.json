@@ -1607,18 +1607,20 @@
     "data": "2026-12-28",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "zaakceptowane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-20-padel/relacja-rano.jpg"
+    "status": "błąd",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-20-padel/relacja-rano.jpg",
+    "powod": "28.12: Windsor.ai bez dostępu do konta IG 17841452869390751 (sprawdzone o 9:00 i 11:00). Nieopublikowane; po ponownym podłączeniu konta można opublikować."
   },
   {
     "data": "2026-12-28",
     "godzina": "09:00",
     "typ": "rakieta_dnia",
-    "status": "zaakceptowane",
+    "status": "błąd",
     "sport": "padel",
     "model": "AT10 Genius 12K Alum Xtrem",
     "rok": 2026,
-    "temat": "Rakieta dnia – ceny z polskich sklepów sprawdzone rano"
+    "temat": "Rakieta dnia – ceny z polskich sklepów sprawdzone rano",
+    "powod": "28.12: Windsor.ai bez dostępu do konta IG 17841452869390751 (sprawdzone o 9:00 i 11:00). Nieopublikowane; po ponownym podłączeniu konta można opublikować (najpierw sprawdzić ceny)."
   },
   {
     "data": "2026-12-28",
