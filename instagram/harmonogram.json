@@ -1701,8 +1701,9 @@
     "data": "2026-12-29",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "zaakceptowane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-21-squash/relacja-post.jpg"
+    "status": "błąd",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-21-squash/relacja-post.jpg",
+    "blad": "Windsor bez dostępu do konta 17841452869390751 (sprawdzone 21:00)"
   },
   {
     "data": "2026-12-30",
