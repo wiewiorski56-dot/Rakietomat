@@ -1744,8 +1744,9 @@
     "data": "2026-12-30",
     "godzina": "17:00",
     "typ": "promocje_tygodnia",
-    "status": "zaakceptowane",
-    "temat": "Promocje tygodnia (karuzela, co środę) z rakietomat.pl/promocje-tygodnia.json, ceny sprawdzone przed publikacją"
+    "status": "błąd",
+    "temat": "Promocje tygodnia (karuzela, co środę) z rakietomat.pl/promocje-tygodnia.json, ceny sprawdzone przed publikacją",
+    "blad": "Windsor bez dostępu do konta 17841452869390751 (sprawdzone 17:00 i 20:00); nieopublikowane"
   },
   {
     "data": "2026-12-30",
