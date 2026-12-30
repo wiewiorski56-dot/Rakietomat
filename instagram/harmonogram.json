@@ -1752,7 +1752,7 @@
     "data": "2026-12-30",
     "godzina": "20:00",
     "typ": "karuzela",
-    "status": "zaakceptowane",
+    "status": "błąd",
     "temat": "RUNE vs MUSETTI",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-22-tenis/slajd-1.jpg",
@@ -1761,14 +1761,16 @@
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-22-tenis/slajd-4.jpg",
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-22-tenis/slajd-5.jpg"
     ],
-    "opis": "RUNE vs MUSETTI 🎾 Dwie „98-ki” po 305 g dla zaawansowanych.\n\n🅰️ Wilson Defyer 98 Pro (gra nią Karen Khachanov, Holger Rune, Sebastian Korda)\nok. 1149 zł · zaawansowani → turniejowi\n\n🅱️ Head Extreme Tour (gra nią Alejandro Davidovich Fokina, Matteo Berrettini, Lorenzo Musetti)\nok. 1049 zł · zaawansowani → turniejowi\n\nObie ważą 305 g, mają główkę 98 in² i sztywność 64 RA. Defyer 98 Pro ma naciąg 16x20 i trochę cięższą głowę (324 mm): stabilność i kontrola przy mocnych uderzeniach. Extreme Tour ma otwarty naciąg 16x19, który ułatwia mocną rotację.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nDefyer czy Extreme? Głosuj w komentarzu 👇\n\n#rakietomat #tenis #tenisziemny #rakietatenisowa #tenispolska #tennis #tennisracket"
+    "opis": "RUNE vs MUSETTI 🎾 Dwie „98-ki” po 305 g dla zaawansowanych.\n\n🅰️ Wilson Defyer 98 Pro (gra nią Karen Khachanov, Holger Rune, Sebastian Korda)\nok. 1149 zł · zaawansowani → turniejowi\n\n🅱️ Head Extreme Tour (gra nią Alejandro Davidovich Fokina, Matteo Berrettini, Lorenzo Musetti)\nok. 1049 zł · zaawansowani → turniejowi\n\nObie ważą 305 g, mają główkę 98 in² i sztywność 64 RA. Defyer 98 Pro ma naciąg 16x20 i trochę cięższą głowę (324 mm): stabilność i kontrola przy mocnych uderzeniach. Extreme Tour ma otwarty naciąg 16x19, który ułatwia mocną rotację.\n\nAktualne ceny w polskich sklepach i pełne parametry: link w bio → rakietomat.pl\n\nDefyer czy Extreme? Głosuj w komentarzu 👇\n\n#rakietomat #tenis #tenisziemny #rakietatenisowa #tenispolska #tennis #tennisracket",
+    "blad": "Windsor bez dostępu do konta 17841452869390751 (sprawdzone 20:00 i 21:00); do nadrobienia po podłączeniu"
   },
   {
     "data": "2026-12-30",
     "godzina": "21:00",
     "typ": "relacja",
-    "status": "zaakceptowane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-22-tenis/relacja-post.jpg"
+    "status": "błąd",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-22-tenis/relacja-post.jpg",
+    "blad": "Windsor bez dostępu do konta 17841452869390751 (sprawdzone 21:00); do nadrobienia po podłączeniu"
   },
   {
     "data": "2026-12-31",
