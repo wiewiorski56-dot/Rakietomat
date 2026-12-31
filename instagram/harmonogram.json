@@ -1803,7 +1803,8 @@
     "data": "2026-12-31",
     "godzina": "17:00",
     "typ": "karuzela",
-    "status": "zaakceptowane",
+    "status": "błąd",
+    "blad": "Windsor bez dostępu do konta 17841452869390751 (sprawdzone 17:00 i 20:00); nieopublikowane",
     "temat": "NOWY ROK, NOWA RAKIETA",
     "obrazy": [
       "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-23-padel/slajd-1.jpg",
