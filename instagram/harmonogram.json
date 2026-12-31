@@ -1776,18 +1776,20 @@
     "data": "2026-12-31",
     "godzina": "09:00",
     "typ": "relacja",
-    "status": "zaakceptowane",
-    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-23-padel/relacja-rano.jpg"
+    "status": "błąd",
+    "obraz": "https://raw.githubusercontent.com/wiewiorski56-dot/Rakietomat/claude/project-thread-v80o1r/public/ig/dzien-23-padel/relacja-rano.jpg",
+    "blad": "Windsor bez dostępu do konta 17841452869390751 (sprawdzone 9:00 i 11:00); nieopublikowane"
   },
   {
     "data": "2026-12-31",
     "godzina": "09:00",
     "typ": "rakieta_dnia",
-    "status": "zaakceptowane",
+    "status": "błąd",
     "sport": "padel",
     "model": "Vertex 05",
     "rok": 2026,
-    "temat": "Rakieta dnia – ceny z polskich sklepów sprawdzone rano"
+    "temat": "Rakieta dnia – ceny z polskich sklepów sprawdzone rano",
+    "blad": "Windsor bez dostępu do konta 17841452869390751 (sprawdzone 9:00 i 11:00); nieopublikowane"
   },
   {
     "data": "2026-12-31",
