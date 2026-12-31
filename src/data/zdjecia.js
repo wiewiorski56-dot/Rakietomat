@@ -946,6 +946,12 @@ export const zdjecia = {
   "padel|siux|Beat Play Hybrid|2027": { zrodlo: 'sportano', url: "https://sportano.pl/img/listing_product_thumbnail/8/4/8435849100260_40-jpg/rakieta-do-padla-siux-beat-play-hybrid-2027-red.jpg", link: "https://sportano.pl/p/1107009/rakieta-do-padla-siux-beat-play-hybrid-2027-red" },
   "padel|nox|AT10 Genius Jr|2026": { zrodlo: 'sportano', url: "https://sportano.pl/img/listing_product_thumbnail/8/4/8435778912088_40-jpg/rakieta-do-padla-dla-dzieci-nox-at10-genius-jr.jpg", link: "https://sportano.pl/p/954623/rakieta-do-padla-dla-dzieci-nox-at10-genius-jr" },
   "padel|bullpadel|Wonder|2027": { zrodlo: 'sportano', url: "https://sportano.pl/img/listing_product_thumbnail/8/4/8447552115004_40-jpg/rakieta-do-padla-bullpadel-wonder-27.jpg", link: "https://sportano.pl/p/1077840/rakieta-do-padla-bullpadel-wonder-27" },
+  "tenis|head|Gravity MP|2023": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=HGMPR-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-HGMPR.html" },
+  "tenis|wilson|Clash 100 v2|2022": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=WC100V-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-WC100V.html" },
+  "tenis|wilson|Clash 100L v2|2022": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=WC10LV-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-WC10LV.html" },
+  "tenis|wilson|Clash 100UL v2|2022": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=W100UL-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-W100UL.html" },
+  "tenis|wilson|Clash 100 Pro v2|2022": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=WC100P-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-WC100P.html" },
+  "tenis|head|Radical MP|2023": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=HMPR-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-HMPR.html" },
 };
 
 export function zdjecie(r) {
