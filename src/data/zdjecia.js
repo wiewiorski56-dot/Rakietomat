@@ -952,6 +952,9 @@ export const zdjecia = {
   "tenis|wilson|Clash 100UL v2|2022": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=W100UL-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-W100UL.html" },
   "tenis|wilson|Clash 100 Pro v2|2022": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=WC100P-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-WC100P.html" },
   "tenis|head|Radical MP|2023": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=HMPR-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-HMPR.html" },
+  "tenis|head|Speed Pro|2022": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=SPDP-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-SPDP.html" },
+  "tenis|wilson|Blade 104 v8|2021": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=104BV8-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-104BV8.html" },
+  "tenis|wilson|Blade 100 v8|2021": { zrodlo: 'tw', url: "https://img.tennis-warehouse.com/watermark/rs.php?path=WB1008-1.jpg&nw=455", link: "https://www.tennis-warehouse.com/descpage-WB1008.html" },
 };
 
 export function zdjecie(r) {
