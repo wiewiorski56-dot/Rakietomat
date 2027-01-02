@@ -13,6 +13,7 @@ const wszystkieSpadki = sekcje.reduce((a, x) => a + x.spadki, 0);
   <h1>🔥 Promocje i spadki cen rakiet</h1>
   <p style="max-width:72ch">Codziennie zapisujemy ceny rakiet w polskich sklepach. Tu widzisz modele, które <strong>dziś są tańsze niż najniższa cena z ostatnich 30 dni</strong>, i te, przy których porównanie sklepów daje największą oszczędność.{dzisiaj && <> Ostatnia aktualizacja: {dataPL(dzisiaj)}.</>}</p>
   <a class="karta pt-baner" href="/promocje-tygodnia/"><strong>🗓️ Promocje tygodnia</strong><span>Co środę wybieramy najlepsze okazje ze wszystkich sportów →</span></a>
+  <a class="karta pt-baner" href="/decathlon/" style="border-color:#0082c3"><strong>💙 Tanio na start: Decathlon</strong><span>Rakiety Artengo i Kuikma oraz piłki, które w Decathlonie są najtańsze →</span></a>
   <div class="sporty-okazje">
     {sekcje.map(({ s, spadki, roznice }) => (
       <a class="karta sport-okazja" href={`/${s.id}/promocje/`} style={`--k:${s.kolor}`}>
