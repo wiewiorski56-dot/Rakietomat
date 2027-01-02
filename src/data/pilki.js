@@ -6,6 +6,14 @@ import { pilkiDane, DATA_CEN_PILEK } from './pilki-dane.js';
 import { sklep } from './sklepy.js';
 import { linkDoSklepu } from './ceny.js';
 import { zgody } from './zdjecia.js';
+import feed from './ceny-feed.json' with { type: 'json' };
+
+// Ceny piłek z feedów sklepów (scripts/import-feed.mjs): [idPiłki, sklep, cena, url].
+const zFeedu = new Map();
+for (const [id, sklepId, cena, url] of feed.pilki || []) {
+  if (!zFeedu.has(id)) zFeedu.set(id, []);
+  zFeedu.get(id).push([sklepId, cena, url]);
+}
 
 export { DATA_CEN_PILEK };
 
@@ -38,7 +46,7 @@ export function pilkiDlaSportu(sport) {
   return pilkiDane
     .filter((p) => p.sport === sport)
     .map((p) => {
-      const oferty = p.oferty
+      const oferty = [...p.oferty.filter(([s]) => !(zFeedu.get(p.id) || []).some(([f]) => f === s)), ...(zFeedu.get(p.id) || [])]
         .map(([sklepId, cena, url]) => ({ sklepId, sklep: sklep(sklepId)?.nazwa ?? sklepId, cena, url: linkDoSklepu(sklepId, url) }))
         .sort((a, b) => a.cena - b.cena);
       const naj = oferty[0];

@@ -46,3 +46,22 @@ export function dopasuj(rakiety, sport, nazwa, cena) {
   }
   return best && !amb ? best : null;
 }
+
+// Dopasowanie nazwy piłek ze sklepu do piłek z pilki-dane.js (ten sam sport).
+// Wszystkie słowa nazwy piłki (bez „szt.”) muszą wystąpić w nazwie sklepu; liczby spoza nazwy (np. 72 zamiast 4) odrzucają.
+// Przy kilku pasujących wygrywa najdłuższa nazwa (np. „Tour XT 4B” przed „Tour 4B”).
+const tokP = (s) => norm(oczysc(s)).replace(/\bszt\b\.?/g, ' ').replace(/\./g, ' ').split(' ').filter(Boolean);
+export function dopasujPilke(pilki, sport, nazwa) {
+  const t = tokP(nazwa);
+  let best = null, bestN = 0, amb = false;
+  for (const p of pilki) {
+    if (p.sport !== sport) continue;
+    const pt = tokP(p.nazwa);
+    // liczba sztuk bywa w nazwie sklepu pominięta – nie jest wymagana, ale inna liczba odrzuca
+    if (!pt.every((x) => t.includes(x) || x === String(p.szt))) continue;
+    if (t.some((x) => /^\d+[a-z]?$/.test(x) && !pt.includes(x))) continue;
+    if (pt.length > bestN) { best = p; bestN = pt.length; amb = false; }
+    else if (pt.length === bestN) amb = true;
+  }
+  return best && !amb ? best : null;
+}
