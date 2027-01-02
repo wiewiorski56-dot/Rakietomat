@@ -11,6 +11,7 @@ const lista = sklepyPartnerskieDlaSportu(sport);
 const oxdog = !sport || sport === 'padel'
   ? rakiety.filter((r) => r.marka === 'oxdog' && oferty(r).length).sort((a, b) => b.rok - a.rok || b.gracze.length - a.gracze.length).slice(0, 4)
   : [];
+const sdp = !sport || sport === 'padel' ? polecaneZeSklepu('sklepdopadla', 'padel', 4) : [];
 const forehand = sport === 'padel' ? [] : sport ? polecaneZeSklepu('forehand', sport, 4) : [...polecaneZeSklepu('forehand', 'tenis', 3), ...polecaneZeSklepu('forehand', 'squash', 1)];
 ---
 {lista.length > 0 && (
@@ -31,6 +32,7 @@ const forehand = sport === 'padel' ? [] : sport ? polecaneZeSklepu('forehand', s
       ))}
     </div>
     {oxdog.length > 0 && <><h3 class="ps-rzad">Oxdog w Labandeja.pl <a href="/padel/rakiety/oxdog/">wszystkie →</a></h3><div class="siatka">{oxdog.map((r) => <KartaRakiety r={r} />)}</div></>}
+    {sdp.length > 0 && <><h3 class="ps-rzad">Rakiety ze Sklepdopadla.com <a href="/sklep/sklepdopadla/">wszystkie →</a></h3><div class="siatka">{sdp.map((r) => <KartaRakiety r={r} />)}</div></>}
     {forehand.length > 0 && <><h3 class="ps-rzad">Taniej z kodem RAKIETOMAT w Forehand.pl <a href="/sklep/forehand/">wszystkie →</a></h3><div class="siatka">{forehand.map((r) => <KartaRakiety r={r} />)}</div></>}
   </section>
 )}
@@ -44,6 +46,7 @@ const forehand = sport === 'padel' ? [] : sport ? polecaneZeSklepu('forehand', s
   .ps-karta h3 { margin: 4px 0 0; font-size: 1.2rem; }
   .ps-karta p { margin: 0; color: var(--szary); }
   .ps-labandeja { border-top: 4px solid #0a5bd6; }
+  .ps-sklepdopadla { border-top: 4px solid #0e2a5c; }
   .ps-forehand { border-top: 4px solid #17803d; }
   .ps-przyciski { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: auto; padding-top: 8px; }
   .ps-link { font-weight: 700; font-size: .9rem; }

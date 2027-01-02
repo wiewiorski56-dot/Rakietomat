@@ -13,7 +13,7 @@ export function getStaticPaths() {
 }
 const { p } = Astro.props;
 const s = sklepPoId(p.id);
-const nazwa = /\.pl$/.test(s.nazwa) ? s.nazwa : `${s.nazwa}.pl`;
+const nazwa = /\.(pl|com)$/i.test(s.nazwa) ? s.nazwa : `${s.nazwa}.pl`;
 const kod = kodSklepu(p.id);
 const link = linkDoSklepu(p.id, s.url);
 // Najpierw rakiety, w których partner ma dziś najniższą cenę, potem nowsze roczniki.
@@ -30,7 +30,7 @@ const razem = grupy.reduce((n, g) => n + g.lista.length, 0);
   {kod && <KodRabatowy k={kod} sklep={nazwa} />}
   {s.miasta?.length > 0 && <p>Sklep stacjonarny: {s.miasta.map((m) => `${m.miasto}${m.adres ? ', ' + m.adres : ''}`).join(' · ')}</p>}
   <p><a class="przycisk" href={link} target="_blank" rel="sponsored noopener">Przejdź do {nazwa} →</a></p>
-  <p style="color:var(--szary);font-size:.9rem;max-width:760px">Rakietomat dostaje prowizję od zakupów z naszych linków{kod ? ' i z kodem' : ''}. Ty nie płacisz więcej. Na kartach rakiet nadal porównujemy ceny we wszystkich sklepach, a partner nie dostaje lepszej pozycji na liście ofert.</p>
+  <p style="color:var(--szary);font-size:.9rem;max-width:760px">{p.notka ?? `Rakietomat dostaje prowizję od zakupów z naszych linków${kod ? ' i z kodem' : ''}. Ty nie płacisz więcej.`} Na kartach rakiet nadal porównujemy ceny we wszystkich sklepach, a partner nie dostaje lepszej pozycji na liście ofert.</p>
   {grupy.map((g) => (
     <section class="sekcja" data-miejsce={`sklep-${p.id}`}>
       <div class="sekcja-tytul"><h2>{g.sp.nazwa}: {g.lista.length} rakiet</h2></div>

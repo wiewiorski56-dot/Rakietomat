@@ -15,6 +15,16 @@ export const SKLEPY_PARTNERSKIE = [
     marka: 'oxdog',
   },
   {
+    // Sklepdopadla.com (Michał 16.12.2026: „umieścić mocniej, tak samo jak Labandeję”). Rozliczenie: UTM + comiesięczne zestawienie.
+    id: 'sklepdopadla',
+    sporty: ['padel'],
+    tytul: 'Sklepdopadla.com – nowe rakiety 2027',
+    opis: 'Sklep padlowy z Nox, Bullpadel, Head, Adidas i Babolat. Nowe modele 2027: AT10 Agustína Tapii, Ventus, Vertex 05 i Hack 05.',
+    przycisk: { tekst: 'Rakiety w Sklepdopadla.com', url: '/sklep/sklepdopadla/' },
+    // Prowizja jeszcze nie ustalona – bez zdania o prowizji na profilu sklepu.
+    notka: 'Sklepdopadla.com współpracuje z Rakietomatem.',
+  },
+  {
     id: 'forehand',
     sporty: ['tenis', 'squash', 'padel'],
     tytul: 'Forehand.pl – 5% taniej z kodem RAKIETOMAT',

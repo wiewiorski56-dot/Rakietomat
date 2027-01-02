@@ -20,6 +20,7 @@ export const zrodlaCen = {
   forehand: { data: feed.data || '' },
   labandeja: { data: '11.12.2026' },
   geoshot: { data: '15.12.2026' },
+  sklepdopadla: { data: '16.12.2026' },
 };
 
 const S = 'sportano', PPS = 'padelproshop', NET = 'netpadel', DP = 'dopadla', DT = 'dotenisa', ST = 'squashtime';
@@ -32,6 +33,28 @@ export const wpisyCen = [
   ['geoshot', 'padel', 'geoshot', 'Nyctanthus', 2026, 749, 'https://geoshotpadel.com/pl/products/nyctanthus'],
   ['geoshot', 'padel', 'geoshot', 'Aestus', 2026, 849, 'https://geoshotpadel.com/pl/products/aestus'],
 
+
+  // Sklepdopadla.com – partner (Michał 16.12.2026: wyróżnić jak Labandeję). Tylko rakiety dostępne w sklepie 16.12.2026.
+  ['sklepdopadla', 'padel', 'nox', 'AT10 Genius 12K Alum Xtrem', 2027, 1249, 'https://sklepdopadla.com/products/rakieta-do-padla-nox-at10-genius-12k-alum-2027-agustin-tapia'],
+  ['sklepdopadla', 'padel', 'nox', 'AT10 Genius 18K Alum', 2027, 1269, 'https://sklepdopadla.com/products/rakieta-do-padla-nox-at10-genius-18k-alum-2027-agustin-tapia'],
+  ['sklepdopadla', 'padel', 'nox', 'AT10 Genius Attack 12K Alum Xtrem', 2027, 1349, 'https://sklepdopadla.com/products/rakieta-do-padla-nox-at10-genius-attack-12k-alum-2027-agustin-tapia'],
+  ['sklepdopadla', 'padel', 'nox', 'AT10 Genius Attack 18K Alum', 2027, 1239, 'https://sklepdopadla.com/products/rakieta-do-padla-nox-at10-genius-attack-18k-alum-2027-agustin-tapia'],
+  ['sklepdopadla', 'padel', 'nox', 'Ventus Attack 12K Xtrem', 2027, 1299, 'https://sklepdopadla.com/products/rakieta-do-padla-nox-ventus-attack-12k-xtrem-2027-aimar-goni'],
+  ['sklepdopadla', 'padel', 'nox', 'EA10 Ventus Hybrid 12K Xtrem', 2027, 1299, 'https://sklepdopadla.com/products/rakieta-do-padla-nox-ventus-hybrid-12k-xtrem-2027-edu-alonso'],
+  ['sklepdopadla', 'padel', 'nox', 'ML10 Ventus 3K', 2027, 1089, 'https://sklepdopadla.com/products/rakieta-do-padla-nox-ventus-control-3k-2027-miguel-lamperti'],
+  ['sklepdopadla', 'padel', 'nox', 'Nextgen Pro Attack 12K NFA', 2026, 699, 'https://sklepdopadla.com/products/rakieta-do-padla-nox-nextgen-pro-attack-12k-nfa'],
+  ['sklepdopadla', 'padel', 'nox', 'Nextgen Pro Hybrid 12K NFA', 2026, 705, 'https://sklepdopadla.com/products/rakieta-do-padla-nox-nextgen-pro-hybrid-12k-nfa'],
+  ['sklepdopadla', 'padel', 'nox', 'X-Hero', 2026, 275, 'https://sklepdopadla.com/products/rakieta-do-padla-nox-x-hero-blue'],
+  ['sklepdopadla', 'padel', 'bullpadel', 'Hack 05', 2027, 1229, 'https://sklepdopadla.com/products/rakieta-do-padla-bullpadel-hack-05-2027-paquito-navarro'],
+  ['sklepdopadla', 'padel', 'bullpadel', 'Hack 05 Hybrid', 2027, 1249, 'https://sklepdopadla.com/products/rakieta-do-padla-bullpadel-hack-05-hybrid-2027'],
+  ['sklepdopadla', 'padel', 'bullpadel', 'Vertex 05', 2027, 1399, 'https://sklepdopadla.com/products/rakieta-do-padla-bullpadel-vertex-05-2027-juan-tello'],
+  ['sklepdopadla', 'padel', 'bullpadel', 'Vertex 05 Geo', 2027, 1399, 'https://sklepdopadla.com/products/rakieta-do-padla-bullpadel-vertex-geo-05-2027-pablo-cardona'],
+  ['sklepdopadla', 'padel', 'bullpadel', 'Vertex 05 Geo', 2026, 769, 'https://sklepdopadla.com/products/rakieta-do-padla-bullpadel-vertex-05-geo-2026-pablo-cardona'],
+  ['sklepdopadla', 'padel', 'bullpadel', 'Vertex Advance', 2026, 449, 'https://sklepdopadla.com/products/rakieta-do-padla-bullpadel-vertex-advance-2026'],
+  ['sklepdopadla', 'padel', 'bullpadel', 'XPLO', 2026, 789, 'https://sklepdopadla.com/products/rakieta-do-padla-bullpadel-xplo-di-nenno-2026'],
+  ['sklepdopadla', 'padel', 'head', 'Bolt', 2026, 449, 'https://sklepdopadla.com/products/head-bolt-2026-rakieta-do-padla'],
+  ['sklepdopadla', 'padel', 'head', 'Extreme One X', 2025, 764, 'https://sklepdopadla.com/products/rakieta-do-padla-head-extreme-one-x-2025'],
+  ['sklepdopadla', 'padel', 'babolat', 'Technical Veron 2.5', 2025, 559, 'https://sklepdopadla.com/products/babolat-techveron2025'],
 
   // Labandeja.pl – partner, JEDYNY sklep z Oxdogiem na stronie (Michał 11.12.2026). Ceny ze sklepu 11.12.2026.
   ['labandeja', 'padel', 'oxdog', 'Ultimate Court', 2026, 569, 'https://www.labandeja.pl/collections/rakiety-do-padla/products/ultimate-court'],
